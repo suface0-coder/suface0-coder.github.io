@@ -577,7 +577,19 @@
   var MOOD_LABEL = {};
   (D.moods || []).forEach(function (m) { MOOD_LABEL[m.id] = m.label; });
   var talk = { mood: null, set: null, setIndex: -1, turn: 0, ended: false };
-  var recentTalks = {};   // '캐릭터:기분' → 최근에 본 시나리오 인덱스(최근 2개) 기억
+  var TALK_KEY = 'honsulMate.recentTalks.v1';
+  var recentTalks = loadRecentTalks();   // '캐릭터:기분' → 최근에 본 시나리오 인덱스(최근 2개) 기억
+
+  function loadRecentTalks() {
+    try {
+      var raw = localStorage.getItem(TALK_KEY);
+      var o = raw ? JSON.parse(raw) : null;
+      return (o && typeof o === 'object') ? o : {};
+    } catch (e) { return {}; }
+  }
+  function saveRecentTalks() {
+    try { localStorage.setItem(TALK_KEY, JSON.stringify(recentTalks)); } catch (e) { /* 저장 공간 없음 */ }
+  }
 
   function resetTalk() {
     talk = { mood: null, set: null, setIndex: -1, turn: 0, ended: false };
@@ -609,6 +621,7 @@
     var keep = Math.min(2, Math.max(1, count - 1));
     while (recent.length > keep) recent.shift();
     recentTalks[key] = recent;
+    saveRecentTalks();
     return pick;
   }
 
