@@ -1045,6 +1045,7 @@ h1, h2, h3, p { margin: 0; }
   font-size: 15px;
   font-weight: 800;
   letter-spacing: -0.3px;
+  color: #FFF7EA;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
 }
 .stage-id .buddy-tag { margin-top: 4px; }
@@ -1430,7 +1431,7 @@ h1, h2, h3, p { margin: 0; }
   inset: 0 auto 0 0;
   width: 3px;
   border-radius: 16px 0 0 16px;
-  background: linear-gradient(180deg, rgba(217, 119, 6, 0.7), rgba(161, 98, 7, 0.35));
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.92), rgba(217, 119, 6, 0.18));
   opacity: 0.9;
 }
 .bar-card-top {
@@ -1555,7 +1556,7 @@ h1, h2, h3, p { margin: 0; }
   padding: 1px 5px;
 }
 .reco-title { margin-top: 6px; font-size: 15px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.35; }
-.reco-desc { margin-top: 4px; font-size: 11px; line-height: 1.55; color: var(--dim); letter-spacing: -0.2px; }
+.reco-desc { margin-top: 4px; font-size: 11px; line-height: 1.55; color: #6B4A2A; letter-spacing: -0.2px; }
 .reco-tip {
   margin-top: 9px;
   padding-top: 8px;
@@ -1625,11 +1626,14 @@ h1, h2, h3, p { margin: 0; }
   color: #4A3220;
 }
 .type-points li::before {
-  content: "🍺";
+  content: "";
   position: absolute;
-  left: 8px;
-  top: 8px;
-  font-size: 10px;
+  left: 11px;
+  top: 14px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #D97706;
 }
 .type-rec {
   margin-top: 11px;
