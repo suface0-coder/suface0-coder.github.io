@@ -628,7 +628,7 @@
     var stepEl = $('#talkStep');
     if (stepEl) stepEl.textContent = n + ' / ' + t.turns.length;
     var qEl = $('#talkQ');
-    if (qEl) qEl.textContent = turn.prompt;
+    if (qEl) qEl.textContent = '어떻게 답해볼까요?';
     renderChoices(turn.choices, 't');
     say(turn.prompt, 't' + n + '-' + b.id + '-' + talk.mood);
   }

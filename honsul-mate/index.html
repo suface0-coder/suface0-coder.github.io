@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="css/style.css?v=1.1.1">
+<link rel="stylesheet" href="css/style.css?v=1.1.2">
 </head>
 <body>
 <div class="app" id="app">
@@ -67,6 +67,12 @@
             <div class="stage-eq" id="stageEq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           </div>
 
+          <div class="mood-row">
+            <span class="mood-label">오늘 기분은?</span>
+            <div class="chip-row" id="chipRow"></div>
+          </div>
+          <p class="chip-hint" id="chipHint">기분을 고르면 술친구와 2~3턴 대화가 시작돼요</p>
+
           <div class="talk" id="talkArea" hidden>
             <div class="talk-head">
               <span class="talk-mood" id="talkMood">회사 빡침</span>
@@ -85,15 +91,6 @@
           <div class="buddy-desc" id="buddyDesc">유쾌하게 편들어주고 같이 마셔주는 친구</div>
         </div>
         <div class="buddy-row" id="buddyRow" role="radiogroup" aria-label="술친구 선택"></div>
-      </div>
-
-      <div class="section">
-        <div class="section-head">
-          <h2>지금 내 기분은</h2>
-          <span class="section-sub">눌러보면 반응해요</span>
-        </div>
-        <div class="chip-row" id="chipRow"></div>
-        <p class="chip-hint" id="chipHint">기분을 고르면 술친구와 2~3턴 대화가 시작돼요</p>
       </div>
 
       <button class="clink-btn" id="clinkBtn" type="button">
@@ -250,10 +247,10 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/config.js?v=1.1.1"></script>
-<script src="js/data.js?v=1.1.1"></script>
-<script src="js/content.js?v=1.1.1"></script>
-<script src="js/voice-map.js?v=1.1.1"></script>
-<script src="js/app.js?v=1.1.1"></script>
+<script src="js/config.js?v=1.1.2"></script>
+<script src="js/data.js?v=1.1.2"></script>
+<script src="js/content.js?v=1.1.2"></script>
+<script src="js/voice-map.js?v=1.1.2"></script>
+<script src="js/app.js?v=1.1.2"></script>
 </body>
 </html>
