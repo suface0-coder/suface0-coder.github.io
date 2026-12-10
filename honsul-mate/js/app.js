@@ -914,10 +914,12 @@
     return null;
   }
   function barMapUrl(kind, b) {
-    var q = encodeURIComponent(b.name + ' ' + b.addr);
+    // 카카오맵은 상호+주소를 한 번에 넣으면 결과가 없을 때가 있어 주소로 찾고,
+    // 네이버지도는 상호+주소로 정확한 업장을 바로 연다. (괄호 영문명은 검색에서 뺀다)
+    var qName = String(b.name || '').replace(/\s*\([^)]*\)/g, '').trim();
     return kind === 'kakao'
-      ? 'https://map.kakao.com/link/search/' + q
-      : 'https://map.naver.com/p/search/' + q;
+      ? 'https://map.kakao.com/?q=' + encodeURIComponent(b.addr)
+      : 'https://map.naver.com/p/search/' + encodeURIComponent(qName + ' ' + b.addr);
   }
   function barMatches(b) {
     if (barArea !== 'all' && b.area !== barArea) return false;
