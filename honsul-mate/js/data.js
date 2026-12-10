@@ -19,7 +19,7 @@ window.APP_DATA = {
     { id: 'love',   label: '연애 고민',      emoji: '💔' }
   ],
 
-  /* ── 술친구 (대사는 js/content.js, 목소리는 assets/voice) ─ */
+  /* ── 술친구 (대사는 js/content.js, 카드 영상은 assets/buddies) ── */
   buddies: [
     {
       id: 'minsu',

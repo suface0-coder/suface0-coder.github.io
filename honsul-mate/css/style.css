@@ -129,6 +129,12 @@ h1, h2, h3, p { margin: 0; }
 }
 .icon-btn:active { transform: scale(0.9); background: var(--card-2); }
 .icon-btn.is-off { opacity: 0.45; }
+.top-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.icon-btn.is-on {
+  border-color: rgba(255, 61, 129, 0.6);
+  background: rgba(255, 61, 129, 0.18);
+  box-shadow: 0 0 12px rgba(255, 61, 129, 0.28);
+}
 
 /* ── 화면 전환 ─────────────────────────────────────────── */
 .screens { position: relative; z-index: 2; flex: 1 1 auto; overflow: hidden; }

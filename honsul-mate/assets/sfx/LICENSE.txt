@@ -1,0 +1,44 @@
+assets/sfx — 효과음 출처와 라이선스
+=====================================
+짠! 오늘의 혼술에 들어가는 모든 효과음은 실제로 녹음된 무료(로열티프리) 오디오입니다.
+합성으로 만든 소리는 쓰지 않습니다. 아래 조건은 각 라이선스가 허용하는 범위 안에서만 사용합니다.
+
+파일            원본 제목                              출처        라이선스
+------------------------------------------------------------------------------------------------
+clink.mp3       Wine glass clink                       Mixkit      Mixkit Sound Effects Free License
+pour.mp3        beerpour.wav (by j1987)                Freesound   CC0 1.0 (퍼블릭 도메인)
+ice.mp3         Dropping ice into a glass              Mixkit      Mixkit Sound Effects Free License
+pop.mp3         Bubble pop up alert notification       Mixkit      Mixkit Sound Effects Free License
+ambience.mp3    Restaurant crowd talking ambience      Mixkit      Mixkit Sound Effects Free License
+
+원본 페이지
+- Mixkit Wine glass clink            https://mixkit.co/free-sound-effects/clink/        (id 2936)
+- Mixkit Dropping ice into a glass   https://mixkit.co/free-sound-effects/ice/          (id 2834)
+- Mixkit Bubble pop up alert         https://mixkit.co/free-sound-effects/pop/          (id 2357)
+- Mixkit Restaurant crowd ambience   https://mixkit.co/free-sound-effects/crowd/        (id 444)
+- Freesound beerpour by j1987        https://freesound.org/people/j1987/sounds/123003/
+
+라이선스 요약
+1) Mixkit Sound Effects Free License (Envato)
+   - 상업적·비상업적 프로젝트 모두 무료 사용 가능. 앱·게임에 넣어 배포하는 것도 허용됩니다.
+     (라이선스에 "Video games"가 허용 용도로 명시되어 있습니다.)
+   - 출처 표기는 필요 없습니다(권장 사항일 뿐).
+   - 금지: 효과음 원본 자체를 음원 라이브러리·템플릿·소스 파일 형태로 재배포하거나,
+     자기 것이라고 주장하거나, 권리 관리 서비스(유튜브 콘텐츠 ID 등)에 등록하는 행위.
+   - 전문: https://mixkit.co/license/#sfxFree
+2) CC0 1.0 Universal (Freesound)
+   - 저작자가 모든 권리를 포기한 퍼블릭 도메인. 상업적 이용·수정·재배포 모두 자유, 출처 표기 불필요.
+   - 전문: https://creativecommons.org/publicdomain/zero/1.0/
+
+가공 내역
+- 모든 파일: 필요한 구간만 잘라내고(트림) 앞뒤 페이드, 피크 노멀라이즈(-1.5~-6 dBFS),
+  모노 44.1kHz MP3(48~96kbps)로 인코딩했습니다. tools/build_sfx.py 로 재현 가능합니다.
+- 원본 파일은 저장소에 포함하지 않습니다(각 라이선스의 원본 재배포 금지 조건 준수).
+  스크립트가 원본 페이지의 배포용 URL에서 내려받아 다시 가공합니다.
+
+앱 내 사용 위치
+- clink.mp3   : '짠!' 버튼(유리잔 건배음)
+- pour.mp3    : '짠!' 버튼(술 따르는 소리, 6초에 한 번)
+- ice.mp3     : '짠!' 버튼(얼음 부딪히는 소리)
+- pop.mp3     : 술친구 말풍선이 뜰 때
+- ambience.mp3: 상단 🎧 토글(포차 배경음, 기본 꺼짐)

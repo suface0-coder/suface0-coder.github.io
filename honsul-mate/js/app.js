@@ -27,6 +27,7 @@
     unlocked: {},          // { seoyeon: '2026-12-10', ... }
     weight: (CFG && CFG.weightDefault) || 70,
     sound: true,
+    ambience: false,       // 포차/바 배경음 (기본 꺼짐)
     log: []                // [{ t: epoch ms, g: 알코올 g, drink: 'soju' }]
   };
   var state = loadState();
@@ -200,7 +201,7 @@
     if (bubble) bubble.classList.remove('is-typing');
   }
 
-  /* ── 효과음 (Web Audio 합성) ──────────────────────────── */
+  /* ── 소리 (실제 녹음 효과음 · 배경음) ────────────────── */
   var audioCtx = null;
   function getCtx() {
     if (audioCtx) return audioCtx;
@@ -209,18 +210,18 @@
     try { audioCtx = new AC(); } catch (e) { audioCtx = null; }
     return audioCtx;
   }
-  /* ── 효과음·목소리 (정적 에셋, 유지비 0원) ─────────────── */
+  /* ── 효과음·배경음 (정적 에셋, 유지비 0원) ─────────────── */
   var CONTENT = window.APP_CONTENT || {};
-  var VOICE_MAP = window.VOICE_MAP || {};
   var SFX = {
     clink: 'assets/sfx/clink.mp3',
     pour: 'assets/sfx/pour.mp3',
-    ice: 'assets/sfx/ice.mp3'
+    ice: 'assets/sfx/ice.mp3',
+    pop: 'assets/sfx/pop.mp3'
   };
+  var AMBIENCE_SRC = 'assets/sfx/ambience.mp3';
   var sfxCache = {};
-  var voiceAudio = null;
-  var voiceTimer = null;
-  var lastVoiceKey = '';
+  var ambienceAudio = null;
+  var speakTimer = null;
   var lastSfxAt = 0;
   var audioUnlocked = false;
 
@@ -251,73 +252,32 @@
     if (eq) eq.classList.toggle('is-on', !!on);
     if (card) card.classList.toggle('is-speaking', !!on);
   }
-  function stopVoice() {
-    clearTimeout(voiceTimer);
-    voiceTimer = null;
-    if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
-    if (voiceAudio) {
-      try { voiceAudio.pause(); } catch (e) {}
-      voiceAudio = null;
-    }
+  function stopSpeaking() {
+    clearTimeout(speakTimer);
+    speakTimer = null;
     setEq(false);
   }
-  function fallbackSpeech(text, done) {
-    if (!text || !window.speechSynthesis || !state.sound) { if (done) done(); return false; }
-    try {
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ko-KR';
-      u.rate = 1.02;
-      u.onend = function () { setEq(false); if (done) done(); };
-      u.onerror = function () { setEq(false); if (done) done(); };
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(u);
-      setEq(true);
-      return true;
-    } catch (e) { if (done) done(); return false; }
-  }
-  /* key: voice-map.js의 대사 키, text: 화면에 뜨는 문장(음성 없을 때 대체용) */
-  function playVoice(key, text, done) {
-    lastVoiceKey = key || '';
-    stopVoice();
-    if (!state.sound) {
-      var guess = Math.max(900, Math.min(9000, (text || '').length * 190));
-      voiceTimer = setTimeout(function () { if (done) done(); }, guess);
-      return;
-    }
-    var src = key && VOICE_MAP[key];
-    if (!src) { fallbackSpeech(text, done); return; }
-    var audio = new Audio(src);
-    var finished = false;
-    var finish = function () {
-      if (finished) return;
-      finished = true;
-      setEq(false);
-      voiceAudio = null;
-      if (done) done();
-    };
-    audio.volume = 0.98;
-    audio.addEventListener('ended', finish);
-    audio.addEventListener('error', function () { fallbackSpeech(text, finish); });
-    voiceAudio = audio;
+  /* 말풍선이 뜰 때: 짧은 팝 + 타이핑·읽을 시간만큼 대화 호흡을 잡아준다 */
+  function bubbleBeat(text, done) {
+    playSfx('pop', 0.42, 1);
     setEq(true);
-    // 어떤 이유로든 재생이 끝나지 않으면 대화가 멈추지 않도록 안전장치
-    voiceTimer = setTimeout(finish, 22000);
-    var p = audio.play();
-    if (p && p.catch) {
-      p.catch(function () {
-        voiceAudio = null;
-        setEq(false);
-        if (!fallbackSpeech(text, finish) && !audioUnlocked) { if (done) done(); }
-      });
-    }
+    var len = (text || '').length;
+    var typing = Math.min(3200, len * 34);
+    var beat = Math.min(9000, Math.max(1300, typing + 900 + len * 26));
+    clearTimeout(speakTimer);
+    speakTimer = setTimeout(function () {
+      speakTimer = null;
+      setEq(false);
+      if (done) done();
+    }, beat);
   }
   function say(text, key, opts) {
     opts = opts || {};
     lastSaid = { text: text || '', key: key || '' };
     setBubbleLabel(opts.label || currentBuddy().short);
     speak(text);
-    if (opts.silent) { if (opts.onEnd) opts.onEnd(); return; }
-    playVoice(key, text, opts.onEnd);
+    if (opts.silent) { stopSpeaking(); if (opts.onEnd) opts.onEnd(); return; }
+    bubbleBeat(text, opts.onEnd);
   }
   var lastSaid = { text: '', key: '' };
   var greetingPending = true;
@@ -334,6 +294,33 @@
     var el = $('#bubbleLabel');
     if (el) el.textContent = txt || '';
   }
+  /* ── 배경음(포차 ASMR) ───────────────────────────────── */
+  function renderAmbienceBtn() {
+    var btn = $('#ambienceBtn');
+    if (!btn) return;
+    var on = !!state.ambience;
+    btn.classList.toggle('is-on', on);
+    btn.classList.toggle('is-off', !on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '배경음 끄기' : '배경음 켜기');
+  }
+  function applyAmbience() {
+    var on = !!state.ambience && !!state.sound;
+    if (on) {
+      if (!ambienceAudio) {
+        try {
+          ambienceAudio = new Audio(AMBIENCE_SRC);
+          ambienceAudio.loop = true;
+          ambienceAudio.preload = 'auto';
+          ambienceAudio.volume = 0.22;
+        } catch (e) { ambienceAudio = null; return; }
+      }
+      var p = ambienceAudio.play();
+      if (p && p.catch) p.catch(function () { /* 자동재생 차단 */ });
+    } else if (ambienceAudio) {
+      try { ambienceAudio.pause(); } catch (e) { /* 무시 */ }
+    }
+  }
   function unlockAudio() {
     if (audioUnlocked) return;
     audioUnlocked = true;
@@ -347,13 +334,15 @@
       if (ctx.state === 'suspended') ctx.resume().catch(function () {});
     }
     // iOS/Android: 무음 재생으로 오디오 잠금 해제
-    ['clink', 'pour'].forEach(function (k) {
+    ['clink', 'pour', 'pop'].forEach(function (k) {
       try {
         var a = new Audio(SFX[k]);
         a.volume = 0; a.muted = true;
         a.play().then(function () { a.pause(); }).catch(function () {});
       } catch (e) { /* 무시 */ }
     });
+    // 지난번에 켜 둔 배경음이 있으면 이 첫 터치에서 이어서 재생
+    if (state.ambience) applyAmbience();
   }
   function playClink() {
     if (!state.sound) return;
@@ -361,12 +350,12 @@
     var withPour = now - lastSfxAt > 6000;
     lastSfxAt = now;
     if (withPour) {
-      playSfx('pour', 0.5);
-      setTimeout(function () { playSfx('clink', 0.9, 0.98 + Math.random() * 0.05); }, 260);
-      setTimeout(function () { playSfx('ice', 0.35, 1.0); }, 640);
+      playSfx('pour', 0.42);
+      setTimeout(function () { playSfx('clink', 0.8, 0.98 + Math.random() * 0.05); }, 300);
+      setTimeout(function () { playSfx('ice', 0.3, 1.0); }, 780);
     } else {
-      playSfx('clink', 0.9, 0.96 + Math.random() * 0.08);
-      if (Math.random() < 0.5) playSfx('ice', 0.28, 1);
+      playSfx('clink', 0.8, 0.96 + Math.random() * 0.08);
+      if (Math.random() < 0.5) playSfx('ice', 0.24, 1);
     }
   }
   function vibrate(ms) {
@@ -720,7 +709,7 @@
       if (!map[drink]) drink = 'soju';
       var text = map[drink] || '안주는 천천히 골라도 괜찮아요.';
       say(text, 'anju-' + b.id + '-' + drink, { label: b.short + ' · ' + drinkById(drink).name + ' 안주 궁합' });
-      toast('오늘의 안주 궁합을 들려드렸어요 🍽');
+      toast('오늘의 안주 궁합이에요 🍽');
       return;
     }
     var list = cards[kind] || [];
@@ -1446,8 +1435,21 @@
         soundBtn.classList.toggle('is-off', !state.sound);
         soundBtn.textContent = state.sound ? '🔊' : '🔇';
         soundBtn.setAttribute('aria-label', state.sound ? '소리 끄기' : '소리 켜기');
-        if (state.sound) { playChime(0.4); toast('소리 켜짐 🔊 목소리와 효과음이 나와요'); }
-        else { stopVoice(); toast('소리 꺼짐 🔇'); }
+        if (state.sound) { playChime(0.4); applyAmbience(); toast('소리 켜짐 🔊 효과음이 나와요'); }
+        else { stopSpeaking(); applyAmbience(); toast('소리 꺼짐 🔇'); }
+      });
+    }
+
+    var ambienceBtn = $('#ambienceBtn');
+    if (ambienceBtn) {
+      renderAmbienceBtn();
+      ambienceBtn.addEventListener('click', function () {
+        lastInteraction = Date.now();
+        state.ambience = !state.ambience;
+        save();
+        renderAmbienceBtn();
+        applyAmbience();
+        toast(state.ambience ? '포차 배경음 켜짐 🎧' : '배경음 꺼짐 🔇');
       });
     }
 
@@ -1458,8 +1460,8 @@
     if (voiceBtn) voiceBtn.addEventListener('click', function () {
       lastInteraction = Date.now();
       if (lastSaid.text) {
-        playVoice(lastSaid.key, lastSaid.text);
-        toast('다시 들려드릴게요 🔊');
+        say(lastSaid.text, lastSaid.key);
+        toast('한 번 더 보여드릴게요 💬');
       } else {
         sayGreeting();
       }
@@ -1479,7 +1481,7 @@
     if (stageEl) stageEl.addEventListener('click', function (e) {
       if (e.target.closest('button')) return;
       lastInteraction = Date.now();
-      if (lastSaid.text) playVoice(lastSaid.key, lastSaid.text);
+      if (lastSaid.text) say(lastSaid.text, lastSaid.key);
       else sayGreeting();
       playStageVideo(true);
     });
@@ -1526,7 +1528,12 @@
       if (ii >= 0) say(idle[ii], 'idle-' + b.id + '-' + ii);
     }, 30000);
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) updateTimer();
+      if (document.hidden) {
+        if (ambienceAudio) { try { ambienceAudio.pause(); } catch (e) {} }
+      } else {
+        updateTimer();
+        applyAmbience();
+      }
     });
   }
 
@@ -1548,17 +1555,8 @@
     renderLog();
     bind();
     startLoops();
-    var b = currentBuddy();
     preloadSfx();
-    // 첫 터치 전에는 브라우저가 소리를 막는다. 문장만 먼저 띄우고 목소리는 첫 터치에 들려준다.
-    var g0 = contentOf(b.id).greet || [];
-    var gi0 = pickIndex(g0, 'greet-' + b.id);
-    if (gi0 >= 0) {
-      setBubbleLabel(b.short);
-      speak(g0[gi0]);
-      lastSaid = { text: g0[gi0], key: 'greet-' + b.id + '-' + gi0 };
-    }
-    setTimeout(function () { if (audioUnlocked) sayGreeting(); }, 420);
+    sayGreeting();
   }
 
   if (document.readyState === 'loading') {

@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="css/style.css?v=1.2.2">
+<link rel="stylesheet" href="css/style.css?v=1.3.0">
 </head>
 <body>
 <div class="app" id="app">
@@ -28,7 +28,10 @@
         <p id="todayLabel">—</p>
       </div>
     </div>
-    <button class="icon-btn" id="soundBtn" type="button" aria-label="소리 끄기" title="소리">🔊</button>
+    <div class="top-actions">
+      <button class="icon-btn" id="ambienceBtn" type="button" aria-label="배경음 켜기" aria-pressed="false" title="포차 배경음">🎧</button>
+      <button class="icon-btn" id="soundBtn" type="button" aria-label="소리 끄기" title="소리">🔊</button>
+    </div>
   </header>
 
   <main class="screens" id="screens">
@@ -58,7 +61,7 @@
                 <div class="buddy-name" id="buddyName">텐션 찐친 민수</div>
                 <div class="buddy-tag" id="buddyTag">기본 무료</div>
               </div>
-              <button class="voice-btn" id="voiceBtn" type="button" aria-label="지금 대사 다시 듣기">🔊</button>
+              <button class="voice-btn" id="voiceBtn" type="button" aria-label="지금 대사 다시 보기" title="다시 보기">💬</button>
               <button class="ghost-btn is-accent" id="adUnlockBtn" type="button" hidden>🔓 광고 보고 열기</button>
             </div>
             <div class="bubble" id="bubble" aria-live="polite">
@@ -294,11 +297,10 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/config.js?v=1.2.2"></script>
-<script src="js/data.js?v=1.2.2"></script>
-<script src="js/content.js?v=1.2.2"></script>
-<script src="js/voice-map.js?v=1.2.2"></script>
-<script src="js/bars.js?v=1.2.2"></script>
-<script src="js/app.js?v=1.2.2"></script>
+<script src="js/config.js?v=1.3.0"></script>
+<script src="js/data.js?v=1.3.0"></script>
+<script src="js/content.js?v=1.3.0"></script>
+<script src="js/bars.js?v=1.3.0"></script>
+<script src="js/app.js?v=1.3.0"></script>
 </body>
 </html>
