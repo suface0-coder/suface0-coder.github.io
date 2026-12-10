@@ -742,6 +742,14 @@
     vibrate(22);
     clinkFx();
     playStageVideo(true);
+    // 술친구가 잔을 드는 장면이 보이도록 무대를 화면 안으로
+    var stageEl = $('#buddyStage');
+    if (stageEl) {
+      var r = stageEl.getBoundingClientRect();
+      if (r.bottom < 140 || r.top > window.innerHeight - 140) {
+        stageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
     updateTimer();
     if (view === 'log') renderLog();
     var buddy = currentBuddy();
