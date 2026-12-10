@@ -2,10 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>window.__errs=[];window.addEventListener('error',function(e){window.__errs.push(String(e.message||e.error))});window.addEventListener('unhandledrejection',function(e){window.__errs.push('rejection: '+String(e.reason))});</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>짠! 오늘의 혼술 — 혼술 친구</title>
-<meta name="description" content="혼자 마셔도 심심하지 않게. 오늘의 술친구와 짠!, 술게임, 혼술 기록까지 한 번에.">
+<meta name="description" content="혼자 마셔도 심심하지 않게. 오늘의 술친구와 짠!, 술게임, 전국 혼술집 안내, 혼술 기록까지 한 번에.">
 <meta name="theme-color" content="#0a0710">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="css/style.css?v=1.1.7">
+<link rel="stylesheet" href="css/style.css?v=1.2.0">
 </head>
 <body>
 <div class="app" id="app">
@@ -167,6 +168,48 @@
       </div>
     </section>
 
+    <!-- ══ 혼술집 안내 ══ -->
+    <section class="screen" id="view-bars" role="tabpanel" aria-label="혼술집 안내">
+      <div class="bars-hero">
+        <h2>🏮 혼술집 안내</h2>
+        <p>혼자 가도 편한 곳만 골랐어요 · <span id="barCountLabel">25곳</span></p>
+      </div>
+
+      <div class="bar-search">
+        <span class="bar-search-icon" aria-hidden="true">🔍</span>
+        <input type="search" id="barSearch" placeholder="가게·지역·역 이름으로 찾기" aria-label="혼술집 검색" autocomplete="off">
+        <button class="bar-search-clear" id="barSearchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+
+      <div class="bar-filter-label">지역</div>
+      <div class="bar-filter" id="areaFilter" role="group" aria-label="지역 필터">
+        <button class="bar-chip is-on" data-area="all" type="button" aria-pressed="true">전체</button>
+        <button class="bar-chip" data-area="mapo" type="button" aria-pressed="false">마포·홍대·연남</button>
+        <button class="bar-chip" data-area="gangnam" type="button" aria-pressed="false">강남·선릉</button>
+        <button class="bar-chip" data-area="jongno" type="button" aria-pressed="false">종로·을지로</button>
+        <button class="bar-chip" data-area="seongsu" type="button" aria-pressed="false">광진·성수</button>
+        <button class="bar-chip" data-area="busan" type="button" aria-pressed="false">부산·기타</button>
+      </div>
+
+      <div class="bar-filter-label">혼술 스타일</div>
+      <div class="bar-filter" id="styleFilter" role="group" aria-label="스타일 필터">
+        <button class="bar-chip is-on" data-style="all" type="button" aria-pressed="true">전체</button>
+        <button class="bar-chip" data-style="quiet" type="button" aria-pressed="false">🤫 조용한 혼술</button>
+        <button class="bar-chip" data-style="izakaya" type="button" aria-pressed="false">🍶 이자카야·1인안주</button>
+        <button class="bar-chip" data-style="cocktail" type="button" aria-pressed="false">🍸 칵테일·위스키바</button>
+        <button class="bar-chip" data-style="social" type="button" aria-pressed="false">💬 소통형 혼술바</button>
+      </div>
+
+      <div class="bar-result-row">
+        <span class="bar-result" id="barResult">25곳</span>
+        <span class="bar-result-hint">지도 버튼으로 바로 열기</span>
+      </div>
+
+      <div class="bar-list" id="barList"></div>
+
+      <p class="bar-foot-note">영업시간은 2026년 11~12월 공개 정보 기준이에요. 휴무·시간이 바뀔 수 있으니 방문 전 카카오맵·네이버지도에서 한 번 더 확인해 주세요.</p>
+    </section>
+
     <!-- ══ 내 술기록 ══ -->
     <section class="screen" id="view-log" role="tabpanel" aria-label="내 술기록">
       <div class="summary-grid">
@@ -218,6 +261,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 3 1.6 4.3L18 11l-4.4 1.7L12 17l-1.6-4.3L6 11l4.4-1.7L12 5Z"/></svg>
       <span>술게임</span>
     </button>
+    <button class="tab" data-view="bars" type="button" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8v2.2H8V2Zm1.6 2.8h4.8c2.9 1.1 4.8 3.6 4.8 6.7 0 3.9-2.8 7.2-6.4 7.9V21h2.2v2H9v-2h2.2v-1.6C7.6 18.7 4.8 15.4 4.8 11.5c0-3.1 1.9-5.6 4.8-6.7Z"/></svg>
+      <span>혼술집</span>
+    </button>
     <button class="tab" data-view="log" type="button" role="tab" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 4v2h6V7H9Zm0 4v2h6v-2H9Zm0 4v2h4v-2H9Z"/></svg>
       <span>내 술기록</span>
@@ -248,10 +295,11 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/config.js?v=1.1.7"></script>
-<script src="js/data.js?v=1.1.7"></script>
-<script src="js/content.js?v=1.1.7"></script>
-<script src="js/voice-map.js?v=1.1.7"></script>
-<script src="js/app.js?v=1.1.7"></script>
+<script src="js/config.js?v=1.2.0"></script>
+<script src="js/data.js?v=1.2.0"></script>
+<script src="js/content.js?v=1.2.0"></script>
+<script src="js/voice-map.js?v=1.2.0"></script>
+<script src="js/bars.js?v=1.2.0"></script>
+<script src="js/app.js?v=1.2.0"></script>
 </body>
 </html>

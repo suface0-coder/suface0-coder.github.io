@@ -3,7 +3,7 @@
  */
 window.APP_CONFIG = {
   appName: '짠! 오늘의 혼술',
-  version: '1.1.7',
+  version: '1.2.0',
   weightDefault: 70,
   ad: {
     // TODO(배포 시): AdMob 콘솔에서 발급받은 실제 광고 단위 ID로 교체
@@ -13,6 +13,6 @@ window.APP_CONFIG = {
   },
   share: {
     url: 'https://suface0-coder.github.io/honsul-mate/',
-    text: '오늘 혼술 친구랑 짠! 했어요 🍻'
+    text: '오늘 혼술 친구랑 짠! 했어요 🍻 혼술집 안내도 있어요'
   }
 };

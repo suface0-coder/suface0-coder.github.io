@@ -45,6 +45,10 @@
   var calY = new Date().getFullYear();
   var calM = new Date().getMonth();
   var selectedDay = todayKey();
+  var BD = window.BAR_DATA || { areas: [], styles: [], bars: [] };
+  var barArea = 'all';
+  var barStyle = 'all';
+  var barQuery = '';
 
   function loadState() {
     var s = {};
@@ -897,6 +901,96 @@
     closeAd();
   };
 
+  /* ── 혼술집 안내 ──────────────────────────────────────── */
+  function normText(s) {
+    return String(s || '').toLowerCase().replace(/[\s·.\-]/g, '');
+  }
+  function barAreaLabel(id) {
+    for (var i = 0; i < BD.areas.length; i++) if (BD.areas[i].id === id) return BD.areas[i].label;
+    return '';
+  }
+  function barStyleInfo(id) {
+    for (var i = 0; i < BD.styles.length; i++) if (BD.styles[i].id === id) return BD.styles[i];
+    return null;
+  }
+  function barMapUrl(kind, b) {
+    var q = encodeURIComponent(b.name + ' ' + b.addr);
+    return kind === 'kakao'
+      ? 'https://map.kakao.com/link/search/' + q
+      : 'https://map.naver.com/p/search/' + q;
+  }
+  function barMatches(b) {
+    if (barArea !== 'all' && b.area !== barArea) return false;
+    if (barStyle !== 'all' && (b.styles || []).indexOf(barStyle) < 0) return false;
+    if (!barQuery) return true;
+    var styles = (b.styles || []).map(function (s) {
+      var st = barStyleInfo(s);
+      return st ? st.label + ' ' + st.emoji : s;
+    }).join(' ');
+    var hay = normText([b.name, b.addr, b.station, b.hours, b.note, b.price || '', barAreaLabel(b.area), styles].join(' '));
+    return hay.indexOf(barQuery) >= 0;
+  }
+  function renderBars() {
+    var list = $('#barList');
+    if (!list || !BD.bars) return;
+    var all = BD.bars;
+    var items = all.filter(barMatches);
+    var countEl = $('#barCountLabel');
+    if (countEl) countEl.textContent = all.length + '곳';
+    var resultEl = $('#barResult');
+    if (resultEl) {
+      resultEl.textContent = (barQuery || barArea !== 'all' || barStyle !== 'all')
+        ? items.length + ' / ' + all.length + '곳'
+        : all.length + '곳';
+    }
+    if (!items.length) {
+      list.innerHTML = '<div class="bar-empty">조건에 맞는 혼술집이 없어요.<br>필터를 풀거나 다른 지역을 골라 보세요.</div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < items.length; i++) {
+      var b = items[i];
+      var badges = '';
+      for (var j = 0; j < (b.styles || []).length; j++) {
+        var st = barStyleInfo(b.styles[j]);
+        if (st) badges += '<span class="bar-badge is-' + st.id + '">' + st.emoji + ' ' + st.label + '</span>';
+      }
+      html += '<article class="bar-card" data-bar="' + b.id + '">'
+        + '<div class="bar-card-top"><h3 class="bar-name">' + b.name + '</h3><div class="bar-badges">' + badges + '</div></div>'
+        + '<p class="bar-line">' + b.note + '</p>'
+        + '<dl class="bar-meta">'
+        + '<div><dt aria-hidden="true">🚉</dt><dd>' + b.station + '</dd></div>'
+        + '<div><dt aria-hidden="true">📍</dt><dd>' + b.addr + '</dd></div>'
+        + '<div><dt aria-hidden="true">🕒</dt><dd>' + b.hours + '</dd></div>'
+        + (b.price ? '<div><dt aria-hidden="true">💸</dt><dd>' + b.price + '</dd></div>' : '')
+        + '</dl>'
+        + '<div class="bar-card-foot"><span class="bar-src">정보: ' + b.src + '</span>'
+        + '<div class="bar-map-links">'
+        + '<a class="bar-map is-kakao" href="' + barMapUrl('kakao', b) + '" target="_blank" rel="noopener noreferrer">카카오맵</a>'
+        + '<a class="bar-map is-naver" href="' + barMapUrl('naver', b) + '" target="_blank" rel="noopener noreferrer">네이버지도</a>'
+        + '</div></div></article>';
+    }
+    list.innerHTML = html;
+  }
+  function setBarFilter(kind, value, chip) {
+    if (kind === 'area') barArea = value; else barStyle = value;
+    var root = kind === 'area' ? '#areaFilter' : '#styleFilter';
+    $$(root + ' .bar-chip').forEach(function (c) {
+      var on = c === chip;
+      c.classList.toggle('is-on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderBars();
+  }
+  function clearBarSearch() {
+    var input = $('#barSearch');
+    var clear = $('#barSearchClear');
+    if (input) input.value = '';
+    if (clear) clear.hidden = true;
+    barQuery = '';
+    renderBars();
+  }
+
   /* ── 화면 전환 ────────────────────────────────────────── */
   function setView(next) {
     view = next;
@@ -909,6 +1003,7 @@
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     if (next === 'log') renderLog();
+    if (next === 'bars') renderBars();
     if (next === 'games') { renderQuiz(); syncRouletteDrink(); }
     lastInteraction = Date.now();
   }
@@ -1235,6 +1330,29 @@
       t.addEventListener('click', function () { setView(t.dataset.view); vibrate(8); });
     });
 
+    var areaChips = $$('#areaFilter .bar-chip');
+    areaChips.forEach(function (c) {
+      c.addEventListener('click', function () { setBarFilter('area', c.dataset.area, c); vibrate(6); });
+    });
+    var styleChips = $$('#styleFilter .bar-chip');
+    styleChips.forEach(function (c) {
+      c.addEventListener('click', function () { setBarFilter('style', c.dataset.style, c); vibrate(6); });
+    });
+    var barSearch = $('#barSearch');
+    if (barSearch) {
+      barSearch.addEventListener('input', function () {
+        barQuery = normText(barSearch.value);
+        var clear = $('#barSearchClear');
+        if (clear) clear.hidden = !barQuery;
+        renderBars();
+      });
+      barSearch.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); barSearch.blur(); }
+      });
+    }
+    var barClearBtn = $('#barSearchClear');
+    if (barClearBtn) barClearBtn.addEventListener('click', clearBarSearch);
+
     var seg = $$('.seg-btn');
     seg.forEach(function (s) {
       s.addEventListener('click', function () {
@@ -1414,6 +1532,7 @@
     renderBuddies();
     renderChips();
     renderQuiz();
+    renderBars();
     syncRouletteDrink();
     updateTimer();
     renderLog();
