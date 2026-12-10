@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>honsul-mate iOS shift check (temp)</title>
+<style>
+  html, body { margin: 0; background: #111; }
+  .frame { position: absolute; top: 0; width: 390px; height: 844px; border: 0; background: #fff; }
+  #f1 { left: 0; }
+  #f2 { left: 400px; width: 375px; height: 812px; }
+</style>
+</head>
+<body>
+<iframe id="f1" class="frame" src="./honsul-mate/"></iframe>
+<iframe id="f2" class="frame" src="./honsul-mate/"></iframe>
+<script>
+  window.__errs = [];
+  ['f1', 'f2'].forEach(function (id) {
+    var f = document.getElementById(id);
+    f.addEventListener('load', function () {
+      try {
+        f.contentWindow.addEventListener('error', function (e) {
+          window.__errs.push(id + ': ' + (e.message || e.type));
+        });
+        f.contentWindow.addEventListener('unhandledrejection', function (e) {
+          window.__errs.push(id + ' rej: ' + e.reason);
+        });
+      } catch (err) {}
+    });
+  });
+
+  window.measure = function (id) {
+    var f = document.getElementById(id);
+    var w = f.contentWindow, d = f.contentDocument;
+    if (!w || !d) return null;
+    var app = d.getElementById('app');
+    var ar = app ? app.getBoundingClientRect() : null;
+    var row = d.getElementById('chipRow');
+    var scr = d.getElementById('view-home');
+    return {
+      iw: w.innerWidth,
+      ih: w.innerHeight,
+      docSW: d.documentElement.scrollWidth,
+      docCW: d.documentElement.clientWidth,
+      bodySW: d.body.scrollWidth,
+      scrollX: w.scrollX,
+      vvOffsetLeft: w.visualViewport ? w.visualViewport.offsetLeft : null,
+      vvWidth: w.visualViewport ? Math.round(w.visualViewport.width) : null,
+      appLeft: ar ? Math.round(ar.left) : null,
+      appWidth: ar ? Math.round(ar.width) : null,
+      chipRowSW: row ? row.scrollWidth : null,
+      chipRowCW: row ? row.clientWidth : null,
+      chipRowSL: row ? Math.round(row.scrollLeft) : null,
+      homeSL: scr ? scr.scrollLeft : null,
+      activeChip: (d.querySelector('.chip.is-on') || {}).textContent || null,
+      activeDrink: (d.querySelector('.drink.is-on') || {}).textContent || null,
+      view: (d.querySelector('.screen.is-active') || {}).id || null,
+      errs: window.__errs.slice()
+    };
+  };
+
+  window.rects = function (id, sel) {
+    var f = document.getElementById(id);
+    var d = f.contentDocument;
+    var fr = f.getBoundingClientRect();
+    return Array.prototype.map.call(d.querySelectorAll(sel), function (el) {
+      var r = el.getBoundingClientRect();
+      return { text: (el.textContent || '').slice(0, 12), x: fr.left + r.left + r.width / 2, y: fr.top + r.top + r.height / 2 };
+    });
+  };
+
+  window.scrollRow = function (id, left) {
+    var d = document.getElementById(id).contentDocument;
+    var row = d.getElementById('chipRow');
+    row.scrollLeft = left;
+    return row.scrollLeft;
+  };
+</script>
+</body>
+</html>

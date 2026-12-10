@@ -3,7 +3,7 @@
  */
 window.APP_CONFIG = {
   appName: '짠! 오늘의 혼술',
-  version: '1.5.0',
+  version: '1.5.3',
   weightDefault: 70,
   ad: {
     // TODO(배포 시): AdMob 콘솔에서 발급받은 실제 광고 단위 ID로 교체

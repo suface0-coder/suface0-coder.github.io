@@ -19,6 +19,115 @@
   var todayKey = function () { return dateKey(new Date()); };
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
+  /* ── iOS 가로 쏠림(화면 밀림) 방지 ───────────────────────
+     iOS 사파리 · WKWebView(텔레그램 인앱 브라우저)는 scrollIntoView 로
+     요소를 보여주려 할 때 안쪽 컨테이너 대신 문서(window)를 가로로 밀어
+     버리는 버그가 있다. 한 번 밀리면 되돌릴 수 없어 화면 왼쪽이 잘린 채
+     남는다. 그래서 (1) scrollIntoView 를 쓰지 않고 필요한 컨테이너만 직접
+     스크롤하며 (2) 어떤 이유로든 window 가로 스크롤이 생기면 즉시 0으로
+     되돌린다. */
+  var HAS_SCROLL_BEHAVIOR = (function () {
+    try { return 'scrollBehavior' in document.documentElement.style; } catch (e) { return false; }
+  })();
+  var resetTargets = null;
+
+  function pageX() {
+    var x = window.pageXOffset || window.scrollX || 0;
+    if (!x && document.scrollingElement) x = document.scrollingElement.scrollLeft || 0;
+    return x;
+  }
+
+  function resetPageScrollX() {
+    var se = document.scrollingElement;
+    if (pageX() !== 0) {
+      var y = window.pageYOffset || window.scrollY || 0;
+      try { window.scrollTo(0, y); } catch (e) {}
+    }
+    if (se && se.scrollLeft) se.scrollLeft = 0;
+    /* 가로로 밀리면 안 되는 컨테이너는 좌표도 0으로 고정 (답게 목록은 한 번만 조회) */
+    if (!resetTargets) resetTargets = $$('.screen, .screens');
+    for (var i = 0; i < resetTargets.length; i++) {
+      if (resetTargets[i].scrollLeft) resetTargets[i].scrollLeft = 0;
+    }
+  }
+
+  function scrollHostOf(el) {
+    var p = el && el.parentElement;
+    while (p && p !== document.body) {
+      if (p.classList && p.classList.contains('screen')) return p;
+      p = p.parentElement;
+    }
+    return null;
+  }
+
+  function scrollToY(host, y) {
+    y = Math.max(0, Math.min(y, host.scrollHeight - host.clientHeight));
+    if (HAS_SCROLL_BEHAVIOR && typeof host.scrollTo === 'function') {
+      try { host.scrollTo({ top: y, behavior: 'smooth' }); return; } catch (e) {}
+    }
+    host.scrollTop = y;
+  }
+
+  function scrollToX(row, x) {
+    x = Math.max(0, Math.min(x, row.scrollWidth - row.clientWidth));
+    if (HAS_SCROLL_BEHAVIOR && typeof row.scrollTo === 'function') {
+      try { row.scrollTo({ left: x, behavior: 'smooth' }); return; } catch (e) {}
+    }
+    row.scrollLeft = x;
+  }
+
+  /* 세로로만 움직여 요소를 보여준다 (align: 'nearest' | 'center') */
+  function revealVertical(el, align) {
+    if (!el) return;
+    var host = scrollHostOf(el);
+    if (!host) return;
+    var er = el.getBoundingClientRect();
+    var hr = host.getBoundingClientRect();
+    var top = er.top - hr.top + host.scrollTop;
+    var target;
+    if (align === 'center') {
+      target = top - (host.clientHeight - er.height) / 2;
+    } else if (er.top < hr.top) {
+      target = top;
+    } else if (er.bottom > hr.bottom) {
+      target = top - host.clientHeight + er.height;
+    } else {
+      resetPageScrollX();
+      return;
+    }
+    scrollToY(host, target);
+    resetPageScrollX();
+  }
+
+  /* 가로 칩 줄 안에서만 가운데로 — 문서는 건드리지 않는다 */
+  function centerInRow(row, el) {
+    if (!row || !el) return;
+    var er = el.getBoundingClientRect();
+    var rr = row.getBoundingClientRect();
+    var delta = (er.left - rr.left) - (rr.width - er.width) / 2;
+    scrollToX(row, row.scrollLeft + delta);
+    resetPageScrollX();
+  }
+
+  function installHorizontalGuard() {
+    var kick = function () {
+      if (window.requestAnimationFrame) requestAnimationFrame(resetPageScrollX);
+      else resetPageScrollX();
+    };
+    window.addEventListener('scroll', resetPageScrollX, { passive: true });
+    document.addEventListener('scroll', resetPageScrollX, true);
+    document.addEventListener('focusin', kick, true);
+    document.addEventListener('click', kick, true);
+    document.addEventListener('touchend', kick, { passive: true, capture: true });
+    window.addEventListener('orientationchange', kick);
+    window.addEventListener('pageshow', kick);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) kick();
+    });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', kick);
+    resetPageScrollX();
+  }
+
   /* ── 상태 ─────────────────────────────────────────────── */
   var defaultState = {
     v: 1,
@@ -577,9 +686,7 @@
       b.addEventListener('click', function () {
         lastInteraction = Date.now();
         $$('.chip').forEach(function (c) { c.classList.toggle('is-on', c === b); });
-        if (b.scrollIntoView) {
-          try { b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
-        }
+        centerInRow(row, b);
         startTalk(m.id);
         vibrate(12);
       });
@@ -670,7 +777,7 @@
       var card = $('#buddyCard');
       if (card && area) {
         var r = area.getBoundingClientRect();
-        if (r.bottom > window.innerHeight) area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (r.bottom > window.innerHeight) revealVertical(area, 'nearest');
       }
     }, 260);
   }
@@ -803,7 +910,7 @@
     if (stageEl) {
       var r = stageEl.getBoundingClientRect();
       if (r.bottom < 140 || r.top > window.innerHeight - 140) {
-        stageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        revealVertical(stageEl, 'center');
       }
     }
     updateTimer();
@@ -1804,7 +1911,7 @@
       quizAnswer = null;
       renderQuiz();
       var card = $('#quizOpts');
-      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (card) revealVertical(card, 'center');
       if (quizIndex === 0) toast('한 바퀴 다 돌았어요! 다시 Q1부터 🍻');
     });
 
@@ -2006,6 +2113,7 @@
     renderStop();
     renderReco();
     bind();
+    installHorizontalGuard();
     startLoops();
     preloadSfx();
     sayGreeting();

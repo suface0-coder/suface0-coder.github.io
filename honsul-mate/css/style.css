@@ -27,22 +27,33 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+/* iOS(텔레그램 인앱 브라우저 포함)에서 화면이 옆으로 밀리는 문제 방지:
+   html/body 는 가로로 절대 스크롤되지 않는다.
+   overflow-x: clip 은 스크롤 컨테이너를 만들지 않아 프로그램(scrollIntoView 등)으로도
+   가로 이동이 불가능하다. clip 미지원(iOS 15 이하)에서는 hidden 으로 대체. */
 html, body {
   margin: 0;
   padding: 0;
+  width: 100%;
+  max-width: 100%;
   height: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
   background: #F4E9D5;
 }
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
-               "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+               "Noto Sans KR", "Segoe UI, Roboto, sans-serif;
   color: var(--txt);
   -webkit-font-smoothing: antialiased;
   display: flex;
   justify-content: center;
   align-items: stretch;
   overscroll-behavior: none;
+  overscroll-behavior-x: none;
+  min-width: 0;
 }
 
 button, input { font-family: inherit; color: inherit; }
@@ -54,11 +65,13 @@ h1, h2, h3, p { margin: 0; }
   position: relative;
   width: 100%;
   max-width: 430px;
+  min-width: 0;
   height: 100vh;
   height: 100dvh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  overflow-x: clip;
   background:
     radial-gradient(120% 70% at 50% -10%, #FBE3B9 0%, rgba(250, 243, 230, 0) 62%),
     linear-gradient(180deg, #FAF3E6 0%, #F7EDDC 48%, #F1E3CC 100%);
@@ -136,13 +149,16 @@ h1, h2, h3, p { margin: 0; }
 }
 
 /* ── 화면 전환 ─────────────────────────────────────────── */
-.screens { position: relative; z-index: 2; flex: 1 1 auto; overflow: hidden; }
+.screens { position: relative; z-index: 2; flex: 1 1 auto; overflow: hidden; overflow-x: clip; }
 .screen {
   position: absolute;
   inset: 0;
   overflow-y: auto;
+  /* 가로는 스크롤 컨테이너가 아예 되지 않게 clip — iOS 에서 scrollIntoView 가
+     이 컨테이너를 옆으로 밀어 화면 전체가 쏠리는 것을 막는다 */
   overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
   padding: 6px 16px 22px;
   display: none;
   scrollbar-width: none;
@@ -1293,10 +1309,10 @@ h1, h2, h3, p { margin: 0; }
   flex-wrap: nowrap;
   overflow-x: auto;
   overflow-y: hidden;
+  overscroll-behavior-x: contain;
   padding: 0 12px 2px 0;
   margin-right: -11px;
   scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity;
   -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 24px), transparent 100%);
   mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 24px), transparent 100%);
@@ -1378,10 +1394,10 @@ h1, h2, h3, p { margin: 0; }
   display: flex;
   gap: 6px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   padding: 0 0 6px;
   margin-bottom: 8px;
   scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
 }
 .bar-filter::-webkit-scrollbar { display: none; }
 .bar-chip {
@@ -1656,6 +1672,7 @@ h1, h2, h3, p { margin: 0; }
   display: flex;
   gap: 6px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   padding: 10px 0 2px;
   scrollbar-width: none;
 }
