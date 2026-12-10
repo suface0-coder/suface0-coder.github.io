@@ -4,6 +4,8 @@
    ══════════════════════════════════════════════════════════ */
 
 :root {
+  color-scheme: light only;
+  forced-color-adjust: none;
   --bg: #FAF3E6;
   --bg-2: #F4E9D5;
   --card: #FFFDF8;
