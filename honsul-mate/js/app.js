@@ -822,8 +822,10 @@
   function renderDayDetail(map) {
     var box = $('#dayDetail');
     if (!box) return;
+    if (!selectedDay) { box.hidden = true; box.innerHTML = ''; return; }
     var arr = map[selectedDay] || [];
     var d = new Date(selectedDay + 'T00:00:00');
+    if (isNaN(d.getTime())) { box.hidden = true; box.innerHTML = ''; return; }
     var head = (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + DOW[d.getDay()] + ')';
     if (!arr.length) {
       box.hidden = false;
