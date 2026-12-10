@@ -37,6 +37,7 @@
   var quizAnswer = null;   // 'a' | 'b'
   var adTimer = null;
   var adTarget = null;
+  var adOrigin = 'home';
   var toastTimer = null;
   var typeToken = 0;
   var lastTalk = {};
@@ -479,6 +480,7 @@
   function openAd(targetId) {
     var b = buddyById(targetId);
     adTarget = targetId;
+    adOrigin = view;
     lastInteraction = Date.now();
     var modal = $('#adModal');
     var claim = $('#adClaimBtn');
@@ -524,15 +526,15 @@
     var id = targetId || adTarget;
     if (!id) return;
     state.unlocked[id] = todayKey();
+    var fromHome = adOrigin === 'home';
+    if (fromHome) state.buddy = id;
     save();
     closeAd();
-    state.buddy = id;
-    save();
     renderBuddies();
     renderQuiz();
     vibrate(25);
     var b = buddyById(id);
-    speak(pickLine(b.greeting, 'greet-' + id));
+    if (fromHome) speak(pickLine(b.greeting, 'greet-' + id));
     toast(josa(b.short, '과', '와') + ' 함께하는 하루! 🍻');
   }
   // 네이티브 AdMob 콜백 (Android WebView)
