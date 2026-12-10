@@ -296,6 +296,8 @@
     audio.addEventListener('error', function () { fallbackSpeech(text, finish); });
     voiceAudio = audio;
     setEq(true);
+    // 어떤 이유로든 재생이 끝나지 않으면 대화가 멈추지 않도록 안전장치
+    voiceTimer = setTimeout(finish, 22000);
     var p = audio.play();
     if (p && p.catch) {
       p.catch(function () {
@@ -1337,6 +1339,15 @@
       });
     });
 
+    var stageEl = $('#buddyStage');
+    if (stageEl) stageEl.addEventListener('click', function (e) {
+      if (e.target.closest('button')) return;
+      lastInteraction = Date.now();
+      if (lastSaid.text) playVoice(lastSaid.key, lastSaid.text);
+      else sayGreeting();
+      playStageVideo(true);
+    });
+
     var bvid = $('#buddyVideo');
     if (bvid) {
       bvid.addEventListener('ended', function () { bvid.classList.remove('is-on'); });
@@ -1360,10 +1371,7 @@
     ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
       document.addEventListener(ev, function () {
         lastInteraction = Date.now();
-        if (!audioUnlocked) {
-          unlockAudio();
-          if (greetingPending && lastSaid.key.indexOf('greet-') === 0) setTimeout(sayGreeting, 160);
-        }
+        if (!audioUnlocked) unlockAudio();
       }, { passive: true });
     });
   }
