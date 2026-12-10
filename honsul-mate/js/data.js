@@ -13,8 +13,8 @@ window.APP_DATA = {
 
   /* ── 기분 칩 ─────────────────────────────────────────── */
   moods: [
-    { id: 'angry',  label: '오늘 회사 빡침', emoji: '😤' },
-    { id: 'lonely', label: '그냥 적적함',    emoji: '🌙' },
+    { id: 'angry',  label: '회사 빡침', emoji: '😤' },
+    { id: 'lonely', label: '적적함',    emoji: '🌙' },
     { id: 'happy',  label: '기분 최고',      emoji: '🎉' },
     { id: 'love',   label: '연애 고민',      emoji: '💔' }
   ],

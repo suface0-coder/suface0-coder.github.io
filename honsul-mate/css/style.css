@@ -1277,7 +1277,7 @@ h1, h2, h3, p { margin: 0; }
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 10px 10px 0;
+  padding: 10px 10px 2px;
 }
 .mood-label {
   flex: 0 0 auto;
@@ -1287,14 +1287,12 @@ h1, h2, h3, p { margin: 0; }
   color: var(--dim-2);
   white-space: nowrap;
 }
-.mood-row .chip-row { flex: 1 1 auto; gap: 5px; flex-wrap: nowrap; }
+.mood-row .chip-row { flex: 1 1 auto; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
 .mood-row .chip {
-  padding: 6px 8px;
+  padding: 6px 9px;
   font-size: 10.4px;
   gap: 3px;
-  flex: 1 1 0;
-  justify-content: center;
-  min-width: 0;
+  flex: 0 1 auto;
   white-space: nowrap;
 }
 .mood-row .chip span { font-size: 11px; }
