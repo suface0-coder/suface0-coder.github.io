@@ -969,3 +969,304 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
+
+/* ══════════════════════════════════════════════════════════
+   v1.1 — 캐릭터 스테이지 · 티키타카 대화 · 카드 버튼
+   ══════════════════════════════════════════════════════════ */
+
+/* 카드: 이미지를 크게 쓰기 위해 여백 제거 */
+.buddy-card { padding: 0; }
+.buddy-card::after { display: none; }
+
+/* ── 캐릭터 스테이지 ──────────────────────────────────── */
+.stage {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background: #0b0612;
+  isolation: isolate;
+}
+.stage-img,
+.stage-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  z-index: 1;
+}
+.stage-img {
+  animation: breathe 9s ease-in-out infinite;
+  transform-origin: 50% 32%;
+  will-change: transform;
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1.03) translateY(0); }
+  50% { transform: scale(1.075) translateY(-5px); }
+}
+.stage-video {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+.stage-video.is-on { opacity: 1; }
+
+.stage-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 3, 10, 0.82) 0%, rgba(5, 3, 10, 0) 26%),
+    linear-gradient(0deg, rgba(5, 3, 10, 0.9) 0%, rgba(5, 3, 10, 0.15) 34%, rgba(5, 3, 10, 0) 60%);
+}
+
+.stage-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 10px 11px;
+}
+.stage-id { flex: 1 1 auto; min-width: 0; }
+.stage-id .buddy-name {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+.stage-id .buddy-tag { margin-top: 4px; }
+.voice-btn {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  background: rgba(10, 6, 16, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.15s, background 0.2s;
+}
+.voice-btn:active { transform: scale(0.9); background: rgba(255, 61, 129, 0.35); }
+.voice-btn.is-off { opacity: 0.45; }
+
+/* 말풍선(무대 위 오버레이) */
+.stage .bubble {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 5;
+  margin: 0;
+  min-height: 44px;
+  max-height: 118px;
+  overflow-y: auto;
+  padding: 9px 11px 10px;
+  border-radius: 14px;
+  border-top-left-radius: 5px;
+  background: rgba(8, 5, 13, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  font-size: 12.6px;
+  line-height: 1.58;
+  letter-spacing: -0.2px;
+  color: #f6efff;
+  box-shadow: 0 12px 26px -18px rgba(0, 0, 0, 0.95);
+  -webkit-overflow-scrolling: touch;
+}
+.stage .bubble::-webkit-scrollbar { width: 0; }
+.bubble-label {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1px;
+  color: #ffb6cf;
+}
+.stage.is-clink .stage-img,
+.stage.is-clink .stage-video { animation: clinkPulse 0.75s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.buddy-card.is-clink .stage-shade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 226, 170, 0.55), transparent 62%);
+  animation: clinkFlash 0.75s ease-out forwards;
+}
+@keyframes clinkPulse {
+  0% { transform: scale(1.03); filter: brightness(1); }
+  28% { transform: scale(1.1) translateY(-6px); filter: brightness(1.22) saturate(1.1); }
+  100% { transform: scale(1.05); filter: brightness(1); }
+}
+@keyframes clinkFlash {
+  0% { opacity: 0; }
+  18% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* 말하는 중 이퀄라이저 */
+.stage-eq {
+  position: absolute;
+  right: 14px;
+  top: 52px;
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.stage-eq.is-on { opacity: 1; }
+.stage-eq i {
+  width: 3px;
+  height: 5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ffe0ec, #ff3d81);
+  animation: eqbar 0.9s ease-in-out infinite;
+}
+.stage-eq i:nth-child(2) { animation-delay: 0.14s; }
+.stage-eq i:nth-child(3) { animation-delay: 0.28s; }
+.stage-eq i:nth-child(4) { animation-delay: 0.42s; }
+@keyframes eqbar {
+  0%, 100% { height: 4px; opacity: 0.7; }
+  50% { height: 16px; opacity: 1; }
+}
+
+/* ── 티키타카 대화 ────────────────────────────────────── */
+.talk {
+  position: relative;
+  padding: 11px 12px 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+  animation: talkIn 0.28s ease-out;
+}
+@keyframes talkIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.talk[hidden] { display: none; }
+.talk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9.8px;
+  color: var(--dim-2);
+}
+.talk-mood { color: #ffb6cf; font-weight: 800; letter-spacing: 0.1px; }
+.talk-step { font-variant-numeric: tabular-nums; }
+.talk-q {
+  margin-top: 6px;
+  font-size: 12.4px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.2px;
+  color: #fff7ff;
+  min-height: 18px;
+}
+.talk-choices { display: grid; gap: 6px; margin: 8px 0 9px; }
+.talk-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  text-align: left;
+  color: #efe6fb;
+  transition: transform 0.14s, background 0.2s, border-color 0.2s;
+}
+.talk-choice:active { transform: scale(0.98); }
+.talk-choice .tc-num {
+  flex: 0 0 auto;
+  width: 19px;
+  height: 19px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(255, 61, 129, 0.24);
+  color: #ffd3e4;
+}
+.talk-choice.is-picked {
+  border-color: rgba(255, 122, 170, 0.65);
+  background: linear-gradient(135deg, rgba(255, 61, 129, 0.3), rgba(139, 92, 246, 0.2));
+}
+.talk-choice.is-cta {
+  background: linear-gradient(135deg, #ff2f74, #7c3aed);
+  border-color: transparent;
+  font-weight: 800;
+  color: #fff;
+  box-shadow: 0 10px 22px -14px rgba(255, 47, 116, 0.95);
+}
+.talk-choice.is-cta .tc-num { background: rgba(255, 255, 255, 0.22); }
+
+/* ── 카드 버튼 (건배사·썰·안주 궁합) ──────────────────── */
+.card-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 10px 10px 0;
+}
+.card-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 9px 3px 8px;
+  border-radius: 13px;
+  font-size: 10.2px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: #ecdfee;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.14s, background 0.2s, border-color 0.2s;
+}
+.card-btn span { font-size: 16px; line-height: 1; }
+.card-btn:active {
+  transform: scale(0.95);
+  background: rgba(255, 61, 129, 0.18);
+  border-color: rgba(255, 122, 170, 0.5);
+}
+.card-btn.is-hot { border-color: rgba(255, 194, 71, 0.55); box-shadow: 0 0 0 1px rgba(255, 194, 71, 0.25) inset; }
+
+.buddy-desc { padding: 8px 14px 12px; margin-top: 0; }
+
+/* ── 친구 선택(썸네일) ────────────────────────────────── */
+.buddy-pill { padding: 7px 6px; gap: 7px; }
+.bp-pic {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #120a1c;
+}
+.bp-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.buddy-pill.is-on .bp-pic {
+  border-color: rgba(255, 122, 170, 0.85);
+  box-shadow: 0 0 0 2px rgba(255, 61, 129, 0.26);
+}
+.bp-text { display: flex; flex-direction: column; min-width: 0; }
+.buddy-pill .bp-state { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.chip-hint { margin-top: 7px; font-size: 10px; color: #6d5e82; letter-spacing: -0.1px; }
+
+/* 좁은 화면에서 무대가 너무 납작해지지 않게 */
+@media (max-height: 700px) {
+  .stage { aspect-ratio: 4 / 3; }
+}

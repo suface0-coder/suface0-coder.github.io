@@ -177,13 +177,15 @@
     var token = ++typeToken;
     textEl.textContent = '';
     bubble.classList.add('is-typing');
+    bubble.scrollTop = 0;
     var i = 0;
     (function step() {
       if (token !== typeToken) return;
-      if (i >= text.length) { bubble.classList.remove('is-typing'); return; }
+      if (i >= text.length) { bubble.classList.remove('is-typing'); bubble.scrollTop = bubble.scrollHeight; return; }
       i += 1;
       textEl.textContent = text.slice(0, i);
-      setTimeout(step, 17 + Math.random() * 20);
+      bubble.scrollTop = bubble.scrollHeight;
+      setTimeout(step, 26 + Math.random() * 22);
     })();
   }
   function speakNow(text) {
@@ -203,43 +205,163 @@
     try { audioCtx = new AC(); } catch (e) { audioCtx = null; }
     return audioCtx;
   }
+  /* ── 효과음·목소리 (정적 에셋, 유지비 0원) ─────────────── */
+  var CONTENT = window.APP_CONTENT || {};
+  var VOICE_MAP = window.VOICE_MAP || {};
+  var SFX = {
+    clink: 'assets/sfx/clink.mp3',
+    pour: 'assets/sfx/pour.mp3',
+    ice: 'assets/sfx/ice.mp3'
+  };
+  var sfxCache = {};
+  var voiceAudio = null;
+  var voiceTimer = null;
+  var lastVoiceKey = '';
+  var lastSfxAt = 0;
+  var audioUnlocked = false;
+
+  function preloadSfx() {
+    Object.keys(SFX).forEach(function (k) {
+      try {
+        var a = new Audio();
+        a.preload = 'auto';
+        a.src = SFX[k];
+        sfxCache[k] = a;
+      } catch (e) { /* 무시 */ }
+    });
+  }
+  function playSfx(name, vol, rate) {
+    if (!state.sound) return;
+    var src = SFX[name];
+    if (!src) return;
+    try {
+      var a = new Audio(src);
+      a.volume = vol == null ? 0.8 : Math.max(0, Math.min(1, vol));
+      if (rate) a.playbackRate = rate;
+      a.play().catch(function () { /* 자동재생 차단 */ });
+    } catch (e) { /* 무시 */ }
+  }
+  function setEq(on) {
+    var eq = $('#stageEq');
+    var card = $('#buddyCard');
+    if (eq) eq.classList.toggle('is-on', !!on);
+    if (card) card.classList.toggle('is-speaking', !!on);
+  }
+  function stopVoice() {
+    clearTimeout(voiceTimer);
+    voiceTimer = null;
+    if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    if (voiceAudio) {
+      try { voiceAudio.pause(); } catch (e) {}
+      voiceAudio = null;
+    }
+    setEq(false);
+  }
+  function fallbackSpeech(text, done) {
+    if (!text || !window.speechSynthesis || !state.sound) { if (done) done(); return false; }
+    try {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR';
+      u.rate = 1.02;
+      u.onend = function () { setEq(false); if (done) done(); };
+      u.onerror = function () { setEq(false); if (done) done(); };
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+      setEq(true);
+      return true;
+    } catch (e) { if (done) done(); return false; }
+  }
+  /* key: voice-map.js의 대사 키, text: 화면에 뜨는 문장(음성 없을 때 대체용) */
+  function playVoice(key, text, done) {
+    lastVoiceKey = key || '';
+    stopVoice();
+    if (!state.sound) {
+      var guess = Math.max(900, Math.min(9000, (text || '').length * 190));
+      voiceTimer = setTimeout(function () { if (done) done(); }, guess);
+      return;
+    }
+    var src = key && VOICE_MAP[key];
+    if (!src) { fallbackSpeech(text, done); return; }
+    var audio = new Audio(src);
+    var finished = false;
+    var finish = function () {
+      if (finished) return;
+      finished = true;
+      setEq(false);
+      voiceAudio = null;
+      if (done) done();
+    };
+    audio.volume = 0.98;
+    audio.addEventListener('ended', finish);
+    audio.addEventListener('error', function () { fallbackSpeech(text, finish); });
+    voiceAudio = audio;
+    setEq(true);
+    var p = audio.play();
+    if (p && p.catch) {
+      p.catch(function () {
+        voiceAudio = null;
+        setEq(false);
+        if (!fallbackSpeech(text, finish) && !audioUnlocked) { if (done) done(); }
+      });
+    }
+  }
+  function say(text, key, opts) {
+    opts = opts || {};
+    lastSaid = { text: text || '', key: key || '' };
+    setBubbleLabel(opts.label || currentBuddy().short);
+    speak(text);
+    if (opts.silent) { if (opts.onEnd) opts.onEnd(); return; }
+    playVoice(key, text, opts.onEnd);
+  }
+  var lastSaid = { text: '', key: '' };
+  var greetingPending = true;
+  function sayGreeting() {
+    var b = currentBuddy();
+    var greet = contentOf(b.id).greet || [];
+    var gi = pickIndex(greet, 'greet-' + b.id);
+    if (gi < 0) return;
+    greetingPending = false;
+    say(greet[gi], 'greet-' + b.id + '-' + gi);
+  }
+
+  function setBubbleLabel(txt) {
+    var el = $('#bubbleLabel');
+    if (el) el.textContent = txt || '';
+  }
+  function unlockAudio() {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    var ctx = getCtx();
+    if (ctx) {
+      try {
+        var b = ctx.createBuffer(1, 1, 22050);
+        var s = ctx.createBufferSource();
+        s.buffer = b; s.connect(ctx.destination); s.start(0);
+      } catch (e) { /* 무시 */ }
+      if (ctx.state === 'suspended') ctx.resume().catch(function () {});
+    }
+    // iOS/Android: 무음 재생으로 오디오 잠금 해제
+    ['clink', 'pour'].forEach(function (k) {
+      try {
+        var a = new Audio(SFX[k]);
+        a.volume = 0; a.muted = true;
+        a.play().then(function () { a.pause(); }).catch(function () {});
+      } catch (e) { /* 무시 */ }
+    });
+  }
   function playClink() {
     if (!state.sound) return;
-    var ctx = getCtx();
-    if (!ctx) return;
-    if (ctx.state === 'suspended') { ctx.resume().catch(function () {}); }
-    var t0 = ctx.currentTime + 0.005;
-    var freq = [2420, 3180, 4720];
-    for (var i = 0; i < freq.length; i++) {
-      var osc = ctx.createOscillator();
-      var gain = ctx.createGain();
-      osc.type = i === 0 ? 'triangle' : 'sine';
-      osc.frequency.value = freq[i] * (0.985 + Math.random() * 0.03);
-      gain.gain.setValueAtTime(0, t0);
-      gain.gain.linearRampToValueAtTime(0.2 / (i + 1), t0 + 0.005);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.32 + i * 0.06);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(t0);
-      osc.stop(t0 + 0.55);
+    var now = Date.now();
+    var withPour = now - lastSfxAt > 6000;
+    lastSfxAt = now;
+    if (withPour) {
+      playSfx('pour', 0.5);
+      setTimeout(function () { playSfx('clink', 0.9, 0.98 + Math.random() * 0.05); }, 260);
+      setTimeout(function () { playSfx('ice', 0.35, 1.0); }, 640);
+    } else {
+      playSfx('clink', 0.9, 0.96 + Math.random() * 0.08);
+      if (Math.random() < 0.5) playSfx('ice', 0.28, 1);
     }
-    // 유리 부딪히는 노이즈
-    var dur = 0.11;
-    var buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
-    var data = buf.getChannelData(0);
-    for (var j = 0; j < data.length; j++) {
-      data[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / data.length, 3.2);
-    }
-    var src = ctx.createBufferSource();
-    src.buffer = buf;
-    var bp = ctx.createBiquadFilter();
-    bp.type = 'bandpass';
-    bp.frequency.value = 3300;
-    bp.Q.value = 0.9;
-    var ng = ctx.createGain();
-    ng.gain.value = 0.17;
-    src.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
-    src.start(t0);
   }
   function vibrate(ms) {
     if (navigator.vibrate) { try { navigator.vibrate(ms || 18); } catch (e) {} }
@@ -249,6 +371,22 @@
   function clinkFx() {
     var layer = $('#fxLayer');
     var app = $('#app');
+    var card = $('#buddyCard');
+    var stage = $('#buddyStage');
+    if (card) {
+      card.classList.remove('is-clink');
+      void card.offsetWidth;
+      card.classList.add('is-clink');
+    }
+    if (stage) {
+      stage.classList.remove('is-clink');
+      void stage.offsetWidth;
+      stage.classList.add('is-clink');
+    }
+    setTimeout(function () {
+      if (card) card.classList.remove('is-clink');
+      if (stage) stage.classList.remove('is-clink');
+    }, 820);
     if (!layer) return;
     var frag = document.createDocumentFragment();
     var ring = document.createElement('div');
@@ -310,20 +448,58 @@
     if (meta) meta.textContent = drinkById(state.drink).name + ' · ' + drinkById(state.drink).abv + '도';
   }
 
-  /* ── 홈: 술친구 ───────────────────────────────────────── */
+  /* ── 콘텐츠 조회 ─────────────────────────────────────── */
+  function contentOf(id) { return CONTENT[id] || {}; }
+  function pickIndex(list, key) {
+    if (!list || !list.length) return -1;
+    if (list.length === 1) return 0;
+    var last = lastTalk[key];
+    var i = Math.floor(Math.random() * list.length);
+    var guard = 0;
+    while (i === last && guard++ < 8) i = Math.floor(Math.random() * list.length);
+    lastTalk[key] = i;
+    return i;
+  }
+
+  /* ── 홈: 술친구 캐릭터 카드 ───────────────────────────── */
+  function stageArt(b) {
+    var img = $('#buddyImg');
+    var video = $('#buddyVideo');
+    var stage = $('#buddyStage');
+    if (img) {
+      if (img.dataset.buddy !== b.id) {
+        img.dataset.buddy = b.id;
+        img.src = b.image;
+        img.alt = b.name;
+      }
+      img.style.objectPosition = b.focus || '50% 30%';
+    }
+    if (stage) stage.style.setProperty('--tone', b.tone);
+    if (video && video.dataset.buddy !== b.id) {
+      video.dataset.buddy = b.id;
+      video.classList.remove('is-on');
+      if (b.video) { video.src = b.video; video.load(); } else { video.removeAttribute('src'); }
+    }
+  }
+  function playStageVideo(restart) {
+    var v = $('#buddyVideo');
+    var b = currentBuddy();
+    if (!v || !b.video) return;
+    try {
+      if (restart) { v.currentTime = 0; }
+      v.classList.add('is-on');
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { v.classList.remove('is-on'); });
+    } catch (e) { /* 무시 */ }
+  }
+
   function renderBuddies() {
     var b = currentBuddy();
-    var av = $('#buddyAvatar');
     var nameEl = $('#buddyName');
     var tagEl = $('#buddyTag');
     var descEl = $('#buddyDesc');
     var unlockBtn = $('#adUnlockBtn');
-    if (av) {
-      av.textContent = b.emoji;
-      av.style.background = 'linear-gradient(160deg, ' + hexA(b.tone, 0.32) + ', rgba(255,255,255,0.04))';
-      av.style.borderColor = hexA(b.tone, 0.42);
-      av.style.boxShadow = '0 0 22px -6px ' + hexA(b.tone, 0.55);
-    }
+    stageArt(b);
     if (nameEl) nameEl.textContent = b.name;
     if (tagEl) {
       tagEl.textContent = b.free ? '기본 무료' : (isUnlocked(b) ? '오늘 해제됨' : '광고 보면 오늘 무료');
@@ -344,11 +520,12 @@
       el.className = 'buddy-pill' + (state.buddy === bb.id ? ' is-on' : '') + (locked ? ' is-locked' : '');
       el.setAttribute('role', 'radio');
       el.setAttribute('aria-checked', state.buddy === bb.id ? 'true' : 'false');
+      el.style.setProperty('--tone', bb.tone);
       el.innerHTML =
         (locked ? '<span class="lock-dot">🔒</span>' : '') +
-        '<span class="bp-emoji">' + bb.emoji + '</span>' +
-        '<span><span class="bp-name">' + bb.short + '</span><br>' +
-        '<span class="bp-state">' + (locked ? '광고 보고 열기' : (bb.free ? '무료' : '해제됨')) + '</span></span>';
+        '<span class="bp-pic"><img src="' + bb.thumb + '" alt="" loading="lazy" draggable="false"></span>' +
+        '<span class="bp-text"><span class="bp-name">' + bb.short + '</span>' +
+        '<span class="bp-state">' + (locked ? '광고 보고 열기' : (bb.free ? '무료 · ' + bb.role : '오늘 해제됨')) + '</span></span>';
       el.addEventListener('click', function () { selectBuddy(bb.id); });
       row.appendChild(el);
     });
@@ -357,11 +534,18 @@
     var b = buddyById(id);
     lastInteraction = Date.now();
     if (!isUnlocked(b)) { openAd(b.id); return; }
+    var changed = state.buddy !== id;
     state.buddy = id;
     save();
     renderBuddies();
-    speak(pickLine(b.greeting, 'greet-' + id));
-    vibrate(10);
+    resetTalk();
+    var greet = contentOf(id).greet || [];
+    var gi = pickIndex(greet, 'greet-' + id);
+    setBubbleLabel(b.short);
+    say(greet[gi] || b.desc, 'greet-' + id + '-' + gi);
+    playStageVideo(true);
+    vibrate(12);
+    if (!changed) playStageVideo(true);
   }
   function hexA(hex, a) {
     var h = hex.replace('#', '');
@@ -370,7 +554,7 @@
     return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
   }
 
-  /* ── 홈: 기분 칩 ──────────────────────────────────────── */
+  /* ── 홈: 기분 칩 → 티키타카 대화 ───────────────────────── */
   function renderChips() {
     var row = $('#chipRow');
     if (!row) return;
@@ -384,12 +568,164 @@
       b.addEventListener('click', function () {
         lastInteraction = Date.now();
         $$('.chip').forEach(function (c) { c.classList.toggle('is-on', c === b); });
-        var buddy = currentBuddy();
-        speak(pickLine(buddy.moods[m.id], 'mood-' + buddy.id + '-' + m.id));
+        startTalk(m.id);
         vibrate(12);
       });
       row.appendChild(b);
     });
+  }
+
+  var MOOD_LABEL = { angry: '회사 빡침', lonely: '적적함', happy: '기분 최고', love: '연애 고민' };
+  var talk = { mood: null, turn: 0, ended: false };
+
+  function resetTalk() {
+    talk = { mood: null, turn: 0, ended: false };
+    var area = $('#talkArea');
+    if (area) area.hidden = true;
+    var c = $('#talkChoices');
+    if (c) c.innerHTML = '';
+    var q = $('#talkQ');
+    if (q) q.textContent = '';
+  }
+
+  function startTalk(mood) {
+    var b = currentBuddy();
+    var c = contentOf(b.id);
+    if (!c.talk || !c.talk[mood]) { resetTalk(); return; }
+    talk = { mood: mood, turn: 0, ended: false };
+    var area = $('#talkArea');
+    if (area) area.hidden = false;
+    var moodEl = $('#talkMood');
+    if (moodEl) moodEl.textContent = MOOD_LABEL[mood] || mood;
+    var stepEl = $('#talkStep');
+    if (stepEl) stepEl.textContent = '시작';
+    var qEl = $('#talkQ');
+    if (qEl) qEl.textContent = '';
+    var chEl = $('#talkChoices');
+    if (chEl) chEl.innerHTML = '';
+    var moodLine = (c.mood || {})[mood] || '';
+    say(moodLine, 'mood-' + b.id + '-' + mood, { onEnd: function () { showTurn(1); } });
+    setTimeout(function () {
+      var card = $('#buddyCard');
+      if (card && area) {
+        var r = area.getBoundingClientRect();
+        if (r.bottom > window.innerHeight) area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }, 260);
+  }
+
+  function showTurn(n) {
+    var b = currentBuddy();
+    var c = contentOf(b.id);
+    var t = c.talk && c.talk[talk.mood];
+    if (!t) return;
+    var turn = t.turns[n - 1];
+    if (!turn) { endTalk(); return; }
+    talk.turn = n;
+    talk.ended = false;
+    var stepEl = $('#talkStep');
+    if (stepEl) stepEl.textContent = n + ' / ' + t.turns.length;
+    var qEl = $('#talkQ');
+    if (qEl) qEl.textContent = turn.prompt;
+    renderChoices(turn.choices, 't');
+    say(turn.prompt, 't' + n + '-' + b.id + '-' + talk.mood);
+  }
+
+  function renderChoices(choices, kind) {
+    var box = $('#talkChoices');
+    if (!box) return;
+    box.innerHTML = '';
+    box.dataset.kind = kind;
+    choices.forEach(function (ch, i) {
+      var el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'talk-choice';
+      el.dataset.idx = i;
+      el.innerHTML = '<span class="tc-num">' + (i + 1) + '</span><span>' + ch.label + '</span>';
+      el.addEventListener('click', function () { onChoice(i); });
+      box.appendChild(el);
+    });
+  }
+
+  function onChoice(idx) {
+    var box = $('#talkChoices');
+    if (box && box.dataset.kind === 'end') {
+      if (idx === 0) { startTalk(talk.mood || 'angry'); }
+      else { clink(); }
+      return;
+    }
+    var b = currentBuddy();
+    var c = contentOf(b.id);
+    var t = c.talk && c.talk[talk.mood];
+    if (!t) return;
+    var turn = t.turns[talk.turn - 1];
+    if (!turn || !turn.choices[idx]) return;
+    var ch = turn.choices[idx];
+    lastInteraction = Date.now();
+    vibrate(10);
+    $$('#talkChoices .talk-choice').forEach(function (el) {
+      el.classList.toggle('is-picked', Number(el.dataset.idx) === idx);
+    });
+    var letter = 'abc'[idx];
+    say(ch.reply, 't' + talk.turn + letter + '-' + b.id + '-' + talk.mood, {
+      onEnd: function () {
+        if (talk.turn < t.turns.length) showTurn(talk.turn + 1);
+        else endTalk();
+      }
+    });
+  }
+
+  function endTalk() {
+    var b = currentBuddy();
+    var c = contentOf(b.id);
+    var t = c.talk && c.talk[talk.mood];
+    if (!t) return;
+    talk.ended = true;
+    var stepEl = $('#talkStep');
+    if (stepEl) stepEl.textContent = '끝';
+    var qEl = $('#talkQ');
+    if (qEl) qEl.textContent = '대화 끝! 기분을 바꾸거나 한잔 해볼까요?';  
+    var box = $('#talkChoices');
+    if (box) {
+      box.dataset.kind = 'end';
+      box.innerHTML = '';
+      ['다시 대화하기', '짠! 건배하기'].forEach(function (label, i) {
+        var el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'talk-choice' + (i === 1 ? ' is-cta' : '');
+        el.dataset.idx = i;
+        el.innerHTML = '<span class="tc-num">' + (i === 0 ? '↺' : '🍻') + '</span><span>' + label + '</span>';
+        el.addEventListener('click', function () { onChoice(i); });
+        box.appendChild(el);
+      });
+    }
+    say(t.end, 'end-' + b.id + '-' + talk.mood);
+  }
+
+  /* ── 카드: 건배사 / 썰 / 안주 궁합 ─────────────────────── */
+  function showCard(kind) {
+    var b = currentBuddy();
+    var c = contentOf(b.id);
+    var cards = c.cards || {};
+    lastInteraction = Date.now();
+    if (kind === 'anju') {
+      var map = cards.anju || {};
+      var drink = state.drink;
+      if (!map[drink]) drink = 'soju';
+      var text = map[drink] || '안주는 천천히 골라도 괜찮아요.';
+      say(text, 'anju-' + b.id + '-' + drink, { label: b.short + ' · ' + drinkById(drink).name + ' 안주 궁합' });
+      toast('오늘의 안주 궁합을 들려드렸어요 🍽');
+      return;
+    }
+    var list = cards[kind] || [];
+    if (!list.length) return;
+    var i = pickIndex(list, 'card-' + kind + '-' + (talk.mood || ''));
+    var item = list[i];
+    var label = kind === 'toast' ? '오늘의 건배사' : '술자리 썰';
+    say(item.text, (kind === 'toast' ? 'toast-' : 'story-') + b.id + '-' + i, {
+      label: b.short + ' · ' + label
+    });
+    toast(item.title + ' 🍻');
   }
 
   /* ── 홈: 짠! ──────────────────────────────────────────── */
@@ -403,12 +739,14 @@
     playClink();
     vibrate(22);
     clinkFx();
+    playStageVideo(true);
     updateTimer();
     if (view === 'log') renderLog();
     var buddy = currentBuddy();
-    var bac = bacNow().bac;
-    var lv = levelIndex(bac);
-    speak(pickLine(buddy.levels[lv], 'lvl-' + buddy.id + '-' + lv));
+    var lv = levelIndex(bacNow().bac);
+    var lines = contentOf(buddy.id).clink || [];
+    var idx = Math.min(lv, Math.max(0, lines.length - 1));
+    say(lines[idx] || '짠!', 'clink-' + buddy.id + '-' + idx, { label: buddy.short + ' · ' + d.name + ' 짠' });
     var n = todayGlasses();
     if (n === 3) toast('벌써 3잔! 물 한 잔 곁들일까요? 💧');
     else if (n === 5) toast('5잔째… 오늘 안주는 드셨나요? 🥨');
@@ -534,7 +872,12 @@
     renderQuiz();
     vibrate(25);
     var b = buddyById(id);
-    if (fromHome) speak(pickLine(b.greeting, 'greet-' + id));
+    if (fromHome) {
+      var greet = contentOf(id).greet || [];
+      var gi = pickIndex(greet, 'greet-' + id);
+      say(greet[gi] || b.desc, 'greet-' + id + '-' + gi);
+      playStageVideo(true);
+    }
     toast(josa(b.short, '과', '와') + ' 함께하는 하루! 🍻');
   }
   // 네이티브 AdMob 콜백 (Android WebView)
@@ -958,20 +1301,47 @@
     if (soundBtn) {
       soundBtn.classList.toggle('is-off', !state.sound);
       soundBtn.textContent = state.sound ? '🔊' : '🔇';
-      soundBtn.setAttribute('aria-label', state.sound ? '효과음 끄기' : '효과음 켜기');
+      soundBtn.setAttribute('aria-label', state.sound ? '소리 끄기' : '소리 켜기');
       soundBtn.addEventListener('click', function () {
         state.sound = !state.sound;
         save();
         soundBtn.classList.toggle('is-off', !state.sound);
         soundBtn.textContent = state.sound ? '🔊' : '🔇';
-        soundBtn.setAttribute('aria-label', state.sound ? '효과음 끄기' : '효과음 켜기');
-        if (state.sound) { playChime(0.4); toast('효과음 켜짐 🔊'); }
-        else toast('효과음 꺼짐 🔇');
+        soundBtn.setAttribute('aria-label', state.sound ? '소리 끄기' : '소리 켜기');
+        if (state.sound) { playChime(0.4); toast('소리 켜짐 🔊 목소리와 효과음이 나와요'); }
+        else { stopVoice(); toast('소리 꺼짐 🔇'); }
       });
     }
 
     var shareBtn = $('#shareBtn');
     if (shareBtn) shareBtn.addEventListener('click', shareApp);
+
+    var voiceBtn = $('#voiceBtn');
+    if (voiceBtn) voiceBtn.addEventListener('click', function () {
+      lastInteraction = Date.now();
+      if (lastSaid.text) {
+        playVoice(lastSaid.key, lastSaid.text);
+        toast('다시 들려드릴게요 🔊');
+      } else {
+        sayGreeting();
+      }
+    });
+
+    ['cardToast', 'cardStory', 'cardAnju'].forEach(function (id) {
+      var el = $('#' + id);
+      if (!el) return;
+      el.addEventListener('click', function () {
+        var kind = id === 'cardToast' ? 'toast' : (id === 'cardStory' ? 'story' : 'anju');
+        showCard(kind);
+        vibrate(8);
+      });
+    });
+
+    var bvid = $('#buddyVideo');
+    if (bvid) {
+      bvid.addEventListener('ended', function () { bvid.classList.remove('is-on'); });
+      bvid.addEventListener('error', function () { bvid.classList.remove('is-on'); });
+    }
 
     var unlockBtn = $('#adUnlockBtn');
     if (unlockBtn) unlockBtn.addEventListener('click', function () { openAd(state.buddy); });
@@ -986,9 +1356,15 @@
     var modal = $('#adModal');
     if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeAd(); });
 
-    // 화면 상호작용 시 idle 타이머 갱신
+    // 화면 상호작용 시 idle 타이머 갱신 + 첫 터치에 오디오 잠금 해제
     ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
-      document.addEventListener(ev, function () { lastInteraction = Date.now(); }, { passive: true });
+      document.addEventListener(ev, function () {
+        lastInteraction = Date.now();
+        if (!audioUnlocked) {
+          unlockAudio();
+          if (greetingPending && lastSaid.key.indexOf('greet-') === 0) setTimeout(sayGreeting, 160);
+        }
+      }, { passive: true });
     });
   }
 
@@ -1001,7 +1377,9 @@
       if (Date.now() - lastInteraction < 30000) return;
       var b = currentBuddy();
       if ($('#bubble').classList.contains('is-typing')) return;
-      speak(pickLine(b.idle, 'idle-' + b.id));
+      var idle = contentOf(b.id).idle || [];
+      var ii = pickIndex(idle, 'idle-' + b.id);
+      if (ii >= 0) say(idle[ii], 'idle-' + b.id + '-' + ii);
     }, 30000);
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) updateTimer();
@@ -1026,7 +1404,16 @@
     bind();
     startLoops();
     var b = currentBuddy();
-    setTimeout(function () { speak(pickLine(b.greeting, 'greet-' + b.id)); }, 420);
+    preloadSfx();
+    // 첫 터치 전에는 브라우저가 소리를 막는다. 문장만 먼저 띄우고 목소리는 첫 터치에 들려준다.
+    var g0 = contentOf(b.id).greet || [];
+    var gi0 = pickIndex(g0, 'greet-' + b.id);
+    if (gi0 >= 0) {
+      setBubbleLabel(b.short);
+      speak(g0[gi0]);
+      lastSaid = { text: g0[gi0], key: 'greet-' + b.id + '-' + gi0 };
+    }
+    setTimeout(function () { if (audioUnlocked) sayGreeting(); }, 420);
   }
 
   if (document.readyState === 'loading') {

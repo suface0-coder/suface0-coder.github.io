@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="css/style.css?v=1.0.4">
+<link rel="stylesheet" href="css/style.css?v=1.1.0">
 </head>
 <body>
 <div class="app" id="app">
@@ -27,7 +27,7 @@
         <p id="todayLabel">—</p>
       </div>
     </div>
-    <button class="icon-btn" id="soundBtn" type="button" aria-label="효과음 끄기" title="효과음">🔊</button>
+    <button class="icon-btn" id="soundBtn" type="button" aria-label="소리 끄기" title="소리">🔊</button>
   </header>
 
   <main class="screens" id="screens">
@@ -48,17 +48,40 @@
           <span class="section-sub">아래에서 바꿀 수 있어요</span>
         </div>
         <div class="buddy-card" id="buddyCard">
-          <div class="buddy-top">
-            <div class="avatar" id="buddyAvatar" aria-hidden="true">🍺</div>
-            <div class="buddy-meta">
-              <div class="buddy-name" id="buddyName">텐션 찐친 민수</div>
-              <div class="buddy-tag" id="buddyTag">기본 무료</div>
+          <div class="stage" id="buddyStage">
+            <img class="stage-img" id="buddyImg" src="assets/buddies/minsu.webp" alt="텐션 찐친 민수" draggable="false">
+            <video class="stage-video" id="buddyVideo" muted playsinline preload="none" aria-hidden="true"></video>
+            <div class="stage-shade" aria-hidden="true"></div>
+            <div class="stage-top">
+              <div class="stage-id">
+                <div class="buddy-name" id="buddyName">텐션 찐친 민수</div>
+                <div class="buddy-tag" id="buddyTag">기본 무료</div>
+              </div>
+              <button class="voice-btn" id="voiceBtn" type="button" aria-label="지금 대사 다시 듣기">🔊</button>
+              <button class="ghost-btn is-accent" id="adUnlockBtn" type="button" hidden>🔓 광고 보고 열기</button>
             </div>
-            <button class="ghost-btn is-accent" id="adUnlockBtn" type="button" hidden>🔓 광고 보고 열기</button>
+            <div class="bubble" id="bubble" aria-live="polite">
+              <span class="bubble-label" id="bubbleLabel">민수</span>
+              <p id="bubbleText"></p><span class="caret" id="caret" aria-hidden="true"></span>
+            </div>
+            <div class="stage-eq" id="stageEq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           </div>
-          <div class="bubble" id="bubble" aria-live="polite">
-            <p id="bubbleText"></p><span class="caret" id="caret" aria-hidden="true"></span>
+
+          <div class="talk" id="talkArea" hidden>
+            <div class="talk-head">
+              <span class="talk-mood" id="talkMood">회사 빡침</span>
+              <span class="talk-step" id="talkStep">1 / 2</span>
+            </div>
+            <p class="talk-q" id="talkQ"></p>
+            <div class="talk-choices" id="talkChoices"></div>
           </div>
+
+          <div class="card-actions">
+            <button class="card-btn" id="cardToast" type="button"><span>🥂</span>오늘의 건배사</button>
+            <button class="card-btn" id="cardStory" type="button"><span>📖</span>술자리 썰</button>
+            <button class="card-btn" id="cardAnju" type="button"><span>🍽</span>안주 궁합</button>
+          </div>
+
           <div class="buddy-desc" id="buddyDesc">유쾌하게 편들어주고 같이 마셔주는 친구</div>
         </div>
         <div class="buddy-row" id="buddyRow" role="radiogroup" aria-label="술친구 선택"></div>
@@ -70,6 +93,7 @@
           <span class="section-sub">눌러보면 반응해요</span>
         </div>
         <div class="chip-row" id="chipRow"></div>
+        <p class="chip-hint" id="chipHint">기분을 고르면 술친구와 2~3턴 대화가 시작돼요</p>
       </div>
 
       <button class="clink-btn" id="clinkBtn" type="button">
@@ -226,8 +250,10 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/config.js?v=1.0.4"></script>
-<script src="js/data.js?v=1.0.4"></script>
-<script src="js/app.js?v=1.0.4"></script>
+<script src="js/config.js?v=1.1.0"></script>
+<script src="js/data.js?v=1.1.0"></script>
+<script src="js/content.js?v=1.1.0"></script>
+<script src="js/voice-map.js?v=1.1.0"></script>
+<script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>
