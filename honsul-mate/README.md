@@ -4,7 +4,11 @@
 서버도, AI API도, 빌드도 필요 없는 **순수 정적 HTML/CSS/JS**라서 GitHub Pages에 그대로 올리고, 나중에 Android WebView + AdMob `.aab`로 바로 감쌀 수 있습니다.
 
 - **라이브**: https://suface0-coder.github.io/honsul-mate/
-- **저장소**: https://github.com/suface0-coder/honsul-mate
+- **소스**: https://github.com/suface0-coder/suface0-coder.github.io/tree/main/honsul-mate
+
+| 오늘 한잔 | 밸런스 게임 | 안주 룰렛 | 내 술기록 |
+| --- | --- | --- | --- |
+| ![홈](screenshots/home.png) | ![밸런스](screenshots/balance.png) | ![룰렛](screenshots/roulette.png) | ![기록](screenshots/records.png) |
 
 ## 주요 기능
 
@@ -37,16 +41,16 @@ python3 -m http.server 8080
 # 브라우저에서 http://localhost:8080
 ```
 
+## 배포 위치
+
+현재는 계정 Pages 저장소(`suface0-coder.github.io`)의 `honsul-mate/` 폴더에서 서비스됩니다.
+별도 저장소(`honsul-mate`)로 옮기려면 폴더를 그대로 새 저장소 루트에 복사하고 Pages를 켜면 되며, 주소는 동일하게 `https://suface0-coder.github.io/honsul-mate/` 입니다.
+
 > `file://`로 열어도 대부분 동작하지만, 모바일 화면 확인은 개발자도구의 기기 모드(iPhone 12/13/14, 390×844)를 권장합니다.
 
 ## GitHub Pages 배포
 
-```bash
-git clone https://github.com/suface0-coder/honsul-mate.git
-cp -r index.html css js manifest.webmanifest icon*.svg .nojekyll README.md ../honsul-mate/
-git add -A && git commit -m "feat: v1" && git push
-```
-Settings → Pages → Source: **Deploy from a branch** → `main` / `/ (root)`.
+이 폴더를 그대로 `suface0-coder.github.io` 저장소의 `honsul-mate/` 에 두고 `main` 브랜치에 푸시하면 GitHub Pages가 자동으로 다시 빌드합니다. (별도 저장소로 옮길 경우 Settings → Pages → Source: `main` / `/ (root)`)
 
 ## Android WebView + AdMob 패키징 메모
 
