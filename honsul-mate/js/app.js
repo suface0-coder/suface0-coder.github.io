@@ -212,13 +212,14 @@
   }
   /* ── 효과음·배경음 (정적 에셋, 유지비 0원) ─────────────── */
   var CONTENT = window.APP_CONTENT || {};
+  var VQ = '?v=' + ((CFG && CFG.version) || '1');   // 파일이 바뀌면 캐시도 같이 갱신
   var SFX = {
-    clink: 'assets/sfx/clink.mp3',
-    pour: 'assets/sfx/pour.mp3',
-    ice: 'assets/sfx/ice.mp3',
-    pop: 'assets/sfx/pop.mp3'
+    clink: 'assets/sfx/clink.mp3' + VQ,
+    pour: 'assets/sfx/pour.mp3' + VQ,
+    ice: 'assets/sfx/ice.mp3' + VQ,
+    pop: 'assets/sfx/pop.mp3' + VQ
   };
-  var AMBIENCE_SRC = 'assets/sfx/ambience.mp3';
+  var AMBIENCE_SRC = 'assets/sfx/ambience.mp3' + VQ;
   var sfxCache = {};
   var ambienceAudio = null;
   var speakTimer = null;
