@@ -14,7 +14,7 @@
 
 | 탭 | 내용 |
 | --- | --- |
-| **오늘 한잔** | 주종 5종(소주·맥주·하이볼·와인·막걸리) 선택 · 술친구 3명(민수 무료 / 서연·준호 보상형 광고 해제) · 기분 칩 4종 반응 대사 · 큰 `짠!` 버튼(Web Audio 잔 부딪히는 효과음 + 이펙트 + 잔 수 카운트 + 취기별 리액션) · 실시간 알코올 분해 타이머(혈중알코올농도 추정 + 해제 예정 시각 + 남은 시간) |
+| **오늘 한잔** | 주종 5종(소주·맥주·하이볼·와인·막걸리) 선택 · 술친구 3명(민수 무료 / 서연·준호 보상형 광고 해제) · **캐릭터 카드(일러스트 + 5초 반응 영상 + 실제 목소리)** · **기분별 2턴 티키타카 대화(선택지 → 반응 → 다음 질문 → 마무리)** · **오늘의 건배사 / 술자리 썰 / 안주 궁합** · 큰 `짠!` 버튼(유리잔 건배음 + 술 따르는 소리 + 이펙트 + 잔 수 카운트 + 취기별 리액션) · 실시간 알코올 분해 타이머 |
 | **술게임** | 혼술 밸런스 22문항(캐릭터별 한줄평 + 선택 비율) · 주종 맞춤 안주 룰렛(주종별 8종, 편의점/배달/집밥 구분) |
 | **내 술기록** | 월간 음주 캘린더, 이번 달 잔 수·예상 술값·마신 날·최다 주종, 날짜별 상세, 몸무게 설정, 오늘 기록 지우기 |
 
@@ -27,11 +27,31 @@
 index.html              화면 골격 (하단 탭 3개, 광고 자리, 광고 모달)
 css/style.css           다크 펍/네온 테마 · 9:16 세로 최적화 · 애니메이션
 js/config.js            앱 설정 · 광고 단위 ID · 공유 URL  ← 배포 시 여기만 수정
-js/data.js              캐릭터 대사 · 밸런스 22문항 · 안주 룰렛 목록
+js/data.js              주종 · 술친구 메타(이미지/영상/목소리) · 밸런스 22문항 · 안주 룰렛
+js/content.js           대사 데이터 (자동 생성 — content/talk.json 원본에서)
+js/voice-map.js         대사 키 → mp3 경로 (자동 생성)
 js/app.js               상태/계산/이벤트 (의존성 0)
+assets/buddies/         캐릭터 이미지(webp) · 썸네일 · 반응 영상(mp4, 무음)
+assets/voice/           캐릭터별 대사 mp3 156개
+assets/sfx/             clink(건배음)·pour(따르는 소리)·ice(얼음) — 직접 합성
+content/talk.json       대사 원본 (여기만 고치면 된다)
+tools/build_content.py  talk.json → content.js + TTS mp3 + voice-map.js
+tools/build_sfx.py     효과음 합성
 manifest.webmanifest    PWA 설치용 매니페스트
 icon.svg, icon-maskable.svg
 ```
+
+## 목소리·효과음 다시 만들기
+
+```bash
+pip3 install edge-tts numpy scipy
+python3 tools/build_content.py      # 없는 mp3만 생성 (--force: 전부)
+python3 tools/build_sfx.py          # 효과음 재합성
+```
+
+talk.json의 `voices`에서 캐릭터별 목소리·속도·높이를 바꿀 수 있습니다.
+(민수 `ko-KR-InJoonNeural` +13% / 서연 `ko-KR-SunHiNeural` -4% / 준호 `ko-KR-HyunsuMultilingualNeural` -2%)
+빌드는 마이크로소프트 신경망 음성을 한 번만 돌려 정적 mp3로 굽기 때문에 **앱 실행 중 비용은 0원**입니다.
 
 ## 로컬에서 보기
 

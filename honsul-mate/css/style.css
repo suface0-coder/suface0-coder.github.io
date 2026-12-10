@@ -1273,21 +1273,16 @@ h1, h2, h3, p { margin: 0; }
 }
 
 /* ── 카드 안 기분 칩 줄 ───────────────────────────────── */
-.mood-row {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 10px 10px 2px;
-}
+.mood-row { padding: 10px 11px 0; }
 .mood-label {
-  flex: 0 0 auto;
+  display: block;
+  margin-bottom: 5px;
   font-size: 9.8px;
   font-weight: 700;
   letter-spacing: -0.2px;
   color: var(--dim-2);
-  white-space: nowrap;
 }
-.mood-row .chip-row { flex: 1 1 auto; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.mood-row .chip-row { gap: 5px; flex-wrap: wrap; }
 .mood-row .chip {
   padding: 6px 9px;
   font-size: 10.4px;
