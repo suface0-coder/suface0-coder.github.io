@@ -1,18 +1,16 @@
-/* 검증용 콘솔 에러 수집 (임시) — 검증이 끝나면 index.html에서 이 스크립트를 뺍니다. */
+/* 검증용 콘솔 에러 수집 (임시) — 검증이 끝나면 index.html에서 이 스크립트를 뺍니다.
+   페이지 제목에 누적 오류 수를 붙여, 원격 브라우저 상태에서도 몇 건인지 읽을 수 있게 합니다. */
 (function () {
-  var K = 'honsulMate.errlog.test';
-  function rec(m) {
-    try {
-      var a = JSON.parse(localStorage.getItem(K) || '[]');
-      a.push(m);
-      localStorage.setItem(K, JSON.stringify(a.slice(-30)));
-    } catch (e) {}
+  var base = document.title;
+  var n = 0;
+  function mark(m) {
+    n += 1;
+    document.title = 'ERR' + n + ' | ' + m + ' | ' + base;
   }
   window.addEventListener('error', function (e) {
-    rec('error: ' + (e.message || '') + ' @ ' + (e.filename || '').split('/').pop() + ':' + (e.lineno || ''));
+    mark((e.message || 'error') + ' @' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || ''));
   });
   window.addEventListener('unhandledrejection', function (e) {
-    rec('rejection: ' + String(e.reason));
+    mark('rejection ' + String(e.reason));
   });
-  try { localStorage.removeItem(K); } catch (e) {}
 })();
