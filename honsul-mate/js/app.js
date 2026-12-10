@@ -564,6 +564,9 @@
       b.addEventListener('click', function () {
         lastInteraction = Date.now();
         $$('.chip').forEach(function (c) { c.classList.toggle('is-on', c === b); });
+        if (b.scrollIntoView) {
+          try { b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+        }
         startTalk(m.id);
         vibrate(12);
       });
@@ -571,11 +574,13 @@
     });
   }
 
-  var MOOD_LABEL = { angry: '회사 빡침', lonely: '적적함', happy: '기분 최고', love: '연애 고민' };
-  var talk = { mood: null, turn: 0, ended: false };
+  var MOOD_LABEL = {};
+  (D.moods || []).forEach(function (m) { MOOD_LABEL[m.id] = m.label; });
+  var talk = { mood: null, set: null, setIndex: -1, turn: 0, ended: false };
+  var recentTalks = {};   // '캐릭터:기분' → 최근에 본 시나리오 인덱스(최근 2개) 기억
 
   function resetTalk() {
-    talk = { mood: null, turn: 0, ended: false };
+    talk = { mood: null, set: null, setIndex: -1, turn: 0, ended: false };
     var area = $('#talkArea');
     if (area) area.hidden = true;
     var c = $('#talkChoices');
@@ -584,11 +589,45 @@
     if (q) q.textContent = '';
   }
 
+  /* (기분, 캐릭터) 시나리오 세트 목록 — 예전 1세트 형식도 그대로 읽는다 */
+  function talkSets(c, mood) {
+    var t = c.talk && c.talk[mood];
+    if (!t) return [];
+    return Array.isArray(t) ? t : [{ turns: t.turns || [], end: t.end || '' }];
+  }
+
+  /* 최근에 본 세트는 빼고 고른다 — 같은 기분을 다시 눌러도 직전과 다른 대화가 나온다 */
+  function pickTalkSet(count, key) {
+    if (count <= 0) return -1;
+    var recent = recentTalks[key] || [];
+    var pool = [];
+    var i;
+    for (i = 0; i < count; i++) if (recent.indexOf(i) < 0) pool.push(i);
+    if (!pool.length) { for (i = 0; i < count; i++) pool.push(i); }
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    recent.push(pick);
+    var keep = Math.min(2, Math.max(1, count - 1));
+    while (recent.length > keep) recent.shift();
+    recentTalks[key] = recent;
+    return pick;
+  }
+
+  /* 기분 도입 한마디 — 여러 개면 겹치지 않게 랜덤 */
+  function moodLine(c, mood, buddyId) {
+    var v = (c.mood || {})[mood];
+    if (!v) return '';
+    if (Array.isArray(v)) return pickLine(v, 'mood-' + buddyId + '-' + mood);
+    return v;
+  }
+
   function startTalk(mood) {
     var b = currentBuddy();
     var c = contentOf(b.id);
-    if (!c.talk || !c.talk[mood]) { resetTalk(); return; }
-    talk = { mood: mood, turn: 0, ended: false };
+    var sets = talkSets(c, mood);
+    if (!sets.length) { resetTalk(); return; }
+    var setIndex = pickTalkSet(sets.length, b.id + ':' + mood);
+    var set = sets[setIndex] || sets[0];
+    talk = { mood: mood, set: set, setIndex: setIndex, turn: 0, ended: false };
     var area = $('#talkArea');
     if (area) area.hidden = false;
     var moodEl = $('#talkMood');
@@ -599,8 +638,7 @@
     if (qEl) qEl.textContent = '';
     var chEl = $('#talkChoices');
     if (chEl) chEl.innerHTML = '';
-    var moodLine = (c.mood || {})[mood] || '';
-    say(moodLine, 'mood-' + b.id + '-' + mood, { onEnd: function () { showTurn(1); } });
+    say(moodLine(c, mood, b.id), 'mood-' + b.id + '-' + mood + '-' + setIndex, { onEnd: function () { showTurn(1); } });
     setTimeout(function () {
       var card = $('#buddyCard');
       if (card && area) {
@@ -612,10 +650,9 @@
 
   function showTurn(n) {
     var b = currentBuddy();
-    var c = contentOf(b.id);
-    var t = c.talk && c.talk[talk.mood];
+    var t = talk.set;
     if (!t) return;
-    var turn = t.turns[n - 1];
+    var turn = (t.turns || [])[n - 1];
     if (!turn) { endTalk(); return; }
     talk.turn = n;
     talk.ended = false;
@@ -624,7 +661,7 @@
     var qEl = $('#talkQ');
     if (qEl) qEl.textContent = '어떻게 답해볼까요?';
     renderChoices(turn.choices, 't');
-    say(turn.prompt, 't' + n + '-' + b.id + '-' + talk.mood);
+    say(turn.prompt, 't' + n + '-' + b.id + '-' + talk.mood + '-' + talk.setIndex);
   }
 
   function renderChoices(choices, kind) {
@@ -651,10 +688,9 @@
       return;
     }
     var b = currentBuddy();
-    var c = contentOf(b.id);
-    var t = c.talk && c.talk[talk.mood];
+    var t = talk.set;
     if (!t) return;
-    var turn = t.turns[talk.turn - 1];
+    var turn = (t.turns || [])[talk.turn - 1];
     if (!turn || !turn.choices[idx]) return;
     var ch = turn.choices[idx];
     lastInteraction = Date.now();
@@ -663,7 +699,7 @@
       el.classList.toggle('is-picked', Number(el.dataset.idx) === idx);
     });
     var letter = 'abc'[idx];
-    say(ch.reply, 't' + talk.turn + letter + '-' + b.id + '-' + talk.mood, {
+    say(ch.reply, 't' + talk.turn + letter + '-' + b.id + '-' + talk.mood + '-' + talk.setIndex, {
       onEnd: function () {
         if (talk.turn < t.turns.length) showTurn(talk.turn + 1);
         else endTalk();
@@ -673,8 +709,7 @@
 
   function endTalk() {
     var b = currentBuddy();
-    var c = contentOf(b.id);
-    var t = c.talk && c.talk[talk.mood];
+    var t = talk.set;
     if (!t) return;
     talk.ended = true;
     var stepEl = $('#talkStep');
@@ -685,7 +720,7 @@
     if (box) {
       box.dataset.kind = 'end';
       box.innerHTML = '';
-      ['다시 대화하기', '짠! 건배하기'].forEach(function (label, i) {
+      ['다른 대화 듣기', '짠! 건배하기'].forEach(function (label, i) {
         var el = document.createElement('button');
         el.type = 'button';
         el.className = 'talk-choice' + (i === 1 ? ' is-cta' : '');

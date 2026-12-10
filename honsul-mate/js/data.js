@@ -11,12 +11,16 @@ window.APP_DATA = {
     { id: 'makgeolli', name: '막걸리',  emoji: '🍚', abv: 6,    ml: 200, price: 600,  tone: '#e8dcc0', tagline: '비 오는 날' }
   ],
 
-  /* ── 기분 칩 ─────────────────────────────────────────── */
+  /* ── 기분 칩 (8종) ───────────────────────────────────── */
   moods: [
-    { id: 'angry',  label: '회사 빡침', emoji: '😤' },
-    { id: 'lonely', label: '적적함',    emoji: '🌙' },
+    { id: 'angry',  label: '회사 빡침',      emoji: '😤' },
+    { id: 'lonely', label: '적적함',         emoji: '🌙' },
     { id: 'happy',  label: '기분 최고',      emoji: '🎉' },
-    { id: 'love',   label: '연애 고민',      emoji: '💔' }
+    { id: 'love',   label: '연애 고민',      emoji: '💔' },
+    { id: 'money',  label: '돈·미래 걱정',   emoji: '💸' },
+    { id: 'tired',  label: '피곤·번아웃',    emoji: '😴' },
+    { id: 'why',    label: '그냥 이유 없이 한잔', emoji: '🍺' },
+    { id: 'unfair', label: '억울·화풀이',    emoji: '🔥' }
   ],
 
   /* ── 술친구 (대사는 js/content.js, 카드 영상은 assets/buddies) ── */

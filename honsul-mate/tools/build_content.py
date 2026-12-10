@@ -23,11 +23,15 @@ def main():
     lines = 0
     for b in data['buddies'].values():
         lines += len(b.get('greet', [])) + len(b.get('idle', [])) + len(b.get('clink', []))
-        lines += len(b.get('mood') or {})
-        for talk in (b.get('talk') or {}).values():
-            lines += len(talk.get('turns', [])) + 1
-            for t in talk.get('turns', []):
-                lines += len(t.get('choices', []))
+        for ml in (b.get('mood') or {}).values():
+            lines += len(ml) if isinstance(ml, list) else 1
+        for sets in (b.get('talk') or {}).values():
+            if isinstance(sets, dict):
+                sets = [sets]
+            for talk in sets:
+                lines += len(talk.get('turns', [])) + 1
+                for t in talk.get('turns', []):
+                    lines += len(t.get('choices', []))
         cards = b.get('cards') or {}
         lines += len(cards.get('toast', [])) + len(cards.get('story', [])) + len(cards.get('anju') or {})
 
