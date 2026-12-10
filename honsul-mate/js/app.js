@@ -28,7 +28,13 @@
     weight: (CFG && CFG.weightDefault) || 70,
     sound: true,
     ambience: false,       // 포차/바 배경음 (기본 꺼짐)
-    log: []                // [{ t: epoch ms, g: 알코올 g, drink: 'soju' }]
+    log: [],               // [{ t: epoch ms, g: 알코올 g, drink: 'soju' }]
+    visits: {},            // { 'bar-id': '2026-12-10' } 혼술집 가봤어요
+    typeId: '',            // 혼술 유형 테스트 결과
+    typeDone: false,       // 유형 테스트를 한 번이라도 마쳤는지
+    defense: 0,            // 10초 참기 성공 횟수
+    mood: 'why',           // 마지막으로 고른 기분
+    recIdx: 0              // 볼거리·노래 추천 인덱스
   };
   var state = loadState();
   var view = 'home';
@@ -60,6 +66,12 @@
     var out = Object.assign({}, defaultState, s);
     out.unlocked = s.unlocked || {};
     out.log = Array.isArray(s.log) ? s.log.filter(isValidEntry) : [];
+    out.visits = (s.visits && typeof s.visits === 'object' && !Array.isArray(s.visits)) ? s.visits : {};
+    out.typeId = typeof s.typeId === 'string' ? s.typeId : '';
+    out.typeDone = !!s.typeDone || !!s.typeId;
+    out.defense = clampNum(s.defense || 0, 0, 99999, 0);
+    out.mood = typeof s.mood === 'string' ? s.mood : defaultState.mood;
+    out.recIdx = clampNum(s.recIdx || 0, 0, 9999, 0);
     out.weight = clampNum(out.weight, 35, 150, defaultState.weight);
     return out;
   }
@@ -399,7 +411,7 @@
       var dist = 90 + Math.random() * 70;
       sp.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
       sp.style.setProperty('--dy', Math.sin(ang) * dist + 'px');
-      sp.style.background = i % 3 === 0 ? '#ff9fbc' : (i % 3 === 1 ? '#ffd98a' : '#c9a6ff');
+      sp.style.background = i % 3 === 0 ? '#F3B35B' : (i % 3 === 1 ? '#F0B429' : '#D97706');
       frag.appendChild(sp);
     }
     layer.appendChild(frag);
@@ -437,6 +449,7 @@
         if (meta) meta.textContent = d.name + ' · ' + d.abv + '도';
         toast(d.name + ' 선택! ' + d.tagline);
         syncRouletteDrink();
+        renderReco();
       });
       row.appendChild(b);
     });
@@ -499,9 +512,9 @@
     if (nameEl) nameEl.textContent = b.name;
     if (tagEl) {
       tagEl.textContent = b.free ? '기본 무료' : (isUnlocked(b) ? '오늘 해제됨' : '광고 보면 오늘 무료');
-      tagEl.style.color = b.free ? '#ffd9e7' : (isUnlocked(b) ? '#a8ffe4' : '#ffd9e7');
-      tagEl.style.background = b.free ? 'rgba(255,61,129,0.18)' : (isUnlocked(b) ? 'rgba(62,230,176,0.14)' : 'rgba(255,61,129,0.18)');
-      tagEl.style.borderColor = b.free ? 'rgba(255,61,129,0.35)' : (isUnlocked(b) ? 'rgba(62,230,176,0.35)' : 'rgba(255,61,129,0.35)');
+      tagEl.style.color = b.free ? '#8A5A18' : (isUnlocked(b) ? '#0F8A5F' : '#8A5A18');
+      tagEl.style.background = b.free ? 'rgba(217,119,6,0.14)' : (isUnlocked(b) ? 'rgba(15,138,95,0.12)' : 'rgba(217,119,6,0.14)');
+      tagEl.style.borderColor = b.free ? 'rgba(217,119,6,0.32)' : (isUnlocked(b) ? 'rgba(15,138,95,0.3)' : 'rgba(217,119,6,0.32)');
     }
     if (descEl) descEl.textContent = b.desc;
     if (unlockBtn) unlockBtn.hidden = isUnlocked(b);
@@ -636,6 +649,7 @@
   function startTalk(mood) {
     var b = currentBuddy();
     var c = contentOf(b.id);
+    if (state.mood !== mood) { state.mood = mood; state.recIdx = 0; save(); renderReco(); }
     var sets = talkSets(c, mood);
     if (!sets.length) { resetTalk(); return; }
     var setIndex = pickTalkSet(sets.length, b.id + ':' + mood);
@@ -794,6 +808,7 @@
     }
     updateTimer();
     if (view === 'log') renderLog();
+    renderLevel();
     var buddy = currentBuddy();
     var lv = levelIndex(bacNow().bac);
     var lines = contentOf(buddy.id).clink || [];
@@ -944,8 +959,13 @@
     return String(s || '').toLowerCase().replace(/[\s·.\-]/g, '');
   }
   function barAreaLabel(id) {
+    if (BD.subAreas && BD.subAreas[id]) return BD.subAreas[id];
     for (var i = 0; i < BD.areas.length; i++) if (BD.areas[i].id === id) return BD.areas[i].label;
     return '';
+  }
+  function barAreaGroup(id) {
+    for (var i = 0; i < BD.areas.length; i++) if (BD.areas[i].id === id) return BD.areas[i];
+    return null;
   }
   function barStyleInfo(id) {
     for (var i = 0; i < BD.styles.length; i++) if (BD.styles[i].id === id) return BD.styles[i];
@@ -968,14 +988,20 @@
       : 'https://map.naver.com/p/search/' + q;
   }
   function barMatches(b) {
-    if (barArea !== 'all' && b.area !== barArea) return false;
+    if (barArea !== 'all') {
+      var group = barAreaGroup(barArea);
+      var hit = group && group.match ? group.match.indexOf(b.area) >= 0 : b.area === barArea;
+      if (!hit) return false;
+    }
     if (barStyle !== 'all' && (b.styles || []).indexOf(barStyle) < 0) return false;
     if (!barQuery) return true;
     var styles = (b.styles || []).map(function (s) {
       var st = barStyleInfo(s);
       return st ? st.label + ' ' + st.emoji : s;
     }).join(' ');
-    var hay = normText([b.name, b.addr, b.station, b.hours, b.note, b.price || '', barAreaLabel(b.area), styles].join(' '));
+    var group2 = barAreaGroup(b.area);
+    var hay = normText([b.name, b.addr, b.station, b.hours, b.note, b.price || '',
+      barAreaLabel(b.area), group2 ? group2.label : '', styles].join(' '));
     return hay.indexOf(barQuery) >= 0;
   }
   function renderBars() {
@@ -1003,8 +1029,11 @@
         var st = barStyleInfo(b.styles[j]);
         if (st) badges += '<span class="bar-badge is-' + st.id + '">' + st.emoji + ' ' + st.label + '</span>';
       }
+      var visited = !!(state.visits && state.visits[b.id]);
       html += '<article class="bar-card" data-bar="' + b.id + '">'
-        + '<div class="bar-card-top"><h3 class="bar-name">' + b.name + '</h3><div class="bar-badges">' + badges + '</div></div>'
+        + '<div class="bar-card-top"><h3 class="bar-name">' + b.name + '</h3>'
+        + '<span class="bar-area">' + barAreaLabel(b.area) + '</span>'
+        + '<div class="bar-badges">' + badges + '</div></div>'
         + '<p class="bar-line">' + b.note + '</p>'
         + '<dl class="bar-meta">'
         + '<div><dt aria-hidden="true">🚉</dt><dd>' + b.station + '</dd></div>'
@@ -1013,7 +1042,9 @@
         + (b.price ? '<div><dt aria-hidden="true">💸</dt><dd>' + b.price + '</dd></div>' : '')
         + '</dl>'
         + '<div class="bar-card-foot"><span class="bar-src">정보: ' + b.src + '</span>'
-        + '<div class="bar-map-links">'
+        + '<div class="bar-foot-btns">'
+        + '<button class="visit-btn' + (visited ? ' is-on' : '') + '" type="button" data-visit="' + b.id + '" aria-pressed="' + (visited ? 'true' : 'false') + '">'
+        + (visited ? '✓ 가봤어요' : '가봤어요') + '</button>'
         + '<a class="bar-map is-kakao" href="' + barMapUrl('kakao', b) + '" target="_blank" rel="noopener noreferrer">카카오맵</a>'
         + '<a class="bar-map is-naver" href="' + barMapUrl('naver', b) + '" target="_blank" rel="noopener noreferrer">네이버지도</a>'
         + '</div></div></article>';
@@ -1038,6 +1069,346 @@
     barQuery = '';
     renderBars();
   }
+  function toggleVisit(id) {
+    if (!state.visits) state.visits = {};
+    if (state.visits[id]) {
+      delete state.visits[id];
+      toast('방문 체크를 해제했어요');
+    } else {
+      state.visits[id] = todayKey();
+      toast('가봤어요 +1 🏮 오늘까지 ' + visitCount() + '곳');
+      playSfx('pop', 0.3);
+      vibrate(10);
+    }
+    save();
+    renderBars();
+    renderLevel();
+  }
+
+  /* ── 내 혼술 유형 테스트 ──────────────────────────────── */
+  var typeStep = 0;
+  var typeScore = {};
+
+  function typeById(id) {
+    for (var i = 0; i < D.soloTypes.length; i++) if (D.soloTypes[i].id === id) return D.soloTypes[i];
+    return null;
+  }
+  function renderType() {
+    var card = $('#typeCard');
+    var res = $('#typeResult');
+    var retry = $('#typeRetry');
+    var prog = $('#typeProgress');
+    if (!card || !res) return;
+    if (state.typeId) {
+      card.hidden = true;
+      if (retry) retry.hidden = false;
+      if (prog) prog.textContent = '결과';
+      showTypeResult(state.typeId);
+      return;
+    }
+    card.hidden = false;
+    res.hidden = true;
+    if (retry) retry.hidden = true;
+    var qs = D.typeTest;
+    if (typeStep >= qs.length) typeStep = 0;
+    var q = qs[typeStep];
+    if (prog) prog.textContent = (typeStep + 1) + ' / ' + qs.length;
+    var num = $('#typeNum');
+    if (num) num.textContent = 'Q' + (typeStep + 1);
+    var qEl = $('#typeQ');
+    if (qEl) qEl.textContent = q.q;
+    var box = $('#typeOpts');
+    if (!box) return;
+    box.innerHTML = '';
+    ['a', 'b'].forEach(function (k) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      btn.innerHTML = '<span class="opt-key">' + (k === 'a' ? 'A' : 'B') + '</span><span>' + q[k].text + '</span>';
+      btn.addEventListener('click', function () { answerType(q[k].w); });
+      box.appendChild(btn);
+    });
+  }
+  function answerType(w) {
+    Object.keys(w || {}).forEach(function (k) { typeScore[k] = (typeScore[k] || 0) + w[k]; });
+    vibrate(8);
+    playSfx('pop', 0.25);
+    typeStep += 1;
+    if (typeStep >= D.typeTest.length) {
+      var best = null;
+      var bestV = -1;
+      D.soloTypes.forEach(function (t) {
+        var v = typeScore[t.id] || 0;
+        if (v > bestV) { bestV = v; best = t; }
+      });
+      state.typeId = best ? best.id : 'midnight';
+      state.typeDone = true;
+      save();
+      renderType();
+      renderLevel();
+      toast('내 혼술 유형은 「' + (best ? best.name : '') + '」 ' + (best ? best.emoji : ''));
+      return;
+    }
+    renderType();
+  }
+  function showTypeResult(id) {
+    var t = typeById(id);
+    var box = $('#typeResult');
+    if (!t || !box || box.dataset.for === id) {
+      if (!t || !box) return;
+      if (box.dataset.for === id && !box.hidden) return;
+    }
+    var pts = (t.points || []).map(function (p) { return '<li>' + p + '</li>'; }).join('');
+    box.dataset.for = id;
+    box.innerHTML =
+      '<div class="type-result-card">'
+      + '<span class="type-emoji" aria-hidden="true">' + t.emoji + '</span>'
+      + '<p class="type-kicker">내 혼술 유형</p>'
+      + '<h3 class="type-name">' + t.name + '</h3>'
+      + '<p class="type-tag">' + t.tag + '</p>'
+      + '<p class="type-desc">' + t.desc + '</p>'
+      + '<ul class="type-points">' + pts + '</ul>'
+      + '<p class="type-rec">' + t.rec + '</p>'
+      + '<button class="primary-btn type-share" id="typeShare" type="button">🔗 결과 공유하기</button>'
+      + '</div>';
+    box.hidden = false;
+    var btn = $('#typeShare');
+    if (btn) btn.addEventListener('click', shareType);
+  }
+  function shareType() {
+    var t = typeById(state.typeId);
+    if (!t) return;
+    var text = '내 혼술 유형은 「' + t.name + '」 ' + t.emoji + ' — ' + t.tag;
+    var url = (CFG.share && CFG.share.url) || location.href;
+    if (navigator.share) {
+      navigator.share({ title: '짠! 오늘의 혼술 — 혼술 유형 테스트', text: text, url: url })
+        .catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyShareText(text + '\n' + url);
+        });
+      return;
+    }
+    copyShareText(text + '\n' + url);
+  }
+  function resetType() {
+    typeStep = 0;
+    typeScore = {};
+    state.typeId = '';
+    save();
+    renderType();
+  }
+
+  /* ── 흑역사 방지: 연락 전 10초 참기 ───────────────────── */
+  var STOP_SECONDS = 10;
+  var stopTargetId = '';
+  var stopLeft = STOP_SECONDS;
+  var stopTimer = null;
+
+  function renderStopTargets() {
+    var box = $('#stopTargets');
+    if (!box) return;
+    box.innerHTML = '';
+    (D.stopTargets || []).forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'stop-chip' + (stopTargetId === t.id ? ' is-on' : '');
+      b.setAttribute('aria-pressed', stopTargetId === t.id ? 'true' : 'false');
+      b.innerHTML = '<span aria-hidden="true">' + t.emoji + '</span>' + t.label;
+      b.addEventListener('click', function () {
+        stopTargetId = t.id;
+        renderStopTargets();
+        var line = $('#stopLine');
+        if (line && !stopTimer) line.textContent = (D.stopOpen || {})[t.id] || '10초만 버텨 보세요.';
+        vibrate(6);
+      });
+      box.appendChild(b);
+    });
+  }
+  function renderStop() {
+    var c = $('#stopCount');
+    if (c) c.textContent = '방어 ' + (state.defense || 0) + '회';
+    var num = $('#stopNum');
+    if (num) num.textContent = String(stopLeft);
+    var ring = $('#stopRing');
+    if (ring) ring.style.setProperty('--p', Math.round(((STOP_SECONDS - stopLeft) / STOP_SECONDS) * 100) + '%');
+    var win = $('#stopWin');
+    if (win) win.disabled = !!stopTimer || stopLeft > 0;
+    var startBtn = $('#stopStart');
+    if (startBtn) startBtn.textContent = stopTimer ? '참는 중…' : (stopLeft === STOP_SECONDS ? '10초 참기 시작' : '한 번 더 참기');
+  }
+  function stopTick() {
+    stopLeft -= 1;
+    var b = currentBuddy();
+    var lines = (D.stopLines || {})[b.id] || D.stopFallback || [];
+    var num = $('#stopNum');
+    if (num) num.textContent = String(stopLeft);
+    var ring = $('#stopRing');
+    if (ring) ring.style.setProperty('--p', Math.round(((STOP_SECONDS - stopLeft) / STOP_SECONDS) * 100) + '%');
+    if (stopLeft === 8 || stopLeft === 5 || stopLeft === 2) {
+      var line = $('#stopLine');
+      if (line) line.textContent = lines[Math.floor(Math.random() * lines.length)] || '';
+      playSfx('pop', 0.2);
+      vibrate(10);
+    }
+    if (stopLeft <= 0) {
+      clearInterval(stopTimer);
+      stopTimer = null;
+      var line2 = $('#stopLine');
+      if (line2) line2.textContent = '0초! 지금 보내면 내일 아침의 내가 읽습니다.';
+      playChime(0.5);
+      vibrate(25);
+      renderStop();
+    }
+  }
+  function startStop() {
+    if (stopTimer) return;
+    if (!stopTargetId) { toast('먼저 연락할 상대를 골라 주세요'); return; }
+    stopLeft = STOP_SECONDS;
+    var l = $('#stopLine');
+    if (l) l.textContent = '숨 한 번 고르고… 10초 시작합니다.';
+    var lose = $('#stopLose');
+    if (lose) lose.hidden = false;
+    stopTimer = setInterval(stopTick, 1000);
+    renderStop();
+    playSfx('pour', 0.25);
+  }
+  function winStop() {
+    if (stopTimer || stopLeft > 0) return;
+    state.defense = (state.defense || 0) + 1;
+    save();
+    var b = currentBuddy();
+    var lines = (D.stopLines || {})[b.id] || [];
+    var box = $('#stopLine');
+    if (box) box.textContent = '방어 성공! ' + (lines[0] || '내일 아침의 내가 고마워할 거예요.');
+    var lose = $('#stopLose');
+    if (lose) lose.hidden = true;
+    stopLeft = STOP_SECONDS;
+    renderStop();
+    renderLevel();
+    playChime(0.55);
+    vibrate(20);
+    toast('흑역사 방어 +1 🛡️ 오늘 밤은 이겼어요');
+  }
+  function loseStop() {
+    if (stopTimer) { clearInterval(stopTimer); stopTimer = null; }
+    var box = $('#stopLine');
+    if (box) box.textContent = '보냈어요… 괜찮아요. 내일 아침에 물 한 잔과 함께 지우개를 찾아봐요.';
+    var lose = $('#stopLose');
+    if (lose) lose.hidden = true;
+    stopLeft = STOP_SECONDS;
+    renderStop();
+    toast('다음엔 10초만 버텨 봐요 🌙');
+  }
+
+  /* ── 오늘의 볼거리·노래 추천 ───────────────────────────── */
+  function renderReco() {
+    if (!D.recs) return;
+    var mood = MOOD_LABEL[state.mood] ? state.mood : 'why';
+    var list = D.recs[mood] || D.recs.why || [];
+    if (!list.length) return;
+    var item = list[(state.recIdx || 0) % list.length];
+    var pair = $('#recoPair');
+    if (pair) pair.textContent = drinkById(state.drink).name + ' · ' + (MOOD_LABEL[mood] || '오늘의 기분');
+    var k = $('#recoKind');
+    if (k) k.textContent = item.kind;
+    var t = $('#recoTitle');
+    if (t) t.textContent = item.title;
+    var desc = $('#recoDesc');
+    if (desc) desc.textContent = item.desc;
+    var tip = $('#recoTip');
+    if (tip) tip.textContent = (D.drinkTips || {})[state.drink] || '';
+    var link = $('#recoLink');
+    if (link) {
+      var q = encodeURIComponent(item.q || item.title);
+      link.href = item.kind === '넷플릭스'
+        ? 'https://www.netflix.com/search?q=' + q
+        : 'https://www.youtube.com/results?search_query=' + q;
+      link.textContent = item.kind === '넷플릭스' ? '넷플릭스에서 찾기 ↗' : '유튜브에서 찾기 ↗';
+    }
+  }
+  function nextReco() {
+    state.recIdx = (state.recIdx || 0) + 1;
+    save();
+    renderReco();
+    vibrate(8);
+  }
+
+  /* ── 혼술 레벨 · 뱃지 ─────────────────────────────────── */
+  function visitCount() { return Object.keys(state.visits || {}).length; }
+  function xpTotal() {
+    var R = D.xpRule || { glass: 10, visit: 30, type: 50, defense: 20 };
+    return (state.log.length * R.glass) + (visitCount() * R.visit) +
+      (state.typeDone ? R.type : 0) + ((state.defense || 0) * R.defense);
+  }
+  function levelInfo() {
+    var xp = xpTotal();
+    var lv = D.levels[0];
+    var next = null;
+    for (var i = 0; i < D.levels.length; i++) {
+      if (xp >= D.levels[i].xp) lv = D.levels[i];
+      else { next = D.levels[i]; break; }
+    }
+    var base = lv.xp;
+    var span = next ? (next.xp - base) : 1;
+    var pct = next ? Math.min(100, Math.max(0, Math.round(((xp - base) / span) * 100))) : 100;
+    return { xp: xp, lv: lv, next: next, pct: pct };
+  }
+  function dryDays() {
+    if (!state.log.length) return 0;
+    var map = {};
+    state.log.forEach(function (e) { map[dateKey(new Date(e.t))] = true; });
+    var n = 0;
+    var d = new Date();
+    for (var i = 0; i < 60; i++) {
+      if (map[dateKey(d)]) break;
+      n += 1;
+      d.setDate(d.getDate() - 1);
+    }
+    return n;
+  }
+  function badgeOn(id) {
+    switch (id) {
+      case 'first': return state.log.length >= 1;
+      case 'five': return state.log.length >= 5;
+      case 'twenty': return state.log.length >= 20;
+      case 'dry3': return dryDays() >= 3;
+      case 'typetest': return !!state.typeDone;
+      case 'defense': return (state.defense || 0) >= 1;
+      case 'visit3': return visitCount() >= 3;
+      case 'visit10': return visitCount() >= 10;
+      default: return false;
+    }
+  }
+  function renderLevel() {
+    if (!D.levels) return;
+    var info = levelInfo();
+    var b = $('#levelBadge');
+    if (b) b.textContent = 'Lv.' + info.lv.lv;
+    var n = $('#levelName');
+    if (n) n.textContent = info.lv.name;
+    var x = $('#levelXp');
+    if (x) x.textContent = info.next ? (info.xp + ' / ' + info.next.xp + ' XP') : (info.xp + ' XP · 만렙');
+    var f = $('#levelFill');
+    if (f) f.style.width = info.pct + '%';
+    var note = $('#levelNote');
+    if (note) {
+      note.textContent = (info.next
+        ? '다음 레벨까지 ' + (info.next.xp - info.xp) + ' XP'
+        : '만렙 달성!') + ' · 혼술집 ' + visitCount() + '곳 방문';
+    }
+    var grid = $('#badgeGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    (D.badges || []).forEach(function (bd) {
+      var on = badgeOn(bd.id);
+      var el = document.createElement('div');
+      el.className = 'badge-item' + (on ? ' is-on' : '');
+      el.innerHTML = '<span class="bi-emoji" aria-hidden="true">' + (on ? bd.emoji : '🔒') + '</span>'
+        + '<span class="bi-name">' + bd.name + '</span>'
+        + '<span class="bi-cond">' + (on ? '획득' : bd.cond) + '</span>';
+      grid.appendChild(el);
+    });
+  }
 
   /* ── 화면 전환 ────────────────────────────────────────── */
   function setView(next) {
@@ -1052,7 +1423,8 @@
     });
     if (next === 'log') renderLog();
     if (next === 'bars') renderBars();
-    if (next === 'games') { renderQuiz(); syncRouletteDrink(); }
+    if (next === 'games') { renderQuiz(); syncRouletteDrink(); renderType(); renderStopTargets(); renderStop(); }
+    if (next === 'home') renderReco();
     lastInteraction = Date.now();
   }
 
@@ -1109,7 +1481,7 @@
         '<div class="pct-row"><span>A · ' + q.a.text + '</span><strong>' + pa + '%</strong></div>' +
         '<div class="pct-bar"><div class="pct-a" style="width:' + pa + '%"></div><div class="pct-b" style="width:' + pb + '%"></div></div>' +
         '<div class="pct-row" style="margin-top:6px"><span>B · ' + q.b.text + '</span><strong>' + pb + '%</strong></div>' +
-        '<div class="pct-row" style="margin-top:10px"><span>내 선택과 같은 쪽</span><strong style="color:#ffb6cf">' + myPct + '%</strong></div>';
+        '<div class="pct-row" style="margin-top:10px"><span>내 선택과 같은 쪽</span><strong style="color:#B45309">' + myPct + '%</strong></div>';
     }
     var cbox = $('#commentBox');
     if (!cbox) return;
@@ -1149,25 +1521,25 @@
     var tone = drinkById(drinkId).tone;
     var N = items.length;
     var seg = 360 / N;
-    var parts = ['<circle cx="120" cy="120" r="112" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>'];
+    var parts = ['<circle cx="120" cy="120" r="112" fill="#FFFDF8" stroke="rgba(180,110,30,0.3)" stroke-width="1.5"/>'];
     var g = ['<g class="wheel-rot" id="wheelRot">'];
     for (var i = 0; i < N; i++) {
       var a0 = i * seg;
       var a1 = a0 + seg;
       var p0 = wheelPt(108, a0);
       var p1 = wheelPt(108, a1);
-      var fill = i % 2 === 0 ? hexA(tone, 0.3) : 'rgba(255,255,255,0.065)';
+      var fill = i % 2 === 0 ? hexA(tone, 0.42) : '#FDF1DC';
       g.push('<path d="M120 120 L' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) +
         ' A108 108 0 0 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) +
-        ' Z" fill="' + fill + '" stroke="rgba(10,6,16,0.85)" stroke-width="1"/>');
+        ' Z" fill="' + fill + '" stroke="rgba(255,253,246,0.9)" stroke-width="1"/>');
       var mid = a0 + seg / 2;
       var lp = wheelPt(71, mid);
       g.push('<text x="' + lp[0].toFixed(1) + '" y="' + lp[1].toFixed(1) +
-        '" text-anchor="middle" dominant-baseline="middle" font-size="8.4" font-weight="700" fill="#fdf6ff" style="letter-spacing:-0.3px">' +
+        '" text-anchor="middle" dominant-baseline="middle" font-size="8.4" font-weight="700" fill="#2C1A0E" style="letter-spacing:-0.3px">' +
         (items[i].w || items[i].name) + '</text>');
     }
     g.push('</g>');
-    svg.innerHTML = parts.join('') + g.join('') + '<circle cx="120" cy="120" r="40" fill="#0d0716" stroke="rgba(255,255,255,0.18)"/>';
+    svg.innerHTML = parts.join('') + g.join('') + '<circle cx="120" cy="120" r="40" fill="#FFFDF8" stroke="rgba(180,110,30,0.3)"/>';
   }
   function syncRouletteDrink() {
     var d = drinkById(state.drink);
@@ -1281,6 +1653,7 @@
     if (title) title.textContent = calY + '년 ' + (calM + 1) + '월';
     renderCalendar(map);
     renderDayDetail(map);
+    renderLevel();
   }
   function renderCalendar(map) {
     var grid = $('#calGrid');
@@ -1338,7 +1711,7 @@
     }).join('');
     box.hidden = false;
     box.innerHTML = '<h4>' + head + ' · ' + arr.length + '잔</h4>' + rows +
-      '<div class="row" style="border-top:1px solid rgba(255,255,255,.12);margin-top:6px;padding-top:6px">' +
+      '<div class="row" style="border-top:1px solid rgba(180,110,30,.18);margin-top:6px;padding-top:6px">' +
       '<span>예상 술값</span><b>' + cost.toLocaleString('ko-KR') + '원</b></div>';
   }
 
@@ -1410,11 +1783,18 @@
           x.setAttribute('aria-selected', on ? 'true' : 'false');
         });
         var isBal = s.dataset.game === 'balance';
-        var pb = $('#panel-balance');
-        var pr = $('#panel-roulette');
-        if (pb) pb.hidden = !isBal;
-        if (pr) pr.hidden = isBal;
-        if (isBal) renderQuiz(); else syncRouletteDrink();
+        var panels = [
+          ['balance', '#panel-balance'], ['roulette', '#panel-roulette'],
+          ['type', '#panel-type'], ['stop', '#panel-stop']
+        ];
+        panels.forEach(function (p) {
+          var el = $(p[1]);
+          if (el) el.hidden = p[0] !== s.dataset.game;
+        });
+        if (isBal) renderQuiz();
+        else if (s.dataset.game === 'roulette') syncRouletteDrink();
+        else if (s.dataset.game === 'type') renderType();
+        else { renderStopTargets(); renderStop(); }
       });
     });
 
@@ -1504,6 +1884,24 @@
 
     var shareBtn = $('#shareBtn');
     if (shareBtn) shareBtn.addEventListener('click', shareApp);
+
+    var recoNext = $('#recoNext');
+    if (recoNext) recoNext.addEventListener('click', nextReco);
+    var typeRetry = $('#typeRetry');
+    if (typeRetry) typeRetry.addEventListener('click', resetType);
+    var stopStartBtn = $('#stopStart');
+    if (stopStartBtn) stopStartBtn.addEventListener('click', startStop);
+    var stopWinBtn = $('#stopWin');
+    if (stopWinBtn) stopWinBtn.addEventListener('click', winStop);
+    var stopLoseBtn = $('#stopLose');
+    if (stopLoseBtn) stopLoseBtn.addEventListener('click', loseStop);
+    var barListEl = $('#barList');
+    if (barListEl) barListEl.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-visit]') : null;
+      if (!btn) return;
+      e.preventDefault();
+      toggleVisit(btn.getAttribute('data-visit'));
+    });
 
     var voiceBtn = $('#voiceBtn');
     if (voiceBtn) voiceBtn.addEventListener('click', function () {
@@ -1602,6 +2000,11 @@
     syncRouletteDrink();
     updateTimer();
     renderLog();
+    renderLevel();
+    renderType();
+    renderStopTargets();
+    renderStop();
+    renderReco();
     bind();
     startLoops();
     preloadSfx();

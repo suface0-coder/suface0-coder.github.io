@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>짠! 오늘의 혼술 — 혼술 친구</title>
 <meta name="description" content="혼자 마셔도 심심하지 않게. 오늘의 술친구와 짠!, 술게임, 전국 혼술집 안내, 혼술 기록까지 한 번에.">
-<meta name="theme-color" content="#0a0710">
+<meta name="theme-color" content="#FAF3E6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="css/style.css?v=1.4.0">
+<link rel="stylesheet" href="css/style.css?v=1.5.0">
 </head>
 <body>
 <div class="app" id="app">
@@ -121,6 +121,23 @@
         <p class="timer-note" id="timerNote">첫 잔을 들면 분해 시간을 계산해 드려요. (몸무게 <span id="weightNote">70</span>kg 기준)</p>
       </div>
 
+      <div class="reco-card" id="recoCard">
+        <div class="reco-head">
+          <h3>오늘의 볼거리·노래</h3>
+          <span class="reco-pair" id="recoPair">소주 · 그냥 이유 없이 한잔</span>
+        </div>
+        <div class="reco-body">
+          <span class="reco-kind" id="recoKind">플레이리스트</span>
+          <h4 class="reco-title" id="recoTitle">—</h4>
+          <p class="reco-desc" id="recoDesc"></p>
+        </div>
+        <p class="reco-tip" id="recoTip"></p>
+        <div class="reco-foot">
+          <a class="reco-link" id="recoLink" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">찾아보기 ↗</a>
+          <button class="ghost-btn" id="recoNext" type="button">🔄 다른 추천 보기</button>
+        </div>
+      </div>
+
       <button class="share-btn" id="shareBtn" type="button">💬 오늘 혼술 자랑하기</button>
       <p class="home-foot">과음은 건강에 해로워요. 혼술은 즐겁게, 양은 가볍게 🍀</p>
     </section>
@@ -130,6 +147,8 @@
       <div class="seg" id="gameSeg" role="tablist" aria-label="게임 종류">
         <button class="seg-btn is-active" data-game="balance" type="button" role="tab" aria-selected="true">밸런스 게임</button>
         <button class="seg-btn" data-game="roulette" type="button" role="tab" aria-selected="false">안주 룰렛</button>
+        <button class="seg-btn" data-game="type" type="button" role="tab" aria-selected="false">혼술 유형</button>
+        <button class="seg-btn" data-game="stop" type="button" role="tab" aria-selected="false">10초 참기</button>
       </div>
 
       <div class="panel" id="panel-balance">
@@ -168,13 +187,49 @@
         </div>
         <p class="tiny-note">지금 고른 주종(<span id="rouletteDrinkName">소주</span>)에 맞춰 안주를 골라드려요.</p>
       </div>
+
+      <div class="panel" id="panel-type" hidden>
+        <div class="section-head">
+          <h2>내 혼술 유형 테스트</h2>
+          <span class="section-sub" id="typeProgress">1 / 6</span>
+        </div>
+        <div class="quiz-card" id="typeCard">
+          <p class="quiz-num" id="typeNum">Q1</p>
+          <h3 class="quiz-q" id="typeQ">—</h3>
+          <div class="quiz-opts" id="typeOpts"></div>
+        </div>
+        <div class="type-result" id="typeResult" hidden></div>
+        <p class="tiny-note">정답은 없어요. 6개만 고르면 8가지 혼술 유형 중 하나가 나옵니다.</p>
+        <button class="ghost-btn type-retry" id="typeRetry" type="button" hidden>🔄 다시 테스트하기</button>
+      </div>
+
+      <div class="panel" id="panel-stop" hidden>
+        <div class="section-head">
+          <h2>흑역사 방지 · 연락 전 10초</h2>
+          <span class="section-sub" id="stopCount">방어 0회</span>
+        </div>
+        <div class="stop-card">
+          <p class="stop-lead">보내기 전에 10초만. 술친구가 옆에서 말려줍니다.</p>
+          <div class="stop-targets" id="stopTargets" role="group" aria-label="연락할 상대"></div>
+          <div class="stop-stage">
+            <div class="stop-ring" id="stopRing" aria-hidden="true"><span id="stopNum">10</span></div>
+            <p class="stop-line" id="stopLine">상대를 고르고 시작해 보세요.</p>
+          </div>
+          <button class="primary-btn" id="stopStart" type="button">10초 참기 시작</button>
+          <div class="stop-actions">
+            <button class="ghost-btn is-win" id="stopWin" type="button" disabled>참았어요 ✓</button>
+            <button class="ghost-btn is-warn" id="stopLose" type="button" hidden>보냈어요…</button>
+          </div>
+        </div>
+        <p class="tiny-note">실제로 메시지를 보내는 기능은 없어요. 버티는 연습만 하는 화면입니다.</p>
+      </div>
     </section>
 
     <!-- ══ 혼술집 안내 ══ -->
     <section class="screen" id="view-bars" role="tabpanel" aria-label="혼술집 안내">
       <div class="bars-hero">
         <h2>🏮 혼술집 안내</h2>
-        <p>혼자 가도 편한 곳만 골랐어요 · <span id="barCountLabel">25곳</span></p>
+        <p>혼자 가도 편한 곳만 골랐어요 · <span id="barCountLabel">56곳</span></p>
       </div>
 
       <div class="bar-search">
@@ -186,11 +241,15 @@
       <div class="bar-filter-label">지역</div>
       <div class="bar-filter" id="areaFilter" role="group" aria-label="지역 필터">
         <button class="bar-chip is-on" data-area="all" type="button" aria-pressed="true">전체</button>
-        <button class="bar-chip" data-area="mapo" type="button" aria-pressed="false">마포·홍대·연남</button>
-        <button class="bar-chip" data-area="gangnam" type="button" aria-pressed="false">강남·선릉</button>
+        <button class="bar-chip" data-area="mapo" type="button" aria-pressed="false">마포·신촌·홍대</button>
         <button class="bar-chip" data-area="jongno" type="button" aria-pressed="false">종로·을지로</button>
+        <button class="bar-chip" data-area="yongsan" type="button" aria-pressed="false">용산·이태원</button>
+        <button class="bar-chip" data-area="yeouido" type="button" aria-pressed="false">여의도·영등포</button>
+        <button class="bar-chip" data-area="gangnam" type="button" aria-pressed="false">강남·잠실</button>
         <button class="bar-chip" data-area="seongsu" type="button" aria-pressed="false">광진·성수</button>
-        <button class="bar-chip" data-area="busan" type="button" aria-pressed="false">부산·기타</button>
+        <button class="bar-chip" data-area="busan" type="button" aria-pressed="false">부산</button>
+        <button class="bar-chip" data-area="honam" type="button" aria-pressed="false">대구·대전·광주</button>
+        <button class="bar-chip" data-area="metro" type="button" aria-pressed="false">인천·수원·제주</button>
       </div>
 
       <div class="bar-filter-label">혼술 스타일</div>
@@ -203,7 +262,7 @@
       </div>
 
       <div class="bar-result-row">
-        <span class="bar-result" id="barResult">25곳</span>
+        <span class="bar-result" id="barResult">56곳</span>
         <span class="bar-result-hint">지도 버튼으로 바로 열기</span>
       </div>
 
@@ -214,6 +273,19 @@
 
     <!-- ══ 내 술기록 ══ -->
     <section class="screen" id="view-log" role="tabpanel" aria-label="내 술기록">
+      <div class="level-card">
+        <div class="level-head">
+          <div class="level-id">
+            <span class="level-badge" id="levelBadge">Lv.1</span>
+            <strong id="levelName">첫 잔</strong>
+          </div>
+          <span class="level-xp" id="levelXp">0 / 60 XP</span>
+        </div>
+        <div class="level-bar" aria-hidden="true"><div class="level-fill" id="levelFill"></div></div>
+        <p class="level-note" id="levelNote">한 잔 기록하면 XP 10 · 혼술집 가봤어요는 XP 30</p>
+        <div class="badge-grid" id="badgeGrid"></div>
+      </div>
+
       <div class="summary-grid">
         <div class="sum-card"><span>이번 달 잔 수</span><strong id="sumGlasses">0잔</strong></div>
         <div class="sum-card"><span>예상 술값</span><strong id="sumCost">0원</strong></div>
@@ -297,10 +369,10 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/config.js?v=1.4.0"></script>
-<script src="js/data.js?v=1.4.0"></script>
-<script src="js/content.js?v=1.4.0"></script>
-<script src="js/bars.js?v=1.4.0"></script>
-<script src="js/app.js?v=1.4.0"></script>
+<script src="js/config.js?v=1.5.0"></script>
+<script src="js/data.js?v=1.5.0"></script>
+<script src="js/content.js?v=1.5.0"></script>
+<script src="js/bars.js?v=1.5.0"></script>
+<script src="js/app.js?v=1.5.0"></script>
 </body>
 </html>
