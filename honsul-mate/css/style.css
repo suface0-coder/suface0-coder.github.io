@@ -110,10 +110,7 @@ h1, h2, h3, p { margin: 0; }
   font-size: 16.5px;
   font-weight: 800;
   letter-spacing: -0.4px;
-  background: linear-gradient(92deg, #2C1A0E 5%, #8A4B10 55%, #B45309 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--txt);
 }
 .brand-text p { font-size: 11px; color: var(--dim); margin-top: 2px; }
 
