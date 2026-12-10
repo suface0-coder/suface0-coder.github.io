@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>짠! 오늘의 혼술 — 혼술 친구</title>
+<meta name="description" content="혼자 마셔도 심심하지 않게. 오늘의 술친구와 짠!, 술게임, 혼술 기록까지 한 번에.">
+<meta name="theme-color" content="#0a0710">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <div class="bg-glow bg-glow-a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-b" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">🍻</span>
+      <div class="brand-text">
+        <h1>짠! 오늘의 혼술</h1>
+        <p id="todayLabel">—</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="soundBtn" type="button" aria-label="효과음 끄기" title="효과음">🔊</button>
+  </header>
+
+  <main class="screens" id="screens">
+
+    <!-- ══ 오늘 한잔 ══ -->
+    <section class="screen is-active" id="view-home" role="tabpanel" aria-label="오늘 한잔">
+      <div class="section">
+        <div class="section-head">
+          <h2>오늘은 뭐 마실까</h2>
+          <span class="section-sub" id="drinkMeta">소주 · 16.9도</span>
+        </div>
+        <div class="drink-row" id="drinkRow" role="radiogroup" aria-label="술 종류 선택"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <h2>오늘의 술친구</h2>
+          <span class="section-sub">아래에서 바꿀 수 있어요</span>
+        </div>
+        <div class="buddy-card" id="buddyCard">
+          <div class="buddy-top">
+            <div class="avatar" id="buddyAvatar" aria-hidden="true">🍺</div>
+            <div class="buddy-meta">
+              <div class="buddy-name" id="buddyName">텐션 찐친 민수</div>
+              <div class="buddy-tag" id="buddyTag">기본 무료</div>
+            </div>
+            <button class="ghost-btn is-accent" id="adUnlockBtn" type="button" hidden>🔓 광고 보고 열기</button>
+          </div>
+          <div class="bubble" id="bubble" aria-live="polite">
+            <p id="bubbleText"></p><span class="caret" id="caret" aria-hidden="true"></span>
+          </div>
+          <div class="buddy-desc" id="buddyDesc">유쾌하게 편들어주고 같이 마셔주는 친구</div>
+        </div>
+        <div class="buddy-row" id="buddyRow" role="radiogroup" aria-label="술친구 선택"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <h2>지금 내 기분은</h2>
+          <span class="section-sub">눌러보면 반응해요</span>
+        </div>
+        <div class="chip-row" id="chipRow"></div>
+      </div>
+
+      <button class="clink-btn" id="clinkBtn" type="button">
+        <span class="clink-emoji" aria-hidden="true">🍻</span>
+        <span class="clink-label">짠!<small>건배하기</small></span>
+      </button>
+
+      <div class="timer-card" id="timerCard">
+        <div class="timer-head">
+          <h3>알코올 분해 타이머</h3>
+          <span class="badge" id="bacBadge">0.000%</span>
+        </div>
+        <div class="gauge" aria-hidden="true">
+          <div class="gauge-fill" id="gaugeFill"></div>
+          <span class="gauge-mark mark-1"></span>
+          <span class="gauge-mark mark-2"></span>
+        </div>
+        <div class="gauge-legend" aria-hidden="true"><span>0</span><span>0.03 면허정지</span><span>0.08 취소</span></div>
+        <div class="timer-grid">
+          <div><span class="t-label">오늘 잔 수</span><strong id="todayGlasses">0잔</strong></div>
+          <div><span class="t-label">예상 해제</span><strong id="soberAt">—</strong></div>
+          <div><span class="t-label">남은 시간</span><strong id="remainTime">—</strong></div>
+        </div>
+        <p class="timer-note" id="timerNote">첫 잔을 들면 분해 시간을 계산해 드려요. (몸무게 <span id="weightNote">70</span>kg 기준)</p>
+      </div>
+
+      <button class="share-btn" id="shareBtn" type="button">💬 오늘 혼술 자랑하기</button>
+      <p class="home-foot">과음은 건강에 해로워요. 혼술은 즐겁게, 양은 가볍게 🍀</p>
+    </section>
+
+    <!-- ══ 술게임 ══ -->
+    <section class="screen" id="view-games" role="tabpanel" aria-label="술게임">
+      <div class="seg" id="gameSeg" role="tablist" aria-label="게임 종류">
+        <button class="seg-btn is-active" data-game="balance" type="button" role="tab" aria-selected="true">밸런스 게임</button>
+        <button class="seg-btn" data-game="roulette" type="button" role="tab" aria-selected="false">안주 룰렛</button>
+      </div>
+
+      <div class="panel" id="panel-balance">
+        <div class="section-head">
+          <h2>혼술 밸런스</h2>
+          <span class="section-sub" id="balanceProgress">1 / 22</span>
+        </div>
+        <div class="quiz-card">
+          <p class="quiz-num" id="quizNum">Q1</p>
+          <h3 class="quiz-q" id="quizQ">—</h3>
+          <div class="quiz-opts" id="quizOpts"></div>
+          <div class="quiz-result" id="quizResult" hidden>
+            <div class="percent" id="percentBox"></div>
+            <div class="comments" id="commentBox"></div>
+            <button class="primary-btn" id="nextQuizBtn" type="button">다음 질문 →</button>
+          </div>
+        </div>
+        <p class="tiny-note">선택 비율은 혼술러들의 기록을 흉내 낸 재미용 예시예요. 정답은 없습니다.</p>
+      </div>
+
+      <div class="panel" id="panel-roulette" hidden>
+        <div class="section-head">
+          <h2>안주 룰렛</h2>
+          <span class="section-sub" id="rouletteDrink">소주 맞춤</span>
+        </div>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <svg id="wheel" viewBox="0 0 240 240" class="wheel" role="img" aria-label="안주 룰렛 판"></svg>
+          <button class="wheel-center" id="spinBtn" type="button">돌리기</button>
+        </div>
+        <div class="roulette-result" id="rouletteResult" hidden>
+          <span class="kind" id="anjuKind">배달</span>
+          <h3 id="anjuName">—</h3>
+          <p id="anjuNote"></p>
+          <button class="ghost-btn" id="respinBtn" type="button">🔄 한 번 더 돌리기</button>
+        </div>
+        <p class="tiny-note">지금 고른 주종(<span id="rouletteDrinkName">소주</span>)에 맞춰 안주를 골라드려요.</p>
+      </div>
+    </section>
+
+    <!-- ══ 내 술기록 ══ -->
+    <section class="screen" id="view-log" role="tabpanel" aria-label="내 술기록">
+      <div class="summary-grid">
+        <div class="sum-card"><span>이번 달 잔 수</span><strong id="sumGlasses">0잔</strong></div>
+        <div class="sum-card"><span>예상 술값</span><strong id="sumCost">0원</strong></div>
+        <div class="sum-card"><span>마신 날</span><strong id="sumDays">0일</strong></div>
+        <div class="sum-card"><span>최다 주종</span><strong id="sumTop">—</strong></div>
+      </div>
+
+      <div class="calendar-card">
+        <div class="cal-head">
+          <button class="icon-btn" id="prevMonth" type="button" aria-label="이전 달">‹</button>
+          <strong id="calTitle">—</strong>
+          <button class="icon-btn" id="nextMonth" type="button" aria-label="다음 달">›</button>
+        </div>
+        <div class="cal-dow" aria-hidden="true">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <div class="day-detail" id="dayDetail" hidden></div>
+
+      <div class="settings-card">
+        <label class="weight-label" for="weightInput">몸무게 <span>(분해 시간 계산에 사용)</span></label>
+        <div class="weight-row">
+          <input type="number" id="weightInput" min="35" max="150" step="1" inputmode="numeric" value="70" aria-label="몸무게 kg">
+          <span class="unit">kg</span>
+          <button class="ghost-btn" id="saveWeightBtn" type="button">저장</button>
+        </div>
+        <button class="danger-btn" id="clearTodayBtn" type="button">오늘 기록 지우기</button>
+      </div>
+
+      <p class="tiny-note">기록은 이 기기(브라우저)에만 저장돼요. 앱을 지우면 함께 사라집니다.</p>
+    </section>
+  </main>
+
+  <aside class="ad-banner" aria-label="광고 영역">
+    <span class="ad-tag">AD</span>
+    <span class="ad-copy">AdMob 배너 광고 자리 · 320×50</span>
+  </aside>
+
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="주요 메뉴">
+    <button class="tab is-active" data-view="home" type="button" role="tab" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 0 6h-1v10H8a3 3 0 0 1-3-3V4Zm3 3v3h5a1 1 0 0 0 0-2H8Z"/></svg>
+      <span>오늘 한잔</span>
+    </button>
+    <button class="tab" data-view="games" type="button" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 3 1.6 4.3L18 11l-4.4 1.7L12 17l-1.6-4.3L6 11l4.4-1.7L12 5Z"/></svg>
+      <span>술게임</span>
+    </button>
+    <button class="tab" data-view="log" type="button" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 4v2h6V7H9Zm0 4v2h6v-2H9Zm0 4v2h4v-2H9Z"/></svg>
+      <span>내 술기록</span>
+    </button>
+  </nav>
+
+  <!-- 보상형 광고 데모 모달 -->
+  <div class="modal" id="adModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="adTitle">
+      <div class="ad-demo-head">
+        <span class="ad-tag">AD</span>
+        <strong id="adTitle">보상형 광고</strong>
+        <button class="icon-btn modal-x" id="adCloseBtn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="ad-demo-body">
+        <div class="ad-demo-art" aria-hidden="true">🍻</div>
+        <p class="ad-demo-title">혼술은 짠!과 함께</p>
+        <p class="ad-demo-sub">실제 앱에서는 이 자리에 AdMob 보상형 광고가 나옵니다.</p>
+        <div class="ad-progress"><div id="adProgressFill"></div></div>
+        <p class="ad-count" id="adCount">광고 준비 중…</p>
+      </div>
+      <button class="primary-btn" id="adClaimBtn" type="button" disabled>광고 보고 오늘 무료로 열기</button>
+      <p class="ad-note" id="adNote"></p>
+    </div>
+  </div>
+
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

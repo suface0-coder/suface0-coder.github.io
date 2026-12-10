@@ -1,0 +1,16 @@
+{
+  "name": "짠! 오늘의 혼술",
+  "short_name": "짠! 혼술",
+  "description": "혼자 마셔도 심심하지 않게 — 오늘의 술친구와 짠!, 술게임, 혼술 기록.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#08050d",
+  "theme_color": "#08050d",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
