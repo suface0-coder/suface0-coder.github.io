@@ -6,9 +6,13 @@
 - **라이브**: https://suface0-coder.github.io/honsul-mate/
 - **소스**: https://github.com/suface0-coder/suface0-coder.github.io/tree/main/honsul-mate
 
-| 오늘 한잔 | 밸런스 게임 | 안주 룰렛 | 내 술기록 |
+| 오늘 한잔 (민수) | 티키타카 대화 | 짠! 반응 |
+| --- | --- | --- |
+| ![홈](screenshots/home.png) | ![대화](screenshots/talk.png) | ![짠](screenshots/clink.png) |
+
+| 술자리 썰 | 밸런스 게임 | 안주 룰렛 | 내 술기록 |
 | --- | --- | --- | --- |
-| ![홈](screenshots/home.png) | ![밸런스](screenshots/balance.png) | ![룰렛](screenshots/roulette.png) | ![기록](screenshots/records.png) |
+| ![썰](screenshots/story.png) | ![밸런스](screenshots/balance.png) | ![룰렛](screenshots/roulette.png) | ![기록](screenshots/records.png) |
 
 ## 주요 기능
 
