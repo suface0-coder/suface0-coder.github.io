@@ -95,6 +95,17 @@
     return line;
   }
 
+  // 한글 조사 처리: 받침 유무에 따라 '을/를', '과/와' 선택
+  function hasBatchim(word) {
+    if (!word) return false;
+    var code = word.charCodeAt(word.length - 1);
+    if (code < 0xac00 || code > 0xd7a3) return false;
+    return (code - 0xac00) % 28 !== 0;
+  }
+  function josa(word, withBatchim, withoutBatchim) {
+    return word + (hasBatchim(word) ? withBatchim : withoutBatchim);
+  }
+
   /* ── 알코올 계산 ──────────────────────────────────────── */
   function todayEntries() {
     var tk = todayKey();
@@ -479,7 +490,7 @@
     if (claim) { claim.disabled = true; claim.textContent = '광고 보는 중…'; }
     if (fill) fill.style.width = '0%';
     if (count) count.textContent = '광고 준비 중…';
-    if (note) note.textContent = '광고를 끝까지 보면 오늘 하루 \'' + b.short + '\'을 만날 수 있어요. (하루가 지나면 다시 광고)';
+    if (note) note.textContent = '광고를 끝까지 보면 오늘 하루 ' + josa(b.short, '을', '를') + ' 만날 수 있어요. (하루가 지나면 다시 광고)';
 
     // 네이티브(WebView) AdMob 연동 지점 — 있으면 네이티브에 위임
     if (window.AndroidAd && typeof window.AndroidAd.showRewarded === 'function') {
@@ -522,7 +533,7 @@
     vibrate(25);
     var b = buddyById(id);
     speak(pickLine(b.greeting, 'greet-' + id));
-    toast('오늘 하루 ' + b.short + ' 해제 완료! 🎉');
+    toast(josa(b.short, '과', '와') + ' 함께하는 하루! 🍻');
   }
   // 네이티브 AdMob 콜백 (Android WebView)
   window.onRewardedAdComplete = function (id) { completeAd(id); };
