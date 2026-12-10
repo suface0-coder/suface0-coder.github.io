@@ -479,7 +479,7 @@
     if (claim) { claim.disabled = true; claim.textContent = '광고 보는 중…'; }
     if (fill) fill.style.width = '0%';
     if (count) count.textContent = '광고 준비 중…';
-    if (note) note.textContent = '광고를 끝까지 보면 오늘 하루 ' + b.short + '가 열려요. (하루가 지나면 다시 광고)';
+    if (note) note.textContent = '광고를 끝까지 보면 오늘 하루 \'' + b.short + '\'을 만날 수 있어요. (하루가 지나면 다시 광고)';
 
     // 네이티브(WebView) AdMob 연동 지점 — 있으면 네이티브에 위임
     if (window.AndroidAd && typeof window.AndroidAd.showRewarded === 'function') {
@@ -613,7 +613,8 @@
       var txt = locked ? '오늘은 잠겨 있어요. 광고를 보면 ' + b.short + '의 한줄평이 열려요.' : (q[key][lineKey[b.id]] || '');
       el.innerHTML =
         '<span class="cmt-av">' + b.emoji + '</span>' +
-        '<div class="cmt-body"><div class="cmt-name">' + b.short + ' · ' + b.tag + '</div>' +
+        '<div class="cmt-body"><div class="cmt-name">' + b.short + ' · ' +
+        (locked ? '잠김' : (b.free ? '무료' : '오늘 해제됨')) + '</div>' +
         '<div class="cmt-text">' + txt + '</div></div>';
       if (locked) {
         var btn = document.createElement('button');
@@ -651,10 +652,10 @@
         ' A108 108 0 0 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) +
         ' Z" fill="' + fill + '" stroke="rgba(10,6,16,0.85)" stroke-width="1"/>');
       var mid = a0 + seg / 2;
-      var lp = wheelPt(70, mid);
+      var lp = wheelPt(71, mid);
       g.push('<text x="' + lp[0].toFixed(1) + '" y="' + lp[1].toFixed(1) +
-        '" text-anchor="middle" dominant-baseline="middle" font-size="8.6" font-weight="700" fill="#fdf6ff" style="letter-spacing:-0.3px">' +
-        items[i].name + '</text>');
+        '" text-anchor="middle" dominant-baseline="middle" font-size="8.4" font-weight="700" fill="#fdf6ff" style="letter-spacing:-0.3px">' +
+        (items[i].w || items[i].name) + '</text>');
     }
     g.push('</g>');
     svg.innerHTML = parts.join('') + g.join('') + '<circle cx="120" cy="120" r="40" fill="#0d0716" stroke="rgba(255,255,255,0.18)"/>';
@@ -838,10 +839,15 @@
     var url = (CFG.share && CFG.share.url) || location.href;
     if (navigator.share) {
       navigator.share({ title: (CFG.appName || '짠! 오늘의 혼술'), text: text, url: url })
-        .catch(function () {});
+        .catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyShareText(text + '\n' + url);
+        });
       return;
     }
-    var full = text + '\n' + url;
+    copyShareText(text + '\n' + url);
+  }
+  function copyShareText(full) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(full).then(function () {
         toast('초대 문구를 복사했어요. 카톡에 붙여넣기! 💬');
