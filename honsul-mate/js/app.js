@@ -913,13 +913,21 @@
     for (var i = 0; i < BD.styles.length; i++) if (BD.styles[i].id === id) return BD.styles[i];
     return null;
   }
+  function barMapAddr(b) {
+    // 층·호수는 지도 검색에서 결과를 가릴 때가 있어 도로명 주소까지만 쓴다.
+    return String(b.addr || '')
+      .replace(/\s*(?:지하\s*)?\d+(?:,\d+)*층\s*$/, '')
+      .replace(/\s*\d+호\s*$/, '')
+      .replace(/\s*B\d+\s*$/, '')
+      .trim();
+  }
   function barMapUrl(kind, b) {
-    // 카카오맵은 상호+주소를 한 번에 넣으면 결과가 없을 때가 있어 주소로 찾고,
-    // 네이버지도는 상호+주소로 정확한 업장을 바로 연다. (괄호 영문명은 검색에서 뺀다)
-    var qName = String(b.name || '').replace(/\s*\([^)]*\)/g, '').trim();
+    // 상호+주소를 한 번에 넣으면 지점명이 다른 체인에서 결과가 없어서,
+    // 두 지도 모두 주소로 찾는다. (주소 패널에 그 자리의 가게가 함께 나온다)
+    var q = encodeURIComponent(barMapAddr(b));
     return kind === 'kakao'
-      ? 'https://map.kakao.com/?q=' + encodeURIComponent(b.addr)
-      : 'https://map.naver.com/p/search/' + encodeURIComponent(qName + ' ' + b.addr);
+      ? 'https://map.kakao.com/?q=' + q
+      : 'https://map.naver.com/p/search/' + q;
   }
   function barMatches(b) {
     if (barArea !== 'all' && b.area !== barArea) return false;
