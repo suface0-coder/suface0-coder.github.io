@@ -4,8 +4,8 @@
    · 절차적 픽셀 아트 페인팅(정적 레이어)
    · 광원 / 인터랙션 스팟 / 구역명
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r14';
-import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r14';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r15';
+import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r15';
 
 const T = (n) => n * TILE;
 
@@ -53,7 +53,7 @@ const BUILDINGS = [
 
 // 주차된 차량 (충돌 포함)
 const CARS = [
-  { x: 13, y: 52, w: 4, h: 2, dir: 'east', body: '#39405a', taxi: true },
+  { x: 6, y: 52, w: 4, h: 2, dir: 'east', body: '#39405a', taxi: true },
   { x: 45, y: 54, w: 4, h: 2, dir: 'west', body: '#3b3138', taxi: false },
 ];
 
@@ -424,34 +424,30 @@ function car(ctx, x, y, w, h, opt = {}) {
   px(ctx, '#0b0c12', x + w - 17, y + h - 3, 10, 4);
 
   // 차체
-  rrect(ctx, x, y + 1, w, h - 2, 7);
+  rrect(ctx, x + 2, y + 4, w - 4, h - 8, 6);
   ctx.fillStyle = body; ctx.fill();
-  rrect(ctx, x + 1, y + 2, w - 2, 6, 5);
+  rrect(ctx, x + 3, y + 5, w - 6, 5, 4);
   ctx.fillStyle = hexA('#ffffff', 0.08); ctx.fill();
   // 지붕·유리
-  const cabW = w * 0.46;
-  const cabX = east ? x + w * 0.32 : x + w * 0.22;
-  px(ctx, '#16202e', cabX, y + 2, cabW, h - 4);
-  px(ctx, hexA('#9fc4e8', 0.32), cabX + 1, y + 3, cabW * 0.40, h - 6);
-  px(ctx, hexA('#2b3648', 1), cabX + cabW * 0.40, y + 2, cabW * 0.24, h - 4);
-  px(ctx, hexA('#9fc4e8', 0.22), cabX + cabW * 0.70, y + 3, cabW * 0.26, h - 6);
+  const cabW = w * 0.42;
+  const cabX = east ? x + w * 0.34 : x + w * 0.24;
+  px(ctx, '#16202e', cabX, y + 5, cabW, h - 10);
+  px(ctx, hexA('#9fc4e8', 0.32), cabX + 1, y + 6, cabW * 0.40, h - 12);
+  px(ctx, hexA('#2b3648', 1), cabX + cabW * 0.40, y + 5, cabW * 0.24, h - 10);
+  px(ctx, hexA('#9fc4e8', 0.22), cabX + cabW * 0.70, y + 6, cabW * 0.26, h - 12);
 
   // 램프
   if (east) {
-    pxa(ctx, '#fff4d0', 0.95, x + w - 3, y + 3, 3, 5);
-    pxa(ctx, '#fff4d0', 0.95, x + w - 3, y + h - 8, 3, 5);
-    pxa(ctx, '#ff4d42', 0.9, x, y + 3, 2, 4);
-    pxa(ctx, '#ff4d42', 0.9, x, y + h - 7, 2, 4);
+    pxa(ctx, '#fff4d0', 0.9, x + w - 4, y + 6, 3, 4);
+    pxa(ctx, '#ff4d42', 0.85, x + 1, y + 6, 2, 4);
   } else {
-    pxa(ctx, '#fff4d0', 0.95, x, y + 3, 3, 5);
-    pxa(ctx, '#fff4d0', 0.95, x, y + h - 8, 3, 5);
-    pxa(ctx, '#ff4d42', 0.9, x + w - 2, y + 3, 2, 4);
-    pxa(ctx, '#ff4d42', 0.9, x + w - 2, y + h - 7, 2, 4);
+    pxa(ctx, '#fff4d0', 0.9, x + 1, y + 6, 3, 4);
+    pxa(ctx, '#ff4d42', 0.85, x + w - 3, y + 6, 2, 4);
   }
   // 택시 표시등
   if (opt.taxi) {
-    px(ctx, '#1a1a22', cabX + cabW * 0.34, y + h / 2 - 4, 8, 4);
-    pxa(ctx, '#ffd24a', 0.95, cabX + cabW * 0.34 + 1, y + h / 2 - 3, 6, 2);
+    px(ctx, '#1a1a22', cabX + cabW * 0.30, y + h / 2 - 3, 7, 4);
+    pxa(ctx, '#ffd24a', 0.95, cabX + cabW * 0.30 + 1, y + h / 2 - 2, 5, 2);
   }
 }
 
