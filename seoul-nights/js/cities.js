@@ -18,20 +18,20 @@ export const CITIES = [
     id: 'hongdae', name: '홍대', zone: '홍대 걷고싶은거리',
     line: '2호선', kind: '지하철', accent: '#ff3d8b',
     map: 'assets/maps/01-hongdae.webp',
-    spawn: [52, 47],
+    spawn:[50,50],
     walk: [
-      [48, 0, 12, 24],
-      [45, 20, 14, 24],
-      [36, 42, 20, 9],
-      [30, 50, 18, 16],
-      [0, 66, 68, 20],
-      [0, 88, 64, 10],
+      [0,43,100,14],
+      [43,0,14,100],
+      [0,1,100,6],
+      [0,93,100,7],
+      [0,0,6,100],
+      [93,0,7,100],
     ],
     blocks: [],
     spots: [
       {
         id: 'hd-idol', char: '03-idol', name: '아린', job: '걸그룹 아이돌',
-        at: [38, 50], color: '#ff6fb0',
+        at:[30,50], color: '#ff6fb0',
         lines: [
           nar('모자라를 푹 눌러쓴 여자가 담벼락에 기대어 있다.'),
           nar('지나가는 사람들이 한 번씩 고개를 돌리지만, 아무도 알아보지 못한다.'),
@@ -56,7 +56,7 @@ export const CITIES = [
       },
       {
         id: 'hd-dancer', char: '22-street-dancer', name: '도현', job: '스트릿 댄서',
-        at: [50, 32], color: '#3fe6ff',
+        at:[50,30], color: '#3fe6ff',
         lines: [
           nar('횡단보도 앞, 이어폰을 낀 청년이 리듬을 타고 있다.'),
           say('음악만 있으면 여기가 무대야. 한 판 볼래?'),
@@ -80,7 +80,7 @@ export const CITIES = [
       },
       {
         id: 'hd-webtoon', char: '16-webtoon', name: '하람', job: '웹툰 작가',
-        at: [22, 74], color: '#ffb35c',
+        at:[8,4], color: '#ffb35c',
         lines: [
           nar('포차 천막 사이, 스케치북을 무릎에 올린 사람이 앉아 있다.'),
           say('마감 사흘 남았는데… 여기 앉아서 그리면 왜 더 잘 나오지.'),
@@ -110,18 +110,20 @@ export const CITIES = [
     id: 'itaewon', name: '이태원', zone: '이태원 네온 골목',
     line: '6호선', kind: '지하철', accent: '#b98cff',
     map: 'assets/maps/02-itaewon.webp',
-    spawn: [66, 46],
+    spawn:[50,50],
     walk: [
-      [0, 42, 100, 11],
-      [55, 0, 8, 42],
-      [54, 53, 9, 47],
-      [44, 53, 8, 34],
+      [0,43,100,13],
+      [46,0,8,100],
+      [0,25,100,3],
+      [0,73,100,3],
+      [2,0,5,100],
+      [90,0,6,100],
     ],
     blocks: [],
     spots: [
       {
         id: 'iw-bartender', char: '11-bartender', name: '서윤', job: '라운지 바텐더',
-        at: [59, 26], color: '#c39bff',
+        at:[30,50], color: '#c39bff',
         lines: [
           nar('계단 아래 작은 바. 카운터 끝에서 유리잔을 닦던 여자가 고개를 든다.'),
           say('자리 하나 비었네요. 오늘은 진 토닉이 잘 나와요.'),
@@ -146,7 +148,7 @@ export const CITIES = [
       },
       {
         id: 'iw-md', char: '27-fashion-md', name: '세린', job: '백화점 패션 MD',
-        at: [48, 66], color: '#ff9a4d',
+        at:[50,32], color: '#ff9a4d',
         lines: [
           nar('골목 안쪽, 쇼윈도 앞에서 옷깃을 매만지는 여자.'),
           say('이 골목 조명 말이에요. 백화점보다 훨씬 정직해요.'),
@@ -169,7 +171,7 @@ export const CITIES = [
       },
       {
         id: 'iw-influencer', char: '18-influencer', name: '유리', job: '패션 인플루언서',
-        at: [20, 47], color: '#ff3d8b',
+        at:[24,26], color: '#ff3d8b',
         lines: [
           nar('가로등 아래, 폰을 세워두고 혼자 사진을 찍는 사람.'),
           say('잠깐만요— 이 각도로 한 장만. …아, 방해했죠?'),
@@ -193,7 +195,7 @@ export const CITIES = [
       },
       {
         id: 'iw-vinyl', icon: 'record', color: '#c39bff',
-        at: [48, 82], radius: 30, title: '바이닐 바 VINYL',
+        at:[93,74], radius: 30, title: '바이닐 바 VINYL',
         label: '골목 바이닐 바 살펴보기',
         lines: [
           nar('골목 안쪽, 계단 아래로 이어지는 작은 문. 간판엔 VINYL.'),
@@ -203,7 +205,7 @@ export const CITIES = [
       },
       {
         id: 'iw-station', icon: 'exit', color: '#9fe8ff',
-        at: [48, 47], radius: 32, title: '이태원역 1번 출구',
+        at:[50,64], radius: 32, title: '이태원역 1번 출구',
         label: '이태원역 1번 출구 살펴보기',
         lines: [
           nar('이태원역 1번 출구. 계단 위로 축축한 바람이 올라온다.'),
@@ -218,19 +220,20 @@ export const CITIES = [
     id: 'gangnam', name: '강남', zone: '강남대로',
     line: '2호선', kind: '지하철', accent: '#3fe6ff',
     map: 'assets/maps/03-gangnam.webp',
-    spawn: [50, 52],
+    spawn:[50,50],
     walk: [
-      [0, 43, 100, 15],
-      [0, 20, 100, 5],
-      [45, 24, 4, 20],
-      [71, 24, 4, 20],
-      [0, 58, 100, 3],
+      [0,44,100,12],
+      [44,0,12,100],
+      [0,25,100,3],
+      [0,69,100,3],
+      [22,0,3,100],
+      [73,0,3,100],
     ],
     blocks: [],
     spots: [
       {
         id: 'gn-lawyer', char: '13-lawyer', name: '지안', job: '로펌 변호사',
-        at: [17, 52], color: '#7fb0ff',
+        at:[30,50], color: '#7fb0ff',
         lines: [
           nar('빌딩 로비 앞, 서류 가방을 발치에 내려놓은 여자.'),
           say('오늘은 계약서 안 보고 싶어서 나왔어요. …한 잔만 괜찮죠?'),
@@ -254,7 +257,7 @@ export const CITIES = [
       },
       {
         id: 'gn-secretary', char: '09-secretary', name: '세라', job: '대기업 비서',
-        at: [46, 23], color: '#b98cff',
+        at:[50,32], color: '#b98cff',
         lines: [
           nar('가로수 아래, 휴대폰 알람을 하나씩 끄고 있는 여자.'),
           say('임원 일정 다 정리했어요. 이 시간만큼은 제 거예요.'),
@@ -277,7 +280,7 @@ export const CITIES = [
       },
       {
         id: 'gn-anchor', char: '08-anchor', name: '유하', job: '아나운서',
-        at: [78, 54], color: '#ffd9a0',
+        at:[74,70], color: '#ffd9a0',
         lines: [
           nar('네온 앞, 낮은 목소리로 혼잣말을 하는 여자.'),
           say('발음 연습하다 보면 밤이 이렇게 되네요. 목소리 들어보실래요?'),
@@ -306,22 +309,20 @@ export const CITIES = [
     id: 'seomyeon', name: '부산 서면', zone: '서면 1번가',
     line: 'KTX · 1호선', kind: 'KTX', accent: '#ff6fb0',
     map: 'assets/maps/04-seomyeon.webp',
-    spawn: [61, 47], // 블록([44,44,10,8])과 충돌 박스가 겹치지 않는 자리
+    spawn:[50,50],
     walk: [
-      [0, 10, 100, 7],
-      [13, 0, 7, 100],
-      [79, 0, 7, 100],
-      [0, 43, 100, 13],
-      [0, 81, 100, 5],
+      [0,44,100,13],
+      [44,0,12,100],
+      [7,0,4,100],
+      [89,0,4,100],
+      [0,5,100,4],
+      [0,90,100,4],
     ],
-    blocks: [
-      [30, 40, 8, 8],
-      [44, 44, 10, 8],
-    ],
+    blocks: [],
     spots: [
       {
         id: 'sm-pocha', char: '30-pocha-owner', name: '미숙', job: '포차 여사장',
-        at: [20, 47], color: '#ff9a4d',
+        at:[30,50], color: '#ff9a4d',
         lines: [
           nar('천막 사이에서 국물을 젓던 여사장이 고개를 든다.'),
           say('어이, 앉아라. 오늘 오뎅 국물 잘 우러났다.'),
@@ -344,7 +345,7 @@ export const CITIES = [
       },
       {
         id: 'sm-hair', char: '14-hair-designer', name: '나영', job: '헤어 디자이너',
-        at: [83, 30], color: '#c39bff',
+        at:[50,32], color: '#c39bff',
         lines: [
           nar('골목 끝 미용실, 아직 불이 꺼지지 않았다.'),
           say('머리 한번 봐요. 이 시간에 와도 돼요, 아직 안 닫았어요.'),
@@ -367,7 +368,7 @@ export const CITIES = [
       },
       {
         id: 'sm-student', char: '04-student', name: '민지', job: '대학생',
-        at: [40, 50], color: '#7dffc4',
+        at:[9,75], color: '#7dffc4',
         lines: [
           nar('가로수 아래 벤치, 노트북 가방을 안고 앉은 학생.'),
           say('과제하다 도망 나왔어요. 서면 밤이 원래 이렇게 밝았나 싶고요.'),
@@ -396,17 +397,19 @@ export const CITIES = [
     id: 'haeundae', name: '부산 해운대', zone: '해운대해수욕장',
     line: 'KTX · 2호선', kind: 'KTX', accent: '#3fe6ff',
     map: 'assets/maps/05-haeundae.webp',
-    spawn: [51, 56],
+    spawn:[31,48],
     walk: [
-      [47, 0, 8, 66],
-      [0, 66, 100, 6],
-      [0, 72, 100, 15],
+      [0,44,100,8],
+      [29,0,5,100],
+      [63,0,5,100],
+      [0,20,100,3],
+      [0,83,100,13],
     ],
     blocks: [],
     spots: [
       {
         id: 'hd-stewardess', char: '01-stewardess', name: '새롬', job: '스튜어디스',
-        at: [34, 76], color: '#9fe8ff',
+        at:[34,88], color: '#9fe8ff',
         lines: [
           nar('모래 위, 구두를 들고 서 있는 여자. 파도가 발목을 스친다.'),
           say('내일 새벽 비행기인데 잠이 안 와서요. 파도 소리 들으러 나왔어요.'),
@@ -430,7 +433,7 @@ export const CITIES = [
       },
       {
         id: 'hd-yoga', char: '26-yoga', name: '정연', job: '요가 강사',
-        at: [62, 74], color: '#7dffc4',
+        at:[66,88], color: '#7dffc4',
         lines: [
           nar('백사장 한가운데, 맨발로 호흡을 고르는 여자.'),
           say('모래 위에서 호흡하면 달라요. 한 번 같이 해볼래요?'),
@@ -454,7 +457,7 @@ export const CITIES = [
       },
       {
         id: 'hd-pilates', char: '07-pilates', name: '은채', job: '필라테스 강사',
-        at: [74, 68], color: '#ffb35c',
+        at:[65,30], color: '#ffb35c',
         lines: [
           nar('호텔 앞 인도, 매트를 어깨에 둘러멘 여자.'),
           say('오늘 수업 여섯 개 했더니 다리 풀렸어요. 바닷바람이 최고예요.'),
@@ -483,19 +486,21 @@ export const CITIES = [
     id: 'dongseongro', name: '대구 동성로', zone: '동성로 중앙로',
     line: 'KTX · 1호선', kind: 'KTX', accent: '#ff5ea8',
     map: 'assets/maps/06-dongseongro.webp',
-    spawn: [44, 80],
+    spawn:[50,50],
     walk: [
-      [40, 0, 9, 88],
-      [8, 0, 6, 88],
-      [67, 0, 6, 88],
-      [86, 0, 5, 88],
-      [0, 87, 100, 8],
+      [0,44,100,11],
+      [45,0,10,100],
+      [7,0,4,100],
+      [74,0,4,100],
+      [0,21,100,3],
+      [0,72,100,3],
+      [0,88,100,4],
     ],
     blocks: [],
     spots: [
       {
         id: 'ds-cvs', char: '05-cvs-clerk', name: '소희', job: '편의점 알바생',
-        at: [44, 18], color: '#7dffc4',
+        at:[30,50], color: '#7dffc4',
         lines: [
           nar('편의점 유리문 앞에서 장갑을 고쳐 끼는 여자.'),
           say('어서 오세요. …아, 손님한테 자꾸 인사하게 되네요.'),
@@ -518,7 +523,7 @@ export const CITIES = [
       },
       {
         id: 'ds-patissier', char: '21-patissier', name: '다인', job: '파티시에',
-        at: [70, 30], color: '#ffb35c',
+        at:[50,32], color: '#ffb35c',
         lines: [
           nar('골목 안쪽, 아직 불이 켜진 작은 제과점.'),
           say('오늘 딸기 케이크 실패했어요. 한 조각 드실래요? 맛은 있어요, 진짜로.'),
@@ -541,7 +546,7 @@ export const CITIES = [
       },
       {
         id: 'ds-florist', char: '17-florist', name: '보라', job: '플로리스트',
-        at: [11, 40], color: '#ff6fb0',
+        at:[76,73], color: '#ff6fb0',
         lines: [
           nar('꽃집 문 앞, 아직 정리 안 된 물통 옆에 서 있는 여자.'),
           say('이 시간엔 남은 꽃이 제일 예뻐요. 한 송이 가져가실래요?'),
@@ -570,20 +575,21 @@ export const CITIES = [
     id: 'songdo', name: '인천 송도', zone: '송도 센트럴파크',
     line: 'KTX · 수인분당', kind: 'KTX', accent: '#63e8a0',
     map: 'assets/maps/07-songdo.webp',
-    spawn: [50, 52],
+    spawn:[50,50],
     walk: [
-      [0, 29, 100, 7],
-      [0, 44, 100, 17],
-      [27, 33, 6, 13],
-      [48, 33, 6, 13],
-      [69, 33, 7, 13],
-      [0, 59, 100, 10],
+      [0,44,100,11],
+      [45,0,9,100],
+      [2,0,4,100],
+      [93,0,4,100],
+      [0,2,100,4],
+      [0,93,100,4],
+      [16,72,29,5],
     ],
     blocks: [],
     spots: [
       {
         id: 'sd-dongtan', char: '06-dongtan', name: '혜주', job: '동탄미시',
-        at: [30, 50], color: '#ff9a4d',
+        at:[30,50], color: '#ff9a4d',
         lines: [
           nar('공원 벤치, 커피 두 잔을 나란히 놓은 여자. 한 잔은 식어가고 있다.'),
           say('애들 재우고 나온 자유 시간이에요. 이 시간이 제일 좋아요.'),
@@ -606,7 +612,7 @@ export const CITIES = [
       },
       {
         id: 'sd-interior', char: '23-interior', name: '수빈', job: '인테리어 디자이너',
-        at: [58, 32], color: '#3fe6ff',
+        at:[50,32], color: '#3fe6ff',
         lines: [
           nar('빌딩 사이, 고개를 들어 건물을 올려다보는 여자.'),
           say('이 건물 조명 라인 좀 봐요. 밤에 보면 완전히 다르거든요.'),
@@ -629,7 +635,7 @@ export const CITIES = [
       },
       {
         id: 'sd-jewelry', char: '28-jewelry', name: '린', job: '주얼리 매니저',
-        at: [63, 64], color: '#ffd9a0',
+        at:[28,74], color: '#ffd9a0',
         lines: [
           nar('상가 앞, 쇼케이스 유리에 비친 손목을 보는 여자.'),
           say('반짝이는 건 다 좋아요. 사람도, 조명도, 이 도시도.'),
@@ -658,22 +664,19 @@ export const CITIES = [
     id: 'dunsan', name: '대전 둔산', zone: '둔산동 먹자골목',
     line: 'KTX · 1호선', kind: 'KTX', accent: '#b98cff',
     map: 'assets/maps/08-dunsan.webp',
-    spawn: [50, 36],
+    spawn:[68,50],
     walk: [
-      [0, 32, 100, 9],
-      [28, 40, 5, 60],
-      [48, 40, 5, 60],
-      [64, 40, 5, 60],
-      [79, 40, 5, 60],
-      [91, 40, 5, 60],
-      [30, 66, 60, 6],
-      [0, 89, 100, 4],
+      [0,43,100,13],
+      [64,0,8,100],
+      [17,0,4,100],
+      [0,20,100,4],
+      [0,75,100,4],
     ],
     blocks: [],
     spots: [
       {
         id: 'dn-pharmacist', char: '02-pharmacist', name: '현정', job: '약사',
-        at: [66, 69], color: '#7dffc4',
+        at:[40,50], color: '#7dffc4',
         lines: [
           nar('약국 간판이 꺼진 자리, 가방을 고쳐 메는 여자.'),
           say('오늘 처방전 여든 장 받았어요. …비타민 필요하세요?'),
@@ -696,7 +699,7 @@ export const CITIES = [
       },
       {
         id: 'dn-nurse', char: '10-nurse', name: '유진', job: '간호사',
-        at: [30, 50], color: '#9fe8ff',
+        at:[68,30], color: '#9fe8ff',
         lines: [
           nar('골목 입구, 나이트 근무 끝난 눈으로 서 있는 여자.'),
           say('밤새 일하고 커피 마시러 왔어요. 오늘 밤은 조용하네요.'),
@@ -720,7 +723,7 @@ export const CITIES = [
       },
       {
         id: 'dn-librarian', char: '29-librarian', name: '가온', job: '대학원생 사서',
-        at: [92, 58], color: '#c39bff',
+        at:[19,77], color: '#c39bff',
         lines: [
           nar('서점 옆 좁은 골목, 책 한 권을 팔에 끼고 서 있는 사람.'),
           say('서고 정리하다 나왔어요. 이 시간엔 책 냄새가 그리워지더라고요.'),
@@ -749,21 +752,19 @@ export const CITIES = [
     id: 'chungjangno', name: '광주 충장로', zone: '충장로 골목시장',
     line: 'KTX · 1호선', kind: 'KTX', accent: '#ff9a4d',
     map: 'assets/maps/09-chungjangno.webp',
-    spawn: [50, 42],
+    spawn:[49,48],
     walk: [
-      [0, 36, 100, 13],
-      [46, 0, 6, 36],
-      [34, 49, 5, 45],
-      [51, 49, 5, 45],
-      [73, 49, 5, 45],
-      [28, 60, 55, 7],
-      [0, 78, 100, 8],
+      [0,40,100,15],
+      [41,0,16,100],
+      [6,8,26,14],
+      [30,16,12,4],
+      [94,0,4,100],
     ],
     blocks: [],
     spots: [
       {
         id: 'cj-cafe', char: '12-cafe-owner', name: '지우', job: '개인 카페 사장',
-        at: [36, 63], color: '#ffb35c',
+        at:[30,48], color: '#ffb35c',
         lines: [
           nar('골목 안 카페, 마감 등만 남아 있다. 문가에 사장이 서 있다.'),
           say('마감하고 한 잔 하러 나왔어요. 손님으로 오면 반값인데.'),
@@ -786,7 +787,7 @@ export const CITIES = [
       },
       {
         id: 'cj-barista', char: '20-barista', name: '태오', job: '성수동 바리스타',
-        at: [54, 82], color: '#7dffc4',
+        at:[49,30], color: '#7dffc4',
         lines: [
           nar('노점 사이, 종이컵을 든 청년이 골목을 살피고 있다.'),
           say('광주 원두가 좋다길래 왔어요. 충장로 골목 커피, 진짜 괜찮네요.'),
@@ -809,7 +810,7 @@ export const CITIES = [
       },
       {
         id: 'cj-piano', char: '19-piano', name: '예린', job: '피아노 강사',
-        at: [75, 63], color: '#c39bff',
+        at:[16,16], color: '#c39bff',
         lines: [
           nar('골목 한쪽, 길거리 연주가 끝난 자리에 서 있는 여자.'),
           say('학원 끝나고 여기 와서 길거리 음악 들어요. 즉흥 연주가 제일 좋아요.'),
@@ -838,25 +839,21 @@ export const CITIES = [
     id: 'jeju', name: '제주 연동', zone: '연동 누웨마루거리',
     line: '항공 · 제주', kind: '항공', accent: '#ff6fb0',
     map: 'assets/maps/10-jeju.webp',
-    spawn: [50, 46],
+    spawn:[50,48],
     walk: [
-      [0, 40, 100, 13],
-      [34, 0, 5, 40],
-      [57, 0, 5, 40],
-      [77, 0, 5, 40],
-      [0, 55, 100, 6],
-      [0, 72, 100, 6],
-      [29, 40, 5, 60],
-      [49, 40, 5, 60],
-      [69, 40, 5, 60],
-      [89, 40, 5, 60],
-      [0, 78, 24, 22],
+      [0,43,100,10],
+      [47,0,7,100],
+      [0,21,100,3],
+      [0,72,100,3],
+      [21,0,3,100],
+      [73,0,3,100],
+      [36,34,28,8],
     ],
     blocks: [],
     spots: [
       {
         id: 'jj-concierge', char: '25-concierge', name: '도경', job: '특급호텔 컨시어지',
-        at: [59, 46], color: '#ffd9a0',
+        at:[30,48], color: '#ffd9a0',
         lines: [
           nar('호텔 입구, 아직 제복 차림인 남자가 목을 풀고 있다.'),
           say('조식은 여섯 시 반부터예요. …아, 퇴근했으니까 그 얘긴 그만할게요.'),
@@ -879,7 +876,7 @@ export const CITIES = [
       },
       {
         id: 'jj-cheerleader', char: '15-cheerleader', name: '하나', job: '프로야구 치어리더',
-        at: [40, 57], color: '#ff3d8b',
+        at:[50,30], color: '#ff3d8b',
         lines: [
           nar('길거리 한복판, 아직 유니폼 위에 재킷을 걸친 여자.'),
           say('오늘 경기 끝나고 팀이 이겼어요. 이 기분, 한 잔으로 마무리해야죠.'),
@@ -902,7 +899,7 @@ export const CITIES = [
       },
       {
         id: 'jj-streamer', char: '24-streamer', name: '버들', job: '인터넷 스트리머',
-        at: [10, 88], color: '#3fe6ff',
+        at:[74,73], color: '#3fe6ff',
         lines: [
           nar('수목원 입구, 이어폰을 목에 건 채 걷는 사람.'),
           say('방금 방송 끄고 왔어요. 카메라 없이 걷는 게 이렇게 좋을 줄은.'),

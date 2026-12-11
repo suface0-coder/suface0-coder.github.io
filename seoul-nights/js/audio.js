@@ -10,7 +10,7 @@ export class Audio {
     this.ambience = null;
     this.bgmMode='city'; this.bgmStarted=false; this._fade=null;
     this.bgm={city:new window.Audio('assets/bgm/city-night.mp3'),date:new window.Audio('assets/bgm/date-sweet.mp3')};
-    Object.values(this.bgm).forEach(a=>{a.loop=true;a.preload='auto';a.volume=0;});
+    Object.values(this.bgm).forEach(a=>{a.loop=true;a.preload='auto';a.volume=a===this.bgm.city?0.40:0.42;try{a.load();}catch(_){}}); // r47: 입장 즉시 프리로드, 볼륨 선설정
   }
 
   init() {
@@ -44,7 +44,24 @@ export class Audio {
     if(m){Object.values(this.bgm).forEach(a=>a.pause());} else if(this.ready){this.startBgm();}
   }
   startBgm(){ if(this.muted) return; this.bgmStarted=true; this.setBgm(this.bgmMode,true); }
-  setBgm(mode,force=false){ if(!this.bgm[mode])return; const prev=this.bgmMode; this.bgmMode=mode; if(this.muted||!this.bgmStarted&&!force&&!this.ready) return; if(!this.ready&&!force) return; const target=mode==='date'?0.42:0.40; const cur=this.bgm[mode], old=this.bgm[prev]; if(prev===mode&&!cur.paused&&cur.volume>=target*0.9)return; const pr=cur.play(); if(pr&&pr.catch)pr.catch(()=>{this.bgmStarted=false;}); if(this._fade)clearInterval(this._fade); const t0=Date.now(); this._fade=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/900); cur.volume=target*k; if(old&&old!==cur)old.volume=Math.max(0,0.42*(1-k)); if(k>=1){clearInterval(this._fade); if(old&&old!==cur){old.pause();}}},50); }
+  setBgm(mode,force=false){
+    if(!this.bgm[mode])return;
+    const prev=this.bgmMode; this.bgmMode=mode;
+    if(this.muted) return;
+    const target=mode==='date'?0.42:0.40;
+    const cur=this.bgm[mode], old=this.bgm[prev];
+    if(prev===mode&&!cur.paused&&cur.volume>=target*0.9)return;
+    // r47: 페이드 지연 제거 — 첫 입력 즉시 목표 볼륨으로 재생(프리로드된 스트림)
+    if(this._fade){clearInterval(this._fade);this._fade=null;}
+    cur.volume=target;
+    const pr=cur.play();
+    if(pr&&pr.catch)pr.catch(()=>{this.bgmStarted=false;});
+    if(old&&old!==cur){
+      // 전환 시에만 짧은 250ms 크로스페이드
+      const t0=Date.now(), ov=old.volume;
+      this._fade=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/250);old.volume=ov*(1-k);if(k>=1){clearInterval(this._fade);this._fade=null;old.pause();old.volume=prev==='date'?0.42:0.40;}},25);
+    }
+  }
 
   startAmbience() {
     const ctx = this.ctx;
