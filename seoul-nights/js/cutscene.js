@@ -241,12 +241,12 @@ function shotDoor(ctx, W, H, t) {
     ctx.shadowColor = '#b98cff';
     ctx.shadowBlur = 44 * u;
     ctx.fillStyle = `rgba(212,178,255,${flick})`;
-    ctx.font = `900 ${92 * u}px "Helvetica Neue",Arial,sans-serif`;
-    ctx.fillText('VINYL', W * 0.5, H * 0.30);
+    ctx.font = `900 ${78 * u}px "Helvetica Neue",Arial,sans-serif`;
+    ctx.fillText('VINYL', W * 0.5, H * 0.17);
     ctx.shadowBlur = 20 * u;
-    ctx.font = `600 ${21 * u}px "Apple SD Gothic Neo","Malgun Gothic",sans-serif`;
+    ctx.font = `600 ${19 * u}px "Apple SD Gothic Neo","Malgun Gothic",sans-serif`;
     ctx.fillStyle = `rgba(255,140,200,${flick * 0.9})`;
-    ctx.fillText('RECORD BAR · B1 · 이태원', W * 0.5, H * 0.38);
+    ctx.fillText('RECORD BAR · B1 · 이태원', W * 0.5, H * 0.243);
     ctx.restore();
 
     const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.22, W / 2, H / 2, H * 0.86);
