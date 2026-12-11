@@ -1,16 +1,16 @@
 /* ============================================================
    main.js — 서울 나이트 · Day 1 : 이태원의 밤
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r23';
-import { buildSprites } from './sprites.js?v=r23';
-import { createWorld } from './world.js?v=r23';
-import { Renderer } from './render.js?v=r23';
-import { Player } from './player.js?v=r23';
-import { Input } from './input.js?v=r23';
-import { Dialogue } from './dialogue.js?v=r23';
-import { CutscenePlayer, CUTSCENES } from './cutscene.js?v=r23';
-import { Audio } from './audio.js?v=r23';
-import { pad2 } from './util.js?v=r23';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r24';
+import { buildSprites } from './sprites.js?v=r24';
+import { createWorld } from './world.js?v=r24';
+import { Renderer } from './render.js?v=r24';
+import { Player } from './player.js?v=r24';
+import { Input } from './input.js?v=r24';
+import { Dialogue } from './dialogue.js?v=r24';
+import { CutscenePlayer, CUTSCENES } from './cutscene.js?v=r24';
+import { Audio } from './audio.js?v=r24';
+import { pad2 } from './util.js?v=r24';
 
 const $ = (s) => document.querySelector(s);
 
@@ -108,7 +108,15 @@ function boot() {
 }
 
 function setupUI() {
-  el.btnStart.addEventListener('click', startGame);
+  const onStart = (e) => {
+    if (e && e.type === 'touchend') e.preventDefault();
+    startGame();
+  };
+  el.btnStart.addEventListener('click', onStart);
+  el.btnStart.addEventListener('touchend', onStart, { passive: false });
+  el.title.addEventListener('click', (e) => {
+    if (!state.started && e.target.closest('#btn-start, .title-inner')) startGame();
+  });
   window.addEventListener('keydown', (e) => {
     if (!state.started && (e.code === 'Space' || e.code === 'Enter')) startGame();
     if (e.code === 'KeyM' && state.started) toggleMinimap();
@@ -163,9 +171,10 @@ function startGame() {
   if (state.started) return;
   state.started = true;
   state.startedAt = performance.now();
-  audio.init(); audio.resume();
+  try { audio.init(); audio.resume(); } catch (_) {}
+  el.title.style.pointerEvents = 'none';
   el.title.classList.add('hide');
-  setTimeout(() => { el.title.style.display = 'none'; }, 800);
+  setTimeout(() => { el.title.style.display = 'none'; }, 700);
   toast('이태원 · 금요일 밤 21:00', 2600);
 }
 
