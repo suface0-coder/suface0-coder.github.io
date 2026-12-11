@@ -24,15 +24,20 @@ export class Renderer {
   resize() {
     const w = window.innerWidth, h = window.innerHeight;
     const raw = Math.min(w / 300, h / 175);
-    this.scale = clamp(Math.round(raw), 3, 6);
-    this.viewW = w / this.scale;
-    this.viewH = h / this.scale;
     this.canvas.width = Math.round(w * this.dpr);
     this.canvas.height = Math.round(h * this.dpr);
+    this.ctx.imageSmoothingEnabled = false;
+    this.setScale(clamp(Math.round(raw), 3, 6));
+  }
+
+  /** 줌 단계 변경 (월드 px → 화면 px) */
+  setScale(s) {
+    this.scale = s;
+    this.viewW = window.innerWidth / s;
+    this.viewH = window.innerHeight / s;
     this.light.canvas.width = Math.ceil(this.viewW / 2) + 2;
     this.light.canvas.height = Math.ceil(this.viewH / 2) + 2;
     this.lightScale = this.light.canvas.width / this.viewW;
-    this.ctx.imageSmoothingEnabled = false;
     this.dirty = true;
   }
 

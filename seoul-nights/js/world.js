@@ -780,22 +780,26 @@ function paintSideBuilding(ctx, b, st, rnd) {
   // ── 돌출 간판 (골목으로 튀어나온 세로 사인) — 맨 마지막에
   if (st.sign) {
     const chars = [...st.sign].length;
-    const sw = 11, sl = Math.min(84, 10 + chars * 7);
-    const sx = east ? fx + fw - 5 : fx - sw + 5;
-    const sy = Math.max(Y + 12, shopY - sl - 4);
-    // 지지대
-    px(ctx, '#0c0d15', east ? fx + fw - 9 : fx + 5, sy + 6, 5, 3);
-    px(ctx, '#0c0d15', east ? fx + fw - 9 : fx + 5, sy + sl - 9, 5, 3);
-    // 그림자
-    pxa(ctx, '#000000', 0.5, sx + 2, sy + 3, sw, sl);
-    px(ctx, '#0a0b12', sx, sy, sw, sl);
-    pxa(ctx, st.neon, 0.26, sx + 1, sy + 3, sw - 2, sl - 6);
-    px(ctx, st.neon, sx, sy, sw, 1);
-    px(ctx, st.neon, sx, sy + sl - 1, sw, 1);
-    px(ctx, st.neon, sx, sy, 1, sl);
-    px(ctx, st.neon, sx + sw - 1, sy, 1, sl);
-    vSign(ctx, st.sign, sx + sw / 2, sy + 8, {
-      color: st.neon, size: 6, gap: 7, glow: st.neon,
+    const sw = 12, sl = Math.min(88, 12 + chars * 8);
+    const sx = east ? fx + fw - 6 : fx - sw + 6;
+    const sy = Math.max(Y + 12, shopY - sl - 2);
+    // 브래킷
+    px(ctx, '#14141d', east ? fx + fw - 8 : fx + 4, sy + 5, 4, 3);
+    px(ctx, '#14141d', east ? fx + fw - 8 : fx + 4, sy + sl - 8, 4, 3);
+    // 그림자 · 판
+    pxa(ctx, '#000000', 0.55, sx + 2, sy + 3, sw, sl);
+    px(ctx, '#0c0c15', sx, sy, sw, sl);
+    px(ctx, '#15121f', sx + 1, sy + 1, sw - 2, sl - 2);
+    // 네온 테두리
+    ctx.fillStyle = st.neon;
+    ctx.fillRect(sx, sy, sw, 1);
+    ctx.fillRect(sx, sy + sl - 1, sw, 1);
+    ctx.fillRect(sx, sy, 1, sl);
+    ctx.fillRect(sx + sw - 1, sy, 1, sl);
+    pxa(ctx, st.neon, 0.10, sx + 1, sy + 1, sw - 2, sl - 2);
+    // 글자 (선명하게)
+    vSign(ctx, st.sign, sx + sw / 2, sy + 9, {
+      color: '#f2ecff', size: 6, gap: 8,
     });
   }
 }

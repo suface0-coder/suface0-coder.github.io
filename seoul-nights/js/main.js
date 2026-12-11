@@ -347,6 +347,7 @@ window.SN = {
     return !!s;
   },
   press(action = true) { input.actionQueued = action; },
+  overview() { renderer.setScale(Math.min(window.innerWidth / 1024, window.innerHeight / 1024)); },
   get info() {
     return {
       player: { x: player.x, y: player.y, dir: player.dir, zone: world.zoneAt(player.x, player.y) },
