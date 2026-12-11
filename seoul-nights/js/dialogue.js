@@ -1,0 +1,152 @@
+/* ============================================================
+   dialogue.js — 《동급생》 스타일 대화창 (타이프라이터 · 선택지)
+   ============================================================ */
+
+const SPEED = 34; // 글자 / 초
+
+export class Dialogue {
+  constructor(root, opts = {}) {
+    this.root = root;
+    this.nameEl = root.querySelector('#dlg-name');
+    this.textEl = root.querySelector('#dlg-text');
+    this.choicesEl = root.querySelector('#dlg-choices');
+    this.hintEl = root.querySelector('.dlg-hint');
+    this.queue = [];
+    this.cur = null;
+    this.full = '';
+    this.shown = 0;
+    this.opened = false;
+    this.waitingChoice = false;
+    this.onLine = opts.onLine || (() => {});
+    this.onClose = opts.onClose || (() => {});
+    this.blipT = 0;
+
+    document.addEventListener('keydown', (e) => {
+      if (!this.opened || !this.waitingChoice) return;
+      const m = /^Digit([1-9])$/.exec(e.code);
+      if (!m) return;
+      const idx = parseInt(m[1], 10) - 1;
+      const btns = [...this.choicesEl.querySelectorAll('.choice')];
+      if (btns[idx]) { e.preventDefault(); btns[idx].click(); }
+    });
+  }
+
+  isOpen() { return this.opened; }
+
+  open(lines, opt = {}) {
+    this.queue = lines.slice();
+    this.opt = opt;
+    this.opened = true;
+    this.root.hidden = false;
+    document.body.classList.add('dialogue-open');
+    this.nameEl.textContent = opt.name || '';
+    this.nameEl.classList.toggle('on', !!opt.name);
+    this.textEl.textContent = '';
+    this.choicesEl.hidden = true;
+    this.choicesEl.innerHTML = '';
+    this.waitingChoice = false;
+    this.nextLine();
+  }
+
+  nextLine() {
+    if (!this.queue.length) return this.close();
+    const line = this.queue.shift();
+    if (line.choices) {
+      this.cur = line;
+      this.full = '무엇을 할까?';
+      this.shown = this.full.length;
+      this.textEl.textContent = this.full;
+      this.nameEl.classList.remove('on');
+      this.renderChoices(line.choices);
+      return;
+    }
+    this.cur = line;
+    const isNar = !!line.nar;
+    this.full = line.nar || line.text || '';
+    this.shown = 0;
+    const nm = line.name || (isNar ? '' : this.opt.name || '');
+    this.nameEl.textContent = nm;
+    this.nameEl.classList.toggle('on', !!nm);
+    this.textEl.className = 'dlg-text' + (isNar ? ' nar' : '');
+    this.textEl.textContent = '';
+    this.onLine(isNar);
+  }
+
+  renderChoices(choices) {
+    this.waitingChoice = true;
+    this.choicesEl.hidden = false;
+    this.choicesEl.innerHTML = '';
+    this.hintEl.style.display = 'none';
+    choices.forEach((c, i) => {
+      const b = document.createElement('button');
+      b.className = 'choice';
+      b.type = 'button';
+      b.innerHTML = `<span class="num">${i + 1}</span>${escapeHtml(c.label)}`;
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.pick(c);
+      });
+      this.choicesEl.appendChild(b);
+    });
+  }
+
+  pick(choice) {
+    this.waitingChoice = false;
+    this.choicesEl.hidden = true;
+    this.choicesEl.innerHTML = '';
+    this.hintEl.style.display = '';
+    if (choice && choice.next) this.queue = choice.next.concat(this.queue);
+    else if (choice && choice.say) this.queue.unshift({ text: choice.say });
+    this.nextLine();
+  }
+
+  update(dt) {
+    if (!this.opened || this.waitingChoice) return;
+    if (this.shown < this.full.length) {
+      const before = Math.floor(this.shown);
+      this.shown = Math.min(this.full.length, this.shown + dt * SPEED);
+      const n = Math.floor(this.shown);
+      if (n !== before) {
+        this.textEl.textContent = this.full.slice(0, n);
+        this.blipT -= dt;
+        if (this.blipT <= 0) { this.blipT = 0.055; this.onLine(false, true); }
+      }
+    }
+  }
+
+  /** Space / A 입력 */
+  advance() {
+    if (!this.opened) return false;
+    if (this.waitingChoice) return true;
+    if (this.shown < this.full.length) {
+      this.shown = this.full.length;
+      this.textEl.textContent = this.full;
+      return true;
+    }
+    this.nextLine();
+    return true;
+  }
+
+  close() {
+    if (!this.opened) return;
+    this.opened = false;
+    this.root.hidden = true;
+    document.body.classList.remove('dialogue-open');
+    this.cur = null;
+    this.queue = [];
+    this.waitingChoice = false;
+    this.choicesEl.hidden = true;
+    this.choicesEl.innerHTML = '';
+    this.hintEl.style.display = '';
+    const cb = this.opt && this.opt.onEnd;
+    this.opt = null;
+    this.onClose();
+    if (cb) cb();
+  }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[c]));
+}

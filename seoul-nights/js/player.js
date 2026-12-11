@@ -1,0 +1,66 @@
+/* ============================================================
+   player.js — 주인공 이동 · 충돌 · 애니메이션
+   ============================================================ */
+import { WALK_SPEED, SLOW_SPEED } from './config.js';
+
+export class Player {
+  constructor(world) {
+    this.x = world.spawn.x;
+    this.y = world.spawn.y;
+    this.dir = 'down';
+    this.frame = 0;
+    this.walkT = 0;
+    this.moving = false;
+    this.set = 'hero';
+    this.stepT = 0;
+    this.boxW = 10;
+    this.boxH = 7;
+  }
+
+  canStand(x, y, world) {
+    const hw = this.boxW / 2;
+    const x0 = x - hw, x1 = x + hw;
+    const y0 = y - this.boxH, y1 = y - 0.5;
+    const tx0 = Math.floor(x0 / 16), tx1 = Math.floor((x1 - 0.01) / 16);
+    const ty0 = Math.floor(y0 / 16), ty1 = Math.floor((y1 - 0.01) / 16);
+    for (let ty = ty0; ty <= ty1; ty++)
+      for (let tx = tx0; tx <= tx1; tx++)
+        if (world.isSolidAt(tx * 16 + 8, ty * 16 + 8)) return false;
+    return true;
+  }
+
+  update(dt, axis, world, opts = {}) {
+    const locked = !!opts.locked;
+    let vx = axis.x, vy = axis.y;
+    const mag = Math.hypot(vx, vy);
+    if (mag > 1) { vx /= mag; vy /= mag; }
+
+    this.moving = !locked && mag > 0.12;
+
+    if (this.moving) {
+      const spd = (opts.slow ? SLOW_SPEED : WALK_SPEED) * Math.min(1, mag);
+      const nx = this.x + vx * spd * dt;
+      if (this.canStand(nx, this.y, world)) this.x = nx;
+      const ny = this.y + vy * spd * dt;
+      if (this.canStand(this.x, ny, world)) this.y = ny;
+
+      // 방향 (우세축)
+      if (Math.abs(vx) > Math.abs(vy) + 0.05) this.dir = vx > 0 ? 'right' : 'left';
+      else if (Math.abs(vy) > 0.05) this.dir = vy > 0 ? 'down' : 'up';
+
+      this.walkT += dt;
+      const f = Math.floor(this.walkT * 7.5) % 4;
+      this.frame = f === 2 ? 0 : f; // 0,1,0,3 리듬
+      this.stepT -= dt;
+      if (this.stepT <= 0) {
+        this.stepT = opts.slow ? 0.52 : 0.34;
+        if (opts.onStep) opts.onStep();
+      }
+    } else {
+      this.walkT = 0;
+      this.frame = 0;
+    }
+    this.x = Math.max(8, Math.min(world.W - 8, this.x));
+    this.y = Math.max(8, Math.min(world.H - 4, this.y));
+  }
+}

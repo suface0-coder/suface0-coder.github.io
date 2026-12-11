@@ -1,0 +1,407 @@
+/* ============================================================
+   cutscene.js — 이벤트 영상 슬롯 & 컷신 플레이어
+   ------------------------------------------------------------
+   Day 2+ 에서 19금/시네마틱 .mp4 를 바로 꽂을 수 있도록
+   EventVideoSlot(src) 만 채우면 영상이 재생되고,
+   src 가 없으면 절차적(프로그래매틱) 컷신이 재생된다.
+   ============================================================ */
+
+/** 영상 파일 슬롯 — Day 2에 src만 넣으면 즉시 재생 */
+export class EventVideoSlot {
+  constructor({ id, src = null, poster = null, loop = false } = {}) {
+    this.id = id;
+    this.src = src;
+    this.poster = poster;
+    this.loop = loop;
+  }
+  get hasVideo() { return !!this.src; }
+  resolve(base = '') {
+    if (!this.src) return null;
+    const v = document.createElement('video');
+    v.src = /^https?:|^\//.test(this.src) ? this.src : base + this.src;
+    if (this.poster) v.poster = this.poster;
+    v.loop = this.loop;
+    v.playsInline = true;
+    v.muted = false;
+    v.preload = 'auto';
+    return v;
+  }
+}
+
+/* ------------------------------------------------------------
+   컷신 정의
+   ------------------------------------------------------------ */
+export const CUTSCENES = {
+  vinyl_teaser: {
+    id: 'vinyl_teaser',
+    title: 'VINYL — 첫 번째 밤',
+    // Day 2: video: new EventVideoSlot({ id:'vinyl', src:'media/vinyl_day2.mp4' })
+    video: new EventVideoSlot({ id: 'vinyl_teaser', src: null }),
+    captions: [
+      { t: 0.4, text: '골목 안쪽, 계단을 내려가면…' },
+      { t: 3.4, text: '낮은 음악 소리와 함께 문이 열린다.' },
+      { t: 6.8, text: '『VINYL』 — Day 2에서 계속' },
+    ],
+    shots: [
+      { dur: 3.4, draw: shotDoor },
+      { dur: 3.4, draw: shotTurntable },
+      { dur: 3.4, draw: shotTable },
+    ],
+    total: 10.2,
+  },
+};
+
+/* ------------------------------------------------------------
+   플레이어
+   ------------------------------------------------------------ */
+export class CutscenePlayer {
+  constructor({ container, canvas, captionEl, skipBtn }) {
+    this.container = container;
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.captionEl = captionEl;
+    this.skipBtn = skipBtn;
+    this.active = false;
+    this.t = 0;
+    this.cs = null;
+    this.shotIndex = 0;
+    this.video = null;
+    this.onEnd = null;
+    this.fadeIn = 0;
+
+    if (skipBtn) skipBtn.addEventListener('click', () => this.finish());
+  }
+
+  resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.canvas.width = Math.round(window.innerWidth * dpr);
+    this.canvas.height = Math.round(window.innerHeight * dpr);
+    this.dpr = dpr;
+  }
+
+  play(cutscene, onEnd) {
+    this.cs = cutscene;
+    this.onEnd = onEnd || null;
+    this.t = 0;
+    this.shotIndex = 0;
+    this.active = true;
+    this.container.hidden = false;
+    this.resize();
+    this.captionEl.textContent = '';
+
+    if (cutscene.video && cutscene.video.hasVideo) {
+      const v = cutscene.video.resolve();
+      if (v) {
+        v.className = 'cs-video';
+        v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:1';
+        this.container.appendChild(v);
+        this.video = v;
+        v.addEventListener('ended', () => this.finish());
+        v.play().catch(() => {});
+      }
+    }
+  }
+
+  update(dt) {
+    if (!this.active) return;
+    this.t += dt;
+    this.fadeIn = Math.min(1, this.fadeIn + dt * 1.6);
+
+    if (this.video) return;
+
+    // 캡션
+    let cap = '';
+    for (const c of this.cs.captions) if (this.t >= c.t) cap = c.text;
+    if (this.captionEl.textContent !== cap) this.captionEl.textContent = cap;
+
+    if (this.t >= this.cs.total) { this.finish(); return; }
+    this.render();
+
+    if (this.cs.shots) {
+      let acc = 0, idx = 0;
+      for (let i = 0; i < this.cs.shots.length; i++) {
+        if (this.t < acc + this.cs.shots[i].dur) { idx = i; break; }
+        acc += this.cs.shots[i].dur;
+        idx = i;
+      }
+      this.shotIndex = idx;
+    }
+  }
+
+  render() {
+    const ctx = this.ctx;
+    const W = this.canvas.width, H = this.canvas.height;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, W, H);
+
+    const shot = this.cs.shots[this.shotIndex] || this.cs.shots[0];
+    let local = this.t;
+    for (let i = 0; i < this.shotIndex; i++) local -= this.cs.shots[i].dur;
+
+    // 레터박스 16:9
+    const aspect = 16 / 9;
+    let vw = W, vh = W / aspect;
+    if (vh > H) { vh = H; vw = H * aspect; }
+    const ox = (W - vw) / 2, oy = (H - vh) / 2;
+
+    ctx.save();
+    ctx.beginPath(); ctx.rect(ox, oy, vw, vh); ctx.clip();
+    ctx.translate(ox, oy);
+    shot.draw(ctx, vw, vh, local, this.t);
+    // 필름 그레인
+    grain(ctx, vw, vh, this.t);
+    // 페이드 인/아웃
+    const fade = Math.min(1, this.fadeIn) * Math.min(1, Math.max(0, (this.cs.total - this.t) / 0.8));
+    ctx.fillStyle = `rgba(0,0,0,${1 - fade})`;
+    ctx.fillRect(0, 0, vw, vh);
+    ctx.restore();
+  }
+
+  skip() { this.finish(); }
+
+  finish() {
+    if (!this.active) return;
+    this.active = false;
+    this.container.hidden = true;
+    if (this.video) {
+      try { this.video.pause(); } catch (e) { /* noop */ }
+      this.video.remove();
+      this.video = null;
+    }
+    this.captionEl.textContent = '';
+    const cb = this.onEnd;
+    this.onEnd = null;
+    if (cb) cb();
+  }
+}
+
+/* ============================================================
+   절차적 컷신 샷들 (영상 파일이 없을 때의 티저 연출)
+   ============================================================ */
+function grain(ctx, w, h, t) {
+  ctx.save();
+  ctx.globalAlpha = 0.045;
+  for (let i = 0; i < 130; i++) {
+    const x = (Math.sin(i * 12.9898 + t * 3.1) * 43758.5453) % 1;
+    const y = (Math.sin(i * 78.233 + t * 1.7) * 24634.6345) % 1;
+    ctx.fillStyle = Math.random() > 0.5 ? '#ffffff' : '#000000';
+    ctx.fillRect(Math.abs(x) * w, Math.abs(y) * h, 2, 2);
+  }
+  ctx.restore();
+}
+
+function shotDoor(ctx, W, H, t) {
+  const u = H / 720;
+  // 벽
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#0a0710');
+  g.addColorStop(1, '#150c1c');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  // 벽돌
+  ctx.save();
+  ctx.globalAlpha = 0.35;
+  for (let y = 0; y < H; y += 26 * u) {
+    for (let x = -20 * u; x < W; x += 52 * u) {
+      const off = (Math.floor(y / (26 * u)) % 2) * 26 * u;
+      ctx.fillStyle = '#1d1420';
+      ctx.fillRect(x + off, y, 48 * u, 22 * u);
+    }
+  }
+  ctx.restore();
+
+  // 계단 아래로 이어지는 문
+  const dx = W * 0.5, dy = H * 0.62;
+  ctx.fillStyle = '#0a0a12';
+  ctx.fillRect(dx - 120 * u, dy - 210 * u, 240 * u, 330 * u);
+  ctx.fillStyle = '#141020';
+  ctx.fillRect(dx - 112 * u, dy - 202 * u, 224 * u, 322 * u);
+  // 문 손잡이
+  ctx.fillStyle = '#c9a24a';
+  ctx.beginPath(); ctx.arc(dx + 78 * u, dy - 40 * u, 7 * u, 0, Math.PI * 2); ctx.fill();
+
+  // 네온 사인 VINYL (깜박임)
+  const flick = 0.72 + Math.sin(t * 11) * 0.08 + (Math.random() > 0.985 ? -0.4 : 0);
+  ctx.save();
+  ctx.shadowColor = '#b98cff';
+  ctx.shadowBlur = 40 * u;
+  ctx.fillStyle = `rgba(185,140,255,${flick})`;
+  ctx.font = `900 ${96 * u}px "Helvetica Neue",Arial,sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText('VINYL', dx, dy - 250 * u);
+  ctx.font = `600 ${22 * u}px "Apple SD Gothic Neo","Malgun Gothic",sans-serif`;
+  ctx.fillStyle = `rgba(255,120,190,${flick * 0.9})`;
+  ctx.fillText('RECORD BAR · B1', dx, dy - 208 * u);
+  ctx.restore();
+
+  // 벽 조명
+  const lg = ctx.createRadialGradient(dx, dy - 300 * u, 10, dx, dy - 300 * u, 420 * u);
+  lg.addColorStop(0, `rgba(185,140,255,${0.18 * flick})`);
+  lg.addColorStop(1, 'rgba(185,140,255,0)');
+  ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
+
+  // 비네트
+  const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.2, W / 2, H / 2, H * 0.85);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(0,0,0,0.85)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+}
+
+function shotTurntable(ctx, W, H, t) {
+  const u = H / 720;
+  // 어두운 방 + 따뜻한 조명
+  ctx.fillStyle = '#0b0808';
+  ctx.fillRect(0, 0, W, H);
+  const glow = ctx.createRadialGradient(W * 0.72, H * 0.18, 10, W * 0.72, H * 0.18, H * 1.0);
+  glow.addColorStop(0, 'rgba(255,170,90,0.28)');
+  glow.addColorStop(1, 'rgba(255,170,90,0)');
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+  const cx = W * 0.5, cy = H * 0.56, R = H * 0.26;
+
+  // 턴테이블 베이스
+  ctx.fillStyle = '#1a1512';
+  roundRect(ctx, cx - R * 1.5, cy - R * 1.35, R * 3, R * 2.7, R * 0.12);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(190,150,110,.25)'; ctx.lineWidth = 2 * u;
+  roundRect(ctx, cx - R * 1.5, cy - R * 1.35, R * 3, R * 2.7, R * 0.12);
+  ctx.stroke();
+
+  // 회전하는 LP
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(t * 1.7);
+  ctx.fillStyle = '#0d0d10';
+  ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill();
+  // 홈
+  for (let i = 1; i <= 9; i++) {
+    ctx.strokeStyle = `rgba(90,86,110,${0.05 + (i % 3) * 0.03})`;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(0, 0, (R * i) / 9.6, 0, Math.PI * 2); ctx.stroke();
+  }
+  // 반사 하이라이트 (회전)
+  for (let i = 0; i < 3; i++) {
+    ctx.strokeStyle = 'rgba(255,210,170,.10)';
+    ctx.lineWidth = 6 * u;
+    ctx.beginPath(); ctx.arc(0, 0, R * (0.55 + i * 0.12), 0.4 + i, 1.1 + i); ctx.stroke();
+  }
+  // 라벨
+  ctx.fillStyle = '#c2563f';
+  ctx.beginPath(); ctx.arc(0, 0, R * 0.34, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#e8d9c0';
+  ctx.beginPath(); ctx.arc(0, 0, R * 0.05, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  // 톤암
+  ctx.save();
+  ctx.translate(cx + R * 1.05, cy - R * 0.9);
+  ctx.rotate(0.62);
+  ctx.fillStyle = '#b9b2a6';
+  ctx.fillRect(0, 0, 6 * u, R * 1.25);
+  ctx.beginPath(); ctx.arc(0, 0, 12 * u, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  // 손가락 실루엣 (레코드에 닿는 순간)
+  ctx.globalAlpha = 0.9;
+  ctx.fillStyle = '#05050a';
+  ctx.beginPath();
+  ctx.ellipse(cx - R * 0.75, cy + R * 0.62, R * 0.5, R *
+    0.16, -0.35, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // 먼지 입자
+  for (let i = 0; i < 40; i++) {
+    const x = (Math.sin(i * 7.7 + t * 0.6) * 0.5 + 0.5) * W;
+    const y = (Math.cos(i * 3.3 + t * 0.4) * 0.5 + 0.5) * H;
+    ctx.fillStyle = 'rgba(255,220,180,.18)';
+    ctx.fillRect(x, y, 2 * u, 2 * u);
+  }
+
+  const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.18, W / 2, H / 2, H * 0.8);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(0,0,0,0.8)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+}
+
+function shotTable(ctx, W, H, t) {
+  const u = H / 720;
+  ctx.fillStyle = '#07060b';
+  ctx.fillRect(0, 0, W, H);
+
+  // 보케
+  for (let i = 0; i < 26; i++) {
+    const x = (Math.sin(i * 3.1) * 0.5 + 0.5) * W;
+    const y = (Math.cos(i * 5.7) * 0.5 + 0.5) * H * 0.8;
+    const r = (6 + (i % 5) * 7) * u;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${i % 3 ? '255,170,110' : '160,120,255'},.18)`);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 테이블
+  ctx.fillStyle = '#1a1210';
+  ctx.fillRect(0, H * 0.62, W, H * 0.38);
+  const tg = ctx.createLinearGradient(0, H * 0.62, 0, H * 0.72);
+  tg.addColorStop(0, 'rgba(255,190,120,.18)');
+  tg.addColorStop(1, 'rgba(255,190,120,0)');
+  ctx.fillStyle = tg; ctx.fillRect(0, H * 0.62, W, H * 0.1);
+
+  // 잔 두 개
+  [[0.38, 0.66], [0.62, 0.68]].forEach(([px1, py1], i) => {
+    const x = W * px1, y = H * py1;
+    ctx.fillStyle = 'rgba(200,220,255,.10)';
+    ctx.beginPath();
+    ctx.moveTo(x - 20 * u, y - 46 * u);
+    ctx.lineTo(x + 20 * u, y - 46 * u);
+    ctx.lineTo(x + 13 * u, y + 8 * u);
+    ctx.lineTo(x - 13 * u, y + 8 * u);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(220,235,255,.28)'; ctx.lineWidth = 1.5 * u; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,150,90,.35)';
+    ctx.fillRect(x - 13 * u, y - 12 * u, 26 * u, 18 * u);
+  });
+
+  // 두 사람 실루엣
+  const sway = Math.sin(t * 0.8) * 4 * u;
+  silhouette(ctx, W * 0.22 + sway, H * 0.60, u, 1.0);
+  silhouette(ctx, W * 0.80 - sway, H * 0.60, u, 0.92);
+
+  const vg = ctx.createRadialGradient(W / 2, H * 0.52, H * 0.15, W / 2, H * 0.52, H * 0.8);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(0,0,0,0.86)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+}
+
+function silhouette(ctx, x, y, u, sc = 1) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(sc, sc);
+  ctx.fillStyle = '#05050a';
+  // 어깨 · 목 · 머리
+  ctx.beginPath();
+  ctx.ellipse(0, 120 * u, 128 * u, 120 * u, 0, Math.PI, Math.PI * 2);
+  ctx.fill();
+  ctx.fillRect(-128 * u, 118 * u, 256 * u, 200 * u);
+  ctx.beginPath(); ctx.arc(0, 6 * u, 52 * u, 0, Math.PI * 2); ctx.fill();
+  ctx.fillRect(-16 * u, 50 * u, 32 * u, 40 * u);
+  // 림 라이트
+  ctx.strokeStyle = 'rgba(255,180,130,.22)';
+  ctx.lineWidth = 2.5 * u;
+  ctx.beginPath(); ctx.arc(0, 6 * u, 52 * u, Math.PI * 1.05, Math.PI * 1.85); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, 120 * u, 128 * u, 120 * u, 0, Math.PI * 1.05, Math.PI * 1.85); ctx.stroke();
+  ctx.restore();
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
