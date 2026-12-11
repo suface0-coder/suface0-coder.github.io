@@ -15,8 +15,8 @@ const T = (n) => n * TILE;
 // 걸을 수 있는 구역
 const WALK = [
   { x: 2,  y: 49, w: 60, h: 2 },  // 북측 인도
-  { x: 2,  y: 51, w: 60, h: 8 },  // 이태원로 (51~58)
-  { x: 2,  y: 59, w: 60, h: 2 },  // 남측 인도
+  { x: 2,  y: 51, w: 60, h: 5 },  // 이태원로 (51~55)
+  { x: 2,  y: 56, w: 60, h: 2 },  // 남측 인도
   { x: 28, y: 13, w: 7,  h: 38 }, // 해밀톤 뒷골목 (13~50)
   { x: 20, y: 6,  w: 24, h: 8 },  // 남산 전망 테라스 (6~13)
   { x: 35, y: 44, w: 14, h: 7 },  // 포차 앞 광장 (44~50)
@@ -35,10 +35,10 @@ const BUILDINGS = [
   { x: 35, y: 35, w: 9,  h: 9,  face: 'west', kind: 'karaoke' },
 
   // ── 이태원로 남측
-  { x: 4,  y: 61, w: 19, h: 3, face: 'up', kind: 'station' },
-  { x: 0,  y: 61, w: 4,  h: 3, face: 'up', kind: 'plain' },
-  { x: 23, y: 61, w: 20, h: 3, face: 'up', kind: 'plain' },
-  { x: 43, y: 61, w: 21, h: 3, face: 'up', kind: 'plain' },
+  { x: 4,  y: 58, w: 19, h: 6, face: 'up', kind: 'station' },
+  { x: 0,  y: 58, w: 4,  h: 6, face: 'up', kind: 'plain' },
+  { x: 23, y: 58, w: 20, h: 6, face: 'up', kind: 'plain' },
+  { x: 43, y: 58, w: 21, h: 6, face: 'up', kind: 'plain' },
 
   // ── 배경 블록 (지나갈 수 없음, 원경용)
   { x: 2,  y: 14, w: 15, h: 14, face: 'east', kind: 'bg' },
@@ -49,16 +49,21 @@ const BUILDINGS = [
   { x: 44, y: 36, w: 19, h: 7,  face: 'west', kind: 'bg' },
   { x: 49, y: 44, w: 15, h: 6,  face: 'up',   kind: 'bg' },
   { x: 2,  y: 44, w: 15, h: 4,  face: 'up',   kind: 'bg' },
-  { x: 50, y: 51, w: 14, h: 7,  face: 'west', kind: 'bg' }, // 도로 동쪽 원경
+];
+
+// 주차된 차량 (충돌 포함)
+const CARS = [
+  { x: 13, y: 52, w: 4, h: 2, dir: 'east', body: '#39405a', taxi: true },
+  { x: 45, y: 54, w: 4, h: 2, dir: 'west', body: '#3b3138', taxi: false },
 ];
 
 // 구역 (우선순위 순)
 const ZONES = [
-  { x: 2,  y: 57, w: 24, h: 5,  name: '이태원역 1번 출구' },
+  { x: 2,  y: 55, w: 24, h: 5,  name: '이태원역 1번 출구' },
   { x: 20, y: 0,  w: 24, h: 14, name: '남산 전망 테라스' },
   { x: 34, y: 43, w: 15, h: 9,  name: '포장마차 골목' },
   { x: 26, y: 12, w: 10, h: 40, name: '해밀톤 뒷골목' },
-  { x: 2,  y: 48, w: 60, h: 12, name: '이태원로' },
+  { x: 2,  y: 48, w: 60, h: 9,  name: '이태원로' },
 ];
 
 /* ------------------------------------------------------------ */
@@ -76,6 +81,7 @@ export function createWorld() {
   };
 
   WALK.forEach((r) => setWalk(r.x, r.y, r.w, r.h, true));
+  CARS.forEach((c) => setWalk(c.x, c.y, c.w, c.h, false));
   // 테라스 난간 (맨 윗줄은 막는다)
   setWalk(20, 5, 24, 1, false);
   // 테라스 양옆 난간
@@ -90,7 +96,7 @@ export function createWorld() {
     });
   };
 
-  S('station', 11.5, 59.6, '이태원역 1번 출구 살펴보기', 30, [
+  S('station', 11.5, 56.4, '이태원역 1번 출구 살펴보기', 30, [
     { nar: '이태원역 1번 출구. 계단 위로 축축한 바람이 올라온다.' },
     { nar: '금요일 밤 9시. 사람들이 하나둘씩 네온 속으로 빨려 들어간다.' },
     { nar: '오늘은 이 거리에서 무언가 시작될 것 같은 예감이 든다.' },
@@ -150,7 +156,7 @@ export function createWorld() {
   // 가로등
   [[8, 49.4], [24, 49.4], [44, 49.4], [58, 49.4]].forEach(([tx, ty]) =>
     lamp(tx, ty, '#ffcf8e', 78, 0.95));
-  [[26, 60.2], [44, 60.2]].forEach(([tx, ty]) => lamp(tx, ty, '#ffcf8e', 74, 0.9));
+  [[26, 56.6], [44, 56.6]].forEach(([tx, ty]) => lamp(tx, ty, '#ffcf8e', 74, 0.9));
 
   // 상점 네온
   lamp(34.6, 18.4, '#d9ffe8', 66, 1.0);              // 편의점
@@ -160,8 +166,8 @@ export function createWorld() {
   lamp(34.6, 27.6, '#6ea8ff', 60, 0.85);             // 루프탑
   lamp(34.6, 38.6, '#3fe6ff', 52, 0.8, { spd: 3.4, amp: 0.06, ph: 1.4 }); // 노래방
   lamp(41.0, 47.4, '#ff9a4d', 92, 1.0);              // 포차
-  lamp(12.0, 60.4, '#cfe4ff', 86, 0.9);              // 역
-  lamp(29.5, 60.4, '#ffcf8e', 60, 0.75);             // 포차 앞 인도
+  lamp(12.0, 57.2, '#cfe4ff', 86, 0.9);              // 역
+  lamp(29.5, 56.4, '#ffcf8e', 60, 0.75);             // 포차 앞 인도
   lamp(41.0, 9.6, '#ffd9a0', 54, 0.7);               // 테라스 랜턴
   lamp(23.0, 9.6, '#ffd9a0', 48, 0.6);
   lamp(31.6, 13.2, '#7a8cff', 48, 0.45);             // 골목 초입
@@ -169,7 +175,7 @@ export function createWorld() {
 
   const world = {
     solid, lights, spots, npcs,
-    spawn: { x: T(11.5) + 8, y: T(58.4) + 12 },
+    spawn: { x: T(11.5) + 8, y: T(56.5) + 10 },
     skyHeight: T(5),
     W: WORLD_W, H: WORLD_H,
     isSolidAt(pxX, pxY) {
@@ -205,28 +211,38 @@ function paintGround(ctx) {
   px(ctx, C.void, 0, 0, WORLD_W, WORLD_H);
 
   // ── 아스팔트 (이태원로)
-  const roadY = T(51), roadH = T(8);
+  const roadY = T(51), roadH = T(5);
   px(ctx, C.asphalt, 0, roadY, WORLD_W, roadH);
-  for (let i = 0; i < 2600; i++) {
+  for (let i = 0; i < 2400; i++) {
     const x = Math.floor(rnd() * WORLD_W), y = roadY + Math.floor(rnd() * roadH);
     pxa(ctx, rnd() > 0.5 ? C.asphaltHi : C.asphaltDark, 0.5, x, y, 1, 1);
   }
   // 아스팔트 이음새 · 패치
   for (let i = 0; i < 9; i++) {
-    const x = Math.floor(rnd() * WORLD_W), w = 30 + rnd() * 90, h = 8 + rnd() * 26;
+    const x = Math.floor(rnd() * WORLD_W), w = 30 + rnd() * 90, h = 8 + rnd() * 20;
     const y = roadY + 8 + Math.floor(rnd() * (roadH - 20));
-    pxa(ctx, '#161720', 0.55, x, y, w, h);
-    pxa(ctx, '#282a36', 0.25, x, y, w, 1);
+    pxa(ctx, '#1e1f28', 0.55, x, y, w, h);
+    pxa(ctx, '#333542', 0.22, x, y, w, 1);
   }
   // 중앙선 (이중 황색)
-  for (const yy of [roadY + 62, roadY + 66]) pxa(ctx, '#8d7c46', 0.55, 0, yy, WORLD_W, 1);
+  for (const yy of [roadY + 37, roadY + 41]) pxa(ctx, '#9c8a4e', 0.6, 0, yy, WORLD_W, 1);
   // 가장자리 흰선
-  pxa(ctx, '#6f7488', 0.34, 0, roadY + 5, WORLD_W, 1);
-  pxa(ctx, '#6f7488', 0.34, 0, roadY + roadH - 7, WORLD_W, 1);
+  pxa(ctx, '#8b91a8', 0.32, 0, roadY + 4, WORLD_W, 1);
+  pxa(ctx, '#8b91a8', 0.32, 0, roadY + roadH - 5, WORLD_W, 1);
+
+  // 젖은 노면의 네온 반사
+  const refl = [[T(27), '#b98cff'], [T(34.5), '#63e8a0'], [T(41), '#ff9a4d'], [T(12), '#cfe4ff']];
+  refl.forEach(([x, col]) => {
+    const g = ctx.createLinearGradient(0, roadY + 6, 0, roadY + roadH);
+    g.addColorStop(0, hexA(col, 0.13));
+    g.addColorStop(1, hexA(col, 0));
+    ctx.fillStyle = g;
+    ctx.fillRect(x, roadY + 6, 46, roadH - 8);
+  });
 
   // ── 인도 (북 · 남)
   sidewalk(ctx, 0, T(49), WORLD_W, T(2), 'north');
-  sidewalk(ctx, 0, T(59), WORLD_W, T(2), 'south');
+  sidewalk(ctx, 0, T(56), WORLD_W, T(2), 'south');
   // 포차 앞 광장
   sidewalk(ctx, T(35), T(44), T(14), T(7), 'plaza');
 
@@ -237,20 +253,24 @@ function paintGround(ctx) {
   deckFloor(ctx, T(20), T(6), T(24), T(8));
 
   // ── 횡단보도 (골목 앞)
-  crosswalk(ctx, T(30), T(51), T(5), T(8));
+  crosswalk(ctx, T(30), T(51), T(5), T(5));
 
   // ── 맨홀
-  [T(12) + 6, T(48) + 8].forEach((mx) => {
-    ctx.fillStyle = '#12131a';
-    ctx.beginPath(); ctx.arc(mx, roadY + 40, 9, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#2b2d3a'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.arc(mx, roadY + 40, 9, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.arc(mx, roadY + 40, 5, 0, Math.PI * 2); ctx.stroke();
+  [T(12) + 6, T(48) + 8].forEach((mx, i) => {
+    const my = roadY + (i ? 24 : 48);
+    ctx.fillStyle = '#15161e';
+    ctx.beginPath(); ctx.arc(mx, my, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#343647'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(mx, my, 9, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(mx, my, 5, 0, Math.PI * 2); ctx.stroke();
   });
 
+  // ── 주차된 차
+  CARS.forEach((c) => car(ctx, T(c.x), T(c.y), T(c.w), T(c.h), c));
+
   // ── 공사 차단 (도로 양 끝)
-  barrier(ctx, T(2), T(53));
-  barrier(ctx, T(61), T(53));
+  barrier(ctx, T(2), T(52));
+  barrier(ctx, T(61), T(52));
 }
 
 function sidewalk(ctx, x, y, w, h, kind) {
@@ -345,8 +365,7 @@ function crosswalk(ctx, x, y, w, h) {
   pxa(ctx, '#e6ebff', 0.4, x - 26, y + 2, 3, h - 4);
 }
 
-function barrier(ctx, x, y) {
-  // 공사 차단막 + 라바콘
+function barrier(ctx, x, y) {  // 공사 차단막 + 라바콘
   px(ctx, '#2b2e3c', x, y, 34, 6);
   for (let i = 0; i < 4; i++) pxa(ctx, '#ffb35c', 0.85, x + i * 9, y + 1, 5, 4);
   px(ctx, '#3c4052', x + 2, y + 6, 3, 10);
@@ -356,6 +375,59 @@ function barrier(ctx, x, y) {
     px(ctx, '#d9532b', cx, cy, 6, 8);
     pxa(ctx, '#f2f2f2', 0.8, cx, cy + 3, 6, 2);
     px(ctx, '#8d3a20', cx, cy + 8, 8, 2);
+  }
+}
+
+function rrect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+/** 주차된 차 */
+function car(ctx, x, y, w, h, opt = {}) {
+  const east = opt.dir !== 'west';
+  const body = opt.body || '#3a4155';
+  pxa(ctx, '#000000', 0.55, x + 2, y + 3, w - 1, h);
+
+  // 바퀴
+  px(ctx, '#0b0c12', x + 7, y - 1, 10, 4);
+  px(ctx, '#0b0c12', x + w - 17, y - 1, 10, 4);
+  px(ctx, '#0b0c12', x + 7, y + h - 3, 10, 4);
+  px(ctx, '#0b0c12', x + w - 17, y + h - 3, 10, 4);
+
+  // 차체
+  rrect(ctx, x, y + 1, w, h - 2, 7);
+  ctx.fillStyle = body; ctx.fill();
+  rrect(ctx, x + 1, y + 2, w - 2, 6, 5);
+  ctx.fillStyle = hexA('#ffffff', 0.08); ctx.fill();
+  // 지붕·유리
+  const cabW = w * 0.46;
+  const cabX = east ? x + w * 0.32 : x + w * 0.22;
+  px(ctx, '#0a0e16', cabX, y + 2, cabW, h - 4);
+  px(ctx, hexA('#9fc4e8', 0.20), cabX + 1, y + 3, cabW * 0.42, h - 6);
+  px(ctx, hexA('#000000', 0.3), cabX + cabW * 0.44, y + 2, cabW * 0.18, h - 4);
+
+  // 램프
+  if (east) {
+    pxa(ctx, '#fff4d0', 0.95, x + w - 3, y + 3, 3, 5);
+    pxa(ctx, '#fff4d0', 0.95, x + w - 3, y + h - 8, 3, 5);
+    pxa(ctx, '#ff4d42', 0.9, x, y + 3, 2, 4);
+    pxa(ctx, '#ff4d42', 0.9, x, y + h - 7, 2, 4);
+  } else {
+    pxa(ctx, '#fff4d0', 0.95, x, y + 3, 3, 5);
+    pxa(ctx, '#fff4d0', 0.95, x, y + h - 8, 3, 5);
+    pxa(ctx, '#ff4d42', 0.9, x + w - 2, y + 3, 2, 4);
+    pxa(ctx, '#ff4d42', 0.9, x + w - 2, y + h - 7, 2, 4);
+  }
+  // 택시 표시등
+  if (opt.taxi) {
+    px(ctx, '#1a1a22', cabX + cabW * 0.34, y + h / 2 - 4, 8, 4);
+    pxa(ctx, '#ffd24a', 0.95, cabX + cabW * 0.34 + 1, y + h / 2 - 3, 6, 2);
   }
 }
 
@@ -672,7 +744,7 @@ function paintSideBuilding(ctx, b, st, rnd) {
    ============================================================ */
 function paintProps(ctx, lights) {
   // 가로등
-  [[8, 49.4], [24, 49.4], [44, 49.4], [58, 49.4], [26, 60.2], [44, 60.2]]
+  [[8, 49.4], [24, 49.4], [44, 49.4], [58, 49.4], [26, 56.6], [44, 56.6]]
     .forEach(([tx, ty]) => streetlamp(ctx, T(tx), T(ty)));
 
   // 전봇대 + 전선
@@ -702,7 +774,7 @@ function paintProps(ctx, lights) {
   }
 
   // 가로수 · 화분
-  [[T(6), T(49.6)], [T(18), T(49.6)], [T(52), T(49.6)], [T(20.6), T(60.2)], [T(47.5), T(60.2)]]
+  [[T(6), T(49.6)], [T(18), T(49.6)], [T(52), T(49.6)], [T(20.6), T(56.6)], [T(47.5), T(56.6)]]
     .forEach(([x, y]) => tree(ctx, x, y));
   [[T(27.2), T(16.6)], [T(27.2), T(23.4)], [T(35.4), T(21.6)], [T(35.4), T(33.6)], [T(27.2), T(36.6)]]
     .forEach(([x, y]) => planter(ctx, x, y));
@@ -714,7 +786,7 @@ function paintProps(ctx, lights) {
 
   // 쓰레기통 · 소화전 · 자판기
   bin(ctx, T(46.4), T(49.8));
-  bin(ctx, T(24.6), T(59.8));
+  bin(ctx, T(24.6), T(56.8));
   hydrant(ctx, T(9.4), T(49.7));
   vending(ctx, T(45.6), T(44.4));
 
@@ -888,7 +960,7 @@ function paintPocha(ctx) {
 }
 
 function paintStationStairs(ctx) {
-  const x = T(9), y = T(58.2), w = T(5.5), h = T(1.9);
+  const x = T(9), y = T(56.1), w = T(5.5), h = T(1.8);
   px(ctx, '#0a0b12', x, y, w, h);
   for (let i = 0; i < 6; i++) {
     pxa(ctx, '#2b2f3e', 0.9, x + 2, y + 2 + i * 4, w - 4, 2);

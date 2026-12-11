@@ -23,8 +23,8 @@ export class Renderer {
 
   resize() {
     const w = window.innerWidth, h = window.innerHeight;
-    const raw = Math.min(w / 380, h / 210);
-    this.scale = clamp(Math.floor(raw), 2, 4);
+    const raw = Math.min(w / 300, h / 175);
+    this.scale = clamp(Math.round(raw), 3, 6);
     this.viewW = w / this.scale;
     this.viewH = h / this.scale;
     this.canvas.width = Math.round(w * this.dpr);
@@ -151,7 +151,7 @@ export class Renderer {
     lctx.setTransform(1, 0, 0, 1, 0, 0);
     lctx.globalCompositeOperation = 'source-over';
     lctx.clearRect(0, 0, w, h);
-    lctx.fillStyle = 'rgba(6,8,26,0.80)';
+    lctx.fillStyle = 'rgba(8,10,30,0.62)';
     lctx.fillRect(0, 0, w, h);
 
     lctx.globalCompositeOperation = 'destination-out';
@@ -200,6 +200,12 @@ export class Renderer {
       g.addColorStop(1, hexA(l.color, 0));
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(l.x, l.y, l.r * 0.95, 0, Math.PI * 2); ctx.fill();
+      // 또렸한 심지
+      const g2 = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r * 0.34);
+      g2.addColorStop(0, hexA(l.color, 0.22 * clamp(a, 0, 1.2)));
+      g2.addColorStop(1, hexA(l.color, 0));
+      ctx.fillStyle = g2;
+      ctx.beginPath(); ctx.arc(l.x, l.y, l.r * 0.34, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
   }
@@ -230,7 +236,7 @@ export class Renderer {
     const w = this.canvas.width, h = this.canvas.height;
     const g = ctx.createRadialGradient(w / 2, h * 0.48, Math.min(w, h) * 0.32, w / 2, h * 0.48, Math.max(w, h) * 0.72);
     g.addColorStop(0, 'rgba(0,0,0,0)');
-    g.addColorStop(1, 'rgba(0,0,0,0.62)');
+    g.addColorStop(1, 'rgba(0,0,0,0.5)');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
     ctx.restore();

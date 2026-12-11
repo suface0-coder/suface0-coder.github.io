@@ -20,24 +20,24 @@ export const CLOCK_MIN_PER_SEC = 1 / 6;       // 6초에 1분
 
 // 밤 팔레트
 export const C = {
-  void:        '#05060c',
-  asphalt:     '#1a1b24',
-  asphaltDark: '#15161e',
-  asphaltHi:   '#23252f',
+  void:        '#08090f',
+  asphalt:     '#262833',
+  asphaltDark: '#1c1e27',
+  asphaltHi:   '#32343f',
   lineWarm:    '#8a7a4a',
-  curb:        '#3a3d4d',
-  sidewalk:    '#2b2d3b',
-  sidewalkHi:  '#343747',
-  sidewalkDk:  '#212330',
-  alley:       '#23232e',
-  alleyHi:     '#2b2b38',
-  deck:        '#2e2622',
-  deckHi:      '#3a3029',
-  wall:        '#1d1b26',
-  wallHi:      '#2a2735',
-  wallDk:      '#14121b',
-  roof:        '#16151f',
-  roofHi:      '#211f2b',
+  curb:        '#4b5064',
+  sidewalk:    '#3a3d4c',
+  sidewalkHi:  '#474b5c',
+  sidewalkDk:  '#2e303c',
+  alley:       '#2f2f3c',
+  alleyHi:     '#393946',
+  deck:        '#3b3129',
+  deckHi:      '#4a3d33',
+  wall:        '#23212d',
+  wallHi:      '#2f2c3b',
+  wallDk:      '#191722',
+  roof:        '#1c1b26',
+  roofHi:      '#272532',
   winWarm:     '#ffcf8a',
   winCool:     '#9fd8ff',
   winDim:      '#5c647e',
@@ -48,12 +48,12 @@ export const C = {
   neonGreen:   '#63e8a0',
   neonRed:     '#ff5a4d',
   lamp:        '#ffd9a0',
-  foliage:     '#1e3a2e',
-  foliageHi:   '#2c5340',
-  trunk:       '#2a2119',
+  foliage:     '#2a4a38',
+  foliageHi:   '#3d6b4f',
+  trunk:       '#3a2e22',
   glass:       '#101a26',
 };
 
 // 밤 조명
-export const AMBIENT = 'rgba(6,8,26,0.62)';   // 어둠 색
+export const AMBIENT = 'rgba(8,10,30,0.62)';   // 어둠 색
 export const LIGHT_BLEND = 'rgba(6,8,26,1)';
