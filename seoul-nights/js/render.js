@@ -1,9 +1,9 @@
 /* ============================================================
    render.js — 카메라 · 실사 맵 배경 · 정적 오버레이 · 밤 조명
    ============================================================ */
-import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r26';
-import { clamp, lerp, makeCanvas } from './util.js?v=r26';
-import { heroFrame, drawShadow } from './sprites.js?v=r26';
+import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r28';
+import { clamp, lerp, makeCanvas } from './util.js?v=r28';
+import { heroFrame, drawShadow } from './sprites.js?v=r28';
 
 const OVER_PR = 2;              // 정적 오버레이 프리렌더 배율 (마커를 선명하게)
 
@@ -175,11 +175,11 @@ export class Renderer {
     if (isPlayer) {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
-      const g = ctx.createRadialGradient(a.x, a.y - 2, 0, a.x, a.y - 2, 16);
-      g.addColorStop(0, 'rgba(140,185,255,.12)');
-      g.addColorStop(1, 'rgba(140,185,255,0)');
+      const g = ctx.createRadialGradient(a.x, a.y - 2, 0, a.x, a.y - 2, 18);
+      g.addColorStop(0, 'rgba(150,195,255,.16)');
+      g.addColorStop(1, 'rgba(150,195,255,0)');
       ctx.fillStyle = g;
-      ctx.beginPath(); ctx.ellipse(a.x, a.y - 2, 16, 9, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(a.x, a.y - 2, 18, 10, 0, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
   }

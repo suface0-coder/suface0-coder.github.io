@@ -6,8 +6,8 @@
    · 조명  : 가로등 · 네온 · 상점 불빛 (사진 위에 가산)
    · 스팟  : 6개 인터랙션 지점 + 바닥 마커
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H } from './config.js?v=r26';
-import { hexA } from './util.js?v=r26';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H } from './config.js?v=r28';
+import { hexA } from './util.js?v=r28';
 
 /* ------------------------------------------------------------
    좌표계
@@ -82,7 +82,7 @@ const SPOT_DEFS = [
   },
   {
     id: 'rooftop', icon: 'roof', color: '#7fb0ff',
-    x: 676, y: 432, radius: 30, title: '루프탑 바 LUNA',
+    x: 666, y: 430, radius: 30, title: '루프탑 바 LUNA',
     label: '루프탑 바 올라가 보기',
     dialogue: [
       { nar: '옥상으로 통하는 철문. 오늘은 굳게 닫혀 있다.' },
@@ -93,7 +93,7 @@ const SPOT_DEFS = [
   },
   {
     id: 'vinyl', icon: 'record', color: '#c39bff',
-    x: 590, y: 556, radius: 32, title: '바이닐 바 VINYL',
+    x: 604, y: 556, radius: 32, title: '바이닐 바 VINYL',
     label: '골목 바이닐 바 살펴보기',
     dialogue: [
       { nar: '골목 안쪽, 계단 아래로 이어지는 작은 문. 간판엔 VINYL.' },
