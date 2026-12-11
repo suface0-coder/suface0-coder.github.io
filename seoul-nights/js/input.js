@@ -9,7 +9,8 @@ export class Input {
     this.actionQueued = false;
     this.anyQueued = false;
     this.stickActive = false;
-    this.isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+    const forced = new URLSearchParams(location.search).get('touch') === '1';
+    this.isTouch = forced || matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 
     this._bindKeys(onFirstInput);
     if (stick) this._bindStick(stick, knob);
