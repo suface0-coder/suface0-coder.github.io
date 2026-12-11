@@ -271,7 +271,7 @@ body.touch.dialogue-open .touch{opacity:0;pointer-events:none}
 body.touch .minimap{width:118px;height:118px;right:12px;bottom:auto;top:calc(58px + env(safe-area-inset-top))}
 
 /* ---------------- modal ---------------- */
-.modal{position:absolute;inset:0;z-index:70;background:rgba(4,5,10,.78);backdrop-filter:blur(6px);
+.modal{position:absolute;inset:0;z-index:70;background:rgba(4,5,10,.88);
   display:grid;place-items:center;padding:20px}
 .modal[hidden]{display:none}
 .modal-box{

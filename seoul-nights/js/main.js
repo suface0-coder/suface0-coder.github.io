@@ -159,10 +159,10 @@ function setupUI() {
     }
   });
 
-  el.btnHelp.addEventListener('click', () => { el.help.hidden = false; });
-  el.btnMap.addEventListener('click', () => toggleMinimap());
+  onTap(el.btnHelp, () => { el.help.hidden = false; });
+  onTap(el.btnMap, () => toggleMinimap());
   onTap(el.btnTravel, () => toggleTravel());
-  el.btnSound.addEventListener('click', () => {
+  onTap(el.btnSound, () => {
     audio.init();
     audio.setMuted(!audio.muted);
     el.btnSound.classList.toggle('off', audio.muted);
