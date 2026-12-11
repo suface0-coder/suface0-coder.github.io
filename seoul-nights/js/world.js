@@ -4,8 +4,8 @@
    · 절차적 픽셀 아트 페인팅(정적 레이어)
    · 광원 / 인터랙션 스팟 / 구역명
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r11';
-import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r11';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r12';
+import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r12';
 
 const T = (n) => n * TILE;
 

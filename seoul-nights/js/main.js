@@ -1,16 +1,16 @@
 /* ============================================================
    main.js — 서울 나이트 · Day 1 : 이태원의 밤
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r11';
-import { buildSprites } from './sprites.js?v=r11';
-import { createWorld } from './world.js?v=r11';
-import { Renderer } from './render.js?v=r11';
-import { Player } from './player.js?v=r11';
-import { Input } from './input.js?v=r11';
-import { Dialogue } from './dialogue.js?v=r11';
-import { CutscenePlayer, CUTSCENES } from './cutscene.js?v=r11';
-import { Audio } from './audio.js?v=r11';
-import { pad2 } from './util.js?v=r11';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r12';
+import { buildSprites } from './sprites.js?v=r12';
+import { createWorld } from './world.js?v=r12';
+import { Renderer } from './render.js?v=r12';
+import { Player } from './player.js?v=r12';
+import { Input } from './input.js?v=r12';
+import { Dialogue } from './dialogue.js?v=r12';
+import { CutscenePlayer, CUTSCENES } from './cutscene.js?v=r12';
+import { Audio } from './audio.js?v=r12';
+import { pad2 } from './util.js?v=r12';
 
 const $ = (s) => document.querySelector(s);
 
@@ -357,6 +357,7 @@ window.SN = {
     return !!s;
   },
   press(action = true) { input.actionQueued = action; },
+  start() { startGame(); },
   overview() { renderer.setScale(Math.min(window.innerWidth / 1024, window.innerHeight / 1024)); },
   get info() {
     return {
