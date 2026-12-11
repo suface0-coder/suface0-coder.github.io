@@ -221,8 +221,8 @@ function paintGround(ctx) {
   for (let i = 0; i < 9; i++) {
     const x = Math.floor(rnd() * WORLD_W), w = 30 + rnd() * 90, h = 8 + rnd() * 20;
     const y = roadY + 8 + Math.floor(rnd() * (roadH - 20));
-    pxa(ctx, '#1e1f28', 0.55, x, y, w, h);
-    pxa(ctx, '#333542', 0.22, x, y, w, 1);
+    pxa(ctx, '#1e1f28', 0.28, x, y, w, h);
+    pxa(ctx, '#333542', 0.12, x, y, w, 1);
   }
   // 중앙선 (이중 황색)
   for (const yy of [roadY + 37, roadY + 41]) pxa(ctx, '#9c8a4e', 0.6, 0, yy, WORLD_W, 1);
@@ -660,17 +660,20 @@ function paintFrontBuilding(ctx, b, st, rnd) {
   frontFacade(ctx, X, Y, W, H, st, b.kind, rnd, faceUp);
 
   if (b.kind === 'station') {
-    // 역 입구 아치 + 계단
     const gx = X + W / 2;
-    px(ctx, '#12141f', gx - 34, Y - 2, 68, 30);
-    px(ctx, '#232a3e', gx - 32, Y, 64, 26);
-    pxa(ctx, '#cfe4ff', 0.18, gx - 30, Y + 2, 60, 22);
-    sign(ctx, '이태원역', gx, Y + 13, { color: '#eaf2ff', size: 13, font: '800', glow: '#6fa8ff' });
-    sign(ctx, 'Itaewon Stn.', gx, Y + 24, { color: '#9fb4dd', size: 7, font: '600' });
-    // 지하철 노선 원
-    ctx.fillStyle = '#0e1a2c'; ctx.beginPath(); ctx.arc(gx + 42, Y + 14, 7, 0, Math.PI * 2); ctx.fill();
-    pxa(ctx, '#2b7fff', 0.9, gx + 38, Y + 10, 8, 8);
-    sign(ctx, '6', gx + 42, Y + 14, { color: '#fff', size: 7, font: '800' });
+    // 입구 구조물
+    pxa(ctx, '#000000', 0.5, gx - 48, Y - 2, 100, 36);
+    px(ctx, '#0b0e16', gx - 50, Y - 4, 100, 34);
+    px(ctx, '#1b2233', gx - 48, Y - 2, 96, 30);
+    pxa(ctx, '#cfe4ff', 0.10, gx - 46, Y, 92, 26);
+    px(ctx, '#2b7fff', gx - 48, Y - 2, 96, 2);
+    px(ctx, '#1a4f9e', gx - 48, Y + 28, 96, 2);
+    sign(ctx, '이태원역', gx - 4, Y + 9, { color: '#eaf2ff', size: 11, font: '800', glow: '#5b86d6' });
+    sign(ctx, 'Itaewon  ·  1번 출구', gx - 4, Y + 21, { color: '#9db4dd', size: 6.5, font: '700' });
+    // 노선 배지
+    ctx.fillStyle = '#2b7fff';
+    ctx.beginPath(); ctx.arc(gx + 38, Y + 10, 8, 0, Math.PI * 2); ctx.fill();
+    sign(ctx, '6', gx + 38, Y + 10, { color: '#ffffff', size: 8, font: '800' });
   }
   if (b.kind === 'cvs') {
     // 편의점 밝은 간판 + 자판기
@@ -945,11 +948,11 @@ function tree(ctx, x, y) {
   px(ctx, '#332619', x - 1, y - 16, 1, 16);
   const blobs = [[0, -26, 13], [-8, -20, 10], [8, -20, 10], [0, -34, 9]];
   blobs.forEach(([dx, dy, r]) => {
-    ctx.fillStyle = C.foliage;
+    ctx.fillStyle = '#1e3b2c';
     ctx.beginPath(); ctx.arc(x + dx, y + dy, r, 0, Math.PI * 2); ctx.fill();
   });
   blobs.forEach(([dx, dy, r]) => {
-    ctx.fillStyle = C.foliageHi;
+    ctx.fillStyle = '#2a4e39';
     ctx.beginPath(); ctx.arc(x + dx - 2, y + dy - 3, r * 0.62, 0, Math.PI * 2); ctx.fill();
   });
   pxa(ctx, '#0c1a14', 0.5, x - 12, y - 12, 24, 6);
@@ -959,9 +962,9 @@ function planter(ctx, x, y) {
   px(ctx, '#2a2733', x - 7, y - 8, 14, 9);
   px(ctx, '#3a3646', x - 7, y - 8, 14, 2);
   px(ctx, '#16151d', x - 6, y - 7, 12, 2);
-  ctx.fillStyle = '#20402f';
+  ctx.fillStyle = '#1c3527';
   ctx.beginPath(); ctx.arc(x, y - 12, 8, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#2f5a41';
+  ctx.fillStyle = '#284b36';
   ctx.beginPath(); ctx.arc(x - 2, y - 14, 5, 0, Math.PI * 2); ctx.fill();
 }
 
@@ -1089,9 +1092,6 @@ function paintStationStairs(ctx) {
   px(ctx, '#4a4f66', x, y + 2, w, 2);
   px(ctx, '#252836', x, y + 2, 2, h);
   px(ctx, '#252836', x + w - 2, y + 2, 2, h);
-  // 역명 표지
-  px(ctx, '#11203a', x + w / 2 - 18, y - 12, 36, 9);
-  sign(ctx, '이태원역', x + w / 2, y - 7.5, { color: '#dbe9ff', size: 6.5, font: '800' });
 }
 
 function paintRailing(ctx) {
