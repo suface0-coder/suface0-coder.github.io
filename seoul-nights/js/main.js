@@ -1,16 +1,16 @@
 /* ============================================================
    main.js — 서울 나이트 · Day 1 : 이태원의 밤
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r32';
-import { buildSprites } from './sprites.js?v=r32';
-import { createWorld } from './world.js?v=r32';
-import { Renderer } from './render.js?v=r32';
-import { Player } from './player.js?v=r32';
-import { Input } from './input.js?v=r32';
-import { Dialogue } from './dialogue.js?v=r32';
-import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r32';
-import { Audio } from './audio.js?v=r32';
-import { pad2 } from './util.js?v=r32';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r33';
+import { buildSprites } from './sprites.js?v=r33';
+import { createWorld } from './world.js?v=r33';
+import { Renderer } from './render.js?v=r33';
+import { Player } from './player.js?v=r33';
+import { Input } from './input.js?v=r33';
+import { Dialogue } from './dialogue.js?v=r33';
+import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r33';
+import { Audio } from './audio.js?v=r33';
+import { pad2 } from './util.js?v=r33';
 
 const $ = (s) => document.querySelector(s);
 
@@ -182,9 +182,10 @@ function startGame() {
   try { audio.init(); audio.resume(); } catch (_) {}
   el.title.style.pointerEvents = 'none';
   el.title.classList.add('hide');
-  setTimeout(() => { el.title.style.display = 'none'; }, 700);
+  el.title.style.display = 'none';
   toast('이태원 · 금요일 밤 21:00', 2600);
 }
+window.__enterGame = startGame;
 
 /* ---------------- 루프 ---------------- */
 let last = performance.now();
