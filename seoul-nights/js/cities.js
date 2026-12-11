@@ -17,7 +17,7 @@ export const CITIES = [
   {
     id: 'hongdae', name: '홍대', zone: '홍대 걷고싶은거리',
     line: '2호선', kind: '지하철', accent: '#ff3d8b',
-    map: 'assets/maps/01-hongdae.webp?v=r49',
+    map: 'assets/maps/01-hongdae.webp?v=r50',
     spawn:[50,50],
     walk: [
       [0,43,100,14],
@@ -109,7 +109,7 @@ export const CITIES = [
   {
     id: 'itaewon', name: '이태원', zone: '이태원 네온 골목',
     line: '6호선', kind: '지하철', accent: '#b98cff',
-    map: 'assets/maps/02-itaewon.webp?v=r49',
+    map: 'assets/maps/02-itaewon.webp?v=r50',
     spawn:[50,50],
     walk: [
       [0,43,100,13],
@@ -219,7 +219,7 @@ export const CITIES = [
   {
     id: 'gangnam', name: '강남', zone: '강남대로',
     line: '2호선', kind: '지하철', accent: '#3fe6ff',
-    map: 'assets/maps/03-gangnam.webp?v=r49',
+    map: 'assets/maps/03-gangnam.webp?v=r50',
     spawn:[50,50],
     walk: [
       [0,44,100,12],
@@ -308,7 +308,7 @@ export const CITIES = [
   {
     id: 'seomyeon', name: '부산 서면', zone: '서면 1번가',
     line: 'KTX · 1호선', kind: 'KTX', accent: '#ff6fb0',
-    map: 'assets/maps/04-seomyeon.webp?v=r49',
+    map: 'assets/maps/04-seomyeon.webp?v=r50',
     spawn:[50,50],
     walk: [
       [0,44,100,13],
@@ -396,7 +396,7 @@ export const CITIES = [
   {
     id: 'haeundae', name: '부산 해운대', zone: '해운대해수욕장',
     line: 'KTX · 2호선', kind: 'KTX', accent: '#3fe6ff',
-    map: 'assets/maps/05-haeundae.webp?v=r49',
+    map: 'assets/maps/05-haeundae.webp?v=r50',
     spawn:[31,48],
     walk: [
       [0,44,100,8],
@@ -485,7 +485,7 @@ export const CITIES = [
   {
     id: 'dongseongro', name: '대구 동성로', zone: '동성로 중앙로',
     line: 'KTX · 1호선', kind: 'KTX', accent: '#ff5ea8',
-    map: 'assets/maps/06-dongseongro.webp?v=r49',
+    map: 'assets/maps/06-dongseongro.webp?v=r50',
     spawn:[50,50],
     walk: [
       [0,44,100,11],
@@ -574,7 +574,7 @@ export const CITIES = [
   {
     id: 'songdo', name: '인천 송도', zone: '송도 센트럴파크',
     line: 'KTX · 수인분당', kind: 'KTX', accent: '#63e8a0',
-    map: 'assets/maps/07-songdo.webp?v=r49',
+    map: 'assets/maps/07-songdo.webp?v=r50',
     spawn:[50,50],
     walk: [
       [0,44,100,11],
@@ -663,7 +663,7 @@ export const CITIES = [
   {
     id: 'dunsan', name: '대전 둔산', zone: '둔산동 먹자골목',
     line: 'KTX · 1호선', kind: 'KTX', accent: '#b98cff',
-    map: 'assets/maps/08-dunsan.webp?v=r49',
+    map: 'assets/maps/08-dunsan.webp?v=r50',
     spawn:[68,50],
     walk: [
       [0,43,100,13],
@@ -751,7 +751,7 @@ export const CITIES = [
   {
     id: 'chungjangno', name: '광주 충장로', zone: '충장로 골목시장',
     line: 'KTX · 1호선', kind: 'KTX', accent: '#ff9a4d',
-    map: 'assets/maps/09-chungjangno.webp?v=r49',
+    map: 'assets/maps/09-chungjangno.webp?v=r50',
     spawn:[49,48],
     walk: [
       [0,40,100,15],
@@ -838,7 +838,7 @@ export const CITIES = [
   {
     id: 'jeju', name: '제주 연동', zone: '연동 누웨마루거리',
     line: '항공 · 제주', kind: '항공', accent: '#ff6fb0',
-    map: 'assets/maps/10-jeju.webp?v=r49',
+    map: 'assets/maps/10-jeju.webp?v=r50',
     spawn:[50,48],
     walk: [
       [0,43,100,10],

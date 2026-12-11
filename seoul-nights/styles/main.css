@@ -404,3 +404,28 @@ body.touch .title-controls .only-touch{display:inline}
 .route-node.from circle{fill:var(--cyan)} .route-node.to circle{fill:var(--pink)}
 .route-node.from text,.route-node.to text{fill:#fff;font-size:13px}
 .route-vehicle{position:absolute;font-size:30px;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 14px rgba(0,0,0,.8));pointer-events:none}
+
+/* r50 메인 루트 · 스페셜 컷신 */
+.badge.lover{background:linear-gradient(135deg,#ff3d8b,#ff8fc0);color:#fff}
+.route-prog{display:flex;gap:5px;margin-top:6px}
+.route-seg{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(150,175,255,.18);color:#8b93b2}
+.route-seg i{font-style:normal;font-size:10px;font-weight:800}
+.route-seg em{font-style:normal;font-size:9.5px;opacity:.8}
+.route-seg.done{background:linear-gradient(135deg,rgba(255,61,139,.85),rgba(185,140,255,.85));color:#fff;border-color:transparent}
+.route-seg.cur{border-color:var(--pink);color:#ffd9f0;box-shadow:0 0 0 1px rgba(255,61,139,.5) inset}
+.special-cutscene{position:fixed;inset:0;z-index:90;background:#05050a;overflow:hidden}
+.special-cutscene[hidden]{display:none !important}
+.sp-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.sp-video[hidden],.sp-fallback[hidden]{display:none !important}
+.sp-fallback{position:absolute;inset:0}
+.sp-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.75);animation:spZoom 9s ease-in-out infinite alternate}
+@keyframes spZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+.sp-portrait{position:absolute;right:5vw;bottom:23vh;height:min(64vh,640px);max-width:64vw;object-fit:cover;border-radius:20px;border:1px solid rgba(255,185,217,.65);box-shadow:0 24px 60px rgba(0,0,0,.8),0 0 0 6px rgba(255,61,139,.12);animation:spIn 1.1s ease both}
+@keyframes spIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.sp-card{position:absolute;left:5vw;bottom:6vh;width:min(430px,86vw);background:rgba(10,10,20,.72);border:1px solid rgba(255,143,192,.45);border-radius:18px;padding:20px 22px;backdrop-filter:blur(10px);color:#fff;animation:spIn 1.3s .15s ease both}
+.sp-title{font-size:15px;font-weight:900;letter-spacing:.04em;color:#ffb9d9;margin-bottom:10px}
+.sp-diary b{display:block;font-size:21px;line-height:1.55;margin-bottom:12px}
+.sp-diary span{display:block;font-size:13.5px;line-height:1.75;color:#d8dcf2}
+.sp-close{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;z-index:2;font-family:var(--font);font-weight:800;font-size:13px;color:#fff;background:rgba(10,10,20,.65);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 18px;cursor:pointer;touch-action:manipulation}
+body.special-open #app{pointer-events:none}
+@media (max-width:520px){.sp-portrait{position:absolute;right:5vw;bottom:23vh;height:min(64vh,640px);max-width:64vw;object-fit:cover;border-radius:20px;border:1px solid rgba(255,185,217,.65);box-shadow:0 24px 60px rgba(0,0,0,.8),0 0 0 6px rgba(255,61,139,.12);animation:spIn 1.1s ease both}.sp-card{left:4vw;bottom:4vh;padding:16px 18px}.sp-diary b{font-size:18px}}

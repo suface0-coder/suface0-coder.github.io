@@ -1,17 +1,17 @@
 /* ============================================================
    main.js — 서울 나이트 · 전국 10개 도시
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r49';
-import { buildSprites } from './sprites.js?v=r49';
-import { createWorld } from './world.js?v=r49';
-import { Renderer } from './render.js?v=r49';
-import { Player } from './player.js?v=r49';
-import { Input } from './input.js?v=r49';
-import { Dialogue } from './dialogue.js?v=r49';
-import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r49';
-import { Audio } from './audio.js?v=r49';
-import { pad2 } from './util.js?v=r49';
-import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r49';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r50';
+import { buildSprites } from './sprites.js?v=r50';
+import { createWorld } from './world.js?v=r50';
+import { Renderer } from './render.js?v=r50';
+import { Player } from './player.js?v=r50';
+import { Input } from './input.js?v=r50';
+import { Dialogue } from './dialogue.js?v=r50';
+import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r50';
+import { Audio } from './audio.js?v=r50';
+import { pad2 } from './util.js?v=r50';
+import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r50';
 
 const $ = (s) => document.querySelector(s);
 
@@ -55,6 +55,9 @@ const el = {
   jobs: $('#jobs'), jobsList: $('#jobs-list'), jobsDesc: $('#jobs-desc'),
   shop: $('#shop'), shopList: $('#shop-list'), shopDesc: $('#shop-desc'),
   codex: $('#codex'), codexList: $('#codex-list'), codexDesc: $('#codex-desc'),
+  special: $('#special-cutscene'), spVideo: $('#sp-video'), spFallback: $('#sp-fallback'),
+  spBg: $('#sp-bg'), spPortrait: $('#sp-portrait'), spDiary: $('#sp-diary'),
+  spTitle: $('#sp-title'), spClose: $('#sp-close'),
 };
 
 const audio = new Audio();
@@ -103,6 +106,8 @@ const state = {
   affinity: {},       // 캐릭터 번호('11') -> 호감도 0~100
   inventory: {},      // 선물 이름 -> 개수
   stageDone: {},      // '11-1' -> true
+  lovers: {},         // '11' -> true (고백 엔딩 달성)
+  cutsceneUnlocked: {}, // '11' -> true (스페셜 컷신 해금)
   scenarios: null,
 };
 try {
@@ -113,6 +118,7 @@ function saveState() {
   try { localStorage.setItem('seoul-nights-r41', JSON.stringify({
     money: state.money, day: state.day, affinity: state.affinity,
     inventory: state.inventory, stageDone: state.stageDone,
+    lovers: state.lovers, cutsceneUnlocked: state.cutsceneUnlocked,
   })); } catch (_) {}
 }
 const won = (n) => `${Math.round(n).toLocaleString('ko-KR')}원`;
@@ -121,6 +127,62 @@ const DATE_BGS = ['16-hangang-picnic','17-namsan-tower','18-hotel-suite','19-aqu
   .map((n) => `muse-pack/date_backgrounds/${n}.webp`);
 function mainOf(num) { return state.scenarios?.main_heroines?.find((m) => m.id === num) || null; }
 function subOf(num) { return state.scenarios?.sub_characters?.find((m) => m.id === num) || null; }
+const STAGE_THRESHOLDS = [25, 50, 75, 95];
+function dateBgOf(main) {
+  const bg = main?.date?.bg;
+  return bg ? `muse-pack/date_backgrounds/${bg}.webp` : null;
+}
+function outfitPath(num, kind) {
+  const n = parseInt(num, 10);
+  return n >= 11 && n <= 20 ? `muse-pack/outfits_11_20/${num}-${kind}.webp` : null;
+}
+/* 스페셜 컷신 슬롯 — assets/cutscenes/{id}-special.mp4 가 있으면 영상, 없으면 합성 폴백 */
+let specialPlaying = false;
+let pendingSpecial = null;
+async function playSpecialCutscene(num) {
+  const main = mainOf(num); const canon = canonOf(num);
+  if (!main || !el.special || specialPlaying) return false;
+  specialPlaying = true;
+  closeModals();
+  const name = canon?.name || main.name;
+  const videoSrc = main.ending?.cutscene_video || `assets/cutscenes/${num}-special.mp4`;
+  const bg = main.ending?.cutscene_bg ? `muse-pack/date_backgrounds/${main.ending.cutscene_bg}.webp` : dateBgOf(main);
+  el.spTitle.textContent = `💘 ${name} · 스페셜 컷신`;
+  el.spDiary.innerHTML = `<b>“${main.ending?.confession || ''}”</b><span>${main.ending?.diary || ''}</span>`;
+  if (el.spBg) el.spBg.style.backgroundImage = bg ? `url(${bg})` : '';
+  if (el.spPortrait) {
+    el.spPortrait.removeAttribute('src');
+    el.spPortrait.src = outfitPath(num, '데이트복') || `assets/characters/${canon?.spot?.char || num}.webp`;
+    el.spPortrait.alt = name;
+  }
+  el.special.hidden = false;
+  document.body.classList.add('special-open');
+  audio.setBgm('date');
+  // 영상 파일 존재 확인 (스팀판에서 mp4만 넣으면 자동 재생)
+  let hasVideo = false;
+  try { const r = await fetch(videoSrc, { method: 'HEAD' }); hasVideo = r.ok; } catch (_) {}
+  if (hasVideo && el.spVideo) {
+    el.spFallback.hidden = true;
+    el.spVideo.hidden = false;
+    el.spVideo.src = videoSrc;
+    el.spVideo.muted = !!audio.muted;
+    el.spVideo.onended = () => closeSpecialCutscene();
+    try { await el.spVideo.play(); } catch (_) { el.spVideo.muted = true; el.spVideo.play().catch(()=>{}); }
+  } else {
+    if (el.spVideo) { el.spVideo.pause(); el.spVideo.removeAttribute('src'); el.spVideo.hidden = true; }
+    el.spFallback.hidden = false;
+  }
+  return true;
+}
+function closeSpecialCutscene() {
+  if (!el.special) return;
+  if (el.spVideo) { el.spVideo.pause(); el.spVideo.removeAttribute('src'); el.spVideo.load?.(); }
+  el.special.hidden = true;
+  document.body.classList.remove('special-open');
+  specialPlaying = false;
+  audio.setBgm('city');
+  input.clearQueue();
+}
 function addAffinity(num, delta, label) {
   if (!num || !delta) return;
   state.affinity[num] = Math.max(0, Math.min(100, (state.affinity[num] || 0) + delta));
@@ -135,7 +197,7 @@ function advanceMinutes(min) {
 function updateMoney() { if (el.money) el.money.textContent = `💰 ${won(state.money)}`; }
 async function loadScenarios() {
   try {
-    const r = await fetch('muse-pack/game_scenarios.json?v=r49');
+    const r = await fetch('muse-pack/game_scenarios.json?v=r50');
     if (r.ok) state.scenarios = await r.json();
   } catch (_) {}
   buildTravelList(); updateMoney();
@@ -183,7 +245,7 @@ async function boot() {
     el.touch.hidden = false;
   }
   el.promptKey.textContent = input.isTouch ? 'A' : 'Space';
-  el.day.textContent = `DAY ${state.day} · r49`;
+  el.day.textContent = `DAY ${state.day} · r50`;
   updateObjective();
   updateClock();
   requestAnimationFrame(loop);
@@ -236,6 +298,7 @@ function setupUI() {
   onTap(el.btnShop, () => { buildShop(); openModal(el.shop); });
   onTap(el.btnCodex, () => { buildCodex(); openModal(el.codex); });
   onTap(el.btnBag, () => { buildBag(); openModal(el.bag); });
+  if (el.spClose) onTap(el.spClose, () => closeSpecialCutscene());
   onTap(el.btnSound, () => {
     audio.init();
     audio.setMuted(!audio.muted);
@@ -429,7 +492,7 @@ function tick(now) {
       if (input.takeAction()) { dialogue.advance(); audio.blip(520, 0.03, 0.02); }
     } else {
       const axis = input.axis();
-      player.update(dt, axis, world, {}); // r49: 발소리 제거
+      player.update(dt, axis, world, {}); // r50: 발소리 제거
       handleInteraction();
     }
 
@@ -489,17 +552,19 @@ function interact(spot) {
     let lines = spot.lines.slice();
     let bg = null;
     let portraitSrc = outfitSrc(aff >= 60 ? '데이트복' : '일상복');
-    // 메인 히로인 3단계 이벤트 (호감도 도달 + 미완료 단계)
+    // 메인 히로인 4단계 이벤트 (25/50/75/95 · 호감도 도달 + 미완료 단계)
     const ev = main?.events?.find((e) => aff >= e.affinity && !state.stageDone[`${num}-${e.stage}`]);
     if (ev) {
-      bg = DATE_BGS[(parseInt(num, 10) + ev.stage) % DATE_BGS.length];
+      bg = dateBgOf(main) || DATE_BGS[(parseInt(num, 10) + ev.stage) % DATE_BGS.length];
       portraitSrc = outfitSrc('데이트복') || portraitSrc;
       lines = [
-        { nar: `✦ ${spot.name} · 호감도 이벤트 ${ev.stage}단계 (호감도 ${aff}/100)` },
-        { text: ev.script },
+        { nar: `✦ ${spot.name} · Stage ${ev.stage}/4 ${ev.title || ''} (호감도 ${aff}/100)` },
+        ...(ev.lines?.length ? ev.lines : [{ text: ev.script }]),
         { choices: ev.choices.map((c) => ({
-          label: c.text, affinity: c.affinity || 0, stage: ev.stage,
-          next: [{ text: c.response }, ...(c.ending ? [{ nar: `— ${c.ending} —` }] : [])],
+          label: c.text, affinity: c.affinity || 0,
+          stage: c.retry ? null : ev.stage, ending: c.ending || null,
+          next: [...(c.response_lines?.length ? c.response_lines : [{ text: c.response }]),
+                 ...(c.ending === 'lover' ? [{ nar: '💘 연인 달성 — 스페셜 컷신이 해금됐어요. 도감에서 다시보기 할 수 있어요.' }] : [])],
         })) },
       ];
     } else if (sub && isNew) {
@@ -513,10 +578,25 @@ function interact(spot) {
       label: `🎁 ${gname} 선물하기`, gift: gname,
       next: [{ text: '어머, 이거 저한테 주는 거예요? …고마워요, 정말로.' }],
     }));
-    if (aff >= 30) extra.push({
-      label: '🌙 데이트 신청하기 (50,000원 · 2시간)', date: true,
-      next: [{ nar: '두 사람은 밤의 데이트 스팟으로 향했다.' }, { text: '오늘 밤, 당신과 함께라서 좋아요.' }],
-    });
+    if (aff >= 30) {
+      if (state.money < 50000) {
+        extra.push({ label: '🌙 데이트 신청하기 (50,000원 · 2시간)',
+          next: [{ text: '오늘은… 지갑 사정이 안 좋아 보여요. 다음에 멋지게 신청해 주세요.' }] });
+      } else if (main?.date) {
+        extra.push({
+          label: `🌙 데이트 신청하기 — ${main.date.place} (50,000원 · 2시간)`, date: true,
+          next: [...main.date.lines,
+            { choices: main.date.choices.map((c) => ({
+              label: c.text, affinity: c.affinity || 0, next: c.response_lines || [{ text: c.response }],
+            })) }],
+        });
+      } else {
+        extra.push({
+          label: '🌙 데이트 신청하기 (50,000원 · 2시간)', date: true,
+          next: [{ nar: '두 사람은 밤의 데이트 스팟으로 향했다.' }, { text: '오늘 밤, 당신과 함께라서 좋아요.' }],
+        });
+      }
+    }
     extra.push({ label: '다음에 또 봐요', next: [{ text: '네, 또 만나요. 이 도시의 밤에서요.' }] });
     lines = lines.concat([{ choices: extra }]);
     if (ev || aff >= 30) audio.setBgm('date'); // 호감도 이벤트/깊은 대화
@@ -529,6 +609,14 @@ function interact(spot) {
       onChoice: (c) => {
         if (!c) return;
         if (c.stage) { state.stageDone[`${num}-${c.stage}`] = true; saveState(); }
+        if (c.ending === 'lover') {
+          state.lovers[num] = true;
+          state.cutsceneUnlocked[num] = true;
+          state.stageDone[`${num}-4`] = true;
+          pendingSpecial = num;
+          saveState();
+          toast(`💘 ${spot.name}와 연인이 됐어요!`, 3200);
+        }
         if (c.affinity) addAffinity(num, c.affinity, spot.name);
         if (c.gift) {
           state.inventory[c.gift] = Math.max(0, (state.inventory[c.gift] || 0) - 1);
@@ -539,15 +627,18 @@ function interact(spot) {
         if (c.date) { audio.setBgm('date');
           if (state.money >= 50000) {
             state.money -= 50000; advanceMinutes(120); updateMoney();
-            addAffinity(num, 12, '데이트');
+            if (!main?.date) addAffinity(num, 12, '데이트'); // 메인 데이트는 분기 선택지에서 호감도 상승
             // 데이트 배경 + 데이트복으로 전환
             dialogue.setPortrait({ char: spot.char, job: spot.job, name: spot.name,
-              portraitSrc: outfitSrc('데이트복'), bg: DATE_BGS[parseInt(num, 10) % DATE_BGS.length] });
+              portraitSrc: outfitSrc('데이트복'), bg: dateBgOf(main) || DATE_BGS[parseInt(num, 10) % DATE_BGS.length] });
           } else toast('💰 데이트 비용 50,000원이 부족해요', 2500);
           saveState();
         }
       },
-      onEnd: () => {},
+      onEnd: () => {
+        if (pendingSpecial) { const n = pendingSpecial; pendingSpecial = null;
+          setTimeout(() => playSpecialCutscene(n), 250); }
+      },
     });
   } else {
     if (first && spot.title) toast(`${spot.title} · ${state.seen.size}/${world.spots.length}`, 1600);
@@ -702,7 +793,7 @@ function buildShop() {
 function buildCodex() {
   const mains = state.scenarios?.main_heroines || [];
   const subs = state.scenarios?.sub_characters || [];
-  el.codexDesc.textContent = `메인 히로인 ${mains.length}명 (3단계 루트) · 서브 인연 ${subs.length}명 — 만난 인연 ${state.met.size}/${TOTAL_CHARACTERS}`;
+  el.codexDesc.textContent = `메인 히로인 ${mains.length}명 (4단계 루트 · 고백 엔딩) · 서브 인연 ${subs.length}명 — 만난 인연 ${state.met.size}/${TOTAL_CHARACTERS}`;
   el.codexList.innerHTML = '';
   const all = [...mains.map((c) => ({ ...c, main: true })), ...subs]
     .sort((a, b) => a.id.localeCompare(b.id));
@@ -712,8 +803,25 @@ function buildCodex() {
       collection_line: `${canon.city}의 ${canon.job}` }; }
     const aff = state.affinity[c.id] || 0;
     const row = document.createElement('div'); row.className = 'sys-row codex-row';
+    const lover = c.main && state.lovers?.[c.id];
     row.innerHTML = `<div class="sys-main"><b>${c.id} ${c.name}</b> <span class="badge ${c.main ? 'main' : 'dlc'}">${c.main ? '메인 루트' : '향후 확장 DLC 루트 오픈 예정'}</span>` +
+      (lover ? ' <span class="badge lover">💘 연인 달성</span>' : '') +
       `<i>${c.city} · ${c.main ? c.job + ' · ' + c.personality : c.collection_line} · 💗${aff}/100</i></div>`;
+    if (c.main) {
+      const prog = document.createElement('div'); prog.className = 'route-prog';
+      prog.innerHTML = STAGE_THRESHOLDS.map((th, i) => {
+        const done = !!state.stageDone[`${c.id}-${i + 1}`] || (i === 3 && lover);
+        const cur = !done && aff >= th;
+        return `<span class="route-seg${done ? ' done' : cur ? ' cur' : ''}"><i>Stage ${i + 1}</i><em>${th}+</em></span>`;
+      }).join('');
+      row.querySelector('.sys-main').appendChild(prog);
+      const unlocked = !!state.cutsceneUnlocked?.[c.id] || lover;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'sys-btn';
+      b.textContent = unlocked ? '🎬 컷신 다시보기' : '🔒 컷신';
+      b.disabled = !unlocked;
+      onTap(b, () => { if (!b.disabled) playSpecialCutscene(c.id); });
+      row.appendChild(b);
+    }
     el.codexList.appendChild(row);
   });
 }
@@ -731,7 +839,7 @@ function updateClock() {
   const hh = Math.floor(m / 60) % 24;
   const mm = m % 60;
   el.clock.textContent = `${pad2(hh)}:${pad2(mm)}`;
-  if (el.day) el.day.textContent = `DAY ${state.day} · r49`;
+  if (el.day) el.day.textContent = `DAY ${state.day} · r50`;
 }
 
 let lastCity = '';
@@ -815,6 +923,7 @@ window.SN = {
   get spots() { return world.spots; },
   travel: (id) => travelTo(id),
   buildJobs, buildShop, buildCodex, buildBag, canonOf, addAffinity, advanceMinutes,
+  playSpecialCutscene, closeSpecialCutscene, saveState,
   teleport(tx, ty) { player.x = tx * TILE; player.y = ty * TILE; renderer.dirty = true; },
   moveTo(px, py) { player.x = px; player.y = py; renderer.dirty = true; renderer.follow(player, 1); },
   interact(id) {

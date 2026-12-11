@@ -9,7 +9,7 @@
 <link rel="icon" href="data:," />
 <link rel="preload" href="assets/bgm/city-night.mp3" as="audio" type="audio/mpeg" />
 <link rel="preload" href="assets/bgm/date-sweet.mp3" as="audio" type="audio/mpeg" />
-<link rel="stylesheet" href="styles/main.css?v=r49" />
+<link rel="stylesheet" href="styles/main.css?v=r50" />
 </head>
 <body>
 <div id="app">
@@ -23,7 +23,7 @@
         <span id="zone-name">이태원</span>
       </div>
       <div class="hud-meta">
-        <span id="day-label">DAY 1 · r49</span>
+        <span id="day-label">DAY 1 · r50</span>
         <span class="dot">·</span>
         <span id="clock">금요일 21:00</span><span class="dot">·</span><span id="money">💰 200,000원</span>
       </div>
@@ -159,6 +159,20 @@
 <h2>🎒 가방</h2><p class="sys-desc" id="bag-desc"></p><div class="sys-list" id="bag-list"></div>
 <button class="btn-close" type="button" data-close="bag" onclick="window.__closeModal && window.__closeModal('bag')">닫기</button></div></div>
 
-<script type="module" src="js/main.js?v=r49"></script>
+<!-- 스페셜 컷신 슬롯 — #app 바깥 최상단. assets/cutscenes/{id}-special.mp4 있으면 영상, 없으면 합성 폴백 -->
+<div id="special-cutscene" class="special-cutscene" hidden>
+  <video id="sp-video" class="sp-video" playsinline hidden></video>
+  <div id="sp-fallback" class="sp-fallback">
+    <div id="sp-bg" class="sp-bg"></div>
+    <img id="sp-portrait" class="sp-portrait" alt="" />
+    <div class="sp-card">
+      <div id="sp-title" class="sp-title"></div>
+      <div id="sp-diary" class="sp-diary"></div>
+    </div>
+  </div>
+  <button id="sp-close" class="sp-close" type="button">닫기 ✕</button>
+</div>
+
+<script type="module" src="js/main.js?v=r50"></script>
 </body>
 </html>
