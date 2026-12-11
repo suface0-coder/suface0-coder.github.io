@@ -285,6 +285,7 @@ function updateObjective() {
 
 let toastT = null;
 function toast(msg, ms = 1800) {
+  if (!el.toast) return;
   el.toast.textContent = msg;
   el.toast.hidden = false;
   el.toast.style.animation = 'none';
