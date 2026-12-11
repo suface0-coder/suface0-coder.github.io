@@ -258,13 +258,16 @@ export class Renderer {
     const persp = 0.82 + (player.y / WORLD_H) * 0.36;
     const h = 68 * persp;
     ctx.save();
-    ctx.fillStyle = 'rgba(0,0,0,.5)';
-    ctx.beginPath(); ctx.ellipse(player.x, player.y + 1, 10 * persp, 3.4 * persp, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,.55)';
+    ctx.beginPath(); ctx.ellipse(player.x, player.y + 1, 11 * persp, 3.8 * persp, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(110,205,255,.85)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.ellipse(player.x, player.y + 1, 13 * persp, 4.8 * persp, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.globalCompositeOperation = 'lighter';
-    const g = ctx.createRadialGradient(player.x, player.y - 2, 0, player.x, player.y - 2, 16);
-    g.addColorStop(0, 'rgba(150,195,255,.16)'); g.addColorStop(1, 'rgba(150,195,255,0)');
+    const g = ctx.createRadialGradient(player.x, player.y - 2, 0, player.x, player.y - 2, 18);
+    g.addColorStop(0, 'rgba(130,205,255,.24)'); g.addColorStop(1, 'rgba(130,205,255,0)');
     ctx.fillStyle = g;
-    ctx.beginPath(); ctx.ellipse(player.x, player.y - 2, 16, 9, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(player.x, player.y - 2, 18, 10, 0, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
     const img = this.charImg('00-protagonist');
     if (img.complete && img.naturalWidth) {
