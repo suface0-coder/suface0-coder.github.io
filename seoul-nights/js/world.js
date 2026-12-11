@@ -4,8 +4,8 @@
    · 절차적 픽셀 아트 페인팅(정적 레이어)
    · 광원 / 인터랙션 스팟 / 구역명
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r17';
-import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r17';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r18';
+import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r18';
 
 const T = (n) => n * TILE;
 
@@ -971,6 +971,33 @@ function paintProps(ctx, lights) {
   bicycle(ctx, T(43.4), T(50.2));
   scooter(ctx, T(34.4), T(44.9));
 
+  // 골목을 가로지르는 전선 · 매달린 전구
+  [17.5, 26.5, 35.5, 44.5].forEach((ty, i) => {
+    const y = T(ty);
+    for (let k = 0; k < 2; k++) {
+      ctx.strokeStyle = 'rgba(9,9,15,.85)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(T(28) - 2, y + k * 3);
+      ctx.quadraticCurveTo(T(31.5), y + 9 + k * 3, T(35) + 2, y + k * 3);
+      ctx.stroke();
+    }
+    if (i % 2 === 0) {
+      const bx = T(31.5);
+      px(ctx, '#14141d', bx, y + 8, 1, 4);
+      pxa(ctx, '#ffd9a0', 0.9, bx - 1, y + 12, 3, 2);
+    }
+  });
+
+  // 골목 잡동사니
+  trashBags(ctx, T(28.8), T(33.6));
+  trashBags(ctx, T(34.4), T(30.2));
+  crates(ctx, T(28.7), T(19.8));
+  stoolStack(ctx, T(34.5), T(25.4));
+  acUnit(ctx, T(28.9), T(44.6));
+  cone(ctx, T(33.8), T(42.2));
+  cone(ctx, T(29.2), T(47.6));
+
   // 골목 입간판
   board(ctx, T(29.2), T(44.4), '오늘의 공연', '22:00 VINYL');
   board(ctx, T(31.6), T(15.6), '남산 전망', '↑ 30m');
@@ -1098,6 +1125,47 @@ function telescope(ctx, x, y) {
   ctx.fillStyle = '#5a6478';
   ctx.fillRect(-4, -10, 8, 2);
   ctx.restore();
+}
+
+function trashBags(ctx, x, y) {
+  const bags = [[0, 0, 6, 8], [-7, 2, 6, 7], [5, 3, 5, 6]];
+  bags.forEach(([dx, dy, w, h]) => {
+    ctx.fillStyle = '#20202b';
+    ctx.beginPath(); ctx.ellipse(x + dx, y + dy, w / 2, h / 2, 0.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#2b2b38';
+    ctx.beginPath(); ctx.ellipse(x + dx - 1, y + dy - 1, w / 3, h / 3, 0.2, 0, Math.PI * 2); ctx.fill();
+  });
+  pxa(ctx, '#000000', 0.4, x - 9, y + 5, 20, 3);
+}
+
+function crates(ctx, x, y) {
+  px(ctx, '#3b2f24', x - 8, y - 14, 16, 15);
+  px(ctx, '#4d3d2e', x - 7, y - 13, 14, 13);
+  for (let i = 0; i < 3; i++) pxa(ctx, '#2c231a', 0.7, x - 7, y - 10 + i * 4, 14, 1);
+  px(ctx, '#3b2f24', x - 6, y - 21, 13, 8);
+  px(ctx, '#4d3d2e', x - 5, y - 20, 11, 6);
+}
+
+function stoolStack(ctx, x, y) {
+  for (let i = 0; i < 3; i++) {
+    px(ctx, '#4a3550', x - 7, y - 4 - i * 4, 14, 3);
+    px(ctx, '#5c4364', x - 7, y - 4 - i * 4, 14, 1);
+  }
+  px(ctx, '#2c1f33', x - 5, y + 1, 2, 4);
+  px(ctx, '#2c1f33', x + 4, y + 1, 2, 4);
+}
+
+function acUnit(ctx, x, y) {
+  px(ctx, '#20222c', x - 10, y - 9, 20, 10);
+  px(ctx, '#2e313e', x - 9, y - 8, 18, 8);
+  for (let i = 0; i < 4; i++) pxa(ctx, '#40445a', 0.8, x - 7, y - 7 + i * 2, 14, 1);
+  pxa(ctx, '#000000', 0.4, x - 10, y + 1, 20, 2);
+}
+
+function cone(ctx, x, y) {
+  px(ctx, '#c8471f', x - 3, y - 9, 7, 9);
+  pxa(ctx, '#f0f0f0', 0.85, x - 3, y - 6, 7, 2);
+  px(ctx, '#8d3116', x - 5, y - 1, 11, 3);
 }
 
 function lantern(ctx, x, y) {
