@@ -1,16 +1,16 @@
 /* ============================================================
    main.js — 서울 나이트 · Day 1 : 이태원의 밤
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r24';
-import { buildSprites } from './sprites.js?v=r24';
-import { createWorld } from './world.js?v=r24';
-import { Renderer } from './render.js?v=r24';
-import { Player } from './player.js?v=r24';
-import { Input } from './input.js?v=r24';
-import { Dialogue } from './dialogue.js?v=r24';
-import { CutscenePlayer, CUTSCENES } from './cutscene.js?v=r24';
-import { Audio } from './audio.js?v=r24';
-import { pad2 } from './util.js?v=r24';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r25';
+import { buildSprites } from './sprites.js?v=r25';
+import { createWorld } from './world.js?v=r25';
+import { Renderer } from './render.js?v=r25';
+import { Player } from './player.js?v=r25';
+import { Input } from './input.js?v=r25';
+import { Dialogue } from './dialogue.js?v=r25';
+import { CutscenePlayer, CUTSCENES } from './cutscene.js?v=r25';
+import { Audio } from './audio.js?v=r25';
+import { pad2 } from './util.js?v=r25';
 
 const $ = (s) => document.querySelector(s);
 
@@ -73,9 +73,9 @@ const cutscene = new CutscenePlayer({
 
 /* ---------------- 환경 인물 (분위기용) ---------------- */
 const npcs = [
-  { x: TILE * 40 + 8, y: TILE * 49.7, dir: 'up', set: 'npcA', frame: 0, moving: false },
-  { x: TILE * 33 + 4, y: TILE * 50.4, dir: 'left', set: 'npcB', frame: 0, moving: false },
-  { x: TILE * 28.6, y: TILE * 46.2, dir: 'down', set: 'npcA', frame: 0, moving: false },
+  { x: 646, y: 654, dir: 'left', set: 'npcA', frame: 0, moving: false },   // 포차 앞 보도
+  { x: 492, y: 736, dir: 'up', set: 'npcB', frame: 0, moving: false },     // 횡단보도
+  { x: 518, y: 486, dir: 'down', set: 'npcA', frame: 0, moving: false },   // 네온 골목
 ];
 
 /* ---------------- 상태 ---------------- */
@@ -92,7 +92,8 @@ const state = {
 };
 
 /* ---------------- 초기화 ---------------- */
-function boot() {
+async function boot() {
+  await world.load();
   renderer.prerender(world);
   renderer.follow(player, 1, world);
   if (input.isTouch) {

@@ -177,6 +177,45 @@ export class CutscenePlayer {
 }
 
 /* ============================================================
+   실사 배경 (assets/vinyl-bar-bg.jpg)
+   — 준비되어 있으면 사진 컷, 없으면 절차적 컷신으로 폴백
+   ============================================================ */
+const BG = { vinyl: null };
+(function loadBg() {
+  const img = new Image();
+  img.decoding = 'async';
+  img.onload = () => { BG.vinyl = img; };
+  img.src = 'assets/vinyl-bar-bg.jpg?v=r25';
+})();
+
+function drawVinyl(ctx, W, H, t, o) {
+  const img = BG.vinyl;
+  if (!img) return false;
+  const k = Math.min(1, t / 3.4);
+  const z = o.z0 + (o.z1 - o.z0) * k;
+  const ar = img.width / img.height, arV = W / H;
+  let sw = img.width, sh = img.height;
+  if (ar > arV) sw = img.height * arV; else sh = img.width / arV;
+  sw /= z; sh /= z;
+  const sx = (img.width - sw) * o.fx;
+  const sy = (img.height - sh) * o.fy;
+  ctx.save();
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+  ctx.restore();
+  ctx.fillStyle = `rgba(5,4,12,${o.dark || 0.25})`;
+  ctx.fillRect(0, 0, W, H);
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, 'rgba(8,6,18,.5)');
+  g.addColorStop(0.45, 'rgba(8,6,18,0)');
+  g.addColorStop(1, 'rgba(4,3,10,.6)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  return true;
+}
+
+/* ============================================================
    절차적 컷신 샷들 (영상 파일이 없을 때의 티저 연출)
    ============================================================ */
 function grain(ctx, w, h, t) {
@@ -193,6 +232,30 @@ function grain(ctx, w, h, t) {
 
 function shotDoor(ctx, W, H, t) {
   const u = H / 720;
+
+  /* 실사 배경이 있으면 사진 컷 + 네온 타이틀 */
+  if (drawVinyl(ctx, W, H, t, { z0: 1.02, z1: 1.10, fx: 0.24, fy: 0.50, dark: 0.22 })) {
+    const flick = 0.80 + Math.sin(t * 11) * 0.07 + (Math.random() > 0.985 ? -0.35 : 0);
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.shadowColor = '#b98cff';
+    ctx.shadowBlur = 44 * u;
+    ctx.fillStyle = `rgba(212,178,255,${flick})`;
+    ctx.font = `900 ${92 * u}px "Helvetica Neue",Arial,sans-serif`;
+    ctx.fillText('VINYL', W * 0.5, H * 0.30);
+    ctx.shadowBlur = 20 * u;
+    ctx.font = `600 ${21 * u}px "Apple SD Gothic Neo","Malgun Gothic",sans-serif`;
+    ctx.fillStyle = `rgba(255,140,200,${flick * 0.9})`;
+    ctx.fillText('RECORD BAR · B1 · 이태원', W * 0.5, H * 0.38);
+    ctx.restore();
+
+    const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.22, W / 2, H / 2, H * 0.86);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.82)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    return;
+  }
+
   // 벽
   const g = ctx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, '#0a0710');
@@ -278,6 +341,24 @@ function shotDoor(ctx, W, H, t) {
 
 function shotTurntable(ctx, W, H, t) {
   const u = H / 720;
+
+  /* 실사 배경 : 턴테이블 쪽으로 천천히 밀어 넣는다 */
+  if (drawVinyl(ctx, W, H, t, { z0: 1.28, z1: 1.42, fx: 0.86, fy: 0.62, dark: 0.16 })) {
+    // 판 위를 스치는 빛
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createRadialGradient(W * 0.66, H * 0.62, 0, W * 0.66, H * 0.62, H * 0.30);
+    g.addColorStop(0, `rgba(255,196,130,${0.10 + Math.sin(t * 2.2) * 0.03})`);
+    g.addColorStop(1, 'rgba(255,196,130,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+    const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.20, W / 2, H / 2, H * 0.82);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.80)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    return;
+  }
+
   // 어두운 방 + 따뜻한 조명
   ctx.fillStyle = '#0b0808';
   ctx.fillRect(0, 0, W, H);
@@ -355,6 +436,29 @@ function shotTurntable(ctx, W, H, t) {
 
 function shotTable(ctx, W, H, t) {
   const u = H / 720;
+
+  /* 실사 배경 : 잔이 놓인 카운터로 */
+  if (drawVinyl(ctx, W, H, t, { z0: 1.46, z1: 1.58, fx: 0.74, fy: 0.72, dark: 0.18 })) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 22; i++) {
+      const x = (Math.sin(i * 3.1) * 0.5 + 0.5) * W;
+      const y = (Math.cos(i * 5.7) * 0.5 + 0.5) * H * 0.66;
+      const r = (5 + (i % 5) * 7) * u;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `rgba(${i % 3 ? '255,170,110' : '170,130,255'},.16)`);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+    const vg = ctx.createRadialGradient(W / 2, H * 0.52, H * 0.16, W / 2, H * 0.52, H * 0.80);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.86)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    return;
+  }
+
   ctx.fillStyle = '#07060b';
   ctx.fillRect(0, 0, W, H);
 
