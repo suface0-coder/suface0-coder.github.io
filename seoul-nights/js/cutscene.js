@@ -80,6 +80,7 @@ export class CutscenePlayer {
   }
 
   play(cutscene, onEnd) {
+    preloadCutsceneAssets();
     this.cs = cutscene;
     this.onEnd = onEnd || null;
     this.t = 0;
@@ -180,13 +181,18 @@ export class CutscenePlayer {
    실사 배경 (assets/vinyl-bar-bg.jpg)
    — 준비되어 있으면 사진 컷, 없으면 절차적 컷신으로 폴백
    ============================================================ */
-const BG = { vinyl: null };
-(function loadBg() {
+const BG = { vinyl: null, loading: false };
+
+/** 컷신 배경은 필요할 때(또는 게임 시작 직후) 불러온다 */
+export function preloadCutsceneAssets() {
+  if (BG.vinyl || BG.loading) return;
+  BG.loading = true;
   const img = new Image();
   img.decoding = 'async';
-  img.onload = () => { BG.vinyl = img; };
-  img.src = 'assets/vinyl-bar-bg.jpg?v=r25';
-})();
+  img.onload = () => { BG.vinyl = img; BG.loading = false; };
+  img.onerror = () => { BG.loading = false; };
+  img.src = 'assets/vinyl-bar-bg.png?v=r31';
+}
 
 function drawVinyl(ctx, W, H, t, o) {
   const img = BG.vinyl;

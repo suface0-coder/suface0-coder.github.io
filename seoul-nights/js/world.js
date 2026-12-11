@@ -6,8 +6,8 @@
    · 조명  : 가로등 · 네온 · 상점 불빛 (사진 위에 가산)
    · 스팟  : 6개 인터랙션 지점 + 바닥 마커
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H } from './config.js?v=r30';
-import { hexA } from './util.js?v=r30';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H } from './config.js?v=r31';
+import { hexA } from './util.js?v=r31';
 
 /* ------------------------------------------------------------
    좌표계
