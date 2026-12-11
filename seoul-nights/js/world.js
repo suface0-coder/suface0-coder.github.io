@@ -4,8 +4,8 @@
    · 절차적 픽셀 아트 페인팅(정적 레이어)
    · 광원 / 인터랙션 스팟 / 구역명
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r10';
-import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r10';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r11';
+import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r11';
 
 const T = (n) => n * TILE;
 
@@ -711,19 +711,18 @@ function paintFrontBuilding(ctx, b, st, rnd) {
 
   if (b.kind === 'station') {
     const gx = X + W / 2;
-    // 입구 구조물
-    pxa(ctx, '#000000', 0.5, gx - 48, Y - 2, 100, 36);
-    px(ctx, '#0b0e16', gx - 50, Y - 4, 100, 34);
-    px(ctx, '#1b2233', gx - 48, Y - 2, 96, 30);
-    pxa(ctx, '#cfe4ff', 0.10, gx - 46, Y, 92, 26);
-    px(ctx, '#2b7fff', gx - 48, Y - 2, 96, 2);
-    px(ctx, '#1a4f9e', gx - 48, Y + 28, 96, 2);
-    sign(ctx, '이태원역', gx - 4, Y + 9, { color: '#eaf2ff', size: 11, font: '800', glow: '#5b86d6' });
-    sign(ctx, 'Itaewon  ·  1번 출구', gx - 4, Y + 21, { color: '#9db4dd', size: 6.5, font: '700' });
-    // 노선 배지
+    const aw = 78, ah = 26;
+    pxa(ctx, '#000000', 0.45, gx - aw / 2 + 2, Y - 1, aw, ah + 4);
+    px(ctx, '#0b0e16', gx - aw / 2 - 2, Y - 3, aw + 4, ah + 4);
+    px(ctx, '#1b2233', gx - aw / 2, Y - 1, aw, ah);
+    pxa(ctx, '#cfe4ff', 0.10, gx - aw / 2 + 2, Y + 1, aw - 4, ah - 3);
+    px(ctx, '#2b7fff', gx - aw / 2, Y - 1, aw, 2);
+    px(ctx, '#1a4f9e', gx - aw / 2, Y + ah - 2, aw, 1);
+    sign(ctx, '이태원역', gx - 6, Y + 8, { color: '#eaf2ff', size: 9, font: '800', glow: '#4f7fd0' });
+    sign(ctx, 'Itaewon · 1번 출구', gx - 6, Y + 18, { color: '#9db4dd', size: 5, font: '700' });
     ctx.fillStyle = '#2b7fff';
-    ctx.beginPath(); ctx.arc(gx + 38, Y + 10, 8, 0, Math.PI * 2); ctx.fill();
-    sign(ctx, '6', gx + 38, Y + 10, { color: '#ffffff', size: 8, font: '800' });
+    ctx.beginPath(); ctx.arc(gx + 26, Y + 9, 6, 0, Math.PI * 2); ctx.fill();
+    sign(ctx, '6', gx + 26, Y + 9, { color: '#ffffff', size: 6, font: '800' });
   }
   if (b.kind === 'cvs') {
     // 편의점 밝은 간판 + 자판기
@@ -1002,18 +1001,25 @@ function streetlamp(ctx, x, y) {
 }
 
 function tree(ctx, x, y) {
-  px(ctx, C.trunk, x - 2, y - 16, 4, 17);
-  px(ctx, '#332619', x - 1, y - 16, 1, 16);
-  const blobs = [[0, -26, 13], [-8, -20, 10], [8, -20, 10], [0, -34, 9]];
+  // 그림자
+  pxa(ctx, '#000000', 0.4, x - 13, y - 6, 26, 7);
+  // 기둥
+  px(ctx, '#33261a', x - 2, y - 18, 4, 19);
+  px(ctx, '#4a3722', x - 1, y - 18, 1, 19);
+  px(ctx, '#2a1f15', x - 4, y - 2, 8, 2);
+  const blobs = [[0, -30, 11], [-8, -24, 9], [8, -24, 9], [-2, -36, 7], [4, -18, 7]];
   blobs.forEach(([dx, dy, r]) => {
-    ctx.fillStyle = '#1e3b2c';
-    ctx.beginPath(); ctx.arc(x + dx, y + dy, r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#16281f';
+    ctx.beginPath(); ctx.arc(x + dx, y + dy + 1.5, r, 0, Math.PI * 2); ctx.fill();
   });
   blobs.forEach(([dx, dy, r]) => {
-    ctx.fillStyle = '#2a4e39';
-    ctx.beginPath(); ctx.arc(x + dx - 2, y + dy - 3, r * 0.62, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1f3a2b';
+    ctx.beginPath(); ctx.arc(x + dx, y + dy, r - 0.5, 0, Math.PI * 2); ctx.fill();
   });
-  pxa(ctx, '#0c1a14', 0.5, x - 12, y - 12, 24, 6);
+  blobs.forEach(([dx, dy, r]) => {
+    ctx.fillStyle = '#2b4f39';
+    ctx.beginPath(); ctx.arc(x + dx - 1.5, y + dy - 2, r * 0.55, 0, Math.PI * 2); ctx.fill();
+  });
 }
 
 function planter(ctx, x, y) {

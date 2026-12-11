@@ -1,7 +1,7 @@
 /* ============================================================
    player.js — 주인공 이동 · 충돌 · 애니메이션
    ============================================================ */
-import { WALK_SPEED, SLOW_SPEED } from './config.js?v=r10';
+import { WALK_SPEED, SLOW_SPEED } from './config.js?v=r11';
 
 export class Player {
   constructor(world) {
