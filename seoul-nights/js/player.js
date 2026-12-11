@@ -1,7 +1,7 @@
 /* ============================================================
    player.js — 주인공 이동 · 충돌 · 애니메이션
    ============================================================ */
-import { WALK_SPEED, SLOW_SPEED } from './config.js?v=r43';
+import { WALK_SPEED, SLOW_SPEED } from './config.js?v=r44';
 
 export class Player {
   constructor(world) {
@@ -80,7 +80,6 @@ export class Player {
       this.stepT -= dt;
       if (this.stepT <= 0) {
         this.stepT = opts.slow ? 0.52 : 0.34;
-        if (opts.onStep) opts.onStep();
       }
     } else {
       this.walkT = 0;

@@ -1,5 +1,5 @@
 /* ============================================================
-   audio.js — 밤거리 앰비언스 · 발소리 · UI 블립 (WebAudio 합성)
+   audio.js — BGM(city-night/date-sweet) · UI 블립 (WebAudio 합성)
    외부 음원 파일 없이 실시간 합성. 첫 터치/클릭 후 시작.
    ============================================================ */
 export class Audio {
@@ -8,6 +8,9 @@ export class Audio {
     this.ready = false;
     this.muted = localStorage.getItem('sn_muted') === '1';
     this.ambience = null;
+    this.bgmMode='city'; this.bgmStarted=false; this._fade=null;
+    this.bgm={city:new window.Audio('assets/bgm/city-night.mp3'),date:new window.Audio('assets/bgm/date-sweet.mp3')};
+    Object.values(this.bgm).forEach(a=>{a.loop=true;a.preload='auto';a.volume=0;});
   }
 
   init() {
@@ -20,8 +23,8 @@ export class Audio {
     this.master = this.ctx.createGain();
     this.master.gain.value = this.muted ? 0 : 0.55;
     this.master.connect(this.ctx.destination);
-    this.startAmbience();
     this.ready = true;
+    this.startBgm();
   }
 
   resume() {
@@ -32,7 +35,10 @@ export class Audio {
     this.muted = m;
     localStorage.setItem('sn_muted', m ? '1' : '0');
     if (this.master) this.master.gain.value = m ? 0 : 0.55;
+    if(m){Object.values(this.bgm).forEach(a=>a.pause());} else if(this.ready){this.startBgm();}
   }
+  startBgm(){ if(this.muted) return; this.bgmStarted=true; this.setBgm(this.bgmMode,true); }
+  setBgm(mode,force=false){ if(!this.bgm[mode])return; const prev=this.bgmMode; this.bgmMode=mode; if(this.muted||!this.bgmStarted&&!force&&!this.ready) return; if(!this.ready&&!force) return; const target=mode==='date'?0.42:0.40; const cur=this.bgm[mode], old=this.bgm[prev]; cur.play().catch(()=>{}); if(this._fade)clearInterval(this._fade); const t0=Date.now(); this._fade=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/900); cur.volume=target*k; if(old&&old!==cur)old.volume=Math.max(0,0.42*(1-k)); if(k>=1){clearInterval(this._fade); if(old&&old!==cur){old.pause();}}},50); }
 
   startAmbience() {
     const ctx = this.ctx;
@@ -95,28 +101,6 @@ export class Audio {
       o.connect(og).connect(g);
       o.start(); l.start();
     });
-  }
-
-  step() {
-    if (!this.ready || this.muted) return;
-    const ctx = this.ctx;
-    const t = ctx.currentTime;
-    const len = 0.09;
-    const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * len), ctx.sampleRate);
-    const d = buf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) {
-      d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
-    }
-    const s = ctx.createBufferSource();
-    s.buffer = buf;
-    const f = ctx.createBiquadFilter();
-    f.type = 'bandpass';
-    f.frequency.value = 1400 + Math.random() * 600;
-    f.Q.value = 1.2;
-    const g = ctx.createGain();
-    g.gain.value = 0.16;
-    s.connect(f).connect(g).connect(this.master);
-    s.start(t);
   }
 
   blip(freq = 620, dur = 0.06, vol = 0.05) {
