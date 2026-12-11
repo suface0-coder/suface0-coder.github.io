@@ -1,16 +1,16 @@
 /* ============================================================
    main.js — 서울 나이트 · Day 1 : 이태원의 밤
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r31';
-import { buildSprites } from './sprites.js?v=r31';
-import { createWorld } from './world.js?v=r31';
-import { Renderer } from './render.js?v=r31';
-import { Player } from './player.js?v=r31';
-import { Input } from './input.js?v=r31';
-import { Dialogue } from './dialogue.js?v=r31';
-import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r31';
-import { Audio } from './audio.js?v=r31';
-import { pad2 } from './util.js?v=r31';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r32';
+import { buildSprites } from './sprites.js?v=r32';
+import { createWorld } from './world.js?v=r32';
+import { Renderer } from './render.js?v=r32';
+import { Player } from './player.js?v=r32';
+import { Input } from './input.js?v=r32';
+import { Dialogue } from './dialogue.js?v=r32';
+import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r32';
+import { Audio } from './audio.js?v=r32';
+import { pad2 } from './util.js?v=r32';
 
 const $ = (s) => document.querySelector(s);
 
@@ -93,9 +93,7 @@ const state = {
 
 /* ---------------- 초기화 ---------------- */
 async function boot() {
-  await world.load();
-  renderer.prerender(world);
-  renderer.follow(player, 1, world);
+  setupUI();
   if (input.isTouch) {
     document.body.classList.add('touch');
     el.touch.hidden = false;
@@ -104,9 +102,17 @@ async function boot() {
   el.day.textContent = 'DAY 1';
   updateObjective();
   updateClock();
-  setupUI();
-  setTimeout(() => { try { preloadCutsceneAssets(); } catch (e) {} }, 2000);
   requestAnimationFrame(loop);
+
+  try {
+    await world.load();
+  } catch (e) {
+    (window.__errors = window.__errors || []).push('WORLD_LOAD: ' + e);
+  }
+  renderer.prerender(world);
+  renderer.follow(player, 1, world);
+  renderer.dirty = true;
+  setTimeout(() => { try { preloadCutsceneAssets(); } catch (e) {} }, 2000);
 }
 
 function setupUI() {
