@@ -1,16 +1,16 @@
 /* ============================================================
    main.js — 서울 나이트 · Day 1 : 이태원의 밤
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r13';
-import { buildSprites } from './sprites.js?v=r13';
-import { createWorld } from './world.js?v=r13';
-import { Renderer } from './render.js?v=r13';
-import { Player } from './player.js?v=r13';
-import { Input } from './input.js?v=r13';
-import { Dialogue } from './dialogue.js?v=r13';
-import { CutscenePlayer, CUTSCENES } from './cutscene.js?v=r13';
-import { Audio } from './audio.js?v=r13';
-import { pad2 } from './util.js?v=r13';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r14';
+import { buildSprites } from './sprites.js?v=r14';
+import { createWorld } from './world.js?v=r14';
+import { Renderer } from './render.js?v=r14';
+import { Player } from './player.js?v=r14';
+import { Input } from './input.js?v=r14';
+import { Dialogue } from './dialogue.js?v=r14';
+import { CutscenePlayer, CUTSCENES } from './cutscene.js?v=r14';
+import { Audio } from './audio.js?v=r14';
+import { pad2 } from './util.js?v=r14';
 
 const $ = (s) => document.querySelector(s);
 
@@ -95,7 +95,10 @@ const state = {
 function boot() {
   renderer.prerender(world);
   renderer.follow(player, 1, world);
-  if (input.isTouch) document.body.classList.add('touch');
+  if (input.isTouch) {
+    document.body.classList.add('touch');
+    el.touch.hidden = false;
+  }
   el.promptKey.textContent = input.isTouch ? 'A' : 'Space';
   el.day.textContent = 'DAY 1';
   updateObjective();
