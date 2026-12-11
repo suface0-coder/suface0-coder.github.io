@@ -52,7 +52,8 @@ body{overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 .icon-btn:active{transform:scale(.94)}
 .icon-btn.off{color:#5a6078}
 .icon-btn.travel-btn{
-  width:auto;min-width:34px;gap:6px;padding:0 11px;font-size:12px;font-weight:700;letter-spacing:.02em;
+  width:auto;min-width:34px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:0 11px;font-size:12px;font-weight:700;letter-spacing:.02em;white-space:nowrap;
   border-color:rgba(150,175,255,.3);background:linear-gradient(180deg,rgba(22,26,44,.8),rgba(12,14,24,.8));
 }
 .icon-btn.travel-btn span{white-space:nowrap}
@@ -98,16 +99,26 @@ body.touch.dialogue-open .objective,.dialogue-open .objective{opacity:0}
 /* MetaHuman 3D 전신 스탠딩 — 대화창 뒤, 화면 우측 */
 .dlg-portrait{
   position:absolute;right:max(2vw,10px);bottom:0;z-index:0;pointer-events:none;
-  height:min(74vh,660px);display:flex;align-items:flex-end;justify-content:center;
+  height:min(80vh,720px);display:flex;align-items:flex-end;justify-content:center;
   opacity:0;transform:translateY(16px) scale(.985);
   transition:opacity .34s ease,transform .34s ease;
-  filter:drop-shadow(0 22px 46px rgba(0,0,0,.8)) drop-shadow(0 0 24px rgba(120,140,255,.14));
+}
+.dlg-portrait::before{
+  content:"";position:absolute;left:50%;bottom:0;width:132%;height:92%;transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 42%,rgba(120,150,255,.16),rgba(255,61,139,.07) 46%,rgba(0,0,0,0) 72%);
+  filter:blur(6px);z-index:-1;
+}
+.dlg-portrait::after{
+  content:"";position:absolute;left:50%;bottom:2%;width:56%;height:26px;transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.6),rgba(0,0,0,0) 70%);
+  z-index:-1;
 }
 .dlg-portrait.in{opacity:1;transform:none}
 .dlg-portrait img{
-  height:100%;width:auto;display:block;border-radius:16px 16px 0 0;
-  -webkit-mask-image:linear-gradient(to bottom,#000 76%,rgba(0,0,0,.35) 95%,transparent 100%);
-  mask-image:linear-gradient(to bottom,#000 76%,rgba(0,0,0,.35) 95%,transparent 100%);
+  height:100%;width:auto;display:block;
+  filter:drop-shadow(0 18px 34px rgba(0,0,0,.62));
+  -webkit-mask-image:linear-gradient(to bottom,#000 90%,rgba(0,0,0,.2) 99%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 90%,rgba(0,0,0,.2) 99%,transparent 100%);
 }
 .dlg-portrait-tag{
   position:absolute;left:50%;bottom:6%;transform:translateX(-50%);
@@ -162,7 +173,7 @@ body.touch.dialogue-open .touch{opacity:0;pointer-events:none}
 
 /* ---------------- 도시 이동 (역 · 터미널) ---------------- */
 .travel-modal{z-index:76}
-.travel-box{width:min(560px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column}
+.travel-box{width:min(640px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column}
 .travel-head{margin-bottom:14px}
 .travel-kicker{display:block;font-size:10px;letter-spacing:.24em;color:var(--cyan);margin-bottom:8px}
 .travel-head h2{margin:0 0 6px;font-size:21px;letter-spacing:.02em}
@@ -176,9 +187,9 @@ body.touch.dialogue-open .touch{opacity:0;pointer-events:none}
 }
 .travel-city:hover{background:rgba(160,190,255,.12);border-color:rgba(160,190,255,.42);transform:translateY(-1px)}
 .travel-city.here{border-color:rgba(255,61,139,.6);background:rgba(255,61,139,.1)}
-.tc-line{flex:none;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:#0a0c14;background:#cfd8ff;border-radius:6px;padding:3px 6px}
+.tc-line{flex:none;max-width:70px;text-align:center;line-height:1.2;font-size:9px;font-weight:800;letter-spacing:.03em;color:#0a0c14;background:#cfd8ff;border-radius:6px;padding:3px 6px}
 .tc-main{display:flex;flex-direction:column;min-width:0;gap:1px}
-.tc-main b{font-size:13.5px;font-weight:800;letter-spacing:.01em}
+.tc-main b{font-size:13px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
 .tc-main i{font-style:normal;font-size:10px;color:#8b93b2;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tc-n{margin-left:auto;flex:none;font-size:10px;color:var(--amber);letter-spacing:.04em}
 
@@ -343,7 +354,7 @@ body.touch .title-controls .only-touch{display:inline}
   .icon-btn.travel-btn{padding:0 8px;font-size:10.5px;gap:5px}
   .travel-list{grid-template-columns:1fr;max-height:52vh}
   .travel-city{padding:8px 10px}
-  .dlg-portrait{height:min(52vh,420px);right:6px;bottom:0}
+  .dlg-portrait{height:min(56vh,460px);right:2px;bottom:0}
   .dlg-portrait-tag{font-size:10px;padding:4px 10px;bottom:4%}
 }
 @media (max-height:430px){

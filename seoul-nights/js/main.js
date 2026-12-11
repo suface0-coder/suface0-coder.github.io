@@ -1,17 +1,17 @@
 /* ============================================================
    main.js — 서울 나이트 · 전국 10개 도시
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r35';
-import { buildSprites } from './sprites.js?v=r35';
-import { createWorld } from './world.js?v=r35';
-import { Renderer } from './render.js?v=r35';
-import { Player } from './player.js?v=r35';
-import { Input } from './input.js?v=r35';
-import { Dialogue } from './dialogue.js?v=r35';
-import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r35';
-import { Audio } from './audio.js?v=r35';
-import { pad2 } from './util.js?v=r35';
-import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r35';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r36';
+import { buildSprites } from './sprites.js?v=r36';
+import { createWorld } from './world.js?v=r36';
+import { Renderer } from './render.js?v=r36';
+import { Player } from './player.js?v=r36';
+import { Input } from './input.js?v=r36';
+import { Dialogue } from './dialogue.js?v=r36';
+import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r36';
+import { Audio } from './audio.js?v=r36';
+import { pad2 } from './util.js?v=r36';
+import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r36';
 
 const $ = (s) => document.querySelector(s);
 

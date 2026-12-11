@@ -5,9 +5,9 @@
    매 프레임은 그 두 장(어둠 · 빛웅덩이)을 그리기만 하므로
    광원이 40개를 넘어도 모바일에서 프레임이 유지된다.
    ============================================================ */
-import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r35';
-import { clamp, lerp, makeCanvas } from './util.js?v=r35';
-import { heroFrame, drawShadow } from './sprites.js?v=r35';
+import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r36';
+import { clamp, lerp, makeCanvas } from './util.js?v=r36';
+import { heroFrame, drawShadow } from './sprites.js?v=r36';
 
 const OVER_PR = 2;              // 정적 오버레이 프리렌더 배율 (마커를 선명하게)
 const LIGHT_SCALE = 0.5;        // 조명 레이어 해상도 배율
