@@ -58,6 +58,9 @@ body{overscroll-behavior:none;user-select:none;-webkit-user-select:none}
   display:flex;flex-direction:column;gap:2px;max-width:44vw;
   font-size:12px;pointer-events:none;transition:opacity .4s;
   text-shadow:0 1px 10px rgba(0,0,0,.95);
+  padding:6px 10px;border-radius:9px;
+  background:rgba(8,10,18,.55);border:1px solid rgba(150,175,255,.12);
+  backdrop-filter:blur(3px);
 }
 .obj-label{color:var(--amber);font-weight:700;letter-spacing:.16em;font-size:10px}
 #obj-text{color:#cfd5ee;letter-spacing:.01em}

@@ -4,8 +4,8 @@
    · 절차적 픽셀 아트 페인팅(정적 레이어)
    · 광원 / 인터랙션 스팟 / 구역명
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r18';
-import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r18';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r19';
+import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r19';
 
 const T = (n) => n * TILE;
 
@@ -716,8 +716,8 @@ function paintFrontBuilding(ctx, b, st, rnd) {
     pxa(ctx, '#cfe4ff', 0.10, gx - aw / 2 + 2, Y + 1, aw - 4, ah - 3);
     px(ctx, '#2b7fff', gx - aw / 2, Y - 1, aw, 2);
     px(ctx, '#1a4f9e', gx - aw / 2, Y + ah - 2, aw, 1);
-    sign(ctx, '이태원역', gx - 6, Y + 8, { color: '#eaf2ff', size: 9, font: '800', glow: '#4f7fd0' });
-    sign(ctx, 'Itaewon · 1번 출구', gx - 6, Y + 18, { color: '#9db4dd', size: 5, font: '700' });
+    sign(ctx, '이태원역', gx - 6, Y + 7, { color: '#eaf2ff', size: 9, font: '800', glow: '#4f7fd0' });
+    sign(ctx, 'Itaewon Stn. · 1번 출구', gx - 6, Y + 17, { color: '#9db4dd', size: 4.5, font: '700' });
     ctx.fillStyle = '#2b7fff';
     ctx.beginPath(); ctx.arc(gx + 26, Y + 9, 6, 0, Math.PI * 2); ctx.fill();
     sign(ctx, '6', gx + 26, Y + 9, { color: '#ffffff', size: 6, font: '800' });
