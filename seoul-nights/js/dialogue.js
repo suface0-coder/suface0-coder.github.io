@@ -25,6 +25,7 @@ export class Dialogue {
     this.onLine = opts.onLine || (() => {});
     this.onClose = opts.onClose || (() => {});
     this.blipT = 0;
+    this._portraitToken = 0;
 
     document.addEventListener('keydown', (e) => {
       if (!this.opened || !this.waitingChoice) return;
@@ -54,13 +55,15 @@ export class Dialogue {
     this.nextLine();
   }
 
-  /** 캐릭터 전신 이미지 — 없으면 숨김 */
+  /** 캐릭터 전신 이미지 — 새 이미지 decode 완료 전에는 이전 이미지를 숨겨 잔상 방지 */
   setPortrait(opt) {
     if (!this.portrait || !this.portraitImg) return;
+    const token = ++this._portraitToken;
     if (!opt.char) {
       if (this.bgEl) this.bgEl.hidden = true;
       this.portrait.hidden = true;
       this.portrait.classList.remove('in');
+      this.portraitImg.removeAttribute('src');
       return;
     }
     const src = opt.portraitSrc || `assets/characters/${opt.char}.webp`;
@@ -69,13 +72,26 @@ export class Dialogue {
       if (opt.bg) { this.bgEl.style.backgroundImage = `url(${opt.bg})`; this.bgEl.hidden = false; }
       else this.bgEl.hidden = true;
     }
-    if (this.portraitImg.getAttribute('src') !== src) this.portraitImg.src = src;
     this.portraitImg.alt = `${opt.job || ''} ${opt.name || ''}`.trim();
     if (this.portraitJob) this.portraitJob.textContent = opt.job || '';
-    this.portrait.hidden = false;
+    const show = () => {
+      if (token !== this._portraitToken || !this.opened) return;
+      if (this.portraitImg.getAttribute('src') !== src) this.portraitImg.src = src;
+      this.portrait.hidden = false;
+      this.portrait.classList.remove('in');
+      void this.portrait.offsetWidth;
+      this.portrait.classList.add('in');
+    };
+    if (this.portraitImg.getAttribute('src') === src && this.portraitImg.complete && this.portraitImg.naturalWidth) { show(); return; }
+    // 이전 캐릭터 잔상 제거 후 새 이미지를 따로 로드/decode
     this.portrait.classList.remove('in');
-    void this.portrait.offsetWidth;
-    this.portrait.classList.add('in');
+    this.portrait.hidden = true;
+    this.portraitImg.removeAttribute('src');
+    const img = new Image();
+    img.src = src;
+    const done = () => show();
+    if (img.decode) img.decode().then(done).catch(() => { if (img.complete) done(); else { img.onload = done; img.onerror = done; } });
+    else { img.onload = done; img.onerror = done; }
   }
 
   nextLine() {
@@ -170,9 +186,11 @@ export class Dialogue {
     this.choicesEl.innerHTML = '';
     this.hintEl.style.display = '';
     if (this.bgEl) this.bgEl.hidden = true;
+    this._portraitToken++;
     if (this.portrait) {
       this.portrait.hidden = true;
       this.portrait.classList.remove('in');
+      if (this.portraitImg) this.portraitImg.removeAttribute('src');
     }
     const cb = this.opt && this.opt.onEnd;
     this.opt = null;

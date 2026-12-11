@@ -13,8 +13,8 @@ export class Input {
     this.isTouch = forced || matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 
     this._bindKeys(onFirstInput);
-    if (stick) this._bindStick(stick, knob);
-    if (btnA) this._bindButton(btnA);
+    if (stick) this._bindStick(stick, knob, onFirstInput);
+    if (btnA) this._bindButton(btnA, onFirstInput);
   }
 
   _bindKeys(onFirstInput) {
@@ -32,7 +32,7 @@ export class Input {
     window.addEventListener('blur', () => this.keys.clear());
   }
 
-  _bindStick(stick, knob) {
+  _bindStick(stick, knob, onFirstInput) {
     let pid = null;
     const R = 46;
     const setKnob = (dx, dy) => {
@@ -57,6 +57,7 @@ export class Input {
       this.axisX = 0; this.axisY = 0;
     };
     stick.addEventListener('touchstart', (e) => {
+      if (onFirstInput) onFirstInput();
       e.preventDefault();
       pid = e.changedTouches[0].identifier;
       this.stickActive = true;
@@ -66,13 +67,14 @@ export class Input {
     stick.addEventListener('touchend', (e) => { e.preventDefault(); end(); }, { passive: false });
     stick.addEventListener('touchcancel', end);
     // 마우스(데스크톱 테스트용)
-    stick.addEventListener('mousedown', (e) => { e.preventDefault(); this.stickActive = true; pid = 'mouse'; move(e); });
+    stick.addEventListener('mousedown', (e) => { if (onFirstInput) onFirstInput(); e.preventDefault(); this.stickActive = true; pid = 'mouse'; move(e); });
     window.addEventListener('mousemove', (e) => { if (pid === 'mouse') move(e); });
     window.addEventListener('mouseup', () => { if (pid === 'mouse') end(); });
   }
 
-  _bindButton(btn) {
+  _bindButton(btn, onFirstInput) {
     const fire = (e) => {
+      if (onFirstInput) onFirstInput();
       e.preventDefault();
       this.actionQueued = true;
       this.anyQueued = true;

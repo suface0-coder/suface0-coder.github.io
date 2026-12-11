@@ -14,7 +14,7 @@ export class Audio {
   }
 
   init() {
-    if (this.ready) return;
+    if (this.ready) { this.resume(); if (!this.muted && this.bgm[this.bgmMode].paused) this.startBgm(); return; }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     try {
@@ -28,7 +28,13 @@ export class Audio {
   }
 
   resume() {
-    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(()=>{});
+  }
+  // 첫 제스처(터치/클릭/키/조이스틱/버튼)에서 호출 — 자동재생 거부 시 다음 제스처에서 재시도
+  unlock() {
+    this.init();
+    this.resume();
+    if (!this.muted) this.startBgm();
   }
 
   setMuted(m) {
@@ -38,7 +44,7 @@ export class Audio {
     if(m){Object.values(this.bgm).forEach(a=>a.pause());} else if(this.ready){this.startBgm();}
   }
   startBgm(){ if(this.muted) return; this.bgmStarted=true; this.setBgm(this.bgmMode,true); }
-  setBgm(mode,force=false){ if(!this.bgm[mode])return; const prev=this.bgmMode; this.bgmMode=mode; if(this.muted||!this.bgmStarted&&!force&&!this.ready) return; if(!this.ready&&!force) return; const target=mode==='date'?0.42:0.40; const cur=this.bgm[mode], old=this.bgm[prev]; cur.play().catch(()=>{}); if(this._fade)clearInterval(this._fade); const t0=Date.now(); this._fade=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/900); cur.volume=target*k; if(old&&old!==cur)old.volume=Math.max(0,0.42*(1-k)); if(k>=1){clearInterval(this._fade); if(old&&old!==cur){old.pause();}}},50); }
+  setBgm(mode,force=false){ if(!this.bgm[mode])return; const prev=this.bgmMode; this.bgmMode=mode; if(this.muted||!this.bgmStarted&&!force&&!this.ready) return; if(!this.ready&&!force) return; const target=mode==='date'?0.42:0.40; const cur=this.bgm[mode], old=this.bgm[prev]; if(prev===mode&&!cur.paused&&cur.volume>=target*0.9)return; const pr=cur.play(); if(pr&&pr.catch)pr.catch(()=>{this.bgmStarted=false;}); if(this._fade)clearInterval(this._fade); const t0=Date.now(); this._fade=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/900); cur.volume=target*k; if(old&&old!==cur)old.volume=Math.max(0,0.42*(1-k)); if(k>=1){clearInterval(this._fade); if(old&&old!==cur){old.pause();}}},50); }
 
   startAmbience() {
     const ctx = this.ctx;

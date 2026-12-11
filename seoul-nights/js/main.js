@@ -1,17 +1,17 @@
 /* ============================================================
    main.js — 서울 나이트 · 전국 10개 도시
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r45';
-import { buildSprites } from './sprites.js?v=r45';
-import { createWorld } from './world.js?v=r45';
-import { Renderer } from './render.js?v=r45';
-import { Player } from './player.js?v=r45';
-import { Input } from './input.js?v=r45';
-import { Dialogue } from './dialogue.js?v=r45';
-import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r45';
-import { Audio } from './audio.js?v=r45';
-import { pad2 } from './util.js?v=r45';
-import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r45';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r46';
+import { buildSprites } from './sprites.js?v=r46';
+import { createWorld } from './world.js?v=r46';
+import { Renderer } from './render.js?v=r46';
+import { Player } from './player.js?v=r46';
+import { Input } from './input.js?v=r46';
+import { Dialogue } from './dialogue.js?v=r46';
+import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r46';
+import { Audio } from './audio.js?v=r46';
+import { pad2 } from './util.js?v=r46';
+import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r46';
 
 const $ = (s) => document.querySelector(s);
 
@@ -67,8 +67,11 @@ const input = new Input({
   stick: el.stick,
   knob: el.knob,
   btnA: el.btnA,
-  onFirstInput: () => { audio.init(); audio.resume(); },
+  onFirstInput: () => { audio.unlock(); },
 });
+
+// 첫 화면 어떤 터치/클릭/키 입력에서도 BGM 시작 (거부되면 다음 입력에서 재시도)
+['pointerdown','touchstart','click','keydown'].forEach((ev)=>window.addEventListener(ev,()=>{ try{audio.unlock();}catch(_){} },{capture:true,passive:true}));
 
 const dialogue = new Dialogue(el.dialogue, {
   onLine: (isNar, typing) => {
@@ -132,7 +135,7 @@ function advanceMinutes(min) {
 function updateMoney() { if (el.money) el.money.textContent = `💰 ${won(state.money)}`; }
 async function loadScenarios() {
   try {
-    const r = await fetch('muse-pack/game_scenarios.json?v=r45');
+    const r = await fetch('muse-pack/game_scenarios.json?v=r46');
     if (r.ok) state.scenarios = await r.json();
   } catch (_) {}
   buildTravelList(); updateMoney();
@@ -180,7 +183,7 @@ async function boot() {
     el.touch.hidden = false;
   }
   el.promptKey.textContent = input.isTouch ? 'A' : 'Space';
-  el.day.textContent = `DAY ${state.day} · r45`;
+  el.day.textContent = `DAY ${state.day} · r46`;
   updateObjective();
   updateClock();
   requestAnimationFrame(loop);
@@ -276,7 +279,7 @@ function startGame() {
   if (state.started) return;
   state.started = true;
   state.startedAt = performance.now();
-  try { audio.init(); audio.resume(); } catch (_) {}
+  try { audio.unlock(); } catch (_) {}
   if (el.title) {
     el.title.classList.add('hide');
     el.title.style.pointerEvents = 'none';
@@ -426,7 +429,7 @@ function tick(now) {
       if (input.takeAction()) { dialogue.advance(); audio.blip(520, 0.03, 0.02); }
     } else {
       const axis = input.axis();
-      player.update(dt, axis, world, {}); // r45: 발소리 제거
+      player.update(dt, axis, world, {}); // r46: 발소리 제거
       handleInteraction();
     }
 
@@ -728,7 +731,7 @@ function updateClock() {
   const hh = Math.floor(m / 60) % 24;
   const mm = m % 60;
   el.clock.textContent = `${pad2(hh)}:${pad2(mm)}`;
-  if (el.day) el.day.textContent = `DAY ${state.day} · r45`;
+  if (el.day) el.day.textContent = `DAY ${state.day} · r46`;
 }
 
 let lastCity = '';
