@@ -92,6 +92,29 @@ const state = {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+function onTap(target, fn) {
+  let sx = 0, sy = 0, moved = false, lastTouch = 0;
+  target.addEventListener('touchstart', (e) => {
+    const t = e.touches && e.touches[0];
+    if (t) { sx = t.clientX; sy = t.clientY; }
+    moved = false;
+  }, { passive: true });
+  target.addEventListener('touchmove', (e) => {
+    const t = e.touches && e.touches[0];
+    if (t && Math.hypot(t.clientX - sx, t.clientY - sy) > 12) moved = true;
+  }, { passive: true });
+  target.addEventListener('touchend', (e) => {
+    if (moved) return;
+    lastTouch = Date.now();
+    e.preventDefault();
+    fn(e);
+  }, { passive: false });
+  target.addEventListener('click', (e) => {
+    if (Date.now() - lastTouch < 400) return;
+    fn(e);
+  });
+}
+
 /* ---------------- 초기화 ---------------- */
 async function boot() {
   setupUI();
@@ -138,7 +161,7 @@ function setupUI() {
 
   el.btnHelp.addEventListener('click', () => { el.help.hidden = false; });
   el.btnMap.addEventListener('click', () => toggleMinimap());
-  el.btnTravel.addEventListener('click', () => toggleTravel());
+  onTap(el.btnTravel, () => toggleTravel());
   el.btnSound.addEventListener('click', () => {
     audio.init();
     audio.setMuted(!audio.muted);
@@ -148,7 +171,7 @@ function setupUI() {
   el.btnSound.classList.toggle('off', audio.muted);
 
   document.querySelectorAll('[data-close]').forEach((b) => {
-    b.addEventListener('click', () => {
+    onTap(b, () => {
       const id = b.getAttribute('data-close');
       if (id === 'help') el.help.hidden = true;
       else if (id === 'travel') el.travel.hidden = true;
@@ -210,7 +233,7 @@ function buildTravelList() {
       `<span class="tc-line">${c.line}</span>` +
       `<span class="tc-main"><b>${c.name}</b><i>${c.zone}</i></span>` +
       `<span class="tc-n">${chars}명</span>`;
-    b.addEventListener('click', () => travelTo(c.id));
+    onTap(b, () => travelTo(c.id));
     el.travelList.appendChild(b);
   });
 }
