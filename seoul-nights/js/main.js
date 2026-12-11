@@ -1,17 +1,17 @@
 /* ============================================================
    main.js — 서울 나이트 · 전국 10개 도시
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r47';
-import { buildSprites } from './sprites.js?v=r47';
-import { createWorld } from './world.js?v=r47';
-import { Renderer } from './render.js?v=r47';
-import { Player } from './player.js?v=r47';
-import { Input } from './input.js?v=r47';
-import { Dialogue } from './dialogue.js?v=r47';
-import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r47';
-import { Audio } from './audio.js?v=r47';
-import { pad2 } from './util.js?v=r47';
-import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r47';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r48';
+import { buildSprites } from './sprites.js?v=r48';
+import { createWorld } from './world.js?v=r48';
+import { Renderer } from './render.js?v=r48';
+import { Player } from './player.js?v=r48';
+import { Input } from './input.js?v=r48';
+import { Dialogue } from './dialogue.js?v=r48';
+import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r48';
+import { Audio } from './audio.js?v=r48';
+import { pad2 } from './util.js?v=r48';
+import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r48';
 
 const $ = (s) => document.querySelector(s);
 
@@ -135,7 +135,7 @@ function advanceMinutes(min) {
 function updateMoney() { if (el.money) el.money.textContent = `💰 ${won(state.money)}`; }
 async function loadScenarios() {
   try {
-    const r = await fetch('muse-pack/game_scenarios.json?v=r47');
+    const r = await fetch('muse-pack/game_scenarios.json?v=r48');
     if (r.ok) state.scenarios = await r.json();
   } catch (_) {}
   buildTravelList(); updateMoney();
@@ -183,7 +183,7 @@ async function boot() {
     el.touch.hidden = false;
   }
   el.promptKey.textContent = input.isTouch ? 'A' : 'Space';
-  el.day.textContent = `DAY ${state.day} · r47`;
+  el.day.textContent = `DAY ${state.day} · r48`;
   updateObjective();
   updateClock();
   requestAnimationFrame(loop);

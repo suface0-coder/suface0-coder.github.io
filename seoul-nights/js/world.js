@@ -6,9 +6,9 @@
    · 조명  : 보행 영역 가장자리를 따라 자동 생성되는 가로등·네온
    · 스팟  : 도시별 캐릭터 만남 지점 3곳 (+ 이태원 랜드마크)
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H } from './config.js?v=r47';
-import { hexA, rng } from './util.js?v=r47';
-import { CITIES, cityById } from './cities.js?v=r47';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H } from './config.js?v=r48';
+import { hexA, rng } from './util.js?v=r48';
+import { CITIES, cityById } from './cities.js?v=r48';
 
 const PX = WORLD_W / 100;          // 퍼센트 → 월드 픽셀
 const px = (v) => v * PX;
@@ -201,10 +201,13 @@ function lamp(x, y, rand) {
    ------------------------------------------------------------ */
 function loadPhoto(src) {
   return new Promise((resolve) => {
+    let done = false;
+    const finish = (v) => { if (!done) { done = true; resolve(v); } };
+    const timer = setTimeout(() => finish(null), 3500);
     const img = new Image();
     img.decoding = 'async';
-    img.onload = async () => { try { await img.decode(); } catch (_) {} resolve(img); };
-    img.onerror = () => resolve(null);
+    img.onload = async () => { clearTimeout(timer); try { await img.decode(); } catch (_) {} finish(img); };
+    img.onerror = () => { clearTimeout(timer); finish(null); };
     img.src = src;
   });
 }
