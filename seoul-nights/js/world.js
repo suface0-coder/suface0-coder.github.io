@@ -304,35 +304,43 @@ function sidewalk(ctx, x, y, w, h, kind) {
 }
 
 function alleyFloor(ctx, x, y, w, h) {
-  px(ctx, C.alley, x, y, w, h);
+  px(ctx, '#2b2b37', x, y, w, h);
   const rnd = rng(4242);
-  // 콘크리트 슬라브
-  for (let yy = y; yy < y + h; yy += 32) {
-    for (let xx = x; xx < x + w; xx += 32) {
-      const s = rnd();
-      if (s > 0.6) pxa(ctx, C.alleyHi, 0.35, xx, yy, 32, 32);
-      else if (s < 0.25) pxa(ctx, '#1c1c26', 0.5, xx, yy, 32, 32);
+  // 작은 보도블럭 (엇갈린 줄눈)
+  const BW = 8, BH = 5;
+  for (let yy = y; yy < y + h; yy += BH) {
+    const row = Math.floor((yy - y) / BH);
+    const off = (row % 2) * (BW / 2);
+    for (let xx = x - BW; xx < x + w; xx += BW) {
+      const v = rnd();
+      const c = v > 0.88 ? '#373742' : v > 0.55 ? '#31313c' : v > 0.22 ? '#2c2c37' : '#272731';
+      pxa(ctx, c, 0.95, xx + off, yy, BW - 1, BH - 1);
     }
   }
-  ctx.strokeStyle = 'rgba(9,9,14,.55)';
-  ctx.lineWidth = 1;
-  for (let yy = y; yy <= y + h; yy += 32) { ctx.beginPath(); ctx.moveTo(x, yy + 0.5); ctx.lineTo(x + w, yy + 0.5); ctx.stroke(); }
-  for (let xx = x; xx <= x + w; xx += 32) { ctx.beginPath(); ctx.moveTo(xx + 0.5, y); ctx.lineTo(xx + 0.5, y + h); ctx.stroke(); }
-  // 가장자리 배수로
+  // 기름때 · 얼룩
+  for (let i = 0; i < 16; i++) {
+    const ax = x + rnd() * w, ay = y + rnd() * h, r = 8 + rnd() * 22;
+    const g = ctx.createRadialGradient(ax, ay, 0, ax, ay, r);
+    g.addColorStop(0, 'rgba(10,10,16,.32)');
+    g.addColorStop(1, 'rgba(10,10,16,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(ax, ay, r, 0, Math.PI * 2); ctx.fill();
+  }
+  // 배수로 (가장자리)
   const dx = x + w - 11;
-  pxa(ctx, '#1a1b25', 0.85, dx, y, 5, h);
-  for (let yy = y + 6; yy < y + h; yy += 9) pxa(ctx, '#33364a', 0.55, dx + 1, yy, 3, 4);
+  pxa(ctx, '#1b1c26', 0.9, dx, y, 6, h);
+  for (let yy = y + 6; yy < y + h; yy += 9) pxa(ctx, '#3a3d50', 0.6, dx + 1, yy, 4, 4);
   // 물웅덩이 (네온 반사)
   const puddles = [[x + 18, y + 70, 26, 9, '#b98cff'], [x + 62, y + 190, 30, 10, '#ff3d8b'],
                    [x + 24, y + 330, 24, 8, '#3fe6ff'], [x + 58, y + 470, 28, 9, '#ffb35c']];
   puddles.forEach(([pxx, pyy, pw, ph, col]) => {
     ctx.save();
-    ctx.globalAlpha = 0.5; ctx.fillStyle = '#101119';
+    ctx.globalAlpha = 0.55; ctx.fillStyle = '#12131b';
     ctx.beginPath(); ctx.ellipse(pxx, pyy, pw / 2, ph / 2, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.globalAlpha = 0.12; ctx.fillStyle = col;
+    ctx.globalAlpha = 0.15; ctx.fillStyle = col;
     ctx.beginPath(); ctx.ellipse(pxx, pyy, pw / 2, ph / 2, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.globalAlpha = 0.16; ctx.fillStyle = col;
-    ctx.beginPath(); ctx.ellipse(pxx, pyy - 1, pw / 2 * 0.7, ph / 2 * 0.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 0.2; ctx.fillStyle = col;
+    ctx.beginPath(); ctx.ellipse(pxx, pyy - 1, pw / 2 * 0.65, ph / 2 * 0.45, 0, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   });
 }
@@ -719,16 +727,18 @@ function paintSideBuilding(ctx, b, st, rnd) {
   ctx.strokeRect(gx + 1, gy + 1, gw - 2, gh - 2);
   px(ctx, 'rgba(14,16,24,.9)', gx + gw * 0.5, gy + 1, 2, gh - 2);
 
-  // ── 문
-  const dw = 22, dh = 30;
-  const dx = east ? fx + fw - dw - 12 : fx + 12;
-  const dy = shopY + shopH - dh - 3;
+  // ── 문 (유리 안쪽)
+  const dw = Math.min(24, gw * 0.42), dh = gh - 2;
+  const dx = east ? fx + fw - dw - 8 : fx + 8;
+  const dy = gy + 1;
   px(ctx, '#06070d', dx - 1, dy - 1, dw + 2, dh + 2);
-  px(ctx, '#1a1e2b', dx, dy, dw, dh);
-  pxa(ctx, warm, 0.42, dx + 2, dy + 2, dw - 4, dh - 10);
-  pxa(ctx, '#ffcf8a', 0.85, east ? dx + 5 : dx + dw - 6, dy + dh - 12, 2, 3);
-  // 문 손잡이 그림자
-  px(ctx, 'rgba(0,0,0,.5)', dx, dy + dh, dw, 2);
+  px(ctx, '#1b202e', dx, dy, dw, dh);
+  const dg = ctx.createLinearGradient(0, dy, 0, dy + dh);
+  dg.addColorStop(0, hexA(warm, 0.5));
+  dg.addColorStop(1, hexA(warm, 0.16));
+  ctx.fillStyle = dg; ctx.fillRect(dx, dy, dw, dh);
+  px(ctx, 'rgba(12,14,22,.9)', dx + dw / 2, dy, 1, dh);
+  pxa(ctx, '#ffe6b8', 0.9, east ? dx + 4 : dx + dw - 6, dy + dh * 0.55, 2, 4);
 
   // ── 차양
   if (st.awn && b.kind !== 'bg') {
@@ -738,21 +748,10 @@ function paintSideBuilding(ctx, b, st, rnd) {
     pxa(ctx, '#000000', 0.3, fx + 2, ay + 8, fw - 4, 2);
   }
 
-  // ── 돌출 간판 (골목으로 튀어나온 세로 사인)
-  if (st.sign) {
-    const sw = 15, sl = Math.min(52, 12 + st.sign.length * 8);
-    const sx = east ? fx + fw - sw - 3 : fx + 3;
-    const sy = Math.max(Y + 14, shopY - sl - 6);
-    // 지지대
-    px(ctx, '#0c0d15', east ? fx + fw - 4 : fx + 2, sy + sl - 6, 4, 3);
-    px(ctx, '#0a0b12', sx, sy, sw, sl);
-    pxa(ctx, st.neon, 0.30, sx + 1, sy + 1, sw - 2, sl - 2);
-    px(ctx, st.neon, sx, sy, sw, 1);
-    px(ctx, st.neon, sx, sy + sl - 1, sw, 1);
-    vSign(ctx, st.sign, sx + sw / 2, sy + 8, {
-      color: st.neon, size: 7, gap: 8, glow: st.neon,
-    });
-  }
+  // ── 가게 앞 턱
+  px(ctx, '#3e3e4c', east ? fx - 5 : fx + fw, shopY - 10, 5, shopH + 18);
+  px(ctx, '#4e4e60', east ? fx - 5 : fx + fw, shopY - 10, 2, shopH + 18);
+  pxa(ctx, '#000000', 0.35, east ? fx - 7 : fx + fw + 1, shopY - 10, 2, shopH + 18);
 
   // ── 상점 불빛이 골목 바닥으로 새어나옴
   ctx.save();
@@ -779,6 +778,28 @@ function paintSideBuilding(ctx, b, st, rnd) {
       }
       px(ctx, 'rgba(16,18,28,.9)', wx + ww / 2, wy, 1, 15);
     }
+  }
+
+  // ── 돌출 간판 (골목으로 튀어나온 세로 사인) — 맨 마지막에
+  if (st.sign) {
+    const chars = [...st.sign].length;
+    const sw = 15, sl = Math.min(96, 12 + chars * 9);
+    const sx = east ? fx + fw - 7 : fx - sw + 7;
+    const sy = Math.max(Y + 12, shopY - sl - 4);
+    // 지지대
+    px(ctx, '#0c0d15', east ? fx + fw - 9 : fx + 5, sy + 6, 5, 3);
+    px(ctx, '#0c0d15', east ? fx + fw - 9 : fx + 5, sy + sl - 9, 5, 3);
+    // 그림자
+    pxa(ctx, '#000000', 0.5, sx + 2, sy + 3, sw, sl);
+    px(ctx, '#0a0b12', sx, sy, sw, sl);
+    pxa(ctx, st.neon, 0.26, sx + 1, sy + 3, sw - 2, sl - 6);
+    px(ctx, st.neon, sx, sy, sw, 1);
+    px(ctx, st.neon, sx, sy + sl - 1, sw, 1);
+    px(ctx, st.neon, sx, sy, 1, sl);
+    px(ctx, st.neon, sx + sw - 1, sy, 1, sl);
+    vSign(ctx, st.sign, sx + sw / 2, sy + 9, {
+      color: st.neon, size: 7, gap: 9, glow: st.neon,
+    });
   }
 }
 
