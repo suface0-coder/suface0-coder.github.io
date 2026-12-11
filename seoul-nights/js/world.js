@@ -693,11 +693,16 @@ function paintSideBuilding(ctx, b, st, rnd) {
   // ── 벽
   px(ctx, st.wallHi, fx, Y, fw, H);
   px(ctx, st.trim, east ? fx + fw - 2 : fx, Y, 2, H);
-  ctx.strokeStyle = 'rgba(8,9,16,.3)';
+  ctx.strokeStyle = 'rgba(8,9,16,.16)';
   ctx.lineWidth = 1;
-  for (let yy = Y + 6; yy < Y + H; yy += 7) {
+  for (let yy = Y + 14; yy < Y + H; yy += 14) {
     ctx.beginPath(); ctx.moveTo(fx, yy + 0.5); ctx.lineTo(fx + fw, yy + 0.5); ctx.stroke();
   }
+  // 벽 하단 그라데이션
+  const wg = ctx.createLinearGradient(0, Y, 0, Y + H);
+  wg.addColorStop(0, 'rgba(0,0,0,0.18)');
+  wg.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = wg; ctx.fillRect(fx, Y, fw, H);
 
   // ── 1층 상점 띠
   const shopH = 64;
@@ -753,16 +758,6 @@ function paintSideBuilding(ctx, b, st, rnd) {
   px(ctx, '#4e4e60', east ? fx - 5 : fx + fw, shopY - 10, 2, shopH + 18);
   pxa(ctx, '#000000', 0.35, east ? fx - 7 : fx + fw + 1, shopY - 10, 2, shopH + 18);
 
-  // ── 상점 불빛이 골목 바닥으로 새어나옴
-  ctx.save();
-  const spillW = 46;
-  const spillX = east ? fx + fw : fx - spillW;
-  const spg = ctx.createLinearGradient(spillX, 0, spillX + (east ? spillW : -spillW), 0);
-  spg.addColorStop(0, hexA(warm, 0.16));
-  spg.addColorStop(1, hexA(warm, 0));
-  ctx.fillStyle = spg;
-  ctx.fillRect(east ? spillX : spillX, shopY + 6, spillW, shopH + 22);
-  ctx.restore();
 
   // ── 위층 창문
   const upBottom = shopY - 14;
@@ -771,6 +766,8 @@ function paintSideBuilding(ctx, b, st, rnd) {
       const ww = (fw - 22) / 2;
       const wx = fx + 6 + c * (ww + 10);
       const lit = rnd();
+      pxa(ctx, '#000000', 0.35, wx - 2, wy + 15, ww + 4, 2);
+      pxa(ctx, '#4a4a5c', 0.5, wx - 2, wy + 15, ww + 4, 1);
       px(ctx, '#080a11', wx, wy, ww, 15);
       if (lit > 0.4) {
         pxa(ctx, lit > 0.72 ? '#ffcf8a' : '#7f9ac4', 0.32 + rnd() * 0.22, wx + 1, wy + 1, ww - 2, 13);
@@ -783,8 +780,8 @@ function paintSideBuilding(ctx, b, st, rnd) {
   // ── 돌출 간판 (골목으로 튀어나온 세로 사인) — 맨 마지막에
   if (st.sign) {
     const chars = [...st.sign].length;
-    const sw = 15, sl = Math.min(96, 12 + chars * 9);
-    const sx = east ? fx + fw - 7 : fx - sw + 7;
+    const sw = 11, sl = Math.min(84, 10 + chars * 7);
+    const sx = east ? fx + fw - 5 : fx - sw + 5;
     const sy = Math.max(Y + 12, shopY - sl - 4);
     // 지지대
     px(ctx, '#0c0d15', east ? fx + fw - 9 : fx + 5, sy + 6, 5, 3);
@@ -797,8 +794,8 @@ function paintSideBuilding(ctx, b, st, rnd) {
     px(ctx, st.neon, sx, sy + sl - 1, sw, 1);
     px(ctx, st.neon, sx, sy, 1, sl);
     px(ctx, st.neon, sx + sw - 1, sy, 1, sl);
-    vSign(ctx, st.sign, sx + sw / 2, sy + 9, {
-      color: st.neon, size: 7, gap: 9, glow: st.neon,
+    vSign(ctx, st.sign, sx + sw / 2, sy + 8, {
+      color: st.neon, size: 6, gap: 7, glow: st.neon,
     });
   }
 }

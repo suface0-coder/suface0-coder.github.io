@@ -193,7 +193,7 @@ export class Renderer {
         const f = Math.sin(t * l.flick.spd + l.flick.ph) * 0.5 + 0.5;
         a *= 1 - l.flick.amp + f * l.flick.amp * 1.6;
       }
-      const alpha = 0.10 * clamp(a, 0, 1.2);
+      const alpha = 0.075 * clamp(a, 0, 1.2);
       const g = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r * 0.95);
       g.addColorStop(0, hexA(l.color, alpha));
       g.addColorStop(0.5, hexA(l.color, alpha * 0.4));
@@ -202,7 +202,7 @@ export class Renderer {
       ctx.beginPath(); ctx.arc(l.x, l.y, l.r * 0.95, 0, Math.PI * 2); ctx.fill();
       // 또렸한 심지
       const g2 = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r * 0.34);
-      g2.addColorStop(0, hexA(l.color, 0.22 * clamp(a, 0, 1.2)));
+      g2.addColorStop(0, hexA(l.color, 0.16 * clamp(a, 0, 1.2)));
       g2.addColorStop(1, hexA(l.color, 0));
       ctx.fillStyle = g2;
       ctx.beginPath(); ctx.arc(l.x, l.y, l.r * 0.34, 0, Math.PI * 2); ctx.fill();
