@@ -1,0 +1,1508 @@
+{
+  "cities": [
+    "홍대",
+    "이태원",
+    "강남",
+    "부산 서면",
+    "부산 해운대",
+    "대구 동성로",
+    "인천 송도",
+    "대전 둔산",
+    "광주 충장로",
+    "제주 연동"
+  ],
+  "travel_routes": [
+    {
+      "from": "홍대",
+      "to": "이태원",
+      "transport": "지하철/버스",
+      "fare_krw": 2500,
+      "duration_min": 25
+    },
+    {
+      "from": "홍대",
+      "to": "강남",
+      "transport": "지하철/버스",
+      "fare_krw": 2500,
+      "duration_min": 25
+    },
+    {
+      "from": "홍대",
+      "to": "부산 서면",
+      "transport": "KTX/고속버스",
+      "fare_krw": 59800,
+      "duration_min": 130
+    },
+    {
+      "from": "홍대",
+      "to": "부산 해운대",
+      "transport": "KTX/고속버스",
+      "fare_krw": 59800,
+      "duration_min": 150
+    },
+    {
+      "from": "홍대",
+      "to": "대구 동성로",
+      "transport": "KTX/고속버스",
+      "fare_krw": 43500,
+      "duration_min": 90
+    },
+    {
+      "from": "홍대",
+      "to": "인천 송도",
+      "transport": "KTX/고속버스",
+      "fare_krw": 15000,
+      "duration_min": 40
+    },
+    {
+      "from": "홍대",
+      "to": "대전 둔산",
+      "transport": "KTX/고속버스",
+      "fare_krw": 23700,
+      "duration_min": 40
+    },
+    {
+      "from": "홍대",
+      "to": "광주 충장로",
+      "transport": "KTX/고속버스",
+      "fare_krw": 46800,
+      "duration_min": 90
+    },
+    {
+      "from": "홍대",
+      "to": "제주 연동",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    },
+    {
+      "from": "이태원",
+      "to": "홍대",
+      "transport": "지하철/버스",
+      "fare_krw": 2500,
+      "duration_min": 25
+    },
+    {
+      "from": "이태원",
+      "to": "강남",
+      "transport": "지하철/버스",
+      "fare_krw": 2500,
+      "duration_min": 25
+    },
+    {
+      "from": "이태원",
+      "to": "부산 서면",
+      "transport": "KTX/고속버스",
+      "fare_krw": 59800,
+      "duration_min": 130
+    },
+    {
+      "from": "이태원",
+      "to": "부산 해운대",
+      "transport": "KTX/고속버스",
+      "fare_krw": 59800,
+      "duration_min": 150
+    },
+    {
+      "from": "이태원",
+      "to": "대구 동성로",
+      "transport": "KTX/고속버스",
+      "fare_krw": 43500,
+      "duration_min": 90
+    },
+    {
+      "from": "이태원",
+      "to": "인천 송도",
+      "transport": "KTX/고속버스",
+      "fare_krw": 15000,
+      "duration_min": 40
+    },
+    {
+      "from": "이태원",
+      "to": "대전 둔산",
+      "transport": "KTX/고속버스",
+      "fare_krw": 23700,
+      "duration_min": 40
+    },
+    {
+      "from": "이태원",
+      "to": "광주 충장로",
+      "transport": "KTX/고속버스",
+      "fare_krw": 46800,
+      "duration_min": 90
+    },
+    {
+      "from": "이태원",
+      "to": "제주 연동",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    },
+    {
+      "from": "강남",
+      "to": "홍대",
+      "transport": "지하철/버스",
+      "fare_krw": 2500,
+      "duration_min": 25
+    },
+    {
+      "from": "강남",
+      "to": "이태원",
+      "transport": "지하철/버스",
+      "fare_krw": 2500,
+      "duration_min": 25
+    },
+    {
+      "from": "강남",
+      "to": "부산 서면",
+      "transport": "KTX/고속버스",
+      "fare_krw": 59800,
+      "duration_min": 130
+    },
+    {
+      "from": "강남",
+      "to": "부산 해운대",
+      "transport": "KTX/고속버스",
+      "fare_krw": 59800,
+      "duration_min": 150
+    },
+    {
+      "from": "강남",
+      "to": "대구 동성로",
+      "transport": "KTX/고속버스",
+      "fare_krw": 43500,
+      "duration_min": 90
+    },
+    {
+      "from": "강남",
+      "to": "인천 송도",
+      "transport": "KTX/고속버스",
+      "fare_krw": 15000,
+      "duration_min": 40
+    },
+    {
+      "from": "강남",
+      "to": "대전 둔산",
+      "transport": "KTX/고속버스",
+      "fare_krw": 23700,
+      "duration_min": 40
+    },
+    {
+      "from": "강남",
+      "to": "광주 충장로",
+      "transport": "KTX/고속버스",
+      "fare_krw": 46800,
+      "duration_min": 90
+    },
+    {
+      "from": "강남",
+      "to": "제주 연동",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    },
+    {
+      "from": "부산 서면",
+      "to": "홍대",
+      "transport": "KTX/고속버스",
+      "fare_krw": 59800,
+      "duration_min": 130
+    },
+    {
+      "from": "부산 서면",
+      "to": "이태원",
+      "transport": "KTX/고속버스",
+      "fare_krw": 59800,
+      "duration_min": 130
+    },
+    {
+      "from": "부산 서면",
+      "to": "강남",
+      "transport": "KTX/고속버스",
+      "fare_krw": 59800,
+      "duration_min": 130
+    },
+    {
+      "from": "부산 서면",
+      "to": "부산 해운대",
+      "transport": "KTX/고속버스",
+      "fare_krw": 20000,
+      "duration_min": 20
+    },
+    {
+      "from": "부산 서면",
+      "to": "대구 동성로",
+      "transport": "KTX/고속버스",
+      "fare_krw": 16300,
+      "duration_min": 40
+    },
+    {
+      "from": "부산 서면",
+      "to": "인천 송도",
+      "transport": "KTX/고속버스",
+      "fare_krw": 44800,
+      "duration_min": 90
+    },
+    {
+      "from": "부산 서면",
+      "to": "대전 둔산",
+      "transport": "KTX/고속버스",
+      "fare_krw": 36100,
+      "duration_min": 90
+    },
+    {
+      "from": "부산 서면",
+      "to": "광주 충장로",
+      "transport": "KTX/고속버스",
+      "fare_krw": 13000,
+      "duration_min": 40
+    },
+    {
+      "from": "부산 서면",
+      "to": "제주 연동",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    },
+    {
+      "from": "부산 해운대",
+      "to": "홍대",
+      "transport": "KTX/고속버스",
+      "fare_krw": 59800,
+      "duration_min": 150
+    },
+    {
+      "from": "부산 해운대",
+      "to": "이태원",
+      "transport": "KTX/고속버스",
+      "fare_krw": 59800,
+      "duration_min": 150
+    },
+    {
+      "from": "부산 해운대",
+      "to": "강남",
+      "transport": "KTX/고속버스",
+      "fare_krw": 59800,
+      "duration_min": 150
+    },
+    {
+      "from": "부산 해운대",
+      "to": "부산 서면",
+      "transport": "KTX/고속버스",
+      "fare_krw": 20000,
+      "duration_min": 20
+    },
+    {
+      "from": "부산 해운대",
+      "to": "대구 동성로",
+      "transport": "KTX/고속버스",
+      "fare_krw": 16300,
+      "duration_min": 60
+    },
+    {
+      "from": "부산 해운대",
+      "to": "인천 송도",
+      "transport": "KTX/고속버스",
+      "fare_krw": 44800,
+      "duration_min": 110
+    },
+    {
+      "from": "부산 해운대",
+      "to": "대전 둔산",
+      "transport": "KTX/고속버스",
+      "fare_krw": 36100,
+      "duration_min": 110
+    },
+    {
+      "from": "부산 해운대",
+      "to": "광주 충장로",
+      "transport": "KTX/고속버스",
+      "fare_krw": 13000,
+      "duration_min": 60
+    },
+    {
+      "from": "부산 해운대",
+      "to": "제주 연동",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    },
+    {
+      "from": "대구 동성로",
+      "to": "홍대",
+      "transport": "KTX/고속버스",
+      "fare_krw": 43500,
+      "duration_min": 90
+    },
+    {
+      "from": "대구 동성로",
+      "to": "이태원",
+      "transport": "KTX/고속버스",
+      "fare_krw": 43500,
+      "duration_min": 90
+    },
+    {
+      "from": "대구 동성로",
+      "to": "강남",
+      "transport": "KTX/고속버스",
+      "fare_krw": 43500,
+      "duration_min": 90
+    },
+    {
+      "from": "대구 동성로",
+      "to": "부산 서면",
+      "transport": "KTX/고속버스",
+      "fare_krw": 16300,
+      "duration_min": 40
+    },
+    {
+      "from": "대구 동성로",
+      "to": "부산 해운대",
+      "transport": "KTX/고속버스",
+      "fare_krw": 16300,
+      "duration_min": 60
+    },
+    {
+      "from": "대구 동성로",
+      "to": "인천 송도",
+      "transport": "KTX/고속버스",
+      "fare_krw": 28500,
+      "duration_min": 50
+    },
+    {
+      "from": "대구 동성로",
+      "to": "대전 둔산",
+      "transport": "KTX/고속버스",
+      "fare_krw": 19800,
+      "duration_min": 50
+    },
+    {
+      "from": "대구 동성로",
+      "to": "광주 충장로",
+      "transport": "KTX/고속버스",
+      "fare_krw": 3300,
+      "duration_min": 60
+    },
+    {
+      "from": "대구 동성로",
+      "to": "제주 연동",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    },
+    {
+      "from": "인천 송도",
+      "to": "홍대",
+      "transport": "KTX/고속버스",
+      "fare_krw": 15000,
+      "duration_min": 40
+    },
+    {
+      "from": "인천 송도",
+      "to": "이태원",
+      "transport": "KTX/고속버스",
+      "fare_krw": 15000,
+      "duration_min": 40
+    },
+    {
+      "from": "인천 송도",
+      "to": "강남",
+      "transport": "KTX/고속버스",
+      "fare_krw": 15000,
+      "duration_min": 40
+    },
+    {
+      "from": "인천 송도",
+      "to": "부산 서면",
+      "transport": "KTX/고속버스",
+      "fare_krw": 44800,
+      "duration_min": 90
+    },
+    {
+      "from": "인천 송도",
+      "to": "부산 해운대",
+      "transport": "KTX/고속버스",
+      "fare_krw": 44800,
+      "duration_min": 110
+    },
+    {
+      "from": "인천 송도",
+      "to": "대구 동성로",
+      "transport": "KTX/고속버스",
+      "fare_krw": 28500,
+      "duration_min": 50
+    },
+    {
+      "from": "인천 송도",
+      "to": "대전 둔산",
+      "transport": "KTX/고속버스",
+      "fare_krw": 8700,
+      "duration_min": 60
+    },
+    {
+      "from": "인천 송도",
+      "to": "광주 충장로",
+      "transport": "KTX/고속버스",
+      "fare_krw": 31800,
+      "duration_min": 50
+    },
+    {
+      "from": "인천 송도",
+      "to": "제주 연동",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    },
+    {
+      "from": "대전 둔산",
+      "to": "홍대",
+      "transport": "KTX/고속버스",
+      "fare_krw": 23700,
+      "duration_min": 40
+    },
+    {
+      "from": "대전 둔산",
+      "to": "이태원",
+      "transport": "KTX/고속버스",
+      "fare_krw": 23700,
+      "duration_min": 40
+    },
+    {
+      "from": "대전 둔산",
+      "to": "강남",
+      "transport": "KTX/고속버스",
+      "fare_krw": 23700,
+      "duration_min": 40
+    },
+    {
+      "from": "대전 둔산",
+      "to": "부산 서면",
+      "transport": "KTX/고속버스",
+      "fare_krw": 36100,
+      "duration_min": 90
+    },
+    {
+      "from": "대전 둔산",
+      "to": "부산 해운대",
+      "transport": "KTX/고속버스",
+      "fare_krw": 36100,
+      "duration_min": 110
+    },
+    {
+      "from": "대전 둔산",
+      "to": "대구 동성로",
+      "transport": "KTX/고속버스",
+      "fare_krw": 19800,
+      "duration_min": 50
+    },
+    {
+      "from": "대전 둔산",
+      "to": "인천 송도",
+      "transport": "KTX/고속버스",
+      "fare_krw": 8700,
+      "duration_min": 60
+    },
+    {
+      "from": "대전 둔산",
+      "to": "광주 충장로",
+      "transport": "KTX/고속버스",
+      "fare_krw": 23100,
+      "duration_min": 50
+    },
+    {
+      "from": "대전 둔산",
+      "to": "제주 연동",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    },
+    {
+      "from": "광주 충장로",
+      "to": "홍대",
+      "transport": "KTX/고속버스",
+      "fare_krw": 46800,
+      "duration_min": 90
+    },
+    {
+      "from": "광주 충장로",
+      "to": "이태원",
+      "transport": "KTX/고속버스",
+      "fare_krw": 46800,
+      "duration_min": 90
+    },
+    {
+      "from": "광주 충장로",
+      "to": "강남",
+      "transport": "KTX/고속버스",
+      "fare_krw": 46800,
+      "duration_min": 90
+    },
+    {
+      "from": "광주 충장로",
+      "to": "부산 서면",
+      "transport": "KTX/고속버스",
+      "fare_krw": 13000,
+      "duration_min": 40
+    },
+    {
+      "from": "광주 충장로",
+      "to": "부산 해운대",
+      "transport": "KTX/고속버스",
+      "fare_krw": 13000,
+      "duration_min": 60
+    },
+    {
+      "from": "광주 충장로",
+      "to": "대구 동성로",
+      "transport": "KTX/고속버스",
+      "fare_krw": 3300,
+      "duration_min": 60
+    },
+    {
+      "from": "광주 충장로",
+      "to": "인천 송도",
+      "transport": "KTX/고속버스",
+      "fare_krw": 31800,
+      "duration_min": 50
+    },
+    {
+      "from": "광주 충장로",
+      "to": "대전 둔산",
+      "transport": "KTX/고속버스",
+      "fare_krw": 23100,
+      "duration_min": 50
+    },
+    {
+      "from": "광주 충장로",
+      "to": "제주 연동",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    },
+    {
+      "from": "제주 연동",
+      "to": "홍대",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    },
+    {
+      "from": "제주 연동",
+      "to": "이태원",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    },
+    {
+      "from": "제주 연동",
+      "to": "강남",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    },
+    {
+      "from": "제주 연동",
+      "to": "부산 서면",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    },
+    {
+      "from": "제주 연동",
+      "to": "부산 해운대",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    },
+    {
+      "from": "제주 연동",
+      "to": "대구 동성로",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    },
+    {
+      "from": "제주 연동",
+      "to": "인천 송도",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    },
+    {
+      "from": "제주 연동",
+      "to": "대전 둔산",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    },
+    {
+      "from": "제주 연동",
+      "to": "광주 충장로",
+      "transport": "항공",
+      "fare_krw": 85000,
+      "duration_min": 70
+    }
+  ],
+  "jobs": [
+    {
+      "name": "편의점 야간 알바",
+      "pay_krw": 45000,
+      "time": "18:00-22:00",
+      "stamina": -10
+    },
+    {
+      "name": "카페 서빙",
+      "pay_krw": 38000,
+      "time": "18:00-21:00",
+      "stamina": -8
+    },
+    {
+      "name": "배달 라이더",
+      "pay_krw": 60000,
+      "time": "19:00-23:00",
+      "stamina": -15
+    },
+    {
+      "name": "행사 스태프",
+      "pay_krw": 70000,
+      "time": "18:00-23:00",
+      "stamina": -12
+    },
+    {
+      "name": "주식/코인 투자",
+      "pay_krw": 0,
+      "time": "any",
+      "note": "변동 -50%~+80%"
+    }
+  ],
+  "gifts": [
+    {
+      "name": "꽃다발",
+      "price_krw": 35000,
+      "preferred_by": [
+        "17",
+        "12"
+      ]
+    },
+    {
+      "name": "향수",
+      "price_krw": 89000,
+      "preferred_by": [
+        "18",
+        "28"
+      ]
+    },
+    {
+      "name": "와인",
+      "price_krw": 65000,
+      "preferred_by": [
+        "11",
+        "06"
+      ]
+    },
+    {
+      "name": "디저트 세트",
+      "price_krw": 28000,
+      "preferred_by": [
+        "21",
+        "04"
+      ]
+    },
+    {
+      "name": "책",
+      "price_krw": 18000,
+      "preferred_by": [
+        "29",
+        "19"
+      ]
+    },
+    {
+      "name": "커피 원두",
+      "price_krw": 24000,
+      "preferred_by": [
+        "20",
+        "12"
+      ]
+    },
+    {
+      "name": "립스틱",
+      "price_krw": 42000,
+      "preferred_by": [
+        "03",
+        "14"
+      ]
+    },
+    {
+      "name": "목걸이",
+      "price_krw": 129000,
+      "preferred_by": [
+        "28",
+        "25"
+      ]
+    },
+    {
+      "name": "인형",
+      "price_krw": 32000,
+      "preferred_by": [
+        "24",
+        "05"
+      ]
+    },
+    {
+      "name": "공연 티켓",
+      "price_krw": 77000,
+      "preferred_by": [
+        "03",
+        "22"
+      ]
+    }
+  ],
+  "main_heroines": [
+    {
+      "id": "11",
+      "name": "신예린",
+      "age": 29,
+      "city": "서울 이태원",
+      "job": "라운지 바텐더",
+      "personality": "시크함, 여유, 밤 감성",
+      "greeting": [
+        "안녕하세요, 신예린이에요. 서울 이태원에서 라운지 바텐더로 일하고 있어요.",
+        "오늘 밤, 우연히 만난 것치고는 분위기가 꽤 좋네요. 잠깐 이야기할래요?"
+      ],
+      "choices": [
+        {
+          "text": "오늘 하루 어땠어요?",
+          "response": "바빴지만 나쁘지 않았어요. 이렇게 좋은 사람을 만나면 하루가 괜찮아지거든요."
+        },
+        {
+          "text": "여기 자주 와요?",
+          "response": "가끔요. 서울 이태원 밤공기가 좋아서요. 다음엔 같이 걸을까요?"
+        }
+      ],
+      "affinity_events": {
+        "30": "요즘 자꾸 당신 생각이 나요. 라운지 바텐더 일하다가도 문득 웃게 돼요.",
+        "60": "우리, 우연이라고 하기엔 너무 자주 만나네요. 솔직히 기다려져요.",
+        "90": "이제는 말할게요. 당신과 함께하는 밤이 제일 좋아요. 앞으로도 내 옆에 있어줄래요?"
+      },
+      "schedule": [
+        {
+          "time": "18:00-20:00",
+          "place": "서울 이태원 직장 근처"
+        },
+        {
+          "time": "20:00-23:00",
+          "place": "서울 이태원 단골 장소"
+        },
+        {
+          "time": "23:00-01:00",
+          "place": "서울 이태원 야경 스팟"
+        }
+      ],
+      "events": [
+        {
+          "stage": 1,
+          "affinity": 30,
+          "script": "요즘 자꾸 당신 생각이 나요. 라운지 바텐더 일하다가도 문득 웃게 돼요.",
+          "choices": [
+            {
+              "text": "솔직하게 말한다",
+              "response": "그 솔직함, 마음에 들어요.",
+              "affinity": 10
+            },
+            {
+              "text": "농담으로 넘긴다",
+              "response": "후후, 귀엽네요.",
+              "affinity": 5
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "affinity": 60,
+          "script": "우리, 우연이라고 하기엔 너무 자주 만나네요. 솔직히 기다려져요.",
+          "choices": [
+            {
+              "text": "데이트 신청한다",
+              "response": "좋아요. 이번 주말 어때요?",
+              "affinity": 15
+            },
+            {
+              "text": "조금 더 기다린다",
+              "response": "기다릴게요. 대신 자주 봐요.",
+              "affinity": 5
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "affinity": 90,
+          "script": "이제는 말할게요. 당신과 함께하는 밤이 제일 좋아요. 앞으로도 내 옆에 있어줄래요?",
+          "choices": [
+            {
+              "text": "고백한다",
+              "response": "나도 같은 마음이에요. 우리 시작해요.",
+              "affinity": 20,
+              "ending": "연인 엔딩"
+            },
+            {
+              "text": "친구로 남는다",
+              "response": "알겠어요. 그래도 좋은 인연이었어요.",
+              "affinity": 0,
+              "ending": "친구 엔딩"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "name": "서리안",
+      "age": 26,
+      "city": "서울 이태원",
+      "job": "패션 인플루언서",
+      "personality": "화려함, 자신감, 사교적",
+      "greeting": [
+        "안녕하세요, 서리안이에요. 서울 이태원에서 패션 인플루언서로 일하고 있어요.",
+        "오늘 밤, 우연히 만난 것치고는 분위기가 꽤 좋네요. 잠깐 이야기할래요?"
+      ],
+      "choices": [
+        {
+          "text": "오늘 하루 어땠어요?",
+          "response": "바빴지만 나쁘지 않았어요. 이렇게 좋은 사람을 만나면 하루가 괜찮아지거든요."
+        },
+        {
+          "text": "여기 자주 와요?",
+          "response": "가끔요. 서울 이태원 밤공기가 좋아서요. 다음엔 같이 걸을까요?"
+        }
+      ],
+      "affinity_events": {
+        "30": "요즘 자꾸 당신 생각이 나요. 패션 인플루언서 일하다가도 문득 웃게 돼요.",
+        "60": "우리, 우연이라고 하기엔 너무 자주 만나네요. 솔직히 기다려져요.",
+        "90": "이제는 말할게요. 당신과 함께하는 밤이 제일 좋아요. 앞으로도 내 옆에 있어줄래요?"
+      },
+      "schedule": [
+        {
+          "time": "18:00-20:00",
+          "place": "서울 이태원 직장 근처"
+        },
+        {
+          "time": "20:00-23:00",
+          "place": "서울 이태원 단골 장소"
+        },
+        {
+          "time": "23:00-01:00",
+          "place": "서울 이태원 야경 스팟"
+        }
+      ],
+      "events": [
+        {
+          "stage": 1,
+          "affinity": 30,
+          "script": "요즘 자꾸 당신 생각이 나요. 패션 인플루언서 일하다가도 문득 웃게 돼요.",
+          "choices": [
+            {
+              "text": "솔직하게 말한다",
+              "response": "그 솔직함, 마음에 들어요.",
+              "affinity": 10
+            },
+            {
+              "text": "농담으로 넘긴다",
+              "response": "후후, 귀엽네요.",
+              "affinity": 5
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "affinity": 60,
+          "script": "우리, 우연이라고 하기엔 너무 자주 만나네요. 솔직히 기다려져요.",
+          "choices": [
+            {
+              "text": "데이트 신청한다",
+              "response": "좋아요. 이번 주말 어때요?",
+              "affinity": 15
+            },
+            {
+              "text": "조금 더 기다린다",
+              "response": "기다릴게요. 대신 자주 봐요.",
+              "affinity": 5
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "affinity": 90,
+          "script": "이제는 말할게요. 당신과 함께하는 밤이 제일 좋아요. 앞으로도 내 옆에 있어줄래요?",
+          "choices": [
+            {
+              "text": "고백한다",
+              "response": "나도 같은 마음이에요. 우리 시작해요.",
+              "affinity": 20,
+              "ending": "연인 엔딩"
+            },
+            {
+              "text": "친구로 남는다",
+              "response": "알겠어요. 그래도 좋은 인연이었어요.",
+              "affinity": 0,
+              "ending": "친구 엔딩"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "name": "유채린",
+      "age": 23,
+      "city": "서울 홍대",
+      "job": "걸그룹 아이돌",
+      "personality": "밝음, 무대 체질, 솔직함",
+      "greeting": [
+        "안녕하세요, 유채린이에요. 서울 홍대에서 걸그룹 아이돌로 일하고 있어요.",
+        "오늘 밤, 우연히 만난 것치고는 분위기가 꽤 좋네요. 잠깐 이야기할래요?"
+      ],
+      "choices": [
+        {
+          "text": "오늘 하루 어땠어요?",
+          "response": "바빴지만 나쁘지 않았어요. 이렇게 좋은 사람을 만나면 하루가 괜찮아지거든요."
+        },
+        {
+          "text": "여기 자주 와요?",
+          "response": "가끔요. 서울 홍대 밤공기가 좋아서요. 다음엔 같이 걸을까요?"
+        }
+      ],
+      "affinity_events": {
+        "30": "요즘 자꾸 당신 생각이 나요. 걸그룹 아이돌 일하다가도 문득 웃게 돼요.",
+        "60": "우리, 우연이라고 하기엔 너무 자주 만나네요. 솔직히 기다려져요.",
+        "90": "이제는 말할게요. 당신과 함께하는 밤이 제일 좋아요. 앞으로도 내 옆에 있어줄래요?"
+      },
+      "schedule": [
+        {
+          "time": "18:00-20:00",
+          "place": "서울 홍대 직장 근처"
+        },
+        {
+          "time": "20:00-23:00",
+          "place": "서울 홍대 단골 장소"
+        },
+        {
+          "time": "23:00-01:00",
+          "place": "서울 홍대 야경 스팟"
+        }
+      ],
+      "events": [
+        {
+          "stage": 1,
+          "affinity": 30,
+          "script": "요즘 자꾸 당신 생각이 나요. 걸그룹 아이돌 일하다가도 문득 웃게 돼요.",
+          "choices": [
+            {
+              "text": "솔직하게 말한다",
+              "response": "그 솔직함, 마음에 들어요.",
+              "affinity": 10
+            },
+            {
+              "text": "농담으로 넘긴다",
+              "response": "후후, 귀엽네요.",
+              "affinity": 5
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "affinity": 60,
+          "script": "우리, 우연이라고 하기엔 너무 자주 만나네요. 솔직히 기다려져요.",
+          "choices": [
+            {
+              "text": "데이트 신청한다",
+              "response": "좋아요. 이번 주말 어때요?",
+              "affinity": 15
+            },
+            {
+              "text": "조금 더 기다린다",
+              "response": "기다릴게요. 대신 자주 봐요.",
+              "affinity": 5
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "affinity": 90,
+          "script": "이제는 말할게요. 당신과 함께하는 밤이 제일 좋아요. 앞으로도 내 옆에 있어줄래요?",
+          "choices": [
+            {
+              "text": "고백한다",
+              "response": "나도 같은 마음이에요. 우리 시작해요.",
+              "affinity": 20,
+              "ending": "연인 엔딩"
+            },
+            {
+              "text": "친구로 남는다",
+              "response": "알겠어요. 그래도 좋은 인연이었어요.",
+              "affinity": 0,
+              "ending": "친구 엔딩"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "오지아",
+      "age": 32,
+      "city": "서울 홍대",
+      "job": "개인 카페 사장",
+      "personality": "따뜻함, 감성, 손재주",
+      "greeting": [
+        "안녕하세요, 오지아이에요. 서울 홍대에서 개인 카페 사장로 일하고 있어요.",
+        "오늘 밤, 우연히 만난 것치고는 분위기가 꽤 좋네요. 잠깐 이야기할래요?"
+      ],
+      "choices": [
+        {
+          "text": "오늘 하루 어땠어요?",
+          "response": "바빴지만 나쁘지 않았어요. 이렇게 좋은 사람을 만나면 하루가 괜찮아지거든요."
+        },
+        {
+          "text": "여기 자주 와요?",
+          "response": "가끔요. 서울 홍대 밤공기가 좋아서요. 다음엔 같이 걸을까요?"
+        }
+      ],
+      "affinity_events": {
+        "30": "요즘 자꾸 당신 생각이 나요. 개인 카페 사장 일하다가도 문득 웃게 돼요.",
+        "60": "우리, 우연이라고 하기엔 너무 자주 만나네요. 솔직히 기다려져요.",
+        "90": "이제는 말할게요. 당신과 함께하는 밤이 제일 좋아요. 앞으로도 내 옆에 있어줄래요?"
+      },
+      "schedule": [
+        {
+          "time": "18:00-20:00",
+          "place": "서울 홍대 직장 근처"
+        },
+        {
+          "time": "20:00-23:00",
+          "place": "서울 홍대 단골 장소"
+        },
+        {
+          "time": "23:00-01:00",
+          "place": "서울 홍대 야경 스팟"
+        }
+      ],
+      "events": [
+        {
+          "stage": 1,
+          "affinity": 30,
+          "script": "요즘 자꾸 당신 생각이 나요. 개인 카페 사장 일하다가도 문득 웃게 돼요.",
+          "choices": [
+            {
+              "text": "솔직하게 말한다",
+              "response": "그 솔직함, 마음에 들어요.",
+              "affinity": 10
+            },
+            {
+              "text": "농담으로 넘긴다",
+              "response": "후후, 귀엽네요.",
+              "affinity": 5
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "affinity": 60,
+          "script": "우리, 우연이라고 하기엔 너무 자주 만나네요. 솔직히 기다려져요.",
+          "choices": [
+            {
+              "text": "데이트 신청한다",
+              "response": "좋아요. 이번 주말 어때요?",
+              "affinity": 15
+            },
+            {
+              "text": "조금 더 기다린다",
+              "response": "기다릴게요. 대신 자주 봐요.",
+              "affinity": 5
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "affinity": 90,
+          "script": "이제는 말할게요. 당신과 함께하는 밤이 제일 좋아요. 앞으로도 내 옆에 있어줄래요?",
+          "choices": [
+            {
+              "text": "고백한다",
+              "response": "나도 같은 마음이에요. 우리 시작해요.",
+              "affinity": 20,
+              "ending": "연인 엔딩"
+            },
+            {
+              "text": "친구로 남는다",
+              "response": "알겠어요. 그래도 좋은 인연이었어요.",
+              "affinity": 0,
+              "ending": "친구 엔딩"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "송하은",
+      "age": 24,
+      "city": "부산 서면",
+      "job": "치어리더",
+      "personality": "에너지, 밝음, 응원 체질",
+      "greeting": [
+        "안녕하세요, 송하은이에요. 부산 서면에서 치어리더로 일하고 있어요.",
+        "오늘 밤, 우연히 만난 것치고는 분위기가 꽤 좋네요. 잠깐 이야기할래요?"
+      ],
+      "choices": [
+        {
+          "text": "오늘 하루 어땠어요?",
+          "response": "바빴지만 나쁘지 않았어요. 이렇게 좋은 사람을 만나면 하루가 괜찮아지거든요."
+        },
+        {
+          "text": "여기 자주 와요?",
+          "response": "가끔요. 부산 서면 밤공기가 좋아서요. 다음엔 같이 걸을까요?"
+        }
+      ],
+      "affinity_events": {
+        "30": "요즘 자꾸 당신 생각이 나요. 치어리더 일하다가도 문득 웃게 돼요.",
+        "60": "우리, 우연이라고 하기엔 너무 자주 만나네요. 솔직히 기다려져요.",
+        "90": "이제는 말할게요. 당신과 함께하는 밤이 제일 좋아요. 앞으로도 내 옆에 있어줄래요?"
+      },
+      "schedule": [
+        {
+          "time": "18:00-20:00",
+          "place": "부산 서면 직장 근처"
+        },
+        {
+          "time": "20:00-23:00",
+          "place": "부산 서면 단골 장소"
+        },
+        {
+          "time": "23:00-01:00",
+          "place": "부산 서면 야경 스팟"
+        }
+      ],
+      "events": [
+        {
+          "stage": 1,
+          "affinity": 30,
+          "script": "요즘 자꾸 당신 생각이 나요. 치어리더 일하다가도 문득 웃게 돼요.",
+          "choices": [
+            {
+              "text": "솔직하게 말한다",
+              "response": "그 솔직함, 마음에 들어요.",
+              "affinity": 10
+            },
+            {
+              "text": "농담으로 넘긴다",
+              "response": "후후, 귀엽네요.",
+              "affinity": 5
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "affinity": 60,
+          "script": "우리, 우연이라고 하기엔 너무 자주 만나네요. 솔직히 기다려져요.",
+          "choices": [
+            {
+              "text": "데이트 신청한다",
+              "response": "좋아요. 이번 주말 어때요?",
+              "affinity": 15
+            },
+            {
+              "text": "조금 더 기다린다",
+              "response": "기다릴게요. 대신 자주 봐요.",
+              "affinity": 5
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "affinity": 90,
+          "script": "이제는 말할게요. 당신과 함께하는 밤이 제일 좋아요. 앞으로도 내 옆에 있어줄래요?",
+          "choices": [
+            {
+              "text": "고백한다",
+              "response": "나도 같은 마음이에요. 우리 시작해요.",
+              "affinity": 20,
+              "ending": "연인 엔딩"
+            },
+            {
+              "text": "친구로 남는다",
+              "response": "알겠어요. 그래도 좋은 인연이었어요.",
+              "affinity": 0,
+              "ending": "친구 엔딩"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "오미정",
+      "age": 35,
+      "city": "부산 서면",
+      "job": "포차 여사장",
+      "personality": "정 많음, 털털함, 밤 감성",
+      "greeting": [
+        "안녕하세요, 오미정이에요. 부산 서면에서 포차 여사장로 일하고 있어요.",
+        "오늘 밤, 우연히 만난 것치고는 분위기가 꽤 좋네요. 잠깐 이야기할래요?"
+      ],
+      "choices": [
+        {
+          "text": "오늘 하루 어땠어요?",
+          "response": "바빴지만 나쁘지 않았어요. 이렇게 좋은 사람을 만나면 하루가 괜찮아지거든요."
+        },
+        {
+          "text": "여기 자주 와요?",
+          "response": "가끔요. 부산 서면 밤공기가 좋아서요. 다음엔 같이 걸을까요?"
+        }
+      ],
+      "affinity_events": {
+        "30": "요즘 자꾸 당신 생각이 나요. 포차 여사장 일하다가도 문득 웃게 돼요.",
+        "60": "우리, 우연이라고 하기엔 너무 자주 만나네요. 솔직히 기다려져요.",
+        "90": "이제는 말할게요. 당신과 함께하는 밤이 제일 좋아요. 앞으로도 내 옆에 있어줄래요?"
+      },
+      "schedule": [
+        {
+          "time": "18:00-20:00",
+          "place": "부산 서면 직장 근처"
+        },
+        {
+          "time": "20:00-23:00",
+          "place": "부산 서면 단골 장소"
+        },
+        {
+          "time": "23:00-01:00",
+          "place": "부산 서면 야경 스팟"
+        }
+      ],
+      "events": [
+        {
+          "stage": 1,
+          "affinity": 30,
+          "script": "요즘 자꾸 당신 생각이 나요. 포차 여사장 일하다가도 문득 웃게 돼요.",
+          "choices": [
+            {
+              "text": "솔직하게 말한다",
+              "response": "그 솔직함, 마음에 들어요.",
+              "affinity": 10
+            },
+            {
+              "text": "농담으로 넘긴다",
+              "response": "후후, 귀엽네요.",
+              "affinity": 5
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "affinity": 60,
+          "script": "우리, 우연이라고 하기엔 너무 자주 만나네요. 솔직히 기다려져요.",
+          "choices": [
+            {
+              "text": "데이트 신청한다",
+              "response": "좋아요. 이번 주말 어때요?",
+              "affinity": 15
+            },
+            {
+              "text": "조금 더 기다린다",
+              "response": "기다릴게요. 대신 자주 봐요.",
+              "affinity": 5
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "affinity": 90,
+          "script": "이제는 말할게요. 당신과 함께하는 밤이 제일 좋아요. 앞으로도 내 옆에 있어줄래요?",
+          "choices": [
+            {
+              "text": "고백한다",
+              "response": "나도 같은 마음이에요. 우리 시작해요.",
+              "affinity": 20,
+              "ending": "연인 엔딩"
+            },
+            {
+              "text": "친구로 남는다",
+              "response": "알겠어요. 그래도 좋은 인연이었어요.",
+              "affinity": 0,
+              "ending": "친구 엔딩"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sub_characters": [
+    {
+      "id": "01",
+      "name": "서아름",
+      "city": "서울 강남",
+      "encounter": "안녕하세요, 서아름이에요. 서울 강남에서 스튜어디스로 일하고 있어요.",
+      "collection_line": "서울 강남의 스튜어디스, 우아함, 다정함, 여행 좋아함"
+    },
+    {
+      "id": "02",
+      "name": "한지민",
+      "city": "서울 홍대",
+      "encounter": "안녕하세요, 한지민이에요. 서울 홍대에서 약사로 일하고 있어요.",
+      "collection_line": "서울 홍대의 약사, 차분함, 지적임, 배려심"
+    },
+    {
+      "id": "04",
+      "name": "김하윤",
+      "city": "서울 이태원",
+      "encounter": "안녕하세요, 김하윤이에요. 서울 이태원에서 대학생로 일하고 있어요.",
+      "collection_line": "서울 이태원의 대학생, 귀여움, 호기심, 활발함"
+    },
+    {
+      "id": "05",
+      "name": "박소율",
+      "city": "대구 동성로",
+      "encounter": "안녕하세요, 박소율이에요. 대구 동성로에서 편의점 알바생로 일하고 있어요.",
+      "collection_line": "대구 동성로의 편의점 알바생, 친근함, 성실함, 장난기"
+    },
+    {
+      "id": "06",
+      "name": "정미라",
+      "city": "인천 송도",
+      "encounter": "안녕하세요, 정미라이에요. 인천 송도에서 동탄미시로 일하고 있어요.",
+      "collection_line": "인천 송도의 동탄미시, 우아함, 여유, 따뜻함"
+    },
+    {
+      "id": "07",
+      "name": "이채원",
+      "city": "서울 강남",
+      "encounter": "안녕하세요, 이채원이에요. 서울 강남에서 필라테스 강사로 일하고 있어요.",
+      "collection_line": "서울 강남의 필라테스 강사, 건강함, 긍정적, 자기관리"
+    },
+    {
+      "id": "08",
+      "name": "최서연",
+      "city": "서울 강남",
+      "encounter": "안녕하세요, 최서연이에요. 서울 강남에서 아나운서로 일하고 있어요.",
+      "collection_line": "서울 강남의 아나운서, 단정함, 신뢰감, 또렷함"
+    },
+    {
+      "id": "09",
+      "name": "강다은",
+      "city": "서울 강남",
+      "encounter": "안녕하세요, 강다은이에요. 서울 강남에서 대기업 비서로 일하고 있어요.",
+      "collection_line": "서울 강남의 대기업 비서, 똑부러짐, 세련됨, 냉정함 속 다정함"
+    },
+    {
+      "id": "10",
+      "name": "윤하린",
+      "city": "대전 둔산",
+      "encounter": "안녕하세요, 윤하린이에요. 대전 둔산에서 간호사로 일하고 있어요.",
+      "collection_line": "대전 둔산의 간호사, 상냥함, 공감, 꼼꼼함"
+    },
+    {
+      "id": "13",
+      "name": "배수아",
+      "city": "서울 강남",
+      "encounter": "안녕하세요, 배수아이에요. 서울 강남에서 로펌 변호사로 일하고 있어요.",
+      "collection_line": "서울 강남의 로펌 변호사, 논리적, 카리스마, 의외의 귀여움"
+    },
+    {
+      "id": "14",
+      "name": "문채아",
+      "city": "서울 강남",
+      "encounter": "안녕하세요, 문채아이에요. 서울 강남에서 헤어 디자이너로 일하고 있어요.",
+      "collection_line": "서울 강남의 헤어 디자이너, 트렌디, 솔직함, 감각적"
+    },
+    {
+      "id": "16",
+      "name": "임도연",
+      "city": "광주 충장로",
+      "encounter": "안녕하세요, 임도연이에요. 광주 충장로에서 웹툰 작가로 일하고 있어요.",
+      "collection_line": "광주 충장로의 웹툰 작가, 엉뚱함, 섬세함, 밤샘형"
+    },
+    {
+      "id": "17",
+      "name": "노아린",
+      "city": "제주 연동",
+      "encounter": "안녕하세요, 노아린이에요. 제주 연동에서 플로리스트로 일하고 있어요.",
+      "collection_line": "제주 연동의 플로리스트, 순수함, 섬세함, 자연 좋아함"
+    },
+    {
+      "id": "19",
+      "name": "한소미",
+      "city": "대전 둔산",
+      "encounter": "안녕하세요, 한소미이에요. 대전 둔산에서 피아노 강사로 일하고 있어요.",
+      "collection_line": "대전 둔산의 피아노 강사, 차분함, 우아함, 감성적"
+    },
+    {
+      "id": "20",
+      "name": "김루아",
+      "city": "서울 홍대",
+      "encounter": "안녕하세요, 김루아이에요. 서울 홍대에서 성수동 바리스타로 일하고 있어요.",
+      "collection_line": "서울 홍대의 성수동 바리스타, 신선함, 친근함, 커피 사랑"
+    },
+    {
+      "id": "21",
+      "name": "박예나",
+      "city": "부산 해운대",
+      "encounter": "안녕하세요, 박예나이에요. 부산 해운대에서 파티시에로 일하고 있어요.",
+      "collection_line": "부산 해운대의 파티시에, 달콤함, 귀여움, 정성"
+    },
+    {
+      "id": "22",
+      "name": "조아현",
+      "city": "대구 동성로",
+      "encounter": "안녕하세요, 조아현이에요. 대구 동성로에서 스트릿 댄서로 일하고 있어요.",
+      "collection_line": "대구 동성로의 스트릿 댄서, 자유로움, 카리스마, 리듬감"
+    },
+    {
+      "id": "23",
+      "name": "유서하",
+      "city": "인천 송도",
+      "encounter": "안녕하세요, 유서하이에요. 인천 송도에서 인테리어 디자이너로 일하고 있어요.",
+      "collection_line": "인천 송도의 인테리어 디자이너, 세련됨, 안목, 차분함"
+    },
+    {
+      "id": "24",
+      "name": "민채린",
+      "city": "서울 홍대",
+      "encounter": "안녕하세요, 민채린이에요. 서울 홍대에서 인터넷 스트리머로 일하고 있어요.",
+      "collection_line": "서울 홍대의 인터넷 스트리머, 발랄함, 애교, 소통왕"
+    },
+    {
+      "id": "25",
+      "name": "정아라",
+      "city": "제주 연동",
+      "encounter": "안녕하세요, 정아라이에요. 제주 연동에서 호텔 컨시어지로 일하고 있어요.",
+      "collection_line": "제주 연동의 호텔 컨시어지, 품격, 친절함, 센스"
+    },
+    {
+      "id": "26",
+      "name": "이소연",
+      "city": "부산 해운대",
+      "encounter": "안녕하세요, 이소연이에요. 부산 해운대에서 요가 강사로 일하고 있어요.",
+      "collection_line": "부산 해운대의 요가 강사, 평온함, 건강함, 부드러움"
+    },
+    {
+      "id": "27",
+      "name": "강유나",
+      "city": "서울 강남",
+      "encounter": "안녕하세요, 강유나이에요. 서울 강남에서 백화점 패션 MD로 일하고 있어요.",
+      "collection_line": "서울 강남의 백화점 패션 MD, 시크함, 안목, 추진력"
+    },
+    {
+      "id": "28",
+      "name": "최라희",
+      "city": "서울 강남",
+      "encounter": "안녕하세요, 최라희이에요. 서울 강남에서 주얼리 매니저로 일하고 있어요.",
+      "collection_line": "서울 강남의 주얼리 매니저, 고급스러움, 여유, 섬세함"
+    },
+    {
+      "id": "29",
+      "name": "한예슬",
+      "city": "광주 충장로",
+      "encounter": "안녕하세요, 한예슬이에요. 광주 충장로에서 대학원생 사서로 일하고 있어요.",
+      "collection_line": "광주 충장로의 대학원생 사서, 지적임, 수줍음, 책 사랑"
+    }
+  ]
+}
