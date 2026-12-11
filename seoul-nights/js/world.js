@@ -233,11 +233,12 @@ function paintGround(ctx) {
   // 젖은 노면의 네온 반사
   const refl = [[T(27), '#b98cff'], [T(34.5), '#63e8a0'], [T(41), '#ff9a4d'], [T(12), '#cfe4ff']];
   refl.forEach(([x, col]) => {
-    const g = ctx.createLinearGradient(0, roadY + 6, 0, roadY + roadH);
-    g.addColorStop(0, hexA(col, 0.13));
+    const g = ctx.createLinearGradient(0, roadY + 4, 0, roadY + roadH);
+    g.addColorStop(0, hexA(col, 0.055));
+    g.addColorStop(0.5, hexA(col, 0.03));
     g.addColorStop(1, hexA(col, 0));
     ctx.fillStyle = g;
-    ctx.fillRect(x, roadY + 6, 46, roadH - 8);
+    ctx.fillRect(x, roadY + 4, 34, roadH - 6);
   });
 
   // ── 인도 (북 · 남)
@@ -281,11 +282,11 @@ function sidewalk(ctx, x, y, w, h, kind) {
     for (let xx = x; xx < x + w; xx += 8) {
       const off = ((yy - y) / 8) % 2 === 0 ? 0 : 4;
       const shade = rnd();
-      if (shade > 0.82) pxa(ctx, C.sidewalkHi, 0.5, xx + off, yy, 8, 8);
-      else if (shade < 0.1) pxa(ctx, C.sidewalkDk, 0.4, xx + off, yy, 8, 8);
+      if (shade > 0.9) pxa(ctx, C.sidewalkHi, 0.3, xx + off, yy, 8, 8);
+      else if (shade < 0.08) pxa(ctx, C.sidewalkDk, 0.25, xx + off, yy, 8, 8);
     }
   }
-  ctx.strokeStyle = 'rgba(10,11,18,.5)';
+  ctx.strokeStyle = 'rgba(12,13,20,.28)';
   ctx.lineWidth = 1;
   for (let yy = y; yy <= y + h; yy += 8) {
     ctx.beginPath(); ctx.moveTo(x, yy + 0.5); ctx.lineTo(x + w, yy + 0.5); ctx.stroke();
@@ -1018,8 +1019,8 @@ function scooter(ctx, x, y) {
 function board(ctx, x, y, line1, line2) {
   px(ctx, '#232029', x - 9, y - 20, 18, 21);
   px(ctx, '#2f2b36', x - 8, y - 19, 16, 19);
-  sign(ctx, line1, x, y - 13, { color: '#e8dcc0', size: 7, font: '700' });
-  sign(ctx, line2, x, y - 6, { color: '#ffb35c', size: 6, font: '700' });
+  sign(ctx, line1, x, y - 13, { color: '#e8dcc0', size: 6, font: '700' });
+  sign(ctx, line2, x, y - 6, { color: '#ffb35c', size: 5.5, font: '700' });
   px(ctx, '#14121a', x - 8, y, 3, 3);
   px(ctx, '#14121a', x + 5, y, 3, 3);
 }
@@ -1033,52 +1034,88 @@ function lantern(ctx, x, y) {
 }
 
 function paintPocha(ctx) {
-  // 포장마차 (붉은 천막)
   const x = T(37), y = T(45.6), w = T(8), h = T(4.2);
   // 바닥 그림자
-  pxa(ctx, '#000000', 0.5, x + 2, y + h - 4, w, 8);
-  // 내부 바닥
-  px(ctx, '#3a2a22', x + 4, y + 14, w - 8, h - 16);
-  // 천막 지붕
+  pxa(ctx, '#000000', 0.55, x + 2, y + h - 2, w, 12);
+  // 내부 바닥 (데크)
+  px(ctx, '#33241c', x + 6, y + 14, w - 12, h - 14);
+  for (let i = 0; i < w - 12; i += 8) pxa(ctx, '#3d2c22', 0.55, x + 6 + i, y + 14, 4, h - 14);
+
+  // 천막
   ctx.fillStyle = '#8f2b2f';
   ctx.beginPath();
   ctx.moveTo(x - 2, y + 16);
-  ctx.lineTo(x + 8, y);
-  ctx.lineTo(x + w - 8, y);
+  ctx.lineTo(x + 8, y - 1);
+  ctx.lineTo(x + w - 8, y - 1);
   ctx.lineTo(x + w + 2, y + 16);
   ctx.closePath();
   ctx.fill();
-  // 천막 줄무늬
-  for (let i = 0; i < 7; i++) {
-    pxa(ctx, i % 2 ? '#a83a3d' : '#7a2326', 0.9, x + 4 + i * ((w - 6) / 7), y + 2, 4, 13);
+  for (let i = 0; i < 8; i++) {
+    pxa(ctx, i % 2 ? '#a83a3d' : '#7a2326', 0.9, x + 3 + i * ((w - 4) / 8), y + 1, 4, 14);
   }
-  pxa(ctx, '#d9676a', 0.35, x + 2, y + 2, w - 4, 2);
+  pxa(ctx, '#d9676a', 0.3, x + 2, y, w - 4, 2);
+  // 천막 앞자락
+  pxa(ctx, '#6f2023', 0.95, x - 2, y + 16, w + 4, 4);
+
   // 기둥
-  [[x + 6, y + 16], [x + w - 8, y + 16], [x + 6, y + h - 6], [x + w - 8, y + h - 6]].forEach(([px1, py1]) => {
-    px(ctx, '#4a4a55', px1, py1, 2, 12);
+  [[x + 7, y + 18], [x + w - 9, y + 18], [x + 7, y + h - 6], [x + w - 9, y + h - 6]].forEach(([px1, py1]) => {
+    px(ctx, '#4c4c58', px1, py1, 2, 11);
+    px(ctx, '#6a6a78', px1, py1, 1, 11);
   });
-  // 카운터
-  px(ctx, '#5a3f30', x + 10, y + 20, w - 20, 6);
-  px(ctx, '#7a5743', x + 10, y + 20, w - 20, 2);
-  // 가마솥 · 김이
+
+  // 카운터 (북쪽)
+  px(ctx, '#5b4030', x + 12, y + 20, w - 24, 9);
+  px(ctx, '#7d5a44', x + 12, y + 20, w - 24, 2);
+  pxa(ctx, '#000000', 0.4, x + 12, y + 29, w - 24, 2);
+  // 조리도구 · 가마솥
   ctx.fillStyle = '#3e4655';
-  ctx.beginPath(); ctx.arc(x + 22, y + 26, 6, 0, Math.PI * 2); ctx.fill();
-  pxa(ctx, '#ffd9a0', 0.4, x + 19, y + 22, 7, 2);
-  // 의자
+  ctx.beginPath(); ctx.arc(x + 24, y + 24, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#566070';
+  ctx.beginPath(); ctx.arc(x + 24, y + 23, 3.5, 0, Math.PI * 2); ctx.fill();
+  pxa(ctx, '#ffd9a0', 0.5, x + 21, y + 21, 6, 2);
+  // 소주병
+  for (let i = 0; i < 4; i++) {
+    pxa(ctx, '#2f6b45', 0.9, x + 50 + i * 4, y + 21, 2, 6);
+    pxa(ctx, '#cfe8d8', 0.5, x + 50 + i * 4, y + 21, 2, 1);
+  }
+  // 사장님 실루엣
+  ctx.fillStyle = '#0e0b10';
+  ctx.beginPath(); ctx.arc(x + 74, y + 18, 4, 0, Math.PI * 2); ctx.fill();
+  px(ctx, '#0e0b10', x + 69, y + 22, 10, 8);
+
+  // 의자 · 손님
   for (let i = 0; i < 3; i++) {
-    const sx = x + 18 + i * 22;
-    px(ctx, '#2e2a36', sx, y + h - 8, 7, 5);
-    px(ctx, '#3d3846', sx, y + h - 9, 7, 2);
+    const sx = x + 20 + i * 26;
+    px(ctx, '#2a2632', sx, y + h - 12, 8, 4);
+    px(ctx, '#3d3846', sx, y + h - 13, 8, 2);
+    px(ctx, '#1b1822', sx + 1, y + h - 8, 2, 4);
+    px(ctx, '#1b1822', sx + 5, y + h - 8, 2, 4);
   }
-  // 조명 줄
-  for (let i = 0; i < 5; i++) {
-    const lx = x + 12 + i * ((w - 24) / 4);
-    ctx.fillStyle = 'rgba(255,200,130,.95)';
-    ctx.beginPath(); ctx.arc(lx, y + 17, 1.6, 0, Math.PI * 2); ctx.fill();
+  // 테이블 위 잔
+  pxa(ctx, '#cfe8ff', 0.35, x + 43, y + 36, 3, 3);
+  pxa(ctx, '#cfe8ff', 0.35, x + 69, y + 36, 3, 3);
+
+  // 조명 (백열등)
+  for (let i = 0; i < 4; i++) {
+    const lx = x + 16 + i * ((w - 32) / 3);
+    pxa(ctx, '#ffcf8a', 0.35, lx - 2, y + 14, 5, 5);
+    ctx.fillStyle = '#ffe1ac';
+    ctx.beginPath(); ctx.arc(lx, y + 16, 1.8, 0, Math.PI * 2); ctx.fill();
   }
+
   // 메뉴판
-  px(ctx, '#1b1720', x + w - 30, y + 8, 22, 12);
-  sign(ctx, '포차', x + w - 19, y + 14, { color: '#ff8f8f', size: 7, font: '800' });
+  px(ctx, '#1b1720', x + w - 26, y + 6, 20, 11);
+  sign(ctx, '포차', x + w - 16, y + 11.5, { color: '#ff9c9c', size: 6.5, font: '800' });
+  // 김이
+  ctx.save();
+  ctx.globalAlpha = 0.18;
+  for (let i = 0; i < 3; i++) {
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.ellipse(x + 24 + i * 4, y + 12 - i * 5, 6 + i * 2, 4 + i, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
 }
 
 function paintStationStairs(ctx) {
