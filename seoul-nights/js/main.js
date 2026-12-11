@@ -1,17 +1,17 @@
 /* ============================================================
    main.js — 서울 나이트 · 전국 10개 도시
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r36';
-import { buildSprites } from './sprites.js?v=r36';
-import { createWorld } from './world.js?v=r36';
-import { Renderer } from './render.js?v=r36';
-import { Player } from './player.js?v=r36';
-import { Input } from './input.js?v=r36';
-import { Dialogue } from './dialogue.js?v=r36';
-import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r36';
-import { Audio } from './audio.js?v=r36';
-import { pad2 } from './util.js?v=r36';
-import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r36';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r42';
+import { buildSprites } from './sprites.js?v=r42';
+import { createWorld } from './world.js?v=r42';
+import { Renderer } from './render.js?v=r42';
+import { Player } from './player.js?v=r42';
+import { Input } from './input.js?v=r42';
+import { Dialogue } from './dialogue.js?v=r42';
+import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r42';
+import { Audio } from './audio.js?v=r42';
+import { pad2 } from './util.js?v=r42';
+import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r42';
 
 const $ = (s) => document.querySelector(s);
 
@@ -130,7 +130,7 @@ function advanceMinutes(min) {
 function updateMoney() { if (el.money) el.money.textContent = `💰 ${won(state.money)}`; }
 async function loadScenarios() {
   try {
-    const r = await fetch('muse-pack/game_scenarios.json?v=r41');
+    const r = await fetch('muse-pack/game_scenarios.json?v=r42');
     if (r.ok) state.scenarios = await r.json();
   } catch (_) {}
   buildTravelList(); updateMoney();
@@ -178,7 +178,7 @@ async function boot() {
     el.touch.hidden = false;
   }
   el.promptKey.textContent = input.isTouch ? 'A' : 'Space';
-  el.day.textContent = `DAY ${state.day} · r41`;
+  el.day.textContent = `DAY ${state.day} · r42`;
   updateObjective();
   updateClock();
   requestAnimationFrame(loop);
@@ -641,7 +641,7 @@ function updateClock() {
   const hh = Math.floor(m / 60) % 24;
   const mm = m % 60;
   el.clock.textContent = `${pad2(hh)}:${pad2(mm)}`;
-  if (el.day) el.day.textContent = `DAY ${state.day} · r41`;
+  if (el.day) el.day.textContent = `DAY ${state.day} · r42`;
 }
 
 let lastCity = '';

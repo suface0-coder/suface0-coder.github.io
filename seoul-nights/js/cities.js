@@ -308,7 +308,7 @@ export const CITIES = [
     id: 'seomyeon', name: '부산 서면', zone: '서면 1번가',
     line: 'KTX · 1호선', kind: 'KTX', accent: '#ff6fb0',
     map: 'assets/maps/04-seomyeon.webp',
-    spawn: [55, 47],
+    spawn: [61, 47], // 블록([44,44,10,8])과 충돌 박스가 겹치지 않는 자리
     walk: [
       [0, 9, 100, 9],
       [12, 0, 9, 100],

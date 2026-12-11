@@ -1,7 +1,7 @@
 /* ============================================================
    player.js — 주인공 이동 · 충돌 · 애니메이션
    ============================================================ */
-import { WALK_SPEED, SLOW_SPEED } from './config.js?v=r36';
+import { WALK_SPEED, SLOW_SPEED } from './config.js?v=r42';
 
 export class Player {
   constructor(world) {
@@ -29,7 +29,19 @@ export class Player {
     return true;
   }
 
+  /** 스폰/이동 후 충돌 안에 갇히면 가장 가까운 설 수 있는 자리로 탈출 */
+  ensureStandable(world) {
+    if (this.canStand(this.x, this.y, world)) return;
+    for (let r = 4; r <= 160; r += 4) {
+      for (let a = 0; a < Math.PI * 2; a += Math.PI / 12) {
+        const nx = this.x + Math.cos(a) * r, ny = this.y + Math.sin(a) * r;
+        if (this.canStand(nx, ny, world)) { this.x = nx; this.y = ny; return; }
+      }
+    }
+  }
+
   update(dt, axis, world, opts = {}) {
+    this.ensureStandable(world);
     const locked = !!opts.locked;
     let vx = axis.x, vy = axis.y;
     const mag = Math.hypot(vx, vy);

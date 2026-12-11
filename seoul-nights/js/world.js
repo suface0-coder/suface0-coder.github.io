@@ -6,9 +6,9 @@
    · 조명  : 보행 영역 가장자리를 따라 자동 생성되는 가로등·네온
    · 스팟  : 도시별 캐릭터 만남 지점 3곳 (+ 이태원 랜드마크)
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H } from './config.js?v=r36';
-import { hexA, rng } from './util.js?v=r36';
-import { CITIES, cityById } from './cities.js?v=r36';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H } from './config.js?v=r42';
+import { hexA, rng } from './util.js?v=r42';
+import { CITIES, cityById } from './cities.js?v=r42';
 
 const PX = WORLD_W / 100;          // 퍼센트 → 월드 픽셀
 const px = (v) => v * PX;

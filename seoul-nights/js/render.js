@@ -5,9 +5,9 @@
    매 프레임은 그 두 장(어둠 · 빛웅덩이)을 그리기만 하므로
    광원이 40개를 넘어도 모바일에서 프레임이 유지된다.
    ============================================================ */
-import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r36';
-import { clamp, lerp, makeCanvas } from './util.js?v=r36';
-import { heroFrame, drawShadow } from './sprites.js?v=r36';
+import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r42';
+import { clamp, lerp, makeCanvas } from './util.js?v=r42';
+import { heroFrame, drawShadow } from './sprites.js?v=r42';
 
 const OVER_PR = 2;              // 정적 오버레이 프리렌더 배율 (마커를 선명하게)
 const LIGHT_SCALE = 0.5;        // 조명 레이어 해상도 배율
@@ -198,7 +198,7 @@ export class Renderer {
     (world.spots || []).filter((s) => s.char).forEach((s) => {
       actors.push({ y: s.y, draw: () => this.drawPhotoChar(s) });
     });
-    actors.push({ y: player.y, draw: () => this.drawActor(player, true) });
+    actors.push({ y: player.y, draw: () => this.drawPlayer(player) });
     actors.sort((a, b) => a.y - b.y);
     actors.forEach((a) => a.draw());
 
@@ -223,10 +223,11 @@ export class Renderer {
     const ctx = this.ctx;
     drawShadow(ctx, Math.round(a.x), Math.round(a.y) - 1, 13);
     const spr = heroFrame(a.dir, a.frame, a.set || 'hero');
-    const dx = Math.round(a.x) - 8;
-    const dy = Math.round(a.y) - 24;
+    const sw = 13, sh = 20; // r42: 행인도 조금 축소
+    const dx = Math.round(a.x) - sw / 2;
+    const dy = Math.round(a.y) - sh;
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(spr, dx, dy);
+    ctx.drawImage(spr, dx, dy, sw, sh);
     ctx.imageSmoothingEnabled = true;
     if (isPlayer) {
       ctx.save();
@@ -237,6 +238,35 @@ export class Renderer {
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.ellipse(a.x, a.y - 2, 18, 10, 0, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
+    }
+  }
+
+  /** 주인공 실사 전신 — 그림자 + Y 원근 + 이동 방향 반전/보행 바운스 */
+  drawPlayer(player) {
+    const ctx = this.ctx;
+    const persp = 0.82 + (player.y / WORLD_H) * 0.36;
+    const h = 68 * persp;
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,.5)';
+    ctx.beginPath(); ctx.ellipse(player.x, player.y + 1, 10 * persp, 3.4 * persp, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createRadialGradient(player.x, player.y - 2, 0, player.x, player.y - 2, 16);
+    g.addColorStop(0, 'rgba(150,195,255,.16)'); g.addColorStop(1, 'rgba(150,195,255,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.ellipse(player.x, player.y - 2, 16, 9, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    const img = this.charImg('00-protagonist');
+    if (img.complete && img.naturalWidth) {
+      const w = h * (img.naturalWidth / img.naturalHeight);
+      const bob = player.moving ? Math.abs(Math.sin(this.time * 9)) * 1.6 : Math.sin(this.time * 1.8) * 0.5;
+      ctx.save();
+      ctx.translate(player.x, player.y - bob);
+      if (player.dir === 'left') ctx.scale(-1, 1);
+      if (player.moving && (player.dir === 'left' || player.dir === 'right')) ctx.rotate(Math.sin(this.time * 9) * 0.02);
+      ctx.drawImage(img, -w / 2, -h, w, h);
+      ctx.restore();
+    } else {
+      this.drawActor(player, true);
     }
   }
 
@@ -252,7 +282,7 @@ export class Renderer {
   drawPhotoChar(s) {
     const ctx = this.ctx;
     const persp = 0.82 + (s.y / WORLD_H) * 0.36;   // 아래쪽일수록 크게
-    const h = 88 * persp;
+    const h = 66 * persp; // r42: 맵 캐릭터 약 25% 축소
     // 발밑 그림자
     ctx.save();
     ctx.fillStyle = 'rgba(0,0,0,.45)';
