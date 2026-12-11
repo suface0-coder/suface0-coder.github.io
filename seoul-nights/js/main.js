@@ -1,17 +1,17 @@
 /* ============================================================
    main.js — 서울 나이트 · 전국 10개 도시
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r50';
-import { buildSprites } from './sprites.js?v=r50';
-import { createWorld } from './world.js?v=r50';
-import { Renderer } from './render.js?v=r50';
-import { Player } from './player.js?v=r50';
-import { Input } from './input.js?v=r50';
-import { Dialogue } from './dialogue.js?v=r50';
-import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r50';
-import { Audio } from './audio.js?v=r50';
-import { pad2 } from './util.js?v=r50';
-import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r50';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r51';
+import { buildSprites } from './sprites.js?v=r51';
+import { createWorld } from './world.js?v=r51';
+import { Renderer } from './render.js?v=r51';
+import { Player } from './player.js?v=r51';
+import { Input } from './input.js?v=r51';
+import { Dialogue } from './dialogue.js?v=r51';
+import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r51';
+import { Audio } from './audio.js?v=r51';
+import { pad2 } from './util.js?v=r51';
+import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r51';
 
 const $ = (s) => document.querySelector(s);
 
@@ -57,7 +57,7 @@ const el = {
   codex: $('#codex'), codexList: $('#codex-list'), codexDesc: $('#codex-desc'),
   special: $('#special-cutscene'), spVideo: $('#sp-video'), spFallback: $('#sp-fallback'),
   spBg: $('#sp-bg'), spPortrait: $('#sp-portrait'), spDiary: $('#sp-diary'),
-  spTitle: $('#sp-title'), spClose: $('#sp-close'),
+  spTitle: $('#sp-title'), spClose: $('#sp-close'), spParticles: $('#sp-particles'),
 };
 
 const audio = new Audio();
@@ -139,6 +139,21 @@ function outfitPath(num, kind) {
 /* 스페셜 컷신 슬롯 — assets/cutscenes/{id}-special.mp4 가 있으면 영상, 없으면 합성 폴백 */
 let specialPlaying = false;
 let pendingSpecial = null;
+let suppressUiUntil = 0; // 컷신 닫기 직후 아래 상점 버튼으로 새는 고스트 클릭 차단
+function buildSpecialParticles() {
+  if (!el.spParticles || el.spParticles.childElementCount) return;
+  const glyphs = ['♥','✦','♡','✧','♥','✦'];
+  for (let i = 0; i < 22; i++) {
+    const sp = document.createElement('span');
+    sp.textContent = glyphs[i % glyphs.length];
+    sp.style.setProperty('--x', `${4 + (i * 41) % 92}vw`);
+    sp.style.setProperty('--s', `${11 + (i * 7) % 18}px`);
+    sp.style.setProperty('--d', `${5.5 + (i % 7) * 0.9}s`);
+    sp.style.setProperty('--delay', `${-(i % 11) * 0.85}s`);
+    sp.style.setProperty('--drift', `${((i % 5) - 2) * 22}px`);
+    el.spParticles.appendChild(sp);
+  }
+}
 async function playSpecialCutscene(num) {
   const main = mainOf(num); const canon = canonOf(num);
   if (!main || !el.special || specialPlaying) return false;
@@ -155,6 +170,7 @@ async function playSpecialCutscene(num) {
     el.spPortrait.src = outfitPath(num, '데이트복') || `assets/characters/${canon?.spot?.char || num}.webp`;
     el.spPortrait.alt = name;
   }
+  buildSpecialParticles();
   el.special.hidden = false;
   document.body.classList.add('special-open');
   audio.setBgm('date');
@@ -174,11 +190,16 @@ async function playSpecialCutscene(num) {
   }
   return true;
 }
-function closeSpecialCutscene() {
+function closeSpecialCutscene(e) {
+  if (e) { e.preventDefault?.(); e.stopPropagation?.(); e.stopImmediatePropagation?.(); }
   if (!el.special) return;
-  if (el.spVideo) { el.spVideo.pause(); el.spVideo.removeAttribute('src'); el.spVideo.load?.(); }
+  // 오버레이가 사라진 뒤 같은 좌표의 상점 등 HUD 버튼으로 합성 클릭이
+  // 재타깃되는 모바일 고스트 클릭을 잠시 전부 삼킨다.
+  suppressUiUntil = Date.now() + 700;
+  if (el.spVideo) { el.spVideo.pause(); el.spVideo.removeAttribute('src'); el.spVideo.load?.(); el.spVideo.hidden = true; }
   el.special.hidden = true;
   document.body.classList.remove('special-open');
+  closeModals(); // 상점 포함 모달 전부 닫힌 게임 화면으로만 복귀
   specialPlaying = false;
   audio.setBgm('city');
   input.clearQueue();
@@ -197,7 +218,7 @@ function advanceMinutes(min) {
 function updateMoney() { if (el.money) el.money.textContent = `💰 ${won(state.money)}`; }
 async function loadScenarios() {
   try {
-    const r = await fetch('muse-pack/game_scenarios.json?v=r50');
+    const r = await fetch('muse-pack/game_scenarios.json?v=r51');
     if (r.ok) state.scenarios = await r.json();
   } catch (_) {}
   buildTravelList(); updateMoney();
@@ -222,12 +243,14 @@ function onTap(target, fn) {
     if (t && Math.hypot(t.clientX - sx, t.clientY - sy) > 12) moved = true;
   }, { passive: true });
   target.addEventListener('touchend', (e) => {
+    if (Date.now() < suppressUiUntil && target !== el.spClose) { e.preventDefault(); return; }
     if (moved) return;
     lastTouch = Date.now();
     e.preventDefault();
     fn(e);
   }, { passive: false });
   target.addEventListener('click', (e) => {
+    if (Date.now() < suppressUiUntil && target !== el.spClose) { e.preventDefault(); e.stopPropagation(); return; }
     if (Date.now() - lastTouch < 400) return;
     fn(e);
   });
@@ -245,7 +268,7 @@ async function boot() {
     el.touch.hidden = false;
   }
   el.promptKey.textContent = input.isTouch ? 'A' : 'Space';
-  el.day.textContent = `DAY ${state.day} · r50`;
+  el.day.textContent = `DAY ${state.day} · r51`;
   updateObjective();
   updateClock();
   requestAnimationFrame(loop);
@@ -298,7 +321,7 @@ function setupUI() {
   onTap(el.btnShop, () => { buildShop(); openModal(el.shop); });
   onTap(el.btnCodex, () => { buildCodex(); openModal(el.codex); });
   onTap(el.btnBag, () => { buildBag(); openModal(el.bag); });
-  if (el.spClose) onTap(el.spClose, () => closeSpecialCutscene());
+  if (el.spClose) onTap(el.spClose, (e) => closeSpecialCutscene(e));
   onTap(el.btnSound, () => {
     audio.init();
     audio.setMuted(!audio.muted);
@@ -839,7 +862,7 @@ function updateClock() {
   const hh = Math.floor(m / 60) % 24;
   const mm = m % 60;
   el.clock.textContent = `${pad2(hh)}:${pad2(mm)}`;
-  if (el.day) el.day.textContent = `DAY ${state.day} · r50`;
+  if (el.day) el.day.textContent = `DAY ${state.day} · r51`;
 }
 
 let lastCity = '';

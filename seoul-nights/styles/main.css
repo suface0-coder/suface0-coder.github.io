@@ -413,19 +413,31 @@ body.touch .title-controls .only-touch{display:inline}
 .route-seg em{font-style:normal;font-size:9.5px;opacity:.8}
 .route-seg.done{background:linear-gradient(135deg,rgba(255,61,139,.85),rgba(185,140,255,.85));color:#fff;border-color:transparent}
 .route-seg.cur{border-color:var(--pink);color:#ffd9f0;box-shadow:0 0 0 1px rgba(255,61,139,.5) inset}
-.special-cutscene{position:fixed;inset:0;z-index:90;background:#05050a;overflow:hidden}
+.special-cutscene{position:fixed;inset:0;z-index:10000;background:#05050a;overflow:hidden;pointer-events:auto}
 .special-cutscene[hidden]{display:none !important}
 .sp-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .sp-video[hidden],.sp-fallback[hidden]{display:none !important}
 .sp-fallback{position:absolute;inset:0}
-.sp-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.75);animation:spZoom 9s ease-in-out infinite alternate}
-@keyframes spZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
-.sp-portrait{position:absolute;right:5vw;bottom:23vh;height:min(64vh,640px);max-width:64vw;object-fit:cover;border-radius:20px;border:1px solid rgba(255,185,217,.65);box-shadow:0 24px 60px rgba(0,0,0,.8),0 0 0 6px rgba(255,61,139,.12);animation:spIn 1.1s ease both}
+.sp-bg{position:absolute;inset:-4%;background-size:cover;background-position:center;filter:brightness(.75) saturate(1.08);animation:spZoom 11s ease-in-out infinite alternate;will-change:transform}
+@keyframes spZoom{from{transform:scale(1.02) translate3d(-1.2%,.6%,0)}to{transform:scale(1.13) translate3d(1.4%,-1%,0)}}
+/* r51 컷신 캐릭터 생동감 — 호흡/흔들림/줌인/빛 스윕/하트 파티클 */
+.sp-portrait-wrap{position:absolute;right:5vw;bottom:23vh;height:min(64vh,640px);max-width:64vw;border-radius:20px;overflow:hidden;border:1px solid rgba(255,185,217,.65);box-shadow:0 24px 60px rgba(0,0,0,.8),0 0 0 6px rgba(255,61,139,.12),0 0 44px rgba(255,61,139,.28);transform-origin:50% 92%;animation:spIn 1.1s ease both,spBreathe 4.6s ease-in-out 1.1s infinite alternate;will-change:transform}
+.sp-portrait{display:block;height:100%;width:auto;max-width:64vw;object-fit:cover;animation:spPortraitZoom 9s ease-in-out infinite alternate;will-change:transform,filter}
+@keyframes spBreathe{from{transform:translateY(0) rotate(-.35deg) scale(1)}50%{transform:translateY(-7px) rotate(.15deg) scale(1.012)}to{transform:translateY(-13px) rotate(.45deg) scale(1.025)}}
+@keyframes spPortraitZoom{from{transform:scale(1.01);filter:brightness(1)}to{transform:scale(1.075);filter:brightness(1.07)}}
+.sp-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.20) 47%,rgba(255,185,217,.10) 54%,transparent 68%);transform:translateX(-130%);animation:spShine 5.8s ease-in-out 1.4s infinite}
+@keyframes spShine{0%,58%{transform:translateX(-130%)}88%,100%{transform:translateX(130%)}}
+.sp-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.sp-particles span{position:absolute;left:var(--x);bottom:-6vh;font-size:var(--s);color:rgba(255,165,205,.9);text-shadow:0 0 12px rgba(255,61,139,.95),0 2px 8px rgba(0,0,0,.5);opacity:0;animation:spFloat var(--d) ease-in var(--delay) infinite;will-change:transform,opacity}
+@keyframes spFloat{0%{transform:translate3d(0,0,0) rotate(-8deg) scale(.75);opacity:0}14%{opacity:.95}55%{transform:translate3d(var(--drift),-52vh,0) rotate(9deg) scale(1.05);opacity:.85}100%{transform:translate3d(calc(var(--drift) * -1),-108vh,0) rotate(-12deg) scale(.9);opacity:0}}
+.sp-card{z-index:2;animation:spIn 1.3s .15s ease both,spCardGlow 4.6s ease-in-out 1.3s infinite alternate}
+@keyframes spCardGlow{from{box-shadow:0 18px 50px rgba(0,0,0,.55)}to{box-shadow:0 18px 60px rgba(255,61,139,.28)}}
+@media (prefers-reduced-motion:reduce){.sp-bg,.sp-portrait-wrap,.sp-portrait,.sp-shine,.sp-particles span,.sp-card{animation-duration:.01s !important;animation-iteration-count:1 !important}}
 @keyframes spIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.sp-card{position:absolute;left:5vw;bottom:6vh;width:min(430px,86vw);background:rgba(10,10,20,.72);border:1px solid rgba(255,143,192,.45);border-radius:18px;padding:20px 22px;backdrop-filter:blur(10px);color:#fff;animation:spIn 1.3s .15s ease both}
+.sp-card{position:absolute;left:5vw;bottom:6vh;width:min(430px,86vw);background:rgba(10,10,20,.72);border:1px solid rgba(255,143,192,.45);border-radius:18px;padding:20px 22px;backdrop-filter:blur(10px);color:#fff}
 .sp-title{font-size:15px;font-weight:900;letter-spacing:.04em;color:#ffb9d9;margin-bottom:10px}
 .sp-diary b{display:block;font-size:21px;line-height:1.55;margin-bottom:12px}
 .sp-diary span{display:block;font-size:13.5px;line-height:1.75;color:#d8dcf2}
-.sp-close{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;z-index:2;font-family:var(--font);font-weight:800;font-size:13px;color:#fff;background:rgba(10,10,20,.65);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 18px;cursor:pointer;touch-action:manipulation}
-body.special-open #app{pointer-events:none}
-@media (max-width:520px){.sp-portrait{position:absolute;right:5vw;bottom:23vh;height:min(64vh,640px);max-width:64vw;object-fit:cover;border-radius:20px;border:1px solid rgba(255,185,217,.65);box-shadow:0 24px 60px rgba(0,0,0,.8),0 0 0 6px rgba(255,61,139,.12);animation:spIn 1.1s ease both}.sp-card{left:4vw;bottom:4vh;padding:16px 18px}.sp-diary b{font-size:18px}}
+.sp-close{position:absolute;z-index:5;pointer-events:auto;top:calc(16px + env(safe-area-inset-top));right:16px;font-family:var(--font);font-weight:800;font-size:13px;color:#fff;background:rgba(10,10,20,.65);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 18px;cursor:pointer;touch-action:manipulation}
+body.special-open #app,body.special-open #app *{pointer-events:none !important} /* .hud-right의 pointer-events:auto가 상점 버튼을 컷신 위로 뚫던 버그 차단 */
+@media (max-width:520px){.sp-portrait-wrap{right:5vw;bottom:23vh;height:min(64vh,640px);max-width:64vw}.sp-card{left:4vw;bottom:4vh;padding:16px 18px}.sp-diary b{font-size:18px}}
