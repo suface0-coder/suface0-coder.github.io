@@ -318,19 +318,21 @@ function alleyFloor(ctx, x, y, w, h) {
   ctx.lineWidth = 1;
   for (let yy = y; yy <= y + h; yy += 32) { ctx.beginPath(); ctx.moveTo(x, yy + 0.5); ctx.lineTo(x + w, yy + 0.5); ctx.stroke(); }
   for (let xx = x; xx <= x + w; xx += 32) { ctx.beginPath(); ctx.moveTo(xx + 0.5, y); ctx.lineTo(xx + 0.5, y + h); ctx.stroke(); }
-  // 배수로
-  const dx = x + w / 2 - 4;
-  px(ctx, '#15161e', dx, y, 8, h);
-  for (let yy = y + 4; yy < y + h; yy += 7) pxa(ctx, '#2e3140', 0.8, dx + 1, yy, 6, 2);
+  // 가장자리 배수로
+  const dx = x + w - 11;
+  pxa(ctx, '#1a1b25', 0.85, dx, y, 5, h);
+  for (let yy = y + 6; yy < y + h; yy += 9) pxa(ctx, '#33364a', 0.55, dx + 1, yy, 3, 4);
   // 물웅덩이 (네온 반사)
   const puddles = [[x + 18, y + 70, 26, 9, '#b98cff'], [x + 62, y + 190, 30, 10, '#ff3d8b'],
                    [x + 24, y + 330, 24, 8, '#3fe6ff'], [x + 58, y + 470, 28, 9, '#ffb35c']];
   puddles.forEach(([pxx, pyy, pw, ph, col]) => {
     ctx.save();
-    ctx.globalAlpha = 0.22; ctx.fillStyle = col;
+    ctx.globalAlpha = 0.5; ctx.fillStyle = '#101119';
     ctx.beginPath(); ctx.ellipse(pxx, pyy, pw / 2, ph / 2, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.globalAlpha = 0.3; ctx.fillStyle = '#0b0b12';
-    ctx.beginPath(); ctx.ellipse(pxx, pyy + 2, pw / 2, ph / 2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 0.12; ctx.fillStyle = col;
+    ctx.beginPath(); ctx.ellipse(pxx, pyy, pw / 2, ph / 2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 0.16; ctx.fillStyle = col;
+    ctx.beginPath(); ctx.ellipse(pxx, pyy - 1, pw / 2 * 0.7, ph / 2 * 0.5, 0, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   });
 }
@@ -408,9 +410,10 @@ function car(ctx, x, y, w, h, opt = {}) {
   // 지붕·유리
   const cabW = w * 0.46;
   const cabX = east ? x + w * 0.32 : x + w * 0.22;
-  px(ctx, '#0a0e16', cabX, y + 2, cabW, h - 4);
-  px(ctx, hexA('#9fc4e8', 0.20), cabX + 1, y + 3, cabW * 0.42, h - 6);
-  px(ctx, hexA('#000000', 0.3), cabX + cabW * 0.44, y + 2, cabW * 0.18, h - 4);
+  px(ctx, '#16202e', cabX, y + 2, cabW, h - 4);
+  px(ctx, hexA('#9fc4e8', 0.32), cabX + 1, y + 3, cabW * 0.40, h - 6);
+  px(ctx, hexA('#2b3648', 1), cabX + cabW * 0.40, y + 2, cabW * 0.24, h - 4);
+  px(ctx, hexA('#9fc4e8', 0.22), cabX + cabW * 0.70, y + 3, cabW * 0.26, h - 6);
 
   // 램프
   if (east) {
@@ -502,7 +505,7 @@ const FACE_STYLE = {
   cvs:     { wall: '#1f2b2c', wallHi: '#2c3c3d', trim: '#3f5457', awn: '#2f9e6b', sign: 'CU 24', neon: '#63e8a0' },
   rooftop: { wall: '#222436', wallHi: '#2e3348', trim: '#414963', awn: '#33436b', sign: 'LUNA ROOF', neon: '#6ea8ff' },
   karaoke: { wall: '#2b2230', wallHi: '#3a2d42', trim: '#4d3a57', awn: '#6b2f6b', sign: '노래방', neon: '#3fe6ff' },
-  station: { wall: '#22283a', wallHi: '#2e364c', trim: '#465272', awn: null, sign: '이태원역', neon: '#cfe4ff' },
+  station: { wall: '#22283a', wallHi: '#2e364c', trim: '#465272', awn: null, sign: '', neon: '#cfe4ff' },
   plain:   { wall: '#1e1d28', wallHi: '#282736', trim: '#37384a', awn: null, sign: '', neon: '#8f9bd0' },
   bg:      { wall: '#171622', wallHi: '#1f1e2c', trim: '#2b2b3c', awn: null, sign: '', neon: '#7d88b8' },
 };
@@ -619,6 +622,7 @@ function frontFacade(ctx, x, y, w, h, st, kind, rnd, faceUp) {
       const wc = kind === 'cvs' ? '#d8ffe8' : (rnd() > 0.5 ? '#ffcf8a' : '#9fc2e8');
       pxa(ctx, wc, 0.5 + rnd() * 0.3, wx + 1, winY + 1, cw - 6, winH - 2);
       pxa(ctx, '#12131c', 0.45, wx + 1, winY + winH - 4, cw - 6, 3);
+      pxa(ctx, '#141824', 0.85, wx + (cw - 4) / 2, winY + 1, 1, winH - 2);
     }
   }
 
@@ -671,72 +675,165 @@ function paintFrontBuilding(ctx, b, st, rnd) {
 function paintSideBuilding(ctx, b, st, rnd) {
   const X = T(b.x), Y = T(b.y), W = T(b.w), H = T(b.h);
   const east = b.face === 'east';
-  const fw = Math.min(46, W - 6);
+  const fw = Math.min(66, W - 44);
   const fx = east ? X + W - fw : X;
   const roofX = east ? X : X + fw;
   const roofW = W - fw;
 
   roofDetail(ctx, roofX, Y, roofW, H, rnd, b.kind);
 
-  // 옆면(앞면)
+  // ── 벽
   px(ctx, st.wallHi, fx, Y, fw, H);
-  px(ctx, st.trim, east ? fx : fx + fw - 2, Y, 2, H);
-
-  // 층 구분선
-  ctx.strokeStyle = 'rgba(8,9,14,.55)'; ctx.lineWidth = 1;
-  for (let yy = Y + 18; yy < Y + H; yy += 20) {
+  px(ctx, st.trim, east ? fx + fw - 2 : fx, Y, 2, H);
+  ctx.strokeStyle = 'rgba(8,9,16,.3)';
+  ctx.lineWidth = 1;
+  for (let yy = Y + 6; yy < Y + H; yy += 7) {
     ctx.beginPath(); ctx.moveTo(fx, yy + 0.5); ctx.lineTo(fx + fw, yy + 0.5); ctx.stroke();
   }
 
-  // 창문 (2열)
-  const rows = Math.max(2, Math.floor((H - 40) / 22));
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < 2; c++) {
-      const wx = fx + 6 + c * (fw / 2 + 2);
-      const wy = Y + 16 + r * 22;
-      if (wy + 12 > Y + H - 30) continue;
-      const lit = rnd();
-      px(ctx, '#0a0b12', wx, wy, fw / 2 - 8, 12);
-      if (lit > 0.35) {
-        pxa(ctx, lit > 0.75 ? '#ffcf8a' : '#8fa6cc', 0.45 + rnd() * 0.3, wx + 1, wy + 1, fw / 2 - 10, 10);
-        pxa(ctx, '#141724', 0.55, wx + 1, wy + 8, fw / 2 - 10, 3);
-      }
-    }
-  }
+  // ── 1층 상점 띠
+  const shopH = 64;
+  const shopY = Math.min(Y + H - shopH - 8, Math.max(Y + 20, Math.round(Y + H * 0.46)));
 
-  // 어닝 (차양)
-  const ay = Y + H - 62;
+  // 상점 내부 (유리 안쪽)
+  const gx = fx + 5, gy = shopY + 12, gw = fw - 10, gh = shopH - 26;
+  const warm = b.kind === 'cvs' ? '#e4fff0'
+    : b.kind === 'karaoke' ? '#ffd6f2'
+    : b.kind === 'bbq' ? '#ffb27a'
+    : b.kind === 'vinyl' ? '#c9a6ff'
+    : b.kind === 'rooftop' ? '#a9c8ff'
+    : '#ffd39a';
+
+  px(ctx, '#0a0d14', gx - 1, gy - 1, gw + 2, gh + 2);
+  const lg0 = ctx.createLinearGradient(0, gy, 0, gy + gh);
+  lg0.addColorStop(0, hexA(warm, 0.62));
+  lg0.addColorStop(1, hexA(warm, 0.22));
+  ctx.fillStyle = lg0;
+  ctx.fillRect(gx, gy, gw, gh);
+
+  // 실내 실루엣 (업종별)
+  shopInterior(ctx, b.kind, gx, gy, gw, gh, warm);
+  // 창틀
+  ctx.strokeStyle = 'rgba(12,14,22,.85)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(gx + 1, gy + 1, gw - 2, gh - 2);
+  px(ctx, 'rgba(14,16,24,.9)', gx + gw * 0.5, gy + 1, 2, gh - 2);
+
+  // ── 문
+  const dw = 22, dh = 30;
+  const dx = east ? fx + fw - dw - 12 : fx + 12;
+  const dy = shopY + shopH - dh - 3;
+  px(ctx, '#06070d', dx - 1, dy - 1, dw + 2, dh + 2);
+  px(ctx, '#1a1e2b', dx, dy, dw, dh);
+  pxa(ctx, warm, 0.42, dx + 2, dy + 2, dw - 4, dh - 10);
+  pxa(ctx, '#ffcf8a', 0.85, east ? dx + 5 : dx + dw - 6, dy + dh - 12, 2, 3);
+  // 문 손잡이 그림자
+  px(ctx, 'rgba(0,0,0,.5)', dx, dy + dh, dw, 2);
+
+  // ── 차양
   if (st.awn && b.kind !== 'bg') {
-    px(ctx, st.awn, east ? fx : fx + fw - 10, ay, 10, 40);
-    for (let i = 0; i < 5; i++) pxa(ctx, '#ffffff', 0.16, east ? fx + 1 : fx + fw - 9, ay + i * 8, 8, 2);
+    const ay = gy - 9;
+    px(ctx, st.awn, fx + 2, ay, fw - 4, 8);
+    for (let i = 0; i < 6; i++) pxa(ctx, '#ffffff', 0.16, fx + 4 + i * ((fw - 8) / 6), ay, 6, 8);
+    pxa(ctx, '#000000', 0.3, fx + 2, ay + 8, fw - 4, 2);
   }
 
-  // 세로 간판
+  // ── 돌출 간판 (골목으로 튀어나온 세로 사인)
   if (st.sign) {
-    const sx = east ? fx + fw - 9 : fx + 1;
-    px(ctx, '#0a0b12', sx, Y + 12, 10, st.sign.length * 10 + 8);
-    pxa(ctx, st.neon, 0.28, sx + 1, Y + 13, 8, st.sign.length * 10 + 6);
-    vSign(ctx, st.sign, sx + 5, Y + 18, {
-      color: st.neon, size: 9, gap: 10, glow: st.neon,
+    const sw = 15, sl = Math.min(52, 12 + st.sign.length * 8);
+    const sx = east ? fx + fw - sw - 3 : fx + 3;
+    const sy = Math.max(Y + 14, shopY - sl - 6);
+    // 지지대
+    px(ctx, '#0c0d15', east ? fx + fw - 4 : fx + 2, sy + sl - 6, 4, 3);
+    px(ctx, '#0a0b12', sx, sy, sw, sl);
+    pxa(ctx, st.neon, 0.30, sx + 1, sy + 1, sw - 2, sl - 2);
+    px(ctx, st.neon, sx, sy, sw, 1);
+    px(ctx, st.neon, sx, sy + sl - 1, sw, 1);
+    vSign(ctx, st.sign, sx + sw / 2, sy + 8, {
+      color: st.neon, size: 7, gap: 8, glow: st.neon,
     });
   }
 
-  // 입구 (아래쪽)
-  const dx = east ? fx + 6 : fx + 8;
-  const dy = Y + H - 34;
-  px(ctx, '#06070d', dx, dy, 20, 30);
-  px(ctx, '#191b27', dx + 1, dy + 1, 18, 28);
-  pxa(ctx, st.neon, 0.35, dx + 2, dy + 3, 16, 10);
-  pxa(ctx, '#ffcf8a', 0.8, dx + 15, dy + 18, 2, 2);
-
-  // 유리문 앞 빛
+  // ── 상점 불빛이 골목 바닥으로 새어나옴
   ctx.save();
-  const lg = ctx.createLinearGradient(dx, dy, dx, dy + 46);
-  lg.addColorStop(0, 'rgba(255,210,150,.16)');
-  lg.addColorStop(1, 'rgba(255,210,150,0)');
-  ctx.fillStyle = lg;
-  ctx.fillRect(dx - 6, dy + 20, 32, 46);
+  const spillW = 46;
+  const spillX = east ? fx + fw : fx - spillW;
+  const spg = ctx.createLinearGradient(spillX, 0, spillX + (east ? spillW : -spillW), 0);
+  spg.addColorStop(0, hexA(warm, 0.16));
+  spg.addColorStop(1, hexA(warm, 0));
+  ctx.fillStyle = spg;
+  ctx.fillRect(east ? spillX : spillX, shopY + 6, spillW, shopH + 22);
   ctx.restore();
+
+  // ── 위층 창문
+  const upBottom = shopY - 14;
+  for (let wy = Y + 16; wy < upBottom - 10; wy += 26) {
+    for (let c = 0; c < 2; c++) {
+      const ww = (fw - 22) / 2;
+      const wx = fx + 6 + c * (ww + 10);
+      const lit = rnd();
+      px(ctx, '#080a11', wx, wy, ww, 15);
+      if (lit > 0.4) {
+        pxa(ctx, lit > 0.72 ? '#ffcf8a' : '#7f9ac4', 0.32 + rnd() * 0.22, wx + 1, wy + 1, ww - 2, 13);
+        pxa(ctx, '#101422', 0.55, wx + 1, wy + 10, ww - 2, 4);
+      }
+      px(ctx, 'rgba(16,18,28,.9)', wx + ww / 2, wy, 1, 15);
+    }
+  }
+}
+
+/** 업종별 상점 내부 실루엣 */
+function shopInterior(ctx, kind, x, y, w, h, warm) {
+  switch (kind) {
+    case 'record':
+      for (let i = 0; i < 5; i++) {
+        const bx = x + 5 + i * ((w - 10) / 5);
+        px(ctx, ['#e0574f', '#4fa8e0', '#e0c14f', '#9c6be0', '#4fe0a8'][i % 5], bx, y + h * 0.35, 8, 10);
+        px(ctx, '#12141e', bx + 1, y + h * 0.35 + 3, 6, 1);
+      }
+      px(ctx, '#2a2118', x + 4, y + h - 12, w - 8, 5);
+      break;
+    case 'vinyl':
+      px(ctx, '#1a1424', x, y, w, h * 0.5);
+      for (let i = 0; i < 4; i++) {
+        ctx.fillStyle = 'rgba(255,214,150,.75)';
+        ctx.beginPath(); ctx.arc(x + 8 + i * ((w - 14) / 3), y + h * 0.28, 1.6, 0, Math.PI * 2); ctx.fill();
+      }
+      px(ctx, '#0f0a17', x + 3, y + h - 16, w - 6, 12);
+      px(ctx, '#c9a6ff', x + w * 0.5 - 8, y + h - 26, 16, 2);
+      break;
+    case 'bbq':
+      for (let i = 0; i < 2; i++) {
+        px(ctx, '#2a2020', x + 8 + i * (w / 2), y + h * 0.42, 16, 9);
+        pxa(ctx, '#ff8a5a', 0.6, x + 9 + i * (w / 2), y + h * 0.42 + 1, 14, 7);
+      }
+      pxa(ctx, '#ff5a4d', 0.5, x + 4, y + 4, 5, 5);
+      pxa(ctx, '#ff5a4d', 0.5, x + w - 9, y + 4, 5, 5);
+      break;
+    case 'cvs':
+      for (let r = 0; r < 2; r++) {
+        px(ctx, '#2f3a3c', x + 3, y + 6 + r * 12, w - 6, 3);
+        for (let i = 0; i < 6; i++) {
+          pxa(ctx, ['#ff6b6b', '#ffd166', '#63e8a0', '#6ea8ff', '#ffffff'][i % 5], 0.8,
+            x + 5 + i * ((w - 10) / 6), y + 2 + r * 12, 4, 4);
+        }
+      }
+      break;
+    case 'rooftop':
+      px(ctx, '#121a28', x + w - 14, y + 2, 10, h - 4);
+      px(ctx, '#8fb6dd', x + w - 12, y + 6, 6, 8);
+      pxa(ctx, '#6ea8ff', 0.5, x + 5, y + h * 0.3, 12, 3);
+      pxa(ctx, '#6ea8ff', 0.35, x + 5, y + h * 0.45, 18, 2);
+      break;
+    case 'karaoke':
+      for (let i = 0; i < 7; i++) {
+        pxa(ctx, ['#ff5ea8', '#63e8ff', '#ffe066'][i % 3], 0.75, x + 6 + i * ((w - 12) / 7), y + h * 0.3, 5, 5);
+      }
+      px(ctx, '#12121c', x + 4, y + h - 14, 16, 12);
+      break;
+    default:
+      px(ctx, 'rgba(20,22,32,.5)', x + 4, y + h - 10, w - 8, 8);
+  }
 }
 
 /* ============================================================
