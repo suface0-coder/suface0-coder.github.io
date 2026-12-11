@@ -4,8 +4,8 @@
    · 절차적 픽셀 아트 페인팅(정적 레이어)
    · 광원 / 인터랙션 스팟 / 구역명
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r9';
-import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r9';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r10';
+import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r10';
 
 const T = (n) => n * TILE;
 
@@ -806,10 +806,11 @@ function paintSideBuilding(ctx, b, st, rnd) {
     pxa(ctx, '#000000', 0.3, fx + 2, ay + 8, fw - 4, 2);
   }
 
-  // ── 가게 앞 턱
-  px(ctx, '#3e3e4c', east ? fx - 5 : fx + fw, shopY - 10, 5, shopH + 18);
-  px(ctx, '#4e4e60', east ? fx - 5 : fx + fw, shopY - 10, 2, shopH + 18);
-  pxa(ctx, '#000000', 0.35, east ? fx - 7 : fx + fw + 1, shopY - 10, 2, shopH + 18);
+  // ── 가게 앞 한 단 턱
+  const stepX = east ? fx - 4 : fx + fw;
+  px(ctx, '#33333f', stepX, shopY + 2, 4, shopH - 8);
+  pxa(ctx, '#48485a', 0.6, stepX, shopY + 2, 4, 1);
+  pxa(ctx, '#000000', 0.4, east ? stepX - 2 : stepX + 4, shopY + 2, 2, shopH - 8);
 
 
   // ── 위층 창문
