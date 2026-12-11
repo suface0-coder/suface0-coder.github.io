@@ -1,17 +1,17 @@
 /* ============================================================
    main.js — 서울 나이트 · 전국 10개 도시
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r44';
-import { buildSprites } from './sprites.js?v=r44';
-import { createWorld } from './world.js?v=r44';
-import { Renderer } from './render.js?v=r44';
-import { Player } from './player.js?v=r44';
-import { Input } from './input.js?v=r44';
-import { Dialogue } from './dialogue.js?v=r44';
-import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r44';
-import { Audio } from './audio.js?v=r44';
-import { pad2 } from './util.js?v=r44';
-import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r44';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r45';
+import { buildSprites } from './sprites.js?v=r45';
+import { createWorld } from './world.js?v=r45';
+import { Renderer } from './render.js?v=r45';
+import { Player } from './player.js?v=r45';
+import { Input } from './input.js?v=r45';
+import { Dialogue } from './dialogue.js?v=r45';
+import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r45';
+import { Audio } from './audio.js?v=r45';
+import { pad2 } from './util.js?v=r45';
+import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r45';
 
 const $ = (s) => document.querySelector(s);
 
@@ -132,7 +132,7 @@ function advanceMinutes(min) {
 function updateMoney() { if (el.money) el.money.textContent = `💰 ${won(state.money)}`; }
 async function loadScenarios() {
   try {
-    const r = await fetch('muse-pack/game_scenarios.json?v=r44');
+    const r = await fetch('muse-pack/game_scenarios.json?v=r45');
     if (r.ok) state.scenarios = await r.json();
   } catch (_) {}
   buildTravelList(); updateMoney();
@@ -180,7 +180,7 @@ async function boot() {
     el.touch.hidden = false;
   }
   el.promptKey.textContent = input.isTouch ? 'A' : 'Space';
-  el.day.textContent = `DAY ${state.day} · r44`;
+  el.day.textContent = `DAY ${state.day} · r45`;
   updateObjective();
   updateClock();
   requestAnimationFrame(loop);
@@ -426,7 +426,7 @@ function tick(now) {
       if (input.takeAction()) { dialogue.advance(); audio.blip(520, 0.03, 0.02); }
     } else {
       const axis = input.axis();
-      player.update(dt, axis, world, {}); // r44: 발소리 제거
+      player.update(dt, axis, world, {}); // r45: 발소리 제거
       handleInteraction();
     }
 
@@ -728,7 +728,7 @@ function updateClock() {
   const hh = Math.floor(m / 60) % 24;
   const mm = m % 60;
   el.clock.textContent = `${pad2(hh)}:${pad2(mm)}`;
-  if (el.day) el.day.textContent = `DAY ${state.day} · r44`;
+  if (el.day) el.day.textContent = `DAY ${state.day} · r45`;
 }
 
 let lastCity = '';

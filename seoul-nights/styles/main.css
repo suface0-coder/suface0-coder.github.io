@@ -388,7 +388,7 @@ body.touch .title-controls .only-touch{display:inline}
 .hud-meta{flex-wrap:nowrap;white-space:nowrap}
 .hud-left{flex:none}
 
-/* r44 노선도 이동 연출 */
+/* r45 노선도 이동 연출 */
 .travel-fade{overflow:hidden}
 .tf-window{position:absolute;inset:-6%;background-size:cover;background-position:center;opacity:0;filter:blur(2px) brightness(.55);transform:scale(1.12)}
 .tf-window.on{opacity:.5;animation:tfWindow 1.9s linear forwards}

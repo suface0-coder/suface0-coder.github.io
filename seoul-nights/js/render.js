@@ -5,9 +5,9 @@
    매 프레임은 그 두 장(어둠 · 빛웅덩이)을 그리기만 하므로
    광원이 40개를 넘어도 모바일에서 프레임이 유지된다.
    ============================================================ */
-import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r44';
-import { clamp, lerp, makeCanvas } from './util.js?v=r44';
-import { heroFrame, drawShadow } from './sprites.js?v=r44';
+import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r45';
+import { clamp, lerp, makeCanvas } from './util.js?v=r45';
+import { heroFrame, drawShadow } from './sprites.js?v=r45';
 
 const OVER_PR = 2;              // 정적 오버레이 프리렌더 배율 (마커를 선명하게)
 const LIGHT_SCALE = 0.5;        // 조명 레이어 해상도 배율
@@ -234,7 +234,7 @@ export class Renderer {
     const ctx = this.ctx;
     drawShadow(ctx, Math.round(a.x), Math.round(a.y) - 1, 13);
     const spr = heroFrame(a.dir, a.frame, a.set || 'hero');
-    const sw = 13, sh = 20; // r44: 행인도 조금 축소
+    const sw = 13, sh = 20; // r45: 행인도 조금 축소
     const dx = Math.round(a.x) - sw / 2;
     const dy = Math.round(a.y) - sh;
     ctx.imageSmoothingEnabled = false;
@@ -293,7 +293,7 @@ export class Renderer {
   drawPhotoChar(s) {
     const ctx = this.ctx;
     const persp = 0.82 + (s.y / WORLD_H) * 0.36;   // 아래쪽일수록 크게
-    const h = 66 * persp; // r44: 맵 캐릭터 약 25% 축소
+    const h = 66 * persp; // r45: 맵 캐릭터 약 25% 축소
     // 발밑 그림자
     ctx.save();
     ctx.fillStyle = 'rgba(0,0,0,.45)';
