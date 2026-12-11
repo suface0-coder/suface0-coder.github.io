@@ -125,7 +125,7 @@ async function boot() {
     el.touch.hidden = false;
   }
   el.promptKey.textContent = input.isTouch ? 'A' : 'Space';
-  el.day.textContent = 'DAY 1';
+  el.day.textContent = 'DAY 1 · r39';
   updateObjective();
   updateClock();
   requestAnimationFrame(loop);
@@ -140,6 +140,11 @@ async function boot() {
 }
 
 function setupUI() {
+  window.__closeModal = (id) => {
+    if (id === 'help' && el.help) el.help.hidden = true;
+    else if (id === 'travel' && el.travel) el.travel.hidden = true;
+  };
+  window.__travelTo = (id) => travelTo(id);
   // 타이틀은 기본 숨김. 남겨 둔 버튼은 호환용으로 동작만 유지한다.
   if (el.title) { el.title.hidden = true; el.title.style.display = 'none'; }
   if (el.btnStart) {
