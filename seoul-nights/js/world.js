@@ -4,8 +4,8 @@
    · 절차적 픽셀 아트 페인팅(정적 레이어)
    · 광원 / 인터랙션 스팟 / 구역명
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r6';
-import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r6';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r7';
+import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r7';
 
 const T = (n) => n * TILE;
 
@@ -347,23 +347,35 @@ function alleyFloor(ctx, x, y, w, h) {
 }
 
 function deckFloor(ctx, x, y, w, h) {
-  px(ctx, C.deck, x, y, w, h);
+  px(ctx, '#2c2119', x, y, w, h);
   const rnd = rng(919);
-  // 나무 데크
-  for (let yy = y; yy < y + h; yy += 8) {
-    for (let xx = x; xx < x + w; xx += 24) {
-      const s = rnd();
-      pxa(ctx, s > 0.6 ? C.deckHi : (s < 0.2 ? '#241d19' : C.deck), 0.85, xx, yy, 24, 7);
+  // 나무 널 (6px)
+  for (let yy = y; yy < y + h; yy += 6) {
+    let xx = x + ((Math.floor((yy - y) / 6) % 3) * 9);
+    while (xx < x + w) {
+      const len = 20 + Math.floor(rnd() * 26);
+      const s2 = rnd();
+      const c = s2 > 0.72 ? '#40342a' : s2 > 0.4 ? '#372c23' : '#31261e';
+      pxa(ctx, c, 0.95, Math.max(x, xx), yy, Math.min(len, x + w - xx), 5);
+      xx += len + 2;
     }
   }
-  ctx.strokeStyle = 'rgba(8,7,6,.6)';
+  ctx.strokeStyle = 'rgba(12,9,7,.45)';
   ctx.lineWidth = 1;
-  for (let yy = y; yy <= y + h; yy += 8) { ctx.beginPath(); ctx.moveTo(x, yy + 0.5); ctx.lineTo(x + w, yy + 0.5); ctx.stroke(); }
+  for (let yy = y; yy <= y + h; yy += 6) {
+    ctx.beginPath(); ctx.moveTo(x, yy + 0.5); ctx.lineTo(x + w, yy + 0.5); ctx.stroke();
+  }
   // 석재 테두리
-  px(ctx, '#33313b', x, y + h - 4, w, 4);
-  px(ctx, '#43424f', x, y + h - 4, w, 1);
-  px(ctx, '#33313b', x, y, 3, h);
-  px(ctx, '#33313b', x + w - 3, y, 3, h);
+  px(ctx, '#3a3744', x, y, w, 5);
+  px(ctx, '#4a4757', x, y, w, 1);
+  px(ctx, '#3a3744', x, y + h - 5, w, 5);
+  px(ctx, '#33313b', x, y, 4, h);
+  px(ctx, '#33313b', x + w - 4, y, 4, h);
+  // 바닥 안내 문구
+  ctx.save();
+  ctx.globalAlpha = 0.35;
+  sign(ctx, 'NAMSAN VIEW', x + w * 0.5, y + h * 0.5 + 16, { color: '#8b7f74', size: 7, font: '700', spacing: 3 });
+  ctx.restore();
 }
 
 function crosswalk(ctx, x, y, w, h) {
@@ -906,6 +918,13 @@ function paintProps(ctx, lights) {
   bench(ctx, T(37.2), T(10.4), 40);
   bench(ctx, T(23.0), T(10.4), 40);
   bench(ctx, T(50), T(49.7), 34);
+  // 테라스: 망원경 · 화분 · 표지
+  telescope(ctx, T(33.5), T(7.2));
+  planter(ctx, T(21.2), T(12.2));
+  planter(ctx, T(43.0), T(11.6));
+  planter(ctx, T(21.4), T(6.6));
+  board(ctx, T(26.4), T(12.4), '남산 전망', 'Namsan View');
+  board(ctx, T(31.0), T(14.4), '↓ 이태원역', '3 min walk');
 
   // 쓰레기통 · 소화전 · 자판기
   bin(ctx, T(46.4), T(49.8));
@@ -1023,6 +1042,19 @@ function board(ctx, x, y, line1, line2) {
   sign(ctx, line2, x, y - 6, { color: '#ffb35c', size: 5.5, font: '700' });
   px(ctx, '#14121a', x - 8, y, 3, 3);
   px(ctx, '#14121a', x + 5, y, 3, 3);
+}
+
+function telescope(ctx, x, y) {
+  px(ctx, '#1c1c26', x - 1, y - 16, 3, 17);
+  px(ctx, '#2a2a38', x - 5, y, 11, 3);
+  ctx.fillStyle = '#3a4152';
+  ctx.save();
+  ctx.translate(x, y - 16);
+  ctx.rotate(-0.35);
+  ctx.fillRect(-4, -10, 8, 12);
+  ctx.fillStyle = '#5a6478';
+  ctx.fillRect(-4, -10, 8, 2);
+  ctx.restore();
 }
 
 function lantern(ctx, x, y) {

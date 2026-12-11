@@ -1,9 +1,9 @@
 /* ============================================================
    render.js — 카메라 · 정적 레이어 프리렌더 · 밤 조명
    ============================================================ */
-import { WORLD_W, WORLD_H, TILE } from './config.js?v=r6';
-import { clamp, lerp, makeCanvas, px } from './util.js?v=r6';
-import { heroFrame, drawShadow } from './sprites.js?v=r6';
+import { WORLD_W, WORLD_H, TILE } from './config.js?v=r7';
+import { clamp, lerp, makeCanvas, px } from './util.js?v=r7';
+import { heroFrame, drawShadow } from './sprites.js?v=r7';
 
 export class Renderer {
   constructor(canvas, lightCanvas) {
