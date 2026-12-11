@@ -125,7 +125,7 @@ async function boot() {
     el.touch.hidden = false;
   }
   el.promptKey.textContent = input.isTouch ? 'A' : 'Space';
-  el.day.textContent = 'DAY 1 · r39';
+  el.day.textContent = 'DAY 1 · r40';
   updateObjective();
   updateClock();
   requestAnimationFrame(loop);
@@ -139,10 +139,16 @@ async function boot() {
   setTimeout(() => { try { preloadCutsceneAssets(); } catch (e) {} }, 2000);
 }
 
+function syncModalBodyClass() {
+  const open = (el.help && !el.help.hidden) || (el.travel && !el.travel.hidden);
+  document.body.classList.toggle('modal-open', Boolean(open));
+}
+
 function setupUI() {
   window.__closeModal = (id) => {
     if (id === 'help' && el.help) el.help.hidden = true;
     else if (id === 'travel' && el.travel) el.travel.hidden = true;
+    syncModalBodyClass();
   };
   window.__travelTo = (id) => travelTo(id);
   // 타이틀은 기본 숨김. 남겨 둔 버튼은 호환용으로 동작만 유지한다.
@@ -164,7 +170,7 @@ function setupUI() {
     }
   });
 
-  onTap(el.btnHelp, () => { el.help.hidden = false; });
+  onTap(el.btnHelp, () => { el.help.hidden = false; syncModalBodyClass(); });
   onTap(el.btnMap, () => toggleMinimap());
   onTap(el.btnTravel, () => toggleTravel());
   onTap(el.btnSound, () => {
@@ -180,10 +186,11 @@ function setupUI() {
       const id = b.getAttribute('data-close');
       if (id === 'help') el.help.hidden = true;
       else if (id === 'travel') el.travel.hidden = true;
+      syncModalBodyClass();
     });
   });
-  el.help.addEventListener('click', (e) => { if (e.target === el.help) el.help.hidden = true; });
-  el.travel.addEventListener('click', (e) => { if (e.target === el.travel) el.travel.hidden = true; });
+  el.help.addEventListener('click', (e) => { if (e.target === el.help) { el.help.hidden = true; syncModalBodyClass(); } });
+  el.travel.addEventListener('click', (e) => { if (e.target === el.travel) { el.travel.hidden = true; syncModalBodyClass(); } });
 
   window.addEventListener('resize', () => {
     renderer.resize();
@@ -254,6 +261,7 @@ function toggleTravel() {
     el.minimap.hidden = true;
     state.showMinimap = false;
   }
+  syncModalBodyClass();
 }
 
 /** 도시 진입 — 맵 · 충돌 · 스팟 · 조명 재구성 */
@@ -292,6 +300,7 @@ async function travelTo(id) {
   if (state.busy) return;
   const target = cityById(id);
   el.travel.hidden = true;
+  syncModalBodyClass();
   if (id === state.cityId) { toast('이미 이 도시에 있습니다', 1500); return; }
 
   state.busy = true;

@@ -271,10 +271,12 @@ body.touch.dialogue-open .touch{opacity:0;pointer-events:none}
 body.touch .minimap{width:118px;height:118px;right:12px;bottom:auto;top:calc(58px + env(safe-area-inset-top))}
 
 /* ---------------- modal ---------------- */
-.modal{position:absolute;inset:0;z-index:70;background:rgba(4,5,10,.88);
-  display:grid;place-items:center;padding:20px}
-.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:9990;background:rgba(4,5,10,.88);
+  display:flex;align-items:center;justify-content:center;padding:20px;pointer-events:auto}
+.modal[hidden]{display:none !important}
+body.modal-open #app{pointer-events:none}
 .modal-box{
+  position:relative;z-index:2;pointer-events:auto;
   width:min(440px,100%);background:linear-gradient(180deg,rgba(16,18,30,.98),rgba(10,11,20,.99));
   border:1px solid rgba(150,175,255,.22);border-radius:16px;padding:26px 24px 20px;
   box-shadow:0 30px 80px rgba(0,0,0,.7);
