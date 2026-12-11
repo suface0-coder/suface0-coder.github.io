@@ -6,8 +6,8 @@
    · 조명  : 가로등 · 네온 · 상점 불빛 (사진 위에 가산)
    · 스팟  : 6개 인터랙션 지점 + 바닥 마커
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H } from './config.js?v=r29';
-import { hexA } from './util.js?v=r29';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H } from './config.js?v=r30';
+import { hexA } from './util.js?v=r30';
 
 /* ------------------------------------------------------------
    좌표계
@@ -207,8 +207,8 @@ export function createWorld() {
     solid, lights, spots, zones,
     npcs: [],
     photo: null,
-    // 출발 : 횡단보도 위, 역 출구를 등지고 골목 쪽을 바라본다
-    spawn: { x: w(640), y: w(930) },
+    // 출발 : 골목 초입 보도 — 역에서 건너와 네온 골목을 마주보는 지점
+    spawn: { x: w(640), y: w(812) },
     skyHeight: 0,
     W: WORLD_W, H: WORLD_H,
     isSolidAt(pxX, pxY) {

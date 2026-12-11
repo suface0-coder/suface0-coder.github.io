@@ -1,16 +1,16 @@
 /* ============================================================
    main.js — 서울 나이트 · Day 1 : 이태원의 밤
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r29';
-import { buildSprites } from './sprites.js?v=r29';
-import { createWorld } from './world.js?v=r29';
-import { Renderer } from './render.js?v=r29';
-import { Player } from './player.js?v=r29';
-import { Input } from './input.js?v=r29';
-import { Dialogue } from './dialogue.js?v=r29';
-import { CutscenePlayer, CUTSCENES } from './cutscene.js?v=r29';
-import { Audio } from './audio.js?v=r29';
-import { pad2 } from './util.js?v=r29';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r30';
+import { buildSprites } from './sprites.js?v=r30';
+import { createWorld } from './world.js?v=r30';
+import { Renderer } from './render.js?v=r30';
+import { Player } from './player.js?v=r30';
+import { Input } from './input.js?v=r30';
+import { Dialogue } from './dialogue.js?v=r30';
+import { CutscenePlayer, CUTSCENES } from './cutscene.js?v=r30';
+import { Audio } from './audio.js?v=r30';
+import { pad2 } from './util.js?v=r30';
 
 const $ = (s) => document.querySelector(s);
 

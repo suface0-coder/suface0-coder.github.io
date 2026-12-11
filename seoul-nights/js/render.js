@@ -1,9 +1,9 @@
 /* ============================================================
    render.js — 카메라 · 실사 맵 배경 · 정적 오버레이 · 밤 조명
    ============================================================ */
-import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r29';
-import { clamp, lerp, makeCanvas } from './util.js?v=r29';
-import { heroFrame, drawShadow } from './sprites.js?v=r29';
+import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r30';
+import { clamp, lerp, makeCanvas } from './util.js?v=r30';
+import { heroFrame, drawShadow } from './sprites.js?v=r30';
 
 const OVER_PR = 2;              // 정적 오버레이 프리렌더 배율 (마커를 선명하게)
 
