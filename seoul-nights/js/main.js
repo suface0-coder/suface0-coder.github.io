@@ -168,7 +168,17 @@ function startGame() {
 
 /* ---------------- 루프 ---------------- */
 let last = performance.now();
+window.addEventListener('error', (e) => {
+  (window.__errors = window.__errors || []).push(`${e.message} @ ${e.filename}:${e.lineno}`);
+});
 function loop(now) {
+  try { tick(now); } catch (err) {
+    (window.__errors = window.__errors || []).push('LOOP: ' + (err && err.stack ? err.stack : err));
+  }
+  requestAnimationFrame(loop);
+}
+
+function tick(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   const t = now / 1000;
@@ -196,8 +206,6 @@ function loop(now) {
   renderer.draw(world, player, npcs, dt);
   if (state.showMinimap) drawMinimap();
   updatePromptPos();
-
-  requestAnimationFrame(loop);
 }
 
 /* ---------------- 상호작용 ---------------- */
@@ -338,7 +346,8 @@ function drawMinimap() {
 
 /* ---------------- 디버그 훅 (검증용) ---------------- */
 window.SN = {
-  world, player, renderer, state, dialogue, cutscene,
+  world, player, renderer, state, dialogue, cutscene, audio,
+  errors: (window.__errors = window.__errors || []),
   spots: world.spots,
   teleport(tx, ty) { player.x = tx * TILE; player.y = ty * TILE; renderer.dirty = true; },
   interact(id) {
