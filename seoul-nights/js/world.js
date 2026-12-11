@@ -4,8 +4,8 @@
    · 절차적 픽셀 아트 페인팅(정적 레이어)
    · 광원 / 인터랙션 스팟 / 구역명
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r15';
-import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r15';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r16';
+import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r16';
 
 const T = (n) => n * TILE;
 
@@ -336,12 +336,14 @@ function alleyFloor(ctx, x, y, w, h) {
                    [x + 24, y + 330, 24, 8, '#3fe6ff'], [x + 58, y + 470, 28, 9, '#ffb35c']];
   puddles.forEach(([pxx, pyy, pw, ph, col]) => {
     ctx.save();
-    ctx.globalAlpha = 0.55; ctx.fillStyle = '#12131b';
+    // 물 자국
+    ctx.globalAlpha = 0.7; ctx.fillStyle = '#1b1c26';
     ctx.beginPath(); ctx.ellipse(pxx, pyy, pw / 2, ph / 2, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.globalAlpha = 0.15; ctx.fillStyle = col;
-    ctx.beginPath(); ctx.ellipse(pxx, pyy, pw / 2, ph / 2, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.globalAlpha = 0.2; ctx.fillStyle = col;
-    ctx.beginPath(); ctx.ellipse(pxx, pyy - 1, pw / 2 * 0.65, ph / 2 * 0.45, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 0.5; ctx.fillStyle = '#25273a';
+    ctx.beginPath(); ctx.ellipse(pxx, pyy - 0.5, pw / 2 * 0.8, ph / 2 * 0.62, 0, 0, Math.PI * 2); ctx.fill();
+    // 네온 반사 (얇은 띠)
+    ctx.globalAlpha = 0.22; ctx.fillStyle = col;
+    ctx.beginPath(); ctx.ellipse(pxx, pyy + 1, pw / 2 * 0.55, ph / 2 * 0.22, 0, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   });
 }

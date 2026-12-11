@@ -2,7 +2,7 @@
    sprites.js — 픽셀 캐릭터 스프라이트 생성 (외부 이미지 없음)
    주인공 + 주변 인물(팔레트 변형) 4방향 × 4프레임
    ============================================================ */
-import { makeCanvas, px } from './util.js?v=r15';
+import { makeCanvas, px } from './util.js?v=r16';
 
 export const HERO_W = 16;
 export const HERO_H = 24;
