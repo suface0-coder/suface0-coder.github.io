@@ -4,8 +4,8 @@
    · 절차적 픽셀 아트 페인팅(정적 레이어)
    · 광원 / 인터랙션 스팟 / 구역명
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r21';
-import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r21';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r22';
+import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r22';
 
 const T = (n) => n * TILE;
 
@@ -341,9 +341,9 @@ function alleyFloor(ctx, x, y, w, h) {
     ctx.beginPath(); ctx.ellipse(pxx, pyy, pw / 2, ph / 2, 0, 0, Math.PI * 2); ctx.fill();
     ctx.globalAlpha = 0.5; ctx.fillStyle = '#25273a';
     ctx.beginPath(); ctx.ellipse(pxx, pyy - 0.5, pw / 2 * 0.8, ph / 2 * 0.62, 0, 0, Math.PI * 2); ctx.fill();
-    // 네온 반사 (얇은 띠)
-    ctx.globalAlpha = 0.22; ctx.fillStyle = col;
-    ctx.beginPath(); ctx.ellipse(pxx, pyy + 1, pw / 2 * 0.55, ph / 2 * 0.22, 0, 0, Math.PI * 2); ctx.fill();
+    // 네온 반사 (아주 옅게)
+    ctx.globalAlpha = 0.07; ctx.fillStyle = col;
+    ctx.beginPath(); ctx.ellipse(pxx, pyy + 1, pw / 2 * 0.5, ph / 2 * 0.3, 0, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   });
 }
@@ -830,7 +830,7 @@ function paintSideBuilding(ctx, b, st, rnd) {
   // ── 돌출 간판 (골목으로 튀어나온 세로 사인) — 맨 마지막에
   if (st.sign) {
     const chars = [...st.sign].length;
-    const sw = 12, sl = Math.min(88, 12 + chars * 8);
+    const sw = 10, sl = Math.min(70, 10 + chars * 7);
     const sx = east ? fx + fw - 6 : fx - sw + 6;
     const sy = Math.max(Y + 12, shopY - sl - 2);
     // 브래킷
