@@ -1,9 +1,9 @@
 /* ============================================================
    render.js — 카메라 · 실사 맵 배경 · 정적 오버레이 · 밤 조명
    ============================================================ */
-import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r25';
-import { clamp, lerp, makeCanvas } from './util.js?v=r25';
-import { heroFrame, drawShadow } from './sprites.js?v=r25';
+import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r26';
+import { clamp, lerp, makeCanvas } from './util.js?v=r26';
+import { heroFrame, drawShadow } from './sprites.js?v=r26';
 
 const OVER_PR = 2;              // 정적 오버레이 프리렌더 배율 (마커를 선명하게)
 
@@ -27,15 +27,15 @@ export class Renderer {
 
   resize() {
     const w = window.innerWidth, h = window.innerHeight;
-    // 실사 맵에 맞춘 시야 (월드 px) — 픽셀 아트 때보다 조금 넓게
+    // 실사 맵에 맞춘 시야 (월드 px) — 사진 디테일과 캐릭터가 함께 읽히는 거리
     const portrait = h > w;
-    const tw = portrait ? 250 : 436;
-    const th = portrait ? 430 : 245;
+    const tw = portrait ? 280 : 640;
+    const th = portrait ? 420 : 360;
     const raw = Math.min(w / tw, h / th);
     this.canvas.width = Math.round(w * this.dpr);
     this.canvas.height = Math.round(h * this.dpr);
     this.ctx.imageSmoothingEnabled = true;
-    this.setScale(clamp(raw, 1.5, 4.2));
+    this.setScale(clamp(raw, 1.15, 4));
   }
 
   /** 줌 단계 변경 (월드 px → 화면 px) */
