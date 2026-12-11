@@ -6,9 +6,9 @@
    · 조명  : 보행 영역 가장자리를 따라 자동 생성되는 가로등·네온
    · 스팟  : 도시별 캐릭터 만남 지점 3곳 (+ 이태원 랜드마크)
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H } from './config.js?v=r48';
-import { hexA, rng } from './util.js?v=r48';
-import { CITIES, cityById } from './cities.js?v=r48';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H } from './config.js?v=r49';
+import { hexA, rng } from './util.js?v=r49';
+import { CITIES, cityById } from './cities.js?v=r49';
 
 const PX = WORLD_W / 100;          // 퍼센트 → 월드 픽셀
 const px = (v) => v * PX;
@@ -56,7 +56,7 @@ export function createWorld() {
       }));
       world.lights = buildLights(city, world.spots);
       world.npcs = buildNpcs(world);
-      // r47: 맵 + 이 도시 캐릭터 3명 + 주인공을 모두 decode한 뒤에야 표시
+      // r49: 맵 + 이 도시 캐릭터 3명 + 주인공을 모두 decode한 뒤에야 표시
       const chars = city.spots.filter((s) => s.char).map((s) => s.char);
       const [photo, ...imgs] = await Promise.all([
         loadPhoto(city.map),
@@ -95,12 +95,12 @@ export function createWorld() {
 
   function buildSolid(city) {
     solid.fill(1);
-    // r47: 실사 맵 도로 기준 완화 — 보행 영역을 사방으로 넓혀 보이지 않는 벽 제거
-    const PAD = 0; // r47: 건물 통과 방지 — 도로 경계만 살짝 허용
+    // r49: 실사 맵 도로 기준 완화 — 보행 영역을 사방으로 넓혀 보이지 않는 벽 제거
+    const PAD = 0; // r49: 건물 통과 방지 — 도로 경계만 살짝 허용
     city.walk.forEach((r) => setRect([r[0] - PAD, r[1] - PAD, r[2] + PAD * 2, r[3] + PAD * 2], 0));
     // 블록은 안쪽으로 줄여 실제 구조물 자리만 막는다
     (city.blocks || []).forEach((r) => {
-      const ix = 0, iy = 0; // r47: 블록 전체 solid
+      const ix = 0, iy = 0; // r49: 블록 전체 solid
       setRect([r[0] + ix, r[1] + iy, r[2] - ix * 2, r[3] - iy * 2], 1);
     });
     // 스폰·스팟은 반드시 걸을 수 있는 길 위에 (주변 디스크 강제 개방)
