@@ -7,7 +7,7 @@
 <meta name="description" content="서울 나이트 — 한국판 동급생 스타일 오픈타운. 전국 10개 도시, 30명의 사람." />
 <title>서울 나이트 · 전국 10개 도시</title>
 <link rel="icon" href="data:," />
-<link rel="stylesheet" href="styles/main.css?v=r42" />
+<link rel="stylesheet" href="styles/main.css?v=r43" />
 </head>
 <body>
 <div id="app">
@@ -21,7 +21,7 @@
         <span id="zone-name">이태원</span>
       </div>
       <div class="hud-meta">
-        <span id="day-label">DAY 1 · r42</span>
+        <span id="day-label">DAY 1 · r43</span>
         <span class="dot">·</span>
         <span id="clock">금요일 21:00</span><span class="dot">·</span><span id="money">💰 200,000원</span>
       </div>
@@ -30,6 +30,7 @@
       <button id="btn-travel" class="icon-btn travel-btn" title="역 · 터미널 (T)">⇄ <span>역·터미널</span></button>
       <button id="btn-jobs" class="icon-btn travel-btn" title="알바 · 활동">💼 <span>알바</span></button>
       <button id="btn-shop" class="icon-btn travel-btn" title="선물 상점">🎁 <span>선물</span></button>
+      <button id="btn-bag" class="icon-btn travel-btn" title="가방">🎒 <span>가방</span></button>
       <button id="btn-codex" class="icon-btn travel-btn" title="수집 도감">📖 <span>도감</span></button>
       <button id="btn-map" class="icon-btn" title="지도 (M)">◎</button>
       <button id="btn-sound" class="icon-btn" title="소리">♪</button>
@@ -110,7 +111,9 @@
 
 <!-- 이동 전환 효과 -->
 <div id="travel-fade" class="travel-fade" hidden>
+  <div class="tf-window" id="tf-window"></div>
   <div class="tf-inner">
+    <div id="route-map" class="route-map" aria-hidden="true"></div>
     <div class="tf-bar"><i></i></div>
     <div id="fade-main" class="tf-main"></div>
     <div id="fade-sub" class="tf-sub"></div>
@@ -125,7 +128,7 @@
       <li><b>WASD / 방향키</b> — 걷기</li>
       <li><b>Space / Enter</b> — 말 걸기 · 대화 넘기기</li>
       <li><b>T</b> — 역 · 터미널 (도시 이동, 요금·시간 소모)</li>
-      <li><b>알바 · 선물 · 도감</b> — 상단 버튼으로 돈 벌기, 선물, 수집 확인</li>
+      <li><b>알바 · 선물 · 🎒 가방 · 도감</b> — 상단 버튼으로 돈 벌기, 선물, 수집 확인</li>
       <li><b>M</b> — 지도</li>
       <li><b>Shift</b> — 천천히 걷기</li>
       <li><b>모바일</b> — 좌하단 스틱으로 걷고, <b>A</b> 버튼으로 말 걸기</li>
@@ -149,6 +152,11 @@
 <h2>📖 수집 도감</h2><p class="sys-desc" id="codex-desc"></p><div class="sys-list" id="codex-list"></div>
 <button class="btn-close" type="button" data-close="codex" onclick="window.__closeModal && window.__closeModal('codex')">닫기</button></div></div>
 
-<script type="module" src="js/main.js?v=r42"></script>
+<!-- 가방 — #app 바깥 최상단 -->
+<div id="bag" class="modal" hidden><div class="modal-box sys-box">
+<h2>🎒 가방</h2><p class="sys-desc" id="bag-desc"></p><div class="sys-list" id="bag-list"></div>
+<button class="btn-close" type="button" data-close="bag" onclick="window.__closeModal && window.__closeModal('bag')">닫기</button></div></div>
+
+<script type="module" src="js/main.js?v=r43"></script>
 </body>
 </html>

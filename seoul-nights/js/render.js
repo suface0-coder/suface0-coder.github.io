@@ -5,9 +5,9 @@
    매 프레임은 그 두 장(어둠 · 빛웅덩이)을 그리기만 하므로
    광원이 40개를 넘어도 모바일에서 프레임이 유지된다.
    ============================================================ */
-import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r42';
-import { clamp, lerp, makeCanvas } from './util.js?v=r42';
-import { heroFrame, drawShadow } from './sprites.js?v=r42';
+import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r43';
+import { clamp, lerp, makeCanvas } from './util.js?v=r43';
+import { heroFrame, drawShadow } from './sprites.js?v=r43';
 
 const OVER_PR = 2;              // 정적 오버레이 프리렌더 배율 (마커를 선명하게)
 const LIGHT_SCALE = 0.5;        // 조명 레이어 해상도 배율
@@ -28,6 +28,7 @@ export class Renderer {
     this.time = 0;
     this.particles = [];
     this.charImgs = new Map();
+    this.ready = false;
     this.debug = /[?&]debug=1/.test(location.search);
     this.resize();
   }
@@ -61,6 +62,8 @@ export class Renderer {
     this.static = canvas;
 
     this.photo = world.photo;
+    if (world.charPhotos) world.charPhotos.forEach((img, k) => this.charImgs.set(k, img));
+    this.ready = !!world.ready;
     this.buildLights(world);
     this.buildParticles(world);
     this.dirty = true;
@@ -109,7 +112,6 @@ export class Renderer {
 
   buildParticles(world) {
     this.particles = [];
-    this.charImgs = new Map();
     world.lights.forEach((l) => {
       const n = l.r > 70 ? 3 : 2;
       for (let i = 0; i < n; i++) {
@@ -176,6 +178,15 @@ export class Renderer {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
 
+    if (!this.ready) { // 로딩 완료 전: 검은 화면/점 대신 밤 그라데이션+안내
+      const lg = ctx.createLinearGradient(0, 0, 0, this.canvas.height);
+      lg.addColorStop(0, '#141126'); lg.addColorStop(1, '#07070f');
+      ctx.fillStyle = lg; ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+      ctx.fillStyle = 'rgba(220,228,255,.85)';
+      ctx.font = `600 ${Math.round(15 * this.dpr)}px sans-serif`; ctx.textAlign = 'center';
+      ctx.fillText('🌙 도시로 이동 중…', this.canvas.width / 2, this.canvas.height / 2);
+      return;
+    }
     ctx.setTransform(S, 0, 0, S, -camX * S, -camY * S);
 
     // ── 실사 맵 배경
@@ -223,7 +234,7 @@ export class Renderer {
     const ctx = this.ctx;
     drawShadow(ctx, Math.round(a.x), Math.round(a.y) - 1, 13);
     const spr = heroFrame(a.dir, a.frame, a.set || 'hero');
-    const sw = 13, sh = 20; // r42: 행인도 조금 축소
+    const sw = 13, sh = 20; // r43: 행인도 조금 축소
     const dx = Math.round(a.x) - sw / 2;
     const dy = Math.round(a.y) - sh;
     ctx.imageSmoothingEnabled = false;
@@ -282,7 +293,7 @@ export class Renderer {
   drawPhotoChar(s) {
     const ctx = this.ctx;
     const persp = 0.82 + (s.y / WORLD_H) * 0.36;   // 아래쪽일수록 크게
-    const h = 66 * persp; // r42: 맵 캐릭터 약 25% 축소
+    const h = 66 * persp; // r43: 맵 캐릭터 약 25% 축소
     // 발밑 그림자
     ctx.save();
     ctx.fillStyle = 'rgba(0,0,0,.45)';
@@ -293,10 +304,7 @@ export class Renderer {
       const w = h * (img.naturalWidth / img.naturalHeight);
       const bob = Math.sin(this.time * 1.8 + s.x * 0.05) * 0.7;
       ctx.drawImage(img, s.x - w / 2, s.y - h + bob, w, h);
-    } else {
-      ctx.fillStyle = s.color || '#ffb35c';
-      ctx.beginPath(); ctx.arc(s.x, s.y - 14, 5, 0, Math.PI * 2); ctx.fill();
-    }
+    } // 로딩 전 점 표시 금지 — 프리로드 완료 후에만 그려진다
     // 이름표
     ctx.save();
     ctx.font = `700 ${Math.max(6, 7.5 * persp)}px sans-serif`;

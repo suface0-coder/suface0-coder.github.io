@@ -1,17 +1,17 @@
 /* ============================================================
    main.js — 서울 나이트 · 전국 10개 도시
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r42';
-import { buildSprites } from './sprites.js?v=r42';
-import { createWorld } from './world.js?v=r42';
-import { Renderer } from './render.js?v=r42';
-import { Player } from './player.js?v=r42';
-import { Input } from './input.js?v=r42';
-import { Dialogue } from './dialogue.js?v=r42';
-import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r42';
-import { Audio } from './audio.js?v=r42';
-import { pad2 } from './util.js?v=r42';
-import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r42';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r43';
+import { buildSprites } from './sprites.js?v=r43';
+import { createWorld } from './world.js?v=r43';
+import { Renderer } from './render.js?v=r43';
+import { Player } from './player.js?v=r43';
+import { Input } from './input.js?v=r43';
+import { Dialogue } from './dialogue.js?v=r43';
+import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r43';
+import { Audio } from './audio.js?v=r43';
+import { pad2 } from './util.js?v=r43';
+import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r43';
 
 const $ = (s) => document.querySelector(s);
 
@@ -49,7 +49,9 @@ const el = {
   fadeSub: $('#fade-sub'),
   toast: $('#toast'),
   money: $('#money'),
-  btnJobs: $('#btn-jobs'), btnShop: $('#btn-shop'), btnCodex: $('#btn-codex'),
+  btnJobs: $('#btn-jobs'), btnShop: $('#btn-shop'), btnCodex: $('#btn-codex'), btnBag: $('#btn-bag'),
+  bag: $('#bag'), bagList: $('#bag-list'), bagDesc: $('#bag-desc'),
+  routeMap: $('#route-map'), tfWindow: $('#tf-window'),
   jobs: $('#jobs'), jobsList: $('#jobs-list'), jobsDesc: $('#jobs-desc'),
   shop: $('#shop'), shopList: $('#shop-list'), shopDesc: $('#shop-desc'),
   codex: $('#codex'), codexList: $('#codex-list'), codexDesc: $('#codex-desc'),
@@ -130,7 +132,7 @@ function advanceMinutes(min) {
 function updateMoney() { if (el.money) el.money.textContent = `💰 ${won(state.money)}`; }
 async function loadScenarios() {
   try {
-    const r = await fetch('muse-pack/game_scenarios.json?v=r42');
+    const r = await fetch('muse-pack/game_scenarios.json?v=r43');
     if (r.ok) state.scenarios = await r.json();
   } catch (_) {}
   buildTravelList(); updateMoney();
@@ -178,7 +180,7 @@ async function boot() {
     el.touch.hidden = false;
   }
   el.promptKey.textContent = input.isTouch ? 'A' : 'Space';
-  el.day.textContent = `DAY ${state.day} · r42`;
+  el.day.textContent = `DAY ${state.day} · r43`;
   updateObjective();
   updateClock();
   requestAnimationFrame(loop);
@@ -192,7 +194,7 @@ async function boot() {
   setTimeout(() => { try { preloadCutsceneAssets(); } catch (e) {} }, 2000);
 }
 
-const MODALS = () => [el.help, el.travel, el.jobs, el.shop, el.codex].filter(Boolean);
+const MODALS = () => [el.help, el.travel, el.jobs, el.shop, el.codex, el.bag].filter(Boolean);
 function syncModalBodyClass() {
   document.body.classList.toggle('modal-open', MODALS().some((m) => !m.hidden));
 }
@@ -230,6 +232,7 @@ function setupUI() {
   onTap(el.btnJobs, () => { buildJobs(); openModal(el.jobs); });
   onTap(el.btnShop, () => { buildShop(); openModal(el.shop); });
   onTap(el.btnCodex, () => { buildCodex(); openModal(el.codex); });
+  onTap(el.btnBag, () => { buildBag(); openModal(el.bag); });
   onTap(el.btnSound, () => {
     audio.init();
     audio.setMuted(!audio.muted);
@@ -381,15 +384,17 @@ async function travelTo(id) {
   el.fade.hidden = false;
   void el.fade.offsetWidth;
   el.fade.classList.add('on');
-  await sleep(420);
-
-  await enterCity(id, { silent: true });
+  // 한국 전체 노선도 위 아이콘 이동 + 야간 창가 스쳐 지나감 (도시별 분리 로딩 유지)
+  const icon = buildRouteMap(from, target, route);
+  const enterP = enterCity(id, { silent: true }); // 이동 연출 중 목적지 맵/캐릭터 프리로드
+  await animateRoute(icon, from, target, route);
+  await enterP;
   toast(`${target.name} 도착 · ${target.zone}`, 2600);
-  await sleep(220);
-
+  await sleep(180);
   el.fade.classList.remove('on');
-  await sleep(420);
+  await sleep(380);
   el.fade.hidden = true;
+  if (el.tfWindow) el.tfWindow.classList.remove('on');
   state.busy = false;
 }
 
@@ -557,6 +562,84 @@ function interact(spot) {
 }
 
 
+
+/* ---------------- 노선도 이동 연출 ---------------- */
+const ROUTE_POS = { // 한국 지도 개략 좌표 (viewBox 300x360)
+  hongdae:[118,60], itaewon:[133,70], gangnam:[148,86], songdo:[86,80],
+  dunsan:[143,168], dongseongro:[206,224], chungjangno:[104,266],
+  seomyeon:[236,284], haeundae:[258,300], jeju:[118,336],
+};
+const ROUTE_LINES = [['songdo','hongdae'],['hongdae','itaewon'],['itaewon','gangnam'],
+  ['gangnam','dunsan'],['dunsan','dongseongro'],['dunsan','chungjangno'],
+  ['dongseongro','seomyeon'],['seomyeon','haeundae'],['chungjangno','jeju'],['gangnam','jeju']];
+function buildRouteMap(from, target, route) {
+  if (!el.routeMap) return null;
+  const lines = ROUTE_LINES.map(([a,b]) => {
+    const [x1,y1]=ROUTE_POS[a], [x2,y2]=ROUTE_POS[b];
+    const hot = (a===from.id&&b===target.id)||(b===from.id&&a===target.id);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="route-line${hot?' hot':''}"/>`;
+  }).join('');
+  const direct = `<line x1="${ROUTE_POS[from.id][0]}" y1="${ROUTE_POS[from.id][1]}" x2="${ROUTE_POS[target.id][0]}" y2="${ROUTE_POS[target.id][1]}" class="route-line hot dash"/>`;
+  const nodes = CITIES.map((c) => {
+    const [x,y]=ROUTE_POS[c.id];
+    const cls = c.id===from.id?'from':c.id===target.id?'to':'';
+    return `<g class="route-node ${cls}"><circle cx="${x}" cy="${y}" r="${cls?6:4}"/><text x="${x+9}" y="${y+4}">${c.name}</text></g>`;
+  }).join('');
+  const vehicle = /항공/.test(route?.transport||'') ? '✈️' : /KTX/.test(route?.transport||'') ? '🚄' : '🚌';
+  el.routeMap.innerHTML =
+    `<svg viewBox="0 0 300 360" class="route-svg" role="img" aria-label="한국 노선도">${lines}${direct}${nodes}</svg>` +
+    `<div class="route-vehicle" id="route-vehicle">${vehicle}</div>`;
+  return el.routeMap.querySelector('#route-vehicle');
+}
+async function animateRoute(icon, from, target, route) {
+  if (el.tfWindow) { // 야간 창가 배경 스쳐 지나감 (기존 자산 재사용)
+    el.tfWindow.style.backgroundImage = "url('muse-pack/date_backgrounds/25-hangang-bridge-drive.webp')";
+    el.tfWindow.classList.add('on');
+  }
+  if (!icon || !el.routeMap) { await sleep(900); return; }
+  const [x1,y1]=ROUTE_POS[from.id], [x2,y2]=ROUTE_POS[target.id];
+  const dur = 1500;
+  const anim = icon.animate([
+    { left: `${x1/3}%`, top: `${y1/3.6}%`, transform:'translate(-50%,-50%) scale(1)' },
+    { left: `${(x1+x2)/6}%`, top: `${(y1+y2)/7.2 - 4}%`, transform:'translate(-50%,-50%) scale(1.35)' },
+    { left: `${x2/3}%`, top: `${y2/3.6}%`, transform:'translate(-50%,-50%) scale(1)' },
+  ], { duration: dur, easing:'ease-in-out', fill:'forwards' });
+  try { await anim.finished; } catch (_) { await sleep(dur); }
+}
+
+/* ---------------- 🎒 가방 ---------------- */
+function canonOf(num) { // 정본: cities.js 배치/이름/직업
+  for (const c of CITIES) for (const s of c.spots)
+    if (s.char && s.char.slice(0,2)===num) return { name:s.name, job:s.job, city:c.name, spot:s };
+  return null;
+}
+function buildBag() {
+  const near = state.nearSpot && state.nearSpot.char ? state.nearSpot : null;
+  const held = Object.entries(state.inventory).filter(([,n]) => n > 0);
+  el.bagDesc.textContent = held.length
+    ? `보유 선물 ${held.reduce((a,[,n])=>a+n,0)}개${near ? ` · 지금 ${near.name} 근처예요. 바로 건넬 수 있어요.` : ' · 캐릭터 근처에서 열면 바로 선물할 수 있어요.'}`
+    : '아직 선물이 없어요. 🎁 선물 상점에서 사 보세요.';
+  el.bagList.innerHTML = '';
+  if (!held.length) {
+    el.bagList.innerHTML = '<div class="sys-row"><div class="sys-main"><b>가방이 비어 있어요</b><i>선물을 사면 여기에 쌓여요.</i></div></div>';
+    return;
+  }
+  held.forEach(([gname, count]) => {
+    const gift = state.scenarios?.gifts?.find((g) => g.name === gname);
+    const pref = (gift?.preferred_by || []).map((n) => canonOf(n)?.name).filter(Boolean).join(', ');
+    const row = sysRow(
+      `<b>🎁 ${gname} ×${count}</b><i>효과: 호감도 +8${pref ? ` · ${pref}에게 주면 +15` : ''}${gift ? ` · ${won(gift.price_krw)}` : ''}</i>`,
+      near ? `${near.name}에게 주기` : '근처 캐릭터 없음',
+      () => {
+        const num = charNum(near);
+        state.inventory[gname] = Math.max(0, (state.inventory[gname] || 0) - 1);
+        addAffinity(num, gift?.preferred_by?.includes(num) ? 15 : 8, gname);
+        saveState(); toast(`🎁 ${near.name}에게 ${gname}을(를) 건넸어요`, 2400); buildBag();
+      }, !near);
+    el.bagList.appendChild(row);
+  });
+}
+
 /* ---------------- 알바 · 선물 · 도감 ---------------- */
 function sysRow(html, btnText, fn, disabled) {
   const row = document.createElement('div'); row.className = 'sys-row';
@@ -620,6 +703,9 @@ function buildCodex() {
   const all = [...mains.map((c) => ({ ...c, main: true })), ...subs]
     .sort((a, b) => a.id.localeCompare(b.id));
   all.forEach((c) => {
+    const canon = canonOf(c.id); // 도감도 cities.js 정본으로 표시
+    if (canon) { c = { ...c, name: canon.name, job: canon.job, city: canon.city,
+      collection_line: `${canon.city}의 ${canon.job}` }; }
     const aff = state.affinity[c.id] || 0;
     const row = document.createElement('div'); row.className = 'sys-row codex-row';
     row.innerHTML = `<div class="sys-main"><b>${c.id} ${c.name}</b> <span class="badge ${c.main ? 'main' : 'dlc'}">${c.main ? '메인 루트' : '향후 확장 DLC 루트 오픈 예정'}</span>` +
@@ -641,7 +727,7 @@ function updateClock() {
   const hh = Math.floor(m / 60) % 24;
   const mm = m % 60;
   el.clock.textContent = `${pad2(hh)}:${pad2(mm)}`;
-  if (el.day) el.day.textContent = `DAY ${state.day} · r42`;
+  if (el.day) el.day.textContent = `DAY ${state.day} · r43`;
 }
 
 let lastCity = '';
@@ -724,7 +810,7 @@ window.SN = {
   errors: (window.__errors = window.__errors || []),
   get spots() { return world.spots; },
   travel: (id) => travelTo(id),
-  buildJobs, buildShop, buildCodex, addAffinity, advanceMinutes,
+  buildJobs, buildShop, buildCodex, buildBag, canonOf, addAffinity, advanceMinutes,
   teleport(tx, ty) { player.x = tx * TILE; player.y = ty * TILE; renderer.dirty = true; },
   moveTo(px, py) { player.x = px; player.y = py; renderer.dirty = true; renderer.follow(player, 1); },
   interact(id) {

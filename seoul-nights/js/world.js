@@ -6,9 +6,9 @@
    · 조명  : 보행 영역 가장자리를 따라 자동 생성되는 가로등·네온
    · 스팟  : 도시별 캐릭터 만남 지점 3곳 (+ 이태원 랜드마크)
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H } from './config.js?v=r42';
-import { hexA, rng } from './util.js?v=r42';
-import { CITIES, cityById } from './cities.js?v=r42';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H } from './config.js?v=r43';
+import { hexA, rng } from './util.js?v=r43';
+import { CITIES, cityById } from './cities.js?v=r43';
 
 const PX = WORLD_W / 100;          // 퍼센트 → 월드 픽셀
 const px = (v) => v * PX;
@@ -56,7 +56,18 @@ export function createWorld() {
       }));
       world.lights = buildLights(city, world.spots);
       world.npcs = buildNpcs(world);
-      world.photo = await loadPhoto(city.map);
+      // r43: 맵 + 이 도시 캐릭터 3명 + 주인공을 모두 decode한 뒤에야 표시
+      const chars = city.spots.filter((s) => s.char).map((s) => s.char);
+      const [photo, ...imgs] = await Promise.all([
+        loadPhoto(city.map),
+        ...chars.map((c) => loadPhoto(`assets/characters/${c}.webp`)),
+        loadPhoto('assets/characters/00-protagonist.webp'),
+      ]);
+      world.photo = photo;
+      world.charPhotos = new Map();
+      chars.forEach((c, i) => { if (imgs[i]) world.charPhotos.set(c, imgs[i]); });
+      if (imgs[chars.length]) world.charPhotos.set('00-protagonist', imgs[chars.length]);
+      world.ready = true;
       return city;
     },
 
@@ -84,8 +95,23 @@ export function createWorld() {
 
   function buildSolid(city) {
     solid.fill(1);
-    city.walk.forEach((r) => setRect(r, 0));
-    (city.blocks || []).forEach((r) => setRect(r, 1));
+    // r43: 실사 맵 도로 기준 완화 — 보행 영역을 사방으로 넓혀 보이지 않는 벽 제거
+    const PAD = 2.6; // 퍼센트
+    city.walk.forEach((r) => setRect([r[0] - PAD, r[1] - PAD, r[2] + PAD * 2, r[3] + PAD * 2], 0));
+    // 블록은 안쪽으로 줄여 실제 구조물 자리만 막는다
+    (city.blocks || []).forEach((r) => {
+      const ix = r[2] * 0.22, iy = r[3] * 0.22;
+      setRect([r[0] + ix, r[1] + iy, r[2] - ix * 2, r[3] - iy * 2], 1);
+    });
+    // 스폰·스팟은 반드시 걸을 수 있는 길 위에 (주변 디스크 강제 개방)
+    const clearDisc = (cx, cy, rad) => {
+      for (let ty = 0; ty < MAP_H; ty++) for (let tx = 0; tx < MAP_W; tx++) {
+        const wx = tx * TILE + TILE / 2, wy = ty * TILE + TILE / 2;
+        if (Math.hypot(wx - px(cx), wy - px(cy)) <= px(rad)) solid[ty * MAP_W + tx] = 0;
+      }
+    };
+    clearDisc(city.spawn[0], city.spawn[1], 3.2);
+    city.spots.forEach((s) => clearDisc(s.at[0], s.at[1], 3.2));
   }
 
   return world;
@@ -177,7 +203,7 @@ function loadPhoto(src) {
   return new Promise((resolve) => {
     const img = new Image();
     img.decoding = 'async';
-    img.onload = () => resolve(img);
+    img.onload = async () => { try { await img.decode(); } catch (_) {} resolve(img); };
     img.onerror = () => resolve(null);
     img.src = src;
   });

@@ -1,7 +1,7 @@
 /* ============================================================
    player.js — 주인공 이동 · 충돌 · 애니메이션
    ============================================================ */
-import { WALK_SPEED, SLOW_SPEED } from './config.js?v=r42';
+import { WALK_SPEED, SLOW_SPEED } from './config.js?v=r43';
 
 export class Player {
   constructor(world) {
@@ -13,8 +13,8 @@ export class Player {
     this.moving = false;
     this.set = 'hero';
     this.stepT = 0;
-    this.boxW = 10;
-    this.boxH = 7;
+    this.boxW = 7;
+    this.boxH = 5;
   }
 
   canStand(x, y, world) {
@@ -51,10 +51,24 @@ export class Player {
 
     if (this.moving) {
       const spd = (opts.slow ? SLOW_SPEED : WALK_SPEED) * Math.min(1, mag);
-      const nx = this.x + vx * spd * dt;
-      if (this.canStand(nx, this.y, world)) this.x = nx;
-      const ny = this.y + vy * spd * dt;
-      if (this.canStand(this.x, ny, world)) this.y = ny;
+      // 축 분리 + 모서리 슬라이딩: 막히면 수직 방향으로 살짝 비껴 미끄러진다
+      const step = spd * dt;
+      const tryMove = (dx, dy) => {
+        if (this.canStand(this.x + dx, this.y + dy, world)) { this.x += dx; this.y += dy; return true; }
+        return false;
+      };
+      if (!tryMove(vx * step, 0) && Math.abs(vx) > 0.01) {
+        for (const off of [3, -3, 6, -6, 10, -10]) {
+          if (tryMove(vx * step, off * Math.min(1, step / 2))) break;
+          if (tryMove(0, off * dt * 2.2)) break;
+        }
+      }
+      if (!tryMove(0, vy * step) && Math.abs(vy) > 0.01) {
+        for (const off of [3, -3, 6, -6, 10, -10]) {
+          if (tryMove(off * Math.min(1, step / 2), vy * step)) break;
+          if (tryMove(off * dt * 2.2, 0)) break;
+        }
+      }
 
       // 방향 (우세축)
       if (Math.abs(vx) > Math.abs(vy) + 0.05) this.dir = vx > 0 ? 'right' : 'left';
