@@ -4,8 +4,8 @@
    · 절차적 픽셀 아트 페인팅(정적 레이어)
    · 광원 / 인터랙션 스팟 / 구역명
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r8';
-import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r8';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H, C } from './config.js?v=r9';
+import { px, pxa, rng, sign, vSign, hexA } from './util.js?v=r9';
 
 const T = (n) => n * TILE;
 
@@ -516,7 +516,7 @@ function paintSky(ctx) {
   ctx.closePath();
   ctx.fill();
   // 능선 윤곽
-  ctx.strokeStyle = 'rgba(120,130,190,.18)';
+  ctx.strokeStyle = 'rgba(150,160,220,.26)';
   ctx.lineWidth = 1;
   ctx.beginPath();
   for (let x = 0; x <= WORLD_W; x += 8) {
@@ -1073,10 +1073,11 @@ function scooter(ctx, x, y) {
 }
 
 function board(ctx, x, y, line1, line2) {
-  px(ctx, '#232029', x - 8, y - 18, 16, 19);
-  px(ctx, '#2f2b36', x - 7, y - 17, 14, 17);
-  sign(ctx, line1, x, y - 11, { color: '#e8dcc0', size: 5, font: '700' });
-  sign(ctx, line2, x, y - 5, { color: '#ffb35c', size: 4.5, font: '700' });
+  px(ctx, '#232029', x - 13, y - 19, 26, 20);
+  px(ctx, '#2f2b36', x - 12, y - 18, 24, 18);
+  px(ctx, '#3a3542', x - 12, y - 18, 24, 1);
+  sign(ctx, line1, x, y - 12, { color: '#e8dcc0', size: 5, font: '700' });
+  sign(ctx, line2, x, y - 5.5, { color: '#ffb35c', size: 4.2, font: '700' });
   px(ctx, '#14121a', x - 8, y, 3, 3);
   px(ctx, '#14121a', x + 5, y, 3, 3);
 }
