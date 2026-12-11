@@ -1,14 +1,19 @@
 /* ============================================================
    render.js — 카메라 · 실사 맵 배경 · 정적 오버레이 · 밤 조명
+   ------------------------------------------------------------
+   조명은 도시가 바뀔 때 한 번 프리렌더한다 (월드 좌표 0.5배).
+   매 프레임은 그 두 장(어둠 · 빛웅덩이)을 그리기만 하므로
+   광원이 40개를 넘어도 모바일에서 프레임이 유지된다.
    ============================================================ */
-import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r33';
-import { clamp, lerp, makeCanvas } from './util.js?v=r33';
-import { heroFrame, drawShadow } from './sprites.js?v=r33';
+import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r35';
+import { clamp, lerp, makeCanvas } from './util.js?v=r35';
+import { heroFrame, drawShadow } from './sprites.js?v=r35';
 
 const OVER_PR = 2;              // 정적 오버레이 프리렌더 배율 (마커를 선명하게)
+const LIGHT_SCALE = 0.5;        // 조명 레이어 해상도 배율
 
 export class Renderer {
-  constructor(canvas, lightCanvas) {
+  constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d', { alpha: false });
     this.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
@@ -18,7 +23,8 @@ export class Renderer {
     this.cam = { x: 0, y: 0 };
     this.photo = null;
     this.static = null;
-    this.light = { canvas: lightCanvas, ctx: lightCanvas.getContext('2d') };
+    this.dark = null;
+    this.glow = null;
     this.time = 0;
     this.particles = [];
     this.debug = /[?&]debug=1/.test(location.search);
@@ -27,7 +33,6 @@ export class Renderer {
 
   resize() {
     const w = window.innerWidth, h = window.innerHeight;
-    // 실사 맵에 맞춘 시야 (월드 px) — 사진 디테일과 캐릭터가 함께 읽히는 거리
     const portrait = h > w;
     const tw = portrait ? 280 : 640;
     const th = portrait ? 420 : 360;
@@ -43,28 +48,69 @@ export class Renderer {
     this.scale = s;
     this.viewW = window.innerWidth / s;
     this.viewH = window.innerHeight / s;
-    this.light.canvas.width = Math.ceil(this.viewW / 2) + 2;
-    this.light.canvas.height = Math.ceil(this.viewH / 2) + 2;
-    this.lightScale = this.light.canvas.width / this.viewW;
     this.dirty = true;
   }
 
-  /** 정적 오버레이 1회 렌더 (배경 사진은 매 프레임 직접 그린다) */
+  /** 도시가 바뀔 때마다 1회 — 오버레이 · 조명 · 입자 재생성 */
   prerender(world) {
     const { canvas, ctx } = makeCanvas(WORLD_W * OVER_PR, WORLD_H * OVER_PR);
     ctx.scale(OVER_PR, OVER_PR);
     ctx.imageSmoothingEnabled = true;
     world.paint(ctx);
     this.static = canvas;
+
     this.photo = world.photo;
+    this.buildLights(world);
     this.buildParticles(world);
+    this.dirty = true;
+  }
+
+  /** 어둠 레이어 + 빛웅덩이 레이어 (월드 좌표계, 0.5배 해상도) */
+  buildLights(world) {
+    const w = Math.ceil(WORLD_W * LIGHT_SCALE);
+    const h = Math.ceil(WORLD_H * LIGHT_SCALE);
+    const k = LIGHT_SCALE;
+
+    const dark = makeCanvas(w, h);
+    const dctx = dark.ctx;
+    dctx.fillStyle = 'rgba(6,9,26,0.34)';
+    dctx.fillRect(0, 0, w, h);
+    dctx.globalCompositeOperation = 'destination-out';
+    for (const l of world.lights) {
+      const g = dctx.createRadialGradient(l.x * k, l.y * k, 0, l.x * k, l.y * k, l.r * k);
+      g.addColorStop(0, `rgba(0,0,0,${clamp(l.a, 0, 1) * 0.92})`);
+      g.addColorStop(0.45, `rgba(0,0,0,${clamp(l.a, 0, 1) * 0.55})`);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      dctx.fillStyle = g;
+      dctx.beginPath();
+      dctx.arc(l.x * k, l.y * k, l.r * k, 0, Math.PI * 2);
+      dctx.fill();
+    }
+
+    const glow = makeCanvas(w, h);
+    const gctx = glow.ctx;
+    gctx.globalCompositeOperation = 'lighter';
+    for (const l of world.lights) {
+      const a = 0.048 * clamp(l.a, 0, 1.2);
+      const g = gctx.createRadialGradient(l.x * k, l.y * k, 0, l.x * k, l.y * k, l.r * k * 0.95);
+      g.addColorStop(0, hexA(l.color, a));
+      g.addColorStop(0.5, hexA(l.color, a * 0.4));
+      g.addColorStop(1, hexA(l.color, 0));
+      gctx.fillStyle = g;
+      gctx.beginPath();
+      gctx.arc(l.x * k, l.y * k, l.r * k * 0.95, 0, Math.PI * 2);
+      gctx.fill();
+    }
+
+    this.dark = dark.canvas;
+    this.glow = glow.canvas;
   }
 
   buildParticles(world) {
     this.particles = [];
     world.lights.forEach((l) => {
-      const n = l.r > 70 ? 4 : 2;
-      for (let k = 0; k < n; k++) {
+      const n = l.r > 70 ? 3 : 2;
+      for (let i = 0; i < n; i++) {
         this.particles.push({
           x: l.x - 14 + Math.random() * 28,
           y: l.y - 6 + Math.random() * 12,
@@ -77,9 +123,8 @@ export class Renderer {
         });
       }
     });
-    // 스팟 위로 떠오르는 작은 빛
     world.spots.forEach((s) => {
-      for (let k = 0; k < 2; k++) {
+      for (let i = 0; i < 2; i++) {
         this.particles.push({
           x: s.x - 8 + Math.random() * 16, y: s.y - 2,
           vx: (Math.random() - 0.5) * 2, vy: -3.5 - Math.random() * 2,
@@ -95,8 +140,8 @@ export class Renderer {
     return { x: clamp(x, 0, maxX), y: clamp(y, 0, maxY) };
   }
 
-  follow(target, dt, world) {
-    const want = this.clampCam(target.x - this.viewW / 2, target.y - this.viewH / 2 - 6, world);
+  follow(target, dt) {
+    const want = this.clampCam(target.x - this.viewW / 2, target.y - this.viewH / 2 - 6);
     const k = 1 - Math.exp(-dt * 7.5);
     this.cam.x = lerp(this.cam.x, want.x, k);
     this.cam.y = lerp(this.cam.y, want.y, k);
@@ -151,14 +196,19 @@ export class Renderer {
     actors.sort((a, b) => a.y - b.y);
     actors.forEach((a) => a.draw());
 
-    // 밤 조명
-    this.drawLighting(ctx, world, camX, camY);
+    // 밤 조명 (프리렌더 레이어)
+    if (this.dark) {
+      ctx.drawImage(this.dark, 0, 0, WORLD_W, WORLD_H);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.drawImage(this.glow, 0, 0, WORLD_W, WORLD_H);
+      ctx.restore();
+    }
 
-    // 빛 입자
+    // 스팟 네온 호흡 (가까운 곳만)
+    this.drawSpotGlow(ctx, world);
     this.drawParticles(ctx, dt);
-
-    // 비네트
-    this.drawVignette(ctx, camX, camY);
+    this.drawVignette(ctx);
 
     if (this.debug) this.drawDebug(world);
   }
@@ -184,69 +234,20 @@ export class Renderer {
     }
   }
 
-  drawLighting(ctx, world, camX, camY) {
-    const { canvas: lc, ctx: lctx } = this.light;
-    const ls = this.lightScale;
-    const w = lc.width, h = lc.height;
-
-    lctx.setTransform(1, 0, 0, 1, 0, 0);
-    lctx.globalCompositeOperation = 'source-over';
-    lctx.clearRect(0, 0, w, h);
-    // 사진 자체가 밤이라 어둠은 얇게만
-    lctx.fillStyle = 'rgba(6,9,26,0.34)';
-    lctx.fillRect(0, 0, w, h);
-
-    lctx.globalCompositeOperation = 'destination-out';
+  drawSpotGlow(ctx, world) {
     const t = this.time;
-    for (const l of world.lights) {
-      let a = l.a;
-      if (l.flick) {
-        const f = Math.sin(t * l.flick.spd + l.flick.ph) * 0.5 + 0.5;
-        a *= 1 - l.flick.amp + f * l.flick.amp * 1.6;
-      }
-      a = clamp(a, 0, 1);
-      const sx = (l.x - camX) * ls;
-      const sy = (l.y - camY) * ls;
-      const r = l.r * ls;
-      if (sx + r < 0 || sy + r < 0 || sx - r > w || sy - r > h) continue;
-      const g = lctx.createRadialGradient(sx, sy, 0, sx, sy, r);
-      g.addColorStop(0, `rgba(0,0,0,${a * 0.92})`);
-      g.addColorStop(0.45, `rgba(0,0,0,${a * 0.55})`);
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      lctx.fillStyle = g;
-      lctx.beginPath(); lctx.arc(sx, sy, r, 0, Math.PI * 2); lctx.fill();
-    }
-
-    // 어둠 레이어 합성
-    ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.imageSmoothingEnabled = true;
-    const dx = (-camX) * this.scale * this.dpr;
-    const dy = (-camY) * this.scale * this.dpr;
-    ctx.drawImage(lc, dx, dy, this.viewW * this.scale * this.dpr + 1, this.viewH * this.scale * this.dpr + 1);
-    ctx.restore();
-
-    // 컬러 빛 웅덩이 (가산)
+    const pad = 80;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    for (const l of world.lights) {
-      let a = l.a;
-      if (l.flick) {
-        const f = Math.sin(t * l.flick.spd + l.flick.ph) * 0.5 + 0.5;
-        a *= 1 - l.flick.amp + f * l.flick.amp * 1.6;
-      }
-      const alpha = 0.048 * clamp(a, 0, 1.2);
-      const g = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r * 0.95);
-      g.addColorStop(0, hexA(l.color, alpha));
-      g.addColorStop(0.5, hexA(l.color, alpha * 0.4));
-      g.addColorStop(1, hexA(l.color, 0));
+    for (const s of world.spots) {
+      if (s.x < this.cam.x - pad || s.x > this.cam.x + this.viewW + pad) continue;
+      if (s.y < this.cam.y - pad || s.y > this.cam.y + this.viewH + pad) continue;
+      const a = 0.05 + 0.03 * (Math.sin(t * 1.6 + s.x * 0.01) * 0.5 + 0.5);
+      const g = ctx.createRadialGradient(s.x, s.y - 4, 0, s.x, s.y - 4, 46);
+      g.addColorStop(0, hexA(s.color || '#ffb35c', a));
+      g.addColorStop(1, hexA(s.color || '#ffb35c', 0));
       ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(l.x, l.y, l.r * 0.95, 0, Math.PI * 2); ctx.fill();
-      const g2 = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r * 0.3);
-      g2.addColorStop(0, hexA(l.color, 0.11 * clamp(a, 0, 1.2)));
-      g2.addColorStop(1, hexA(l.color, 0));
-      ctx.fillStyle = g2;
-      ctx.beginPath(); ctx.arc(l.x, l.y, l.r * 0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(s.x, s.y - 4, 46, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
   }
@@ -271,7 +272,7 @@ export class Renderer {
     ctx.restore();
   }
 
-  drawVignette(ctx, camX, camY) {
+  drawVignette(ctx) {
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     const w = this.canvas.width, h = this.canvas.height;

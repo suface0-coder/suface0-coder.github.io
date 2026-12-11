@@ -1,5 +1,6 @@
 /* ============================================================
    dialogue.js — 《동급생》 스타일 대화창 (타이프라이터 · 선택지)
+   + MetaHuman 3D 스탠딩 전신 이미지 (화면 우측)
    ============================================================ */
 
 const SPEED = 34; // 글자 / 초
@@ -11,6 +12,9 @@ export class Dialogue {
     this.textEl = root.querySelector('#dlg-text');
     this.choicesEl = root.querySelector('#dlg-choices');
     this.hintEl = root.querySelector('.dlg-hint');
+    this.portrait = root.querySelector('#dlg-portrait');
+    this.portraitImg = root.querySelector('#dlg-portrait-img');
+    this.portraitJob = root.querySelector('#dlg-portrait-job');
     this.queue = [];
     this.cur = null;
     this.full = '';
@@ -45,7 +49,26 @@ export class Dialogue {
     this.choicesEl.hidden = true;
     this.choicesEl.innerHTML = '';
     this.waitingChoice = false;
+    this.setPortrait(opt);
     this.nextLine();
+  }
+
+  /** 캐릭터 전신 이미지 — 없으면 숨김 */
+  setPortrait(opt) {
+    if (!this.portrait || !this.portraitImg) return;
+    if (!opt.char) {
+      this.portrait.hidden = true;
+      this.portrait.classList.remove('in');
+      return;
+    }
+    const src = `assets/characters/${opt.char}.webp`;
+    if (this.portraitImg.getAttribute('src') !== src) this.portraitImg.src = src;
+    this.portraitImg.alt = `${opt.job || ''} ${opt.name || ''}`.trim();
+    if (this.portraitJob) this.portraitJob.textContent = opt.job || '';
+    this.portrait.hidden = false;
+    this.portrait.classList.remove('in');
+    void this.portrait.offsetWidth;
+    this.portrait.classList.add('in');
   }
 
   nextLine() {
@@ -138,6 +161,10 @@ export class Dialogue {
     this.choicesEl.hidden = true;
     this.choicesEl.innerHTML = '';
     this.hintEl.style.display = '';
+    if (this.portrait) {
+      this.portrait.hidden = true;
+      this.portrait.classList.remove('in');
+    }
     const cb = this.opt && this.opt.onEnd;
     this.opt = null;
     this.onClose();

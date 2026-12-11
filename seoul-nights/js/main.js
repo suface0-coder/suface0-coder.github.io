@@ -1,16 +1,17 @@
 /* ============================================================
-   main.js — 서울 나이트 · Day 1 : 이태원의 밤
+   main.js — 서울 나이트 · 전국 10개 도시
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r33';
-import { buildSprites } from './sprites.js?v=r33';
-import { createWorld } from './world.js?v=r33';
-import { Renderer } from './render.js?v=r33';
-import { Player } from './player.js?v=r33';
-import { Input } from './input.js?v=r33';
-import { Dialogue } from './dialogue.js?v=r33';
-import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r33';
-import { Audio } from './audio.js?v=r33';
-import { pad2 } from './util.js?v=r33';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r35';
+import { buildSprites } from './sprites.js?v=r35';
+import { createWorld } from './world.js?v=r35';
+import { Renderer } from './render.js?v=r35';
+import { Player } from './player.js?v=r35';
+import { Input } from './input.js?v=r35';
+import { Dialogue } from './dialogue.js?v=r35';
+import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r35';
+import { Audio } from './audio.js?v=r35';
+import { pad2 } from './util.js?v=r35';
+import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r35';
 
 const $ = (s) => document.querySelector(s);
 
@@ -40,14 +41,19 @@ const el = {
   btnSound: $('#btn-sound'),
   btnHelp: $('#btn-help'),
   btnMap: $('#btn-map'),
+  btnTravel: $('#btn-travel'),
+  travel: $('#travel'),
+  travelList: $('#travel-list'),
+  fade: $('#travel-fade'),
+  fadeMain: $('#fade-main'),
+  fadeSub: $('#fade-sub'),
   toast: $('#toast'),
 };
 
 const audio = new Audio();
 const sprites = buildSprites();
 const world = createWorld();
-const lightCanvas = document.createElement('canvas');
-const renderer = new Renderer(el.world, lightCanvas);
+const renderer = new Renderer(el.world);
 const player = new Player(world);
 
 const input = new Input({
@@ -71,29 +77,26 @@ const cutscene = new CutscenePlayer({
   skipBtn: el.csSkip,
 });
 
-/* ---------------- 환경 인물 (분위기용) ---------------- */
-const npcs = [
-  { x: 646, y: 654, dir: 'left', set: 'npcA', frame: 0, moving: false },   // 포차 앞 보도
-  { x: 492, y: 736, dir: 'up', set: 'npcB', frame: 0, moving: false },     // 횡단보도
-  { x: 518, y: 486, dir: 'down', set: 'npcA', frame: 0, moving: false },   // 네온 골목
-];
-
 /* ---------------- 상태 ---------------- */
 const state = {
   started: false,
   startedAt: 0,
   minutes: CLOCK_START_MIN,
-  visited: new Set(),
+  met: new Set(),          // 만난 캐릭터 스팟 id
+  seen: new Set(),         // 둘러본 모든 스팟 id (랜드마크 포함)
   nearSpot: null,
-  zone: '이태원',
+  cityId: null,
   showMinimap: false,
   busy: false,
-  toastTimer: 0,
 };
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* ---------------- 초기화 ---------------- */
 async function boot() {
   setupUI();
+  buildTravelList();
+
   if (input.isTouch) {
     document.body.classList.add('touch');
     el.touch.hidden = false;
@@ -104,38 +107,38 @@ async function boot() {
   updateClock();
   requestAnimationFrame(loop);
 
-  try {
-    await world.load();
-  } catch (e) {
-    (window.__errors = window.__errors || []).push('WORLD_LOAD: ' + e);
-  }
-  renderer.prerender(world);
-  renderer.follow(player, 1, world);
-  renderer.dirty = true;
+  // 접속 즉시 입장 — 타이틀 오버레이가 진입을 막지 않는다
+  startGame();
+
+  const want = new URLSearchParams(location.search).get('city');
+  const firstId = CITIES.some((c) => c.id === want) ? want : CITIES[1].id;
+  await enterCity(firstId, { silent: true });
   setTimeout(() => { try { preloadCutsceneAssets(); } catch (e) {} }, 2000);
 }
 
 function setupUI() {
-  const onStart = (e) => {
-    if (e && e.type === 'touchend') e.preventDefault();
-    startGame();
-  };
-  el.btnStart.addEventListener('click', onStart);
-  el.btnStart.addEventListener('touchend', onStart, { passive: false });
-  el.title.addEventListener('click', (e) => {
-    if (!state.started && e.target.closest('#btn-start, .title-inner')) startGame();
-  });
+  // 타이틀은 기본 숨김. 남겨 둔 버튼은 호환용으로 동작만 유지한다.
+  if (el.title) { el.title.hidden = true; el.title.style.display = 'none'; }
+  if (el.btnStart) {
+    const onStart = (e) => { if (e && e.type === 'touchend') e.preventDefault(); startGame(); };
+    el.btnStart.addEventListener('click', onStart);
+    el.btnStart.addEventListener('touchend', onStart, { passive: false });
+  }
+
   window.addEventListener('keydown', (e) => {
-    if (!state.started && (e.code === 'Space' || e.code === 'Enter')) startGame();
+    if (e.code === 'KeyT' && state.started) { e.preventDefault(); toggleTravel(); }
     if (e.code === 'KeyM' && state.started) toggleMinimap();
     if (e.code === 'Escape') {
       el.help.hidden = true;
       el.minimap.hidden = true;
+      el.travel.hidden = true;
       state.showMinimap = false;
     }
   });
+
   el.btnHelp.addEventListener('click', () => { el.help.hidden = false; });
   el.btnMap.addEventListener('click', () => toggleMinimap());
+  el.btnTravel.addEventListener('click', () => toggleTravel());
   el.btnSound.addEventListener('click', () => {
     audio.init();
     audio.setMuted(!audio.muted);
@@ -145,11 +148,14 @@ function setupUI() {
   el.btnSound.classList.toggle('off', audio.muted);
 
   document.querySelectorAll('[data-close]').forEach((b) => {
-    b.addEventListener('click', () => { el.help.hidden = true; });
+    b.addEventListener('click', () => {
+      const id = b.getAttribute('data-close');
+      if (id === 'help') el.help.hidden = true;
+      else if (id === 'travel') el.travel.hidden = true;
+    });
   });
-  el.help.addEventListener('click', (e) => {
-    if (e.target === el.help) el.help.hidden = true;
-  });
+  el.help.addEventListener('click', (e) => { if (e.target === el.help) el.help.hidden = true; });
+  el.travel.addEventListener('click', (e) => { if (e.target === el.travel) el.travel.hidden = true; });
 
   window.addEventListener('resize', () => {
     renderer.resize();
@@ -180,12 +186,107 @@ function startGame() {
   state.started = true;
   state.startedAt = performance.now();
   try { audio.init(); audio.resume(); } catch (_) {}
-  el.title.style.pointerEvents = 'none';
-  el.title.classList.add('hide');
-  el.title.style.display = 'none';
-  toast('이태원 · 금요일 밤 21:00', 2600);
+  if (el.title) {
+    el.title.classList.add('hide');
+    el.title.style.pointerEvents = 'none';
+    el.title.style.display = 'none';
+    el.title.hidden = true;
+  }
+  document.body.classList.add('playing');
 }
 window.__enterGame = startGame;
+
+/* ---------------- 도시 이동 ---------------- */
+function buildTravelList() {
+  if (!el.travelList) return;
+  el.travelList.innerHTML = '';
+  CITIES.forEach((c) => {
+    const chars = c.spots.filter((s) => s.char).length;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'travel-city';
+    b.dataset.city = c.id;
+    b.innerHTML =
+      `<span class="tc-line">${c.line}</span>` +
+      `<span class="tc-main"><b>${c.name}</b><i>${c.zone}</i></span>` +
+      `<span class="tc-n">${chars}명</span>`;
+    b.addEventListener('click', () => travelTo(c.id));
+    el.travelList.appendChild(b);
+  });
+}
+
+function toggleTravel() {
+  if (state.busy) return;
+  const open = el.travel.hidden;
+  el.travel.hidden = !open;
+  if (open) {
+    el.travelList.querySelectorAll('.travel-city').forEach((b) => {
+      b.classList.toggle('here', b.dataset.city === state.cityId);
+    });
+    el.minimap.hidden = true;
+    state.showMinimap = false;
+  }
+}
+
+/** 도시 진입 — 맵 · 충돌 · 스팟 · 조명 재구성 */
+async function enterCity(id, { silent = false } = {}) {
+  const city = await world.setCity(id);
+  state.cityId = city.id;
+  player.x = world.spawn.x;
+  player.y = world.spawn.y;
+  player.dir = 'down';
+  player.frame = 0;
+  renderer.prerender(world);
+  renderer.follow(player, 1);
+  minimapBase = null;
+  state.nearSpot = null;
+  el.prompt.hidden = true;
+  el.zone.textContent = city.name;
+  el.travelList.querySelectorAll('.travel-city').forEach((b) => {
+    b.classList.toggle('here', b.dataset.city === city.id);
+  });
+  preloadPortraits(city);
+  updateObjective();
+  if (!silent) toast(`${city.name} 도착`, 2200);
+  return city;
+}
+
+function preloadPortraits(city) {
+  city.spots.forEach((s) => {
+    if (!s.char) return;
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = `assets/characters/${s.char}.webp`;
+  });
+}
+
+async function travelTo(id) {
+  if (state.busy) return;
+  const target = cityById(id);
+  el.travel.hidden = true;
+  if (id === state.cityId) { toast('이미 이 도시에 있습니다', 1500); return; }
+
+  state.busy = true;
+  input.clearQueue();
+  if (el.dialogue && !el.dialogue.hidden) dialogue.close();
+
+  const from = cityById(state.cityId);
+  el.fadeMain.textContent = `${from.name} → ${target.name}`;
+  el.fadeSub.textContent = `${target.line} · 10개 도시 노선`;
+  el.fade.hidden = false;
+  void el.fade.offsetWidth;
+  el.fade.classList.add('on');
+  await sleep(420);
+
+  await enterCity(id, { silent: true });
+  toast(`${target.name} 도착 · ${target.zone}`, 2600);
+  await sleep(220);
+
+  el.fade.classList.remove('on');
+  await sleep(420);
+  el.fade.hidden = true;
+  state.busy = false;
+}
 
 /* ---------------- 루프 ---------------- */
 let last = performance.now();
@@ -202,9 +303,8 @@ function loop(now) {
 function tick(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  const t = now / 1000;
 
-  if (state.started) {
+  if (state.started && !state.busy) {
     state.minutes = (state.minutes + dt * CLOCK_MIN_PER_SEC) % (24 * 60);
     updateClock();
 
@@ -217,14 +317,16 @@ function tick(now) {
     } else {
       const axis = input.axis();
       player.update(dt, axis, world, { onStep: () => audio.step() });
-      handleInteraction(dt);
+      handleInteraction();
     }
 
-    renderer.follow(player, dt, world);
+    renderer.follow(player, dt);
     updateZone();
+  } else if (state.busy) {
+    input.takeAction();
   }
 
-  renderer.draw(world, player, npcs, dt);
+  renderer.draw(world, player, world.npcs, dt);
   if (state.showMinimap) drawMinimap();
   updatePromptPos();
 }
@@ -239,7 +341,7 @@ function handleInteraction() {
   state.nearSpot = best;
   if (best) {
     el.prompt.hidden = false;
-    el.promptText.textContent = best.label;
+    el.promptText.textContent = best.label || `${best.name}에게 말 걸기`;
     if (input.takeAction()) interact(best);
   } else {
     el.prompt.hidden = true;
@@ -251,25 +353,36 @@ function interact(spot) {
   audio.confirm();
   input.clearQueue();
   el.prompt.hidden = true;
-  const first = !state.visited.has(spot.id);
-  if (first) {
-    state.visited.add(spot.id);
-    updateObjective();
-    if (spot.title) toast(`${spot.title} · ${state.visited.size}/${world.spots.length}`, 1600);
+
+  const first = !state.seen.has(spot.id);
+  state.seen.add(spot.id);
+
+  if (spot.char) {
+    const isNew = !state.met.has(spot.id);
+    state.met.add(spot.id);
+    if (isNew) {
+      toast(`${spot.name} · ${spot.job} (${state.met.size}/${TOTAL_CHARACTERS})`, 2000);
+      updateObjective();
+    }
+    dialogue.open(spot.lines, {
+      name: spot.name,
+      job: spot.job,
+      char: spot.char,
+      onEnd: () => {},
+    });
+  } else {
+    if (first && spot.title) toast(`${spot.title} · ${state.seen.size}/${world.spots.length}`, 1600);
+    dialogue.open(spot.lines, {
+      name: spot.title,
+      onEnd: () => {
+        if (spot.cutscene && CUTSCENES[spot.cutscene]) {
+          setTimeout(() => cutscene.play(CUTSCENES[spot.cutscene], () => {
+            input.clearQueue();
+          }), 220);
+        }
+      },
+    });
   }
-  dialogue.open(spot.dialogue, {
-    title: spot.title,
-    onEnd: () => {
-      if (spot.cutscene && CUTSCENES[spot.cutscene]) {
-        setTimeout(() => cutscene.play(CUTSCENES[spot.cutscene], () => {
-          input.clearQueue();
-          if (!state.visited.has('__cut')) {
-            state.visited.add('__cut');
-          }
-        }), 220);
-      }
-    },
-  });
   updateTouchBars();
 }
 
@@ -288,20 +401,18 @@ function updateClock() {
   el.clock.textContent = `금요일 ${pad2(hh)}:${pad2(mm)}`;
 }
 
-let lastZone = '';
+let lastCity = '';
 function updateZone() {
-  const z = world.zoneAt(player.x, player.y);
-  if (z !== lastZone) {
-    lastZone = z;
-    el.zone.textContent = z;
+  if (!world.city) return;
+  if (world.city.name !== lastCity) {
+    lastCity = world.city.name;
+    el.zone.textContent = world.city.name;
   }
 }
 
 function updateObjective() {
-  const n = [...state.visited].filter((k) => !k.startsWith('__')).length;
-  const total = world.spots.length;
-  if (n >= total) el.obj.textContent = 'Day 1 완료 — 이태원의 밤을 모두 둘러봤다';
-  else el.obj.textContent = `이태원의 밤을 둘러보자 (${n}/${total})`;
+  el.obj.textContent =
+    `열 개 도시, 서른 명의 사람 (${state.met.size}/${TOTAL_CHARACTERS})`;
 }
 
 let toastT = null;
@@ -329,6 +440,7 @@ function toggleMinimap() {
     minimapBase = renderer.minimapImage(240);
     updateMinimapScale();
   }
+  if (state.showMinimap) el.travel.hidden = true;
 }
 function updateMinimapScale() {
   const c = el.minimapCanvas;
@@ -349,17 +461,14 @@ function drawMinimap() {
   ctx.drawImage(minimapBase, 0, 0, w, h);
   ctx.globalAlpha = 1;
   const sx = w / world.W, sy = h / world.H;
-  // 시야 사각형
   ctx.strokeStyle = 'rgba(160,200,255,.55)';
   ctx.lineWidth = 1;
   ctx.strokeRect(renderer.cam.x * sx, renderer.cam.y * sy, renderer.viewW * sx, renderer.viewH * sy);
-  // 스팟
   world.spots.forEach((s) => {
-    const done = state.visited.has(s.id);
+    const done = state.seen.has(s.id);
     ctx.fillStyle = done ? 'rgba(120,255,200,.9)' : 'rgba(255,180,90,.95)';
     ctx.beginPath(); ctx.arc(s.x * sx, s.y * sy, 3, 0, Math.PI * 2); ctx.fill();
   });
-  // 플레이어
   ctx.fillStyle = '#ff3d8b';
   ctx.shadowColor = '#ff3d8b'; ctx.shadowBlur = 8;
   ctx.beginPath(); ctx.arc(player.x * sx, player.y * sy, 3.4, 0, Math.PI * 2); ctx.fill();
@@ -368,26 +477,41 @@ function drawMinimap() {
 
 /* ---------------- 디버그 훅 (검증용) ---------------- */
 window.SN = {
-  world, player, renderer, state, dialogue, cutscene, audio,
+  world, player, renderer, state, dialogue, cutscene, audio, CITIES,
   errors: (window.__errors = window.__errors || []),
-  spots: world.spots,
+  get spots() { return world.spots; },
+  travel: (id) => travelTo(id),
   teleport(tx, ty) { player.x = tx * TILE; player.y = ty * TILE; renderer.dirty = true; },
+  moveTo(px, py) { player.x = px; player.y = py; renderer.dirty = true; renderer.follow(player, 1); },
   interact(id) {
     const s = world.spots.find((x) => x.id === id);
-    if (s) { player.x = s.x; player.y = s.y + 18; interact(s); }
+    if (s) { player.x = s.x; player.y = s.y + 18; renderer.follow(player, 1); interact(s); }
     return !!s;
   },
   press(action = true) { input.actionQueued = action; },
   start() { startGame(); },
-  overview() { renderer.setScale(Math.min(window.innerWidth / 1024, window.innerHeight / 1024)); },
+  overview() { renderer.setScale(Math.min(window.innerWidth / 1024, window.innerHeight / 1024)); renderer.follow(player, 1); },
   get info() {
     return {
-      player: { x: player.x, y: player.y, dir: player.dir, zone: world.zoneAt(player.x, player.y) },
-      scale: renderer.scale, view: [renderer.viewW, renderer.viewH],
-      spots: world.spots.map((s) => ({ id: s.id, x: s.x, y: s.y, r: s.radius })),
-      visited: [...state.visited],
+      cityId: state.cityId,
+      player: { x: player.x, y: player.y, dir: player.dir },
+      zone: el.zone.textContent,
+      scale: renderer.scale,
+      view: [renderer.viewW, renderer.viewH],
+      spots: world.spots.map((s) => ({ id: s.id, char: s.char || null, x: Math.round(s.x), y: Math.round(s.y), r: s.radius })),
+      met: [...state.met],
       solidAtSpawn: world.isSolidAt(player.x, player.y),
+      lights: world.lights.length,
+      busy: state.busy,
     };
+  },
+  /** 디버그용 — 한 도시의 충돌/스팟을 전체 화면으로 */
+  async preview(id) {
+    state.busy = true;
+    await enterCity(id, { silent: true });
+    renderer.setScale(Math.min(window.innerWidth / 1024, window.innerHeight / 1024));
+    renderer.follow(player, 1);
+    state.busy = false;
   },
 };
 

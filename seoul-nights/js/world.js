@@ -1,179 +1,75 @@
 /* ============================================================
-   world.js — 이태원 밤거리 · 실사 3D 탑다운
+   world.js — 전국 10개 도시 · 1024×1024 월드
    ------------------------------------------------------------
-   · 배경  : assets/itaewon-map.jpg (실사 3D 렌더 탑다운 맵)
-   · 충돌  : 사진에서 직접 측정한 보도·차로·골목·테라스 좌표
-   · 조명  : 가로등 · 네온 · 상점 불빛 (사진 위에 가산)
-   · 스팟  : 6개 인터랙션 지점 + 바닥 마커
+   · 배경  : assets/maps/*.webp (도시별 실사 3D 탑다운 맵)
+   · 충돌  : 도시별 보행 영역(도로·보도·광장·백사장) / 블록
+   · 조명  : 보행 영역 가장자리를 따라 자동 생성되는 가로등·네온
+   · 스팟  : 도시별 캐릭터 만남 지점 3곳 (+ 이태원 랜드마크)
    ============================================================ */
-import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H } from './config.js?v=r33';
-import { hexA } from './util.js?v=r33';
+import { TILE, MAP_W, MAP_H, WORLD_W, WORLD_H } from './config.js?v=r35';
+import { hexA, rng } from './util.js?v=r35';
+import { CITIES, cityById } from './cities.js?v=r35';
 
-/* ------------------------------------------------------------
-   좌표계
-   모든 수치는 원본 맵 이미지의 픽셀(1254×1254)을 그대로 읽은 값.
-   IMG_K 로 월드 픽셀(1024×1024)에 맞춘다.
-   ------------------------------------------------------------ */
-const IMG = 1254;
-const IMG_K = WORLD_W / IMG;
-const w = (v) => v * IMG_K;
+const PX = WORLD_W / 100;          // 퍼센트 → 월드 픽셀
+const px = (v) => v * PX;
 
-/* 걸을 수 있는 지형 (이미지 px) */
-const WALK_IMG = [
-  // 해밀톤 네온 골목 — 테라스 아래에서 인도까지
-  { x: 572, y: 290, w: 114, h: 472 },
-  // 북측 보도 (상점 앞 · 가로수 · 가로등)
-  { x: 0, y: 738, w: 1254, h: 112 },
-  // 이태원로 (왕복 차로)
-  { x: 0, y: 848, w: 1254, h: 334 },
-  // 역 앞 섬 (출구 캐노피 둘레)
-  { x: 452, y: 1000, w: 376, h: 254 },
-  // 남측 보도
-  { x: 0, y: 1180, w: 1254, h: 74 },
-  // 남산 전망 테라스 데크
-  { x: 382, y: 194, w: 486, h: 100 },
-];
+/* 광원 색 팔레트 — 도시 액센트 + 기본 네온 */
+const NEON = ['#ff3d8b', '#3fe6ff', '#ffb35c', '#b98cff', '#63e8a0', '#ff5a4d'];
 
-/* 막히는 물체 (사진에 실제로 있는 것) : 차량 · 노점 · 역 캐노피 */
-const SOLID_IMG = [
-  { x: 512, y: 1022, w: 256, h: 148 }, // 이태원역 출구 캐노피
-  { x: 0, y: 872, w: 94, h: 80 },      // 왼쪽 끝 승합차
-  { x: 96, y: 876, w: 104, h: 76 },    // 승용차 1
-  { x: 208, y: 880, w: 138, h: 74 },   // 승용차 2
-  { x: 352, y: 874, w: 140, h: 76 },   // 승용차 3
-  { x: 828, y: 882, w: 112, h: 74 },   // 택시 1
-  { x: 956, y: 882, w: 122, h: 74 },   // 택시 2
-  { x: 650, y: 700, w: 66, h: 52 },    // 골목 입구 초록 노점
-  { x: 704, y: 742, w: 88, h: 40 },    // 포차 앞 트럭
-];
-
-/* 구역 (우선순위 순, 이미지 px) */
-const ZONES_IMG = [
-  { x: 452, y: 1000, w: 376, h: 254, name: '이태원역 1번 출구' },
-  { x: 382, y: 190, w: 486, h: 108, name: '남산 전망 테라스' },
-  { x: 566, y: 290, w: 126, h: 460, name: '네온 골목' },
-  { x: 0, y: 1000, w: 1254, h: 254, name: '이태원로' },
-  { x: 0, y: 848, w: 1254, h: 334, name: '이태원로' },
-  { x: 0, y: 730, w: 1254, h: 120, name: '이태원 상점가' },
-];
-
-/* 인터랙션 스팟 — 사진 속 실제 지형 위 좌표 */
-const SPOT_DEFS = [
-  {
-    id: 'station', icon: 'exit', color: '#9fe8ff',
-    x: 640, y: 1004, radius: 34, title: '이태원역 1번 출구',
-    label: '이태원역 1번 출구 살펴보기',
-    dialogue: [
-      { nar: '이태원역 1번 출구. 계단 위로 축축한 바람이 올라온다.' },
-      { nar: '금요일 밤 9시. 사람들이 하나둘씩 네온 속으로 빨려 들어간다.' },
-      { nar: '오늘은 이 거리에서 무언가 시작될 것 같은 예감이 든다.' },
-    ],
-  },
-  {
-    id: 'cvs', icon: 'store', color: '#7dffc4',
-    x: 520, y: 752, radius: 32, title: '24시 편의점',
-    label: '편의점 들어가기',
-    dialogue: [
-      { nar: '형광등이 하얗게 내리쬐는 24시 편의점. 이 밤의 유일한 안식처다.' },
-      { name: '점원', text: '어서 오세요— 오늘 루프탑 파티 있다던데, 가보셨어요?' },
-      { nar: '캔맥주 하나와 삼각김밥을 집어 든다. 계산대 위 시계가 21시를 가리킨다.' },
-      { nar: '(소지품 · 인벤토리는 Day 2에서 열립니다)' },
-    ],
-  },
-  {
-    id: 'rooftop', icon: 'roof', color: '#7fb0ff',
-    x: 666, y: 430, radius: 30, title: '루프탑 바 LUNA',
-    label: '루프탑 바 올라가 보기',
-    dialogue: [
-      { nar: '옥상으로 통하는 철문. 오늘은 굳게 닫혀 있다.' },
-      { nar: '문 틈으로 낮은 베이스와 웃음소리가 새어 나온다.' },
-      { nar: '초대받지 못한 밤은 언제나 조금 아쉽다.' },
-      { nar: '— 다음 업데이트에서 이 문이 열립니다.' },
-    ],
-  },
-  {
-    id: 'vinyl', icon: 'record', color: '#c39bff',
-    x: 604, y: 556, radius: 32, title: '바이닐 바 VINYL',
-    label: '골목 바이닐 바 살펴보기',
-    dialogue: [
-      { nar: '골목 안쪽, 계단 아래로 이어지는 작은 문. 간판엔 VINYL.' },
-      { nar: '문 손잡이에 손을 얹자, 낮은 음악 소리가 손끝으로 전해진다.' },
-    ],
-    cutscene: 'vinyl_teaser',
-  },
-  {
-    id: 'pocha', icon: 'lantern', color: '#ff9a4d',
-    x: 830, y: 764, radius: 34, title: '길거리 포차',
-    label: '포장마차 살펴보기',
-    dialogue: [
-      { nar: '붉은 등 아래에서 김이 모락모락. 국물 냄새가 발목을 붙든다.' },
-      { name: '포차 주인', text: '이봐 청년, 금요일 밤에 혼자야? 한 잔 할래?' },
-      {
-        choices: [
-          { label: '소주 한 잔을 받는다', next: [
-            { nar: '따뜻한 소주잔이 손끝을 데운다. 옆 테이블에서 웃음이 터진다.' },
-            { name: '포차 주인', text: '오늘 밤은 길어질 것 같구만. 여기 앉아 있어.' },
-          ]},
-          { label: '오뎅 국물만 얻어먹는다', next: [
-            { nar: '국물 한 컵. 손이 녹는다. 이 정도면 충분하다.' },
-            { name: '포차 주인', text: '그래, 몸 녹여. 다음에 또 봐.' },
-          ]},
-          { label: '조용히 지나간다', next: [
-            { nar: '냄새는 뒤로 두고, 발걸음을 옮긴다.' },
-          ]},
-        ],
-      },
-    ],
-  },
-  {
-    id: 'bench', icon: 'bench', color: '#ffd9a0',
-    x: 768, y: 228, radius: 32, title: '남산 전망 벤치',
-    label: '벤치에 앉아 보기',
-    dialogue: [
-      { nar: '남산 자락이 도시의 불빛을 등에 업고 어둡게 솟아 있다.' },
-      { nar: '벤치에 앉아 잠깐 숨을 고른다.' },
-      { nar: '멀리 이태원로의 차 소리가 잦아들고, 골목의 음악만 남는다.' },
-    ],
-  },
-];
-
-/* 광원 (이미지 px → 월드 px, r 은 월드 px) */
-const LIGHTS = [
-  // 가로등 (북측 보도)
-  [205, 778, '#ffcf8e', 92, 0.95],
-  [430, 772, '#ffcf8e', 88, 0.9],
-  [800, 776, '#ffcf8e', 90, 0.92],
-  [1080, 772, '#ffcf8e', 86, 0.9],
-  // 테라스 랜턴
-  [487, 172, '#ffd9a0', 72, 0.85],
-  [625, 170, '#ffd9a0', 68, 0.8],
-  [752, 172, '#ffd9a0', 70, 0.82],
-  [862, 168, '#ffd9a0', 62, 0.75],
-  // 골목 네온
-  [640, 300, '#b98cff', 58, 0.6],
-  [668, 352, '#ff4fa8', 54, 0.55],
-  [600, 430, '#c39bff', 64, 0.8],
-  [672, 500, '#ff5ea8', 56, 0.65],
-  [612, 560, '#3fe6ff', 52, 0.6],
-  [668, 620, '#b98cff', 56, 0.62],
-  [632, 700, '#ffb35c', 54, 0.6],
-  // 상점 · 시설
-  [520, 744, '#e8fff4', 74, 0.95],   // 편의점
-  [830, 748, '#ff8a4d', 88, 0.95],   // 포차 등불
-  [676, 470, '#6ea8ff', 58, 0.7],    // 루프탑 바 입구
-  [640, 960, '#9fe8ff', 96, 0.85],   // 역 출구
-  [520, 1035, '#7fe3ff', 76, 0.7],   // 계단 안쪽
-  [640, 1090, '#3fe6ff', 80, 0.5],
-];
-
-/* ------------------------------------------------------------ */
 export function createWorld() {
   const solid = new Uint8Array(MAP_W * MAP_H).fill(1);
 
-  // 타일 중심이 사각형 안에 있으면 그 타일을 해당 상태로
-  const setRect = (rect, value) => {
-    const x0 = w(rect.x), y0 = w(rect.y);
-    const x1 = x0 + w(rect.w), y1 = y0 + w(rect.h);
+  const world = {
+    solid,
+    cityId: null,
+    city: null,
+    photo: null,
+    lights: [],
+    spots: [],
+    npcs: [],
+    spawn: { x: WORLD_W / 2, y: WORLD_H / 2 },
+    W: WORLD_W,
+    H: WORLD_H,
+
+    isSolidAt(pxX, pxY) {
+      const tx = Math.floor(pxX / TILE), ty = Math.floor(pxY / TILE);
+      if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return true;
+      return solid[ty * MAP_W + tx] === 1;
+    },
+
+    zoneAt() { return world.city ? world.city.name : ''; },
+
+    /** 도시 전환 — 충돌·스팟·조명 재구성 후 맵 이미지를 로드 */
+    async setCity(id) {
+      const city = cityById(id);
+      buildSolid(city);
+
+      world.city = city;
+      world.cityId = city.id;
+      world.spawn = { x: px(city.spawn[0]), y: px(city.spawn[1]) };
+      world.spots = city.spots.map((s) => ({
+        ...s,
+        x: px(s.at[0]),
+        y: px(s.at[1]),
+        radius: s.radius || 34,
+        visited: false,
+      }));
+      world.lights = buildLights(city, world.spots);
+      world.npcs = buildNpcs(world);
+      world.photo = await loadPhoto(city.map);
+      return city;
+    },
+
+    /** 정적 오버레이 (바닥 마커 · 가장자리 어둡게) */
+    paint(ctx) {
+      paintOverlay(ctx, world.spots, world.city);
+    },
+  };
+
+  /* ---------------- 충돌 그리드 ---------------- */
+  function setRect(rect, value) {
+    const x0 = px(rect[0]), y0 = px(rect[1]);
+    const x1 = x0 + px(rect[2]), y1 = y0 + px(rect[3]);
     const tx0 = Math.floor(x0 / TILE), tx1 = Math.ceil(x1 / TILE);
     const ty0 = Math.floor(y0 / TILE), ty1 = Math.ceil(y1 / TILE);
     for (let ty = ty0; ty <= ty1; ty++) {
@@ -184,98 +80,145 @@ export function createWorld() {
         solid[ty * MAP_W + tx] = value;
       }
     }
-  };
+  }
 
-  WALK_IMG.forEach((r) => setRect(r, 0));
-  SOLID_IMG.forEach((r) => setRect(r, 1));
-
-  const spots = SPOT_DEFS.map((s) => ({
-    ...s,
-    x: w(s.x), y: w(s.y), radius: s.radius, visited: false,
-  }));
-
-  const lights = LIGHTS.map(([ix, iy, color, r, a], i) => ({
-    x: w(ix), y: w(iy), r, a, color,
-    flick: (i % 4 === 2) ? { spd: 2.1 + (i % 3) * 0.4, amp: 0.12, ph: i } : null,
-  }));
-
-  const zones = ZONES_IMG.map((z) => ({
-    x: w(z.x), y: w(z.y), w: w(z.w), h: w(z.h), name: z.name,
-  }));
-
-  const world = {
-    solid, lights, spots, zones,
-    npcs: [],
-    photo: null,
-    // 출발 : 골목 초입 보도 — 역에서 건너와 네온 골목을 마주보는 지점
-    spawn: { x: w(640), y: w(812) },
-    skyHeight: 0,
-    W: WORLD_W, H: WORLD_H,
-    isSolidAt(pxX, pxY) {
-      const tx = Math.floor(pxX / TILE), ty = Math.floor(pxY / TILE);
-      if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return true;
-      return solid[ty * MAP_W + tx] === 1;
-    },
-    zoneAt(pxX, pxY) {
-      for (const z of zones)
-        if (pxX >= z.x && pxX < z.x + z.w && pxY >= z.y && pxY < z.y + z.h) return z.name;
-      return '이태원';
-    },
-    /** 배경 사진 로드 */
-    load() {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.decoding = 'async';
-        img.onload = () => { world.photo = img; resolve(img); };
-        img.onerror = () => { world.photo = null; resolve(null); };
-        img.src = 'assets/itaewon-map.jpg?v=r25';
-      });
-    },
-    /** 정적 오버레이 (바닥 마커 · 젖은 노면 하이라이트) */
-    paint(ctx) {
-      paintOverlay(ctx, spots);
-    },
-  };
+  function buildSolid(city) {
+    solid.fill(1);
+    city.walk.forEach((r) => setRect(r, 0));
+    (city.blocks || []).forEach((r) => setRect(r, 1));
+  }
 
   return world;
 }
 
-/* ============================================================
+/* ------------------------------------------------------------
+   광원 자동 배치 — 보행 영역 가장자리를 따라
+   ------------------------------------------------------------ */
+function buildLights(city, spots) {
+  const rand = rng(1000 + city.id.length * 97 + city.spawn[0] * 13 + city.spawn[1]);
+  const rects = city.walk.slice();
+
+  // 전체 둘레 → 광원 개수 상한(≈34개) 안으로 간격 조정
+  let perim = 0;
+  rects.forEach((r) => { perim += (px(r[2]) + px(r[3])) * 2; });
+  const spacing = Math.max(120, perim / 34);
+
+  const lights = [];
+  rects.forEach((r) => {
+    const x = px(r[0]), y = px(r[1]), w = px(r[2]), h = px(r[3]);
+    const horizontal = w >= h;
+
+    if (horizontal) {
+      // 위·아래 가장자리 중 안쪽으로 조금 들어간 줄
+      const n = Math.max(1, Math.round(w / spacing));
+      for (let i = 0; i <= n; i++) {
+        const lx = x + (w * i) / n;
+        const side = i % 2 === 0 ? y + 5 : y + h - 5;
+        lights.push(lamp(lx, side, rand));
+      }
+    } else {
+      const n = Math.max(1, Math.round(h / spacing));
+      for (let i = 0; i <= n; i++) {
+        const ly = y + (h * i) / n;
+        const side = i % 2 === 0 ? x + 5 : x + w - 5;
+        lights.push(lamp(side, ly, rand));
+      }
+    }
+  });
+
+  // 캐릭터 스팟은 자기 색으로 밝게
+  spots.forEach((s) => {
+    lights.push({ x: s.x, y: s.y, r: 68, a: 0.88, color: s.color || city.accent, flick: null });
+  });
+
+  return lights.slice(0, 46);
+}
+
+/* ------------------------------------------------------------
+   분위기용 행인 — 보행 가능한 타일 위에만
+   ------------------------------------------------------------ */
+function buildNpcs(world) {
+  const rand = rng(7717 + world.city.id.length * 31 + Math.round(world.spawn.x));
+  const dirs = ['left', 'down', 'right', 'up'];
+  const out = [];
+  for (let tries = 0; tries < 400 && out.length < 4; tries++) {
+    const x = px(6 + rand() * 88);
+    const y = px(8 + rand() * 80);
+    if (world.isSolidAt(x, y)) continue;
+    if (Math.hypot(x - world.spawn.x, y - world.spawn.y) < 140) continue;
+    if (world.spots.some((s) => Math.hypot(x - s.x, y - s.y) < 80)) continue;
+    if (out.some((n) => Math.hypot(x - n.x, y - n.y) < 120)) continue;
+    out.push({
+      x, y,
+      dir: dirs[Math.floor(rand() * 4)],
+      set: rand() < 0.5 ? 'npcA' : 'npcB',
+      frame: 0, moving: false,
+    });
+  }
+  return out;
+}
+
+function lamp(x, y, rand) {
+  const neon = rand() < 0.22;
+  const color = neon ? NEON[Math.floor(rand() * NEON.length)] : '#ffcf8e';
+  return {
+    x, y,
+    r: 62 + rand() * 34,
+    a: neon ? 0.5 + rand() * 0.22 : 0.72 + rand() * 0.24,
+    color,
+    flick: null,
+  };
+}
+
+/* ------------------------------------------------------------
+   배경 이미지 로드
+   ------------------------------------------------------------ */
+function loadPhoto(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+/* ------------------------------------------------------------
    정적 오버레이 — 사진 위에 얹는 것만
-   ============================================================ */
-function paintOverlay(ctx, spots) {
-  // ── 사진 가장자리를 살짝 눌러 주는 그라데이션 (원경 어둡게)
-  const topG = ctx.createLinearGradient(0, 0, 0, w(200));
+   ------------------------------------------------------------ */
+function paintOverlay(ctx, spots, city) {
+  const accent = (city && city.accent) || '#ff3d8b';
+
+  // 원경/근경 가장자리를 살짝 눌러 주는 그라데이션
+  const topG = ctx.createLinearGradient(0, 0, 0, px(12));
   topG.addColorStop(0, 'rgba(4,6,14,.55)');
   topG.addColorStop(1, 'rgba(4,6,14,0)');
   ctx.fillStyle = topG;
-  ctx.fillRect(0, 0, WORLD_W, w(200));
+  ctx.fillRect(0, 0, WORLD_W, px(12));
 
-  const botG = ctx.createLinearGradient(0, w(1150), 0, WORLD_H);
+  const botG = ctx.createLinearGradient(0, px(88), 0, WORLD_H);
   botG.addColorStop(0, 'rgba(3,5,12,0)');
-  botG.addColorStop(1, 'rgba(3,5,12,.42)');
+  botG.addColorStop(1, 'rgba(3,5,12,.45)');
   ctx.fillStyle = botG;
-  ctx.fillRect(0, w(1150), WORLD_W, WORLD_H - w(1150));
+  ctx.fillRect(0, px(88), WORLD_W, WORLD_H - px(88));
 
-  // ── 스팟 바닥 마커
+  // 스팟 바닥 마커
   spots.forEach((s) => floorMarker(ctx, s));
 
-  // ── 골목 초입 · 횡단보도에 아주 옅은 네온 번짐 (사진 위 가산)
-  ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
-  const bloom = (x, y, r, color, a) => {
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, hexA(color, a));
-    g.addColorStop(1, hexA(color, 0));
+  // 도착 지점 주변의 옅은 도시 액센트 번짐
+  if (city) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createRadialGradient(
+      px(city.spawn[0]), px(city.spawn[1]), 0,
+      px(city.spawn[0]), px(city.spawn[1]), px(16),
+    );
+    g.addColorStop(0, hexA(accent, 0.07));
+    g.addColorStop(1, hexA(accent, 0));
     ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.ellipse(x, y, r, r * 0.72, 0, 0, Math.PI * 2);
-    ctx.fill();
-  };
-  bloom(w(640), w(330), w(90), '#b98cff', 0.10);
-  bloom(w(640), w(760), w(140), '#ff5ea8', 0.06);
-  bloom(w(640), w(1000), w(120), '#7fe3ff', 0.06);
-  ctx.restore();
+    ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+    ctx.restore();
+  }
 }
 
 function floorMarker(ctx, s) {
@@ -284,7 +227,6 @@ function floorMarker(ctx, s) {
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
 
-  // 부드러운 바닥 광
   const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, r * 1.5);
   g.addColorStop(0, hexA(col, 0.26));
   g.addColorStop(0.55, hexA(col, 0.10));
@@ -294,14 +236,12 @@ function floorMarker(ctx, s) {
   ctx.ellipse(s.x, s.y, r * 1.5, r * 1.05, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // 링
   ctx.strokeStyle = hexA(col, 0.55);
   ctx.lineWidth = 1.1;
   ctx.beginPath();
   ctx.ellipse(s.x, s.y, r, r * 0.68, 0, 0, Math.PI * 2);
   ctx.stroke();
 
-  // 안쪽 다이아몬드
   ctx.strokeStyle = hexA(col, 0.75);
   ctx.lineWidth = 0.9;
   ctx.beginPath();
@@ -313,3 +253,5 @@ function floorMarker(ctx, s) {
   ctx.stroke();
   ctx.restore();
 }
+
+export { CITIES };
