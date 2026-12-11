@@ -48,6 +48,11 @@ const el = {
   fadeMain: $('#fade-main'),
   fadeSub: $('#fade-sub'),
   toast: $('#toast'),
+  money: $('#money'),
+  btnJobs: $('#btn-jobs'), btnShop: $('#btn-shop'), btnCodex: $('#btn-codex'),
+  jobs: $('#jobs'), jobsList: $('#jobs-list'), jobsDesc: $('#jobs-desc'),
+  shop: $('#shop'), shopList: $('#shop-list'), shopDesc: $('#shop-desc'),
+  codex: $('#codex'), codexList: $('#codex-list'), codexDesc: $('#codex-desc'),
 };
 
 const audio = new Audio();
@@ -88,7 +93,53 @@ const state = {
   cityId: null,
   showMinimap: false,
   busy: false,
+  money: 200000,
+  day: 1,
+  affinity: {},       // 캐릭터 번호('11') -> 호감도 0~100
+  inventory: {},      // 선물 이름 -> 개수
+  stageDone: {},      // '11-1' -> true
+  scenarios: null,
 };
+try {
+  const saved = JSON.parse(localStorage.getItem('seoul-nights-r41') || 'null');
+  if (saved) Object.assign(state, saved);
+} catch (_) {}
+function saveState() {
+  try { localStorage.setItem('seoul-nights-r41', JSON.stringify({
+    money: state.money, day: state.day, affinity: state.affinity,
+    inventory: state.inventory, stageDone: state.stageDone,
+  })); } catch (_) {}
+}
+const won = (n) => `${Math.round(n).toLocaleString('ko-KR')}원`;
+const charNum = (spot) => (spot.char || '').slice(0, 2);
+const DATE_BGS = ['16-hangang-picnic','17-namsan-tower','18-hotel-suite','19-aquarium','20-carousel-night','21-cinema-couple-seat','22-spa-terrace','23-rooftop-wine-restaurant','24-cocktail-bar-private','25-hangang-bridge-drive']
+  .map((n) => `muse-pack/date_backgrounds/${n}.webp`);
+function mainOf(num) { return state.scenarios?.main_heroines?.find((m) => m.id === num) || null; }
+function subOf(num) { return state.scenarios?.sub_characters?.find((m) => m.id === num) || null; }
+function addAffinity(num, delta, label) {
+  if (!num || !delta) return;
+  state.affinity[num] = Math.max(0, Math.min(100, (state.affinity[num] || 0) + delta));
+  saveState();
+  toast(`💗 호감도 ${delta > 0 ? '+' : ''}${delta} (${state.affinity[num]}/100)${label ? ' · ' + label : ''}`, 2200);
+}
+function advanceMinutes(min) {
+  state.minutes += min;
+  while (state.minutes >= 24 * 60) { state.minutes -= 24 * 60; state.day += 1; }
+  updateClock(); saveState();
+}
+function updateMoney() { if (el.money) el.money.textContent = `💰 ${won(state.money)}`; }
+async function loadScenarios() {
+  try {
+    const r = await fetch('muse-pack/game_scenarios.json?v=r41');
+    if (r.ok) state.scenarios = await r.json();
+  } catch (_) {}
+  buildTravelList(); updateMoney();
+}
+function routeTo(target) {
+  const from = cityById(state.cityId);
+  if (!from || !state.scenarios) return null;
+  return state.scenarios.travel_routes?.find((r) => r.from === from.name && r.to === target.name) || null;
+}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -119,13 +170,15 @@ function onTap(target, fn) {
 async function boot() {
   setupUI();
   buildTravelList();
+  updateMoney();
+  loadScenarios();
 
   if (input.isTouch) {
     document.body.classList.add('touch');
     el.touch.hidden = false;
   }
   el.promptKey.textContent = input.isTouch ? 'A' : 'Space';
-  el.day.textContent = 'DAY 1 · r40';
+  el.day.textContent = `DAY ${state.day} · r41`;
   updateObjective();
   updateClock();
   requestAnimationFrame(loop);
@@ -139,15 +192,17 @@ async function boot() {
   setTimeout(() => { try { preloadCutsceneAssets(); } catch (e) {} }, 2000);
 }
 
+const MODALS = () => [el.help, el.travel, el.jobs, el.shop, el.codex].filter(Boolean);
 function syncModalBodyClass() {
-  const open = (el.help && !el.help.hidden) || (el.travel && !el.travel.hidden);
-  document.body.classList.toggle('modal-open', Boolean(open));
+  document.body.classList.toggle('modal-open', MODALS().some((m) => !m.hidden));
 }
+function openModal(m) { MODALS().forEach((x) => { x.hidden = x !== m; }); syncModalBodyClass(); }
+function closeModals() { MODALS().forEach((x) => { x.hidden = true; }); syncModalBodyClass(); }
 
 function setupUI() {
   window.__closeModal = (id) => {
-    if (id === 'help' && el.help) el.help.hidden = true;
-    else if (id === 'travel' && el.travel) el.travel.hidden = true;
+    const m = document.getElementById(id);
+    if (m) m.hidden = true;
     syncModalBodyClass();
   };
   window.__travelTo = (id) => travelTo(id);
@@ -163,9 +218,8 @@ function setupUI() {
     if (e.code === 'KeyT' && state.started) { e.preventDefault(); toggleTravel(); }
     if (e.code === 'KeyM' && state.started) toggleMinimap();
     if (e.code === 'Escape') {
-      el.help.hidden = true;
+      closeModals();
       el.minimap.hidden = true;
-      el.travel.hidden = true;
       state.showMinimap = false;
     }
   });
@@ -173,6 +227,9 @@ function setupUI() {
   onTap(el.btnHelp, () => { el.help.hidden = false; syncModalBodyClass(); });
   onTap(el.btnMap, () => toggleMinimap());
   onTap(el.btnTravel, () => toggleTravel());
+  onTap(el.btnJobs, () => { buildJobs(); openModal(el.jobs); });
+  onTap(el.btnShop, () => { buildShop(); openModal(el.shop); });
+  onTap(el.btnCodex, () => { buildCodex(); openModal(el.codex); });
   onTap(el.btnSound, () => {
     audio.init();
     audio.setMuted(!audio.muted);
@@ -182,15 +239,11 @@ function setupUI() {
   el.btnSound.classList.toggle('off', audio.muted);
 
   document.querySelectorAll('[data-close]').forEach((b) => {
-    onTap(b, () => {
-      const id = b.getAttribute('data-close');
-      if (id === 'help') el.help.hidden = true;
-      else if (id === 'travel') el.travel.hidden = true;
-      syncModalBodyClass();
-    });
+    onTap(b, () => window.__closeModal(b.getAttribute('data-close')));
   });
-  el.help.addEventListener('click', (e) => { if (e.target === el.help) { el.help.hidden = true; syncModalBodyClass(); } });
-  el.travel.addEventListener('click', (e) => { if (e.target === el.travel) { el.travel.hidden = true; syncModalBodyClass(); } });
+  MODALS().forEach((m) => m.addEventListener('click', (e) => {
+    if (e.target === m) { m.hidden = true; syncModalBodyClass(); }
+  }));
 
   window.addEventListener('resize', () => {
     renderer.resize();
@@ -241,9 +294,10 @@ function buildTravelList() {
     b.type = 'button';
     b.className = 'travel-city';
     b.dataset.city = c.id;
+    const route = state.cityId && c.id !== state.cityId ? routeTo(c) : null;
     b.innerHTML =
       `<span class="tc-line">${c.line}</span>` +
-      `<span class="tc-main"><b>${c.name}</b><i>${c.zone}</i></span>` +
+      `<span class="tc-main"><b>${c.name}</b><i>${c.zone}${route ? ` · ${route.transport} ${won(route.fare_krw)} · ${route.duration_min}분` : ''}</i></span>` +
       `<span class="tc-n">${chars}명</span>`;
     onTap(b, () => travelTo(c.id));
     el.travelList.appendChild(b);
@@ -253,6 +307,7 @@ function buildTravelList() {
 function toggleTravel() {
   if (state.busy) return;
   const open = el.travel.hidden;
+  if (open) buildTravelList();
   el.travel.hidden = !open;
   if (open) {
     el.travelList.querySelectorAll('.travel-city').forEach((b) => {
@@ -308,8 +363,21 @@ async function travelTo(id) {
   if (el.dialogue && !el.dialogue.hidden) dialogue.close();
 
   const from = cityById(state.cityId);
+  const route = routeTo(target);
+  if (route && state.money < route.fare_krw) {
+    state.busy = false;
+    toast(`💰 소지금 부족 — ${route.transport} 요금 ${won(route.fare_krw)} 필요 (보유 ${won(state.money)})`, 3000);
+    return;
+  }
+  if (route) {
+    state.money -= route.fare_krw;
+    advanceMinutes(route.duration_min);
+    updateMoney(); saveState();
+  }
   el.fadeMain.textContent = `${from.name} → ${target.name}`;
-  el.fadeSub.textContent = `${target.line} · 10개 도시 노선`;
+  el.fadeSub.textContent = route
+    ? `${route.transport} · ${won(route.fare_krw)} · ${route.duration_min}분 소요`
+    : `${target.line} · 10개 도시 노선`;
   el.fade.hidden = false;
   void el.fade.offsetWidth;
   el.fade.classList.add('on');
@@ -401,10 +469,75 @@ function interact(spot) {
       toast(`${spot.name} · ${spot.job} (${state.met.size}/${TOTAL_CHARACTERS})`, 2000);
       updateObjective();
     }
-    dialogue.open(spot.lines, {
+    const num = charNum(spot);
+    const aff = state.affinity[num] || 0;
+    const main = mainOf(num);
+    const sub = subOf(num);
+    // 의상: 11~20번은 호감도 60+ 또는 데이트 이벤트에서 데이트복
+    const outfitSrc = (kind) => {
+      const n = parseInt(num, 10);
+      return n >= 11 && n <= 20 ? `muse-pack/outfits_11_20/${num}-${kind}.webp` : null;
+    };
+    let lines = spot.lines.slice();
+    let bg = null;
+    let portraitSrc = outfitSrc(aff >= 60 ? '데이트복' : '일상복');
+    // 메인 히로인 3단계 이벤트 (호감도 도달 + 미완료 단계)
+    const ev = main?.events?.find((e) => aff >= e.affinity && !state.stageDone[`${num}-${e.stage}`]);
+    if (ev) {
+      bg = DATE_BGS[(parseInt(num, 10) + ev.stage) % DATE_BGS.length];
+      portraitSrc = outfitSrc('데이트복') || portraitSrc;
+      lines = [
+        { nar: `✦ ${spot.name} · 호감도 이벤트 ${ev.stage}단계 (호감도 ${aff}/100)` },
+        { text: ev.script },
+        { choices: ev.choices.map((c) => ({
+          label: c.text, affinity: c.affinity || 0, stage: ev.stage,
+          next: [{ text: c.response }, ...(c.ending ? [{ nar: `— ${c.ending} —` }] : [])],
+        })) },
+      ];
+    } else if (sub && isNew) {
+      lines = [{ text: sub.encounter }, { nar: `📖 도감 등록: ${sub.collection_line}` },
+               { nar: '향후 확장 DLC 루트 오픈 예정' }, ...lines];
+    }
+    // 선물 주기 / 데이트 선택지 추가
+    const giftsHeld = Object.entries(state.inventory).filter(([, n]) => n > 0);
+    const extra = [];
+    giftsHeld.forEach(([gname]) => extra.push({
+      label: `🎁 ${gname} 선물하기`, gift: gname,
+      next: [{ text: '어머, 이거 저한테 주는 거예요? …고마워요, 정말로.' }],
+    }));
+    if (aff >= 30) extra.push({
+      label: '🌙 데이트 신청하기 (50,000원 · 2시간)', date: true,
+      next: [{ nar: '두 사람은 밤의 데이트 스팟으로 향했다.' }, { text: '오늘 밤, 당신과 함께라서 좋아요.' }],
+    });
+    extra.push({ label: '다음에 또 봐요', next: [{ text: '네, 또 만나요. 이 도시의 밤에서요.' }] });
+    lines = lines.concat([{ choices: extra }]);
+    if (!ev) addAffinity(num, isNew ? 5 : 2, spot.name);
+    dialogue.open(lines, {
       name: spot.name,
-      job: spot.job,
+      job: `${spot.job}${main ? ' · 메인 히로인' : ''} · 💗${state.affinity[num] || 0}`,
       char: spot.char,
+      portraitSrc, bg,
+      onChoice: (c) => {
+        if (!c) return;
+        if (c.stage) { state.stageDone[`${num}-${c.stage}`] = true; saveState(); }
+        if (c.affinity) addAffinity(num, c.affinity, spot.name);
+        if (c.gift) {
+          state.inventory[c.gift] = Math.max(0, (state.inventory[c.gift] || 0) - 1);
+          const gift = state.scenarios?.gifts?.find((g) => g.name === c.gift);
+          addAffinity(num, gift?.preferred_by?.includes(num) ? 15 : 8, c.gift);
+          saveState();
+        }
+        if (c.date) {
+          if (state.money >= 50000) {
+            state.money -= 50000; advanceMinutes(120); updateMoney();
+            addAffinity(num, 12, '데이트');
+            // 데이트 배경 + 데이트복으로 전환
+            dialogue.setPortrait({ char: spot.char, job: spot.job, name: spot.name,
+              portraitSrc: outfitSrc('데이트복'), bg: DATE_BGS[parseInt(num, 10) % DATE_BGS.length] });
+          } else toast('💰 데이트 비용 50,000원이 부족해요', 2500);
+          saveState();
+        }
+      },
       onEnd: () => {},
     });
   } else {
@@ -423,6 +556,78 @@ function interact(spot) {
   updateTouchBars();
 }
 
+
+/* ---------------- 알바 · 선물 · 도감 ---------------- */
+function sysRow(html, btnText, fn, disabled) {
+  const row = document.createElement('div'); row.className = 'sys-row';
+  row.innerHTML = `<div class="sys-main">${html}</div>`;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'sys-btn';
+  b.textContent = btnText; b.disabled = !!disabled;
+  onTap(b, () => { if (!b.disabled) fn(); });
+  row.appendChild(b); return row;
+}
+function jobHours(job) {
+  const m = /(\d+):00-(\d+):00/.exec(job.time || '');
+  if (!m) return 1;
+  let h = parseInt(m[2], 10) - parseInt(m[1], 10); if (h <= 0) h += 24;
+  return h;
+}
+function buildJobs() {
+  el.jobsDesc.textContent = `소지금 ${won(state.money)} · DAY ${state.day} — 일하면 돈과 시간이 함께 흘러요.`;
+  el.jobsList.innerHTML = '';
+  (state.scenarios?.jobs || []).forEach((job) => {
+    const invest = job.pay_krw === 0;
+    el.jobsList.appendChild(sysRow(
+      `<b>${job.name}</b><i>${job.time}${job.note ? ' · ' + job.note : ''} · ${invest ? '원금 50,000원 투자' : '+' + won(job.pay_krw)}</i>`,
+      invest ? '투자' : '일하기',
+      () => {
+        if (invest) {
+          if (state.money < 50000) { toast('💰 투자 원금 50,000원이 부족해요', 2500); return; }
+          const r = -0.5 + Math.random() * 1.3;
+          const delta = Math.round(50000 * r);
+          state.money += delta; advanceMinutes(60);
+          toast(delta >= 0 ? `📈 투자 수익 +${won(delta)}` : `📉 투자 손실 ${won(delta)}`, 2800);
+        } else {
+          state.money += job.pay_krw; advanceMinutes(jobHours(job) * 60);
+          toast(`💼 ${job.name} 완료 +${won(job.pay_krw)}`, 2800);
+        }
+        updateMoney(); saveState(); buildJobs();
+      }));
+  });
+}
+function buildShop() {
+  const held = Object.entries(state.inventory).filter(([, n]) => n > 0)
+    .map(([n, c]) => `${n}×${c}`).join(', ');
+  el.shopDesc.textContent = `소지금 ${won(state.money)}${held ? ' · 보유: ' + held : ''} — 산 선물은 캐릭터 대화에서 줄 수 있어요.`;
+  el.shopList.innerHTML = '';
+  (state.scenarios?.gifts || []).forEach((g) => {
+    el.shopList.appendChild(sysRow(
+      `<b>${g.name}</b><i>${won(g.price_krw)} · 보유 ${state.inventory[g.name] || 0}개</i>`,
+      '구매',
+      () => {
+        if (state.money < g.price_krw) { toast('💰 소지금이 부족해요', 2200); return; }
+        state.money -= g.price_krw;
+        state.inventory[g.name] = (state.inventory[g.name] || 0) + 1;
+        updateMoney(); saveState(); toast(`🎁 ${g.name} 구매 완료`, 2000); buildShop();
+      }, state.money < g.price_krw));
+  });
+}
+function buildCodex() {
+  const mains = state.scenarios?.main_heroines || [];
+  const subs = state.scenarios?.sub_characters || [];
+  el.codexDesc.textContent = `메인 히로인 ${mains.length}명 (3단계 루트) · 서브 인연 ${subs.length}명 — 만난 인연 ${state.met.size}/${TOTAL_CHARACTERS}`;
+  el.codexList.innerHTML = '';
+  const all = [...mains.map((c) => ({ ...c, main: true })), ...subs]
+    .sort((a, b) => a.id.localeCompare(b.id));
+  all.forEach((c) => {
+    const aff = state.affinity[c.id] || 0;
+    const row = document.createElement('div'); row.className = 'sys-row codex-row';
+    row.innerHTML = `<div class="sys-main"><b>${c.id} ${c.name}</b> <span class="badge ${c.main ? 'main' : 'dlc'}">${c.main ? '메인 루트' : '향후 확장 DLC 루트 오픈 예정'}</span>` +
+      `<i>${c.city} · ${c.main ? c.job + ' · ' + c.personality : c.collection_line} · 💗${aff}/100</i></div>`;
+    el.codexList.appendChild(row);
+  });
+}
+
 /* ---------------- UI 갱신 ---------------- */
 function updatePromptPos() {
   if (el.prompt.hidden || !state.nearSpot) return;
@@ -435,7 +640,8 @@ function updateClock() {
   const m = Math.floor(state.minutes);
   const hh = Math.floor(m / 60) % 24;
   const mm = m % 60;
-  el.clock.textContent = `금요일 ${pad2(hh)}:${pad2(mm)}`;
+  el.clock.textContent = `${pad2(hh)}:${pad2(mm)}`;
+  if (el.day) el.day.textContent = `DAY ${state.day} · r41`;
 }
 
 let lastCity = '';
@@ -518,6 +724,7 @@ window.SN = {
   errors: (window.__errors = window.__errors || []),
   get spots() { return world.spots; },
   travel: (id) => travelTo(id),
+  buildJobs, buildShop, buildCodex, addAffinity, advanceMinutes,
   teleport(tx, ty) { player.x = tx * TILE; player.y = ty * TILE; renderer.dirty = true; },
   moveTo(px, py) { player.x = px; player.y = py; renderer.dirty = true; renderer.follow(player, 1); },
   interact(id) {

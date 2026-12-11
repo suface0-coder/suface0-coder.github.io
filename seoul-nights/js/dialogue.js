@@ -15,6 +15,7 @@ export class Dialogue {
     this.portrait = root.querySelector('#dlg-portrait');
     this.portraitImg = root.querySelector('#dlg-portrait-img');
     this.portraitJob = root.querySelector('#dlg-portrait-job');
+    this.bgEl = root.querySelector('#dlg-bg');
     this.queue = [];
     this.cur = null;
     this.full = '';
@@ -57,11 +58,17 @@ export class Dialogue {
   setPortrait(opt) {
     if (!this.portrait || !this.portraitImg) return;
     if (!opt.char) {
+      if (this.bgEl) this.bgEl.hidden = true;
       this.portrait.hidden = true;
       this.portrait.classList.remove('in');
       return;
     }
-    const src = `assets/characters/${opt.char}.webp`;
+    const src = opt.portraitSrc || `assets/characters/${opt.char}.webp`;
+    this.portrait.classList.toggle('outfit', !!opt.portraitSrc);
+    if (this.bgEl) {
+      if (opt.bg) { this.bgEl.style.backgroundImage = `url(${opt.bg})`; this.bgEl.hidden = false; }
+      else this.bgEl.hidden = true;
+    }
     if (this.portraitImg.getAttribute('src') !== src) this.portraitImg.src = src;
     this.portraitImg.alt = `${opt.job || ''} ${opt.name || ''}`.trim();
     if (this.portraitJob) this.portraitJob.textContent = opt.job || '';
@@ -118,6 +125,7 @@ export class Dialogue {
     this.choicesEl.hidden = true;
     this.choicesEl.innerHTML = '';
     this.hintEl.style.display = '';
+    if (this.opt && this.opt.onChoice) this.opt.onChoice(choice);
     if (choice && choice.next) this.queue = choice.next.concat(this.queue);
     else if (choice && choice.say) this.queue.unshift({ text: choice.say });
     this.nextLine();
@@ -161,6 +169,7 @@ export class Dialogue {
     this.choicesEl.hidden = true;
     this.choicesEl.innerHTML = '';
     this.hintEl.style.display = '';
+    if (this.bgEl) this.bgEl.hidden = true;
     if (this.portrait) {
       this.portrait.hidden = true;
       this.portrait.classList.remove('in');

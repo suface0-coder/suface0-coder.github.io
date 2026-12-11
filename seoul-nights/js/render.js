@@ -27,6 +27,7 @@ export class Renderer {
     this.glow = null;
     this.time = 0;
     this.particles = [];
+    this.charImgs = new Map();
     this.debug = /[?&]debug=1/.test(location.search);
     this.resize();
   }
@@ -108,6 +109,7 @@ export class Renderer {
 
   buildParticles(world) {
     this.particles = [];
+    this.charImgs = new Map();
     world.lights.forEach((l) => {
       const n = l.r > 70 ? 3 : 2;
       for (let i = 0; i < n; i++) {
@@ -192,6 +194,10 @@ export class Renderer {
     // 인물 (뒤 → 앞: y 정렬)
     const actors = [];
     npcs.forEach((n) => actors.push({ y: n.y, draw: () => this.drawActor(n, false) }));
+    // 2.5D 실사 캐릭터 — 발밑 그림자 + Y 깊이 정렬 + 원근 스케일
+    (world.spots || []).filter((s) => s.char).forEach((s) => {
+      actors.push({ y: s.y, draw: () => this.drawPhotoChar(s) });
+    });
     actors.push({ y: player.y, draw: () => this.drawActor(player, true) });
     actors.sort((a, b) => a.y - b.y);
     actors.forEach((a) => a.draw());
@@ -232,6 +238,45 @@ export class Renderer {
       ctx.beginPath(); ctx.ellipse(a.x, a.y - 2, 18, 10, 0, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
+  }
+
+  charImg(char) {
+    if (!this.charImgs.has(char)) {
+      const img = new Image(); img.decoding = 'async';
+      img.src = `assets/characters/${char}.webp`;
+      this.charImgs.set(char, img);
+    }
+    return this.charImgs.get(char);
+  }
+
+  drawPhotoChar(s) {
+    const ctx = this.ctx;
+    const persp = 0.82 + (s.y / WORLD_H) * 0.36;   // 아래쪽일수록 크게
+    const h = 88 * persp;
+    // 발밑 그림자
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,.45)';
+    ctx.beginPath(); ctx.ellipse(s.x, s.y + 1, 11 * persp, 3.6 * persp, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    const img = this.charImg(s.char);
+    if (img.complete && img.naturalWidth) {
+      const w = h * (img.naturalWidth / img.naturalHeight);
+      const bob = Math.sin(this.time * 1.8 + s.x * 0.05) * 0.7;
+      ctx.drawImage(img, s.x - w / 2, s.y - h + bob, w, h);
+    } else {
+      ctx.fillStyle = s.color || '#ffb35c';
+      ctx.beginPath(); ctx.arc(s.x, s.y - 14, 5, 0, Math.PI * 2); ctx.fill();
+    }
+    // 이름표
+    ctx.save();
+    ctx.font = `700 ${Math.max(6, 7.5 * persp)}px sans-serif`;
+    ctx.textAlign = 'center';
+    const label = s.name || '';
+    const tw = ctx.measureText(label).width + 8;
+    ctx.fillStyle = 'rgba(8,10,20,.72)';
+    ctx.beginPath(); ctx.roundRect(s.x - tw / 2, s.y - h - 13 * persp, tw, 10 * persp, 5); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText(label, s.x, s.y - h - 5.5 * persp);
+    ctx.restore();
   }
 
   drawSpotGlow(ctx, world) {
