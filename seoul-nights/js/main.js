@@ -1,17 +1,17 @@
 /* ============================================================
    main.js — 서울 나이트 · 전국 10개 도시
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r53';
-import { buildSprites } from './sprites.js?v=r53';
-import { createWorld } from './world.js?v=r53';
-import { Renderer } from './render.js?v=r53';
-import { Player } from './player.js?v=r53';
-import { Input } from './input.js?v=r53';
-import { Dialogue } from './dialogue.js?v=r53';
-import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r53';
-import { Audio } from './audio.js?v=r53';
-import { pad2 } from './util.js?v=r53';
-import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r53';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r54';
+import { buildSprites } from './sprites.js?v=r54';
+import { createWorld } from './world.js?v=r54';
+import { Renderer } from './render.js?v=r54';
+import { Player } from './player.js?v=r54';
+import { Input } from './input.js?v=r54';
+import { Dialogue } from './dialogue.js?v=r54';
+import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r54';
+import { Audio } from './audio.js?v=r54';
+import { pad2 } from './util.js?v=r54';
+import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r54';
 
 const $ = (s) => document.querySelector(s);
 
@@ -270,7 +270,7 @@ function advanceMinutes(min) {
 function updateMoney() { if (el.money) el.money.textContent = `💰 ${won(state.money)}`; }
 async function loadScenarios() {
   try {
-    const r = await fetch('muse-pack/game_scenarios.json?v=r53');
+    const r = await fetch('muse-pack/game_scenarios.json?v=r54');
     if (r.ok) state.scenarios = await r.json();
   } catch (_) {}
   buildTravelList(); updateMoney();
@@ -320,7 +320,7 @@ async function boot() {
     el.touch.hidden = false;
   }
   el.promptKey.textContent = input.isTouch ? 'A' : 'Space';
-  el.day.textContent = `DAY ${state.day} · r53`;
+  el.day.textContent = `DAY ${state.day} · r54`;
   updateObjective();
   updateClock();
   requestAnimationFrame(loop);
@@ -566,8 +566,9 @@ function tick(now) {
       dialogue.update(dt);
       if (input.takeAction()) { dialogue.advance(); audio.blip(520, 0.03, 0.02); }
     } else {
-      const axis = input.axis();
-      player.update(dt, axis, world, {}); // r50: 발소리 제거
+      const screenAxis = input.axis();
+      const axis = renderer.screenAxisToWorld(screenAxis); // r54 쿼터뷰: 화면 방향→월드 방향
+      player.update(dt, axis, world, { screenAxis });
       handleInteraction();
     }
 
@@ -904,7 +905,7 @@ function buildCodex() {
 /* ---------------- UI 갱신 ---------------- */
 function updatePromptPos() {
   if (el.prompt.hidden || !state.nearSpot) return;
-  const p = renderer.worldToScreen(state.nearSpot.x, state.nearSpot.y - 30);
+  const p = renderer.worldToScreen(state.nearSpot.x, state.nearSpot.y); p.y -= 92 * renderer.scale; // 머리 위
   el.prompt.style.left = `${Math.round(p.x)}px`;
   el.prompt.style.top = `${Math.round(p.y)}px`;
 }
@@ -914,7 +915,7 @@ function updateClock() {
   const hh = Math.floor(m / 60) % 24;
   const mm = m % 60;
   el.clock.textContent = `${pad2(hh)}:${pad2(mm)}`;
-  if (el.day) el.day.textContent = `DAY ${state.day} · r53`;
+  if (el.day) el.day.textContent = `DAY ${state.day} · r54`;
 }
 
 let lastCity = '';
@@ -979,7 +980,12 @@ function drawMinimap() {
   const sx = w / world.W, sy = h / world.H;
   ctx.strokeStyle = 'rgba(160,200,255,.55)';
   ctx.lineWidth = 1;
-  ctx.strokeRect(renderer.cam.x * sx, renderer.cam.y * sy, renderer.viewW * sx, renderer.viewH * sy);
+  // 쿼터뷰 화면 영역을 월드 좌표 다이아몬드로
+  const vw = renderer.viewW * renderer.scale, vh = renderer.viewH * renderer.scale;
+  const corners = [[0,0],[vw,0],[vw,vh],[0,vh]].map(([x,y]) => renderer.screenToWorld(x, y));
+  ctx.beginPath();
+  corners.forEach((c, i) => { const X=c.x*sx, Y=c.y*sy; i ? ctx.lineTo(X,Y) : ctx.moveTo(X,Y); });
+  ctx.closePath(); ctx.stroke();
   world.spots.forEach((s) => {
     const done = state.seen.has(s.id);
     ctx.fillStyle = done ? 'rgba(120,255,200,.9)' : 'rgba(255,180,90,.95)';
@@ -1008,7 +1014,7 @@ window.SN = {
   },
   press(action = true) { input.actionQueued = action; },
   start() { startGame(); },
-  overview() { renderer.setScale(Math.min(window.innerWidth / 1024, window.innerHeight / 1024)); renderer.follow(player, 1); },
+  overview() { renderer.setScale(Math.min(window.innerWidth / 1850, window.innerHeight / 1100)); renderer.follow(player, 1); },
   get info() {
     return {
       cityId: state.cityId,
@@ -1027,7 +1033,7 @@ window.SN = {
   async preview(id) {
     state.busy = true;
     await enterCity(id, { silent: true });
-    renderer.setScale(Math.min(window.innerWidth / 1024, window.innerHeight / 1024));
+    renderer.setScale(Math.min(window.innerWidth / 1850, window.innerHeight / 1100));
     renderer.follow(player, 1);
     state.busy = false;
   },

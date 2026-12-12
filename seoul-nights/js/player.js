@@ -1,7 +1,7 @@
 /* ============================================================
    player.js — 주인공 이동 · 충돌 · 애니메이션
    ============================================================ */
-import { WALK_SPEED, SLOW_SPEED } from './config.js?v=r53';
+import { WALK_SPEED, SLOW_SPEED } from './config.js?v=r54';
 
 export class Player {
   constructor(world) {
@@ -70,9 +70,10 @@ export class Player {
         }
       }
 
-      // 방향 (우세축)
-      if (Math.abs(vx) > Math.abs(vy) + 0.05) this.dir = vx > 0 ? 'right' : 'left';
-      else if (Math.abs(vy) > 0.05) this.dir = vy > 0 ? 'down' : 'up';
+      // 방향: 화면 기준 (쿼터뷰에서 보이는 방향과 일치)
+      const sa = opts.screenAxis || { x: vx, y: vy };
+      if (Math.abs(sa.x) > Math.abs(sa.y) + 0.05) this.dir = sa.x > 0 ? 'right' : 'left';
+      else if (Math.abs(sa.y) > 0.05) this.dir = sa.y > 0 ? 'down' : 'up';
 
       this.walkT += dt;
       const f = Math.floor(this.walkT * 7.5) % 4;

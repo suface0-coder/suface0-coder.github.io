@@ -5,12 +5,24 @@
    매 프레임은 그 두 장(어둠 · 빛웅덩이)을 그리기만 하므로
    광원이 40개를 넘어도 모바일에서 프레임이 유지된다.
    ============================================================ */
-import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r53';
-import { clamp, lerp, makeCanvas } from './util.js?v=r53';
-import { heroFrame, drawShadow } from './sprites.js?v=r53';
+import { WORLD_W, WORLD_H, TILE, MAP_W, MAP_H } from './config.js?v=r54';
+import { clamp, lerp, makeCanvas } from './util.js?v=r54';
+import { heroFrame, drawShadow } from './sprites.js?v=r54';
 
 const OVER_PR = 2;              // 정적 오버레이 프리렌더 배율 (마커를 선명하게)
 const LIGHT_SCALE = 0.5;        // 조명 레이어 해상도 배율
+/* r54 쿼터뷰(2.5D 아이소메트릭) 투영:
+   월드(x,y) → 화면평면 ((x-y)·C, (x+y)·S). 충돌/스팟은 월드 좌표 그대로,
+   렌더링과 입력 방향만 이 투영을 거친다. 캐릭터는 투영된 발밑에 세워 그린다. */
+export const ISO_C = 0.866;     // cos30°
+export const ISO_S = 0.5;       // sin30°
+export const ISO_MIN_X = -WORLD_H * ISO_C;
+export const ISO_MAX_X = WORLD_W * ISO_C;
+export const ISO_MAX_Y = (WORLD_W + WORLD_H) * ISO_S;
+export function project(wx, wy) { return { x: (wx - wy) * ISO_C, y: (wx + wy) * ISO_S }; }
+export function unproject(px, py) {
+  return { x: px / (2 * ISO_C) + py / (2 * ISO_S), y: py / (2 * ISO_S) - px / (2 * ISO_C) };
+}
 
 export class Renderer {
   constructor(canvas) {
@@ -36,8 +48,8 @@ export class Renderer {
   resize() {
     const w = window.innerWidth, h = window.innerHeight;
     const portrait = h > w;
-    const tw = portrait ? 280 : 640;
-    const th = portrait ? 420 : 360;
+    const tw = portrait ? 250 : 560;
+    const th = portrait ? 400 : 340;
     const raw = Math.min(w / tw, h / th);
     this.canvas.width = Math.round(w * this.dpr);
     this.canvas.height = Math.round(h * this.dpr);
@@ -62,6 +74,15 @@ export class Renderer {
     this.static = canvas;
 
     this.photo = world.photo;
+    // 깊이감: 맵 실루엣을 아래로 밀어 그리는 슬래브 그림자 (프리렌더 1회)
+    this.silhouette = null;
+    if (this.photo && this.photo.naturalWidth) {
+      const sil = makeCanvas(512, 512);
+      sil.ctx.drawImage(this.photo, 0, 0, 512, 512);
+      sil.ctx.globalCompositeOperation = 'source-in';
+      sil.ctx.fillStyle = '#0a0c1c'; sil.ctx.fillRect(0, 0, 512, 512);
+      this.silhouette = sil.canvas;
+    }
     if (world.charPhotos) world.charPhotos.forEach((img, k) => this.charImgs.set(k, img));
     this.ready = !!world.ready;
     this.buildLights(world);
@@ -139,13 +160,18 @@ export class Renderer {
   }
 
   clampCam(x, y) {
-    const maxX = Math.max(0, WORLD_W - this.viewW);
-    const maxY = Math.max(0, WORLD_H - this.viewH);
-    return { x: clamp(x, 0, maxX), y: clamp(y, 0, maxY) };
+    // cam = 투영 평면 좌표계에서 화면 좌상단
+    const minX = ISO_MIN_X - 40, maxX = ISO_MAX_X + 40 - this.viewW;
+    const minY = -60, maxY = ISO_MAX_Y + 40 - this.viewH;
+    return {
+      x: maxX < minX ? (minX + maxX) / 2 : clamp(x, minX, maxX),
+      y: maxY < minY ? (minY + maxY) / 2 : clamp(y, minY, maxY),
+    };
   }
 
   follow(target, dt) {
-    const want = this.clampCam(target.x - this.viewW / 2, target.y - this.viewH / 2 - 6);
+    const p = project(target.x, target.y);
+    const want = this.clampCam(p.x - this.viewW / 2, p.y - this.viewH / 2 - 14);
     const k = 1 - Math.exp(-dt * 7.5);
     this.cam.x = lerp(this.cam.x, want.x, k);
     this.cam.y = lerp(this.cam.y, want.y, k);
@@ -155,13 +181,19 @@ export class Renderer {
   }
 
   worldToScreen(wx, wy) {
-    return {
-      x: (wx - this.cam.x) * this.scale,
-      y: (wy - this.cam.y) * this.scale,
-    };
+    const p = project(wx, wy);
+    return { x: (p.x - this.cam.x) * this.scale, y: (p.y - this.cam.y) * this.scale };
   }
   screenToWorld(sx, sy) {
-    return { x: sx / this.scale + this.cam.x, y: sy / this.scale + this.cam.y };
+    return unproject(sx / this.scale + this.cam.x, sy / this.scale + this.cam.y);
+  }
+  /** 화면(조이스틱/키보드) 방향 → 월드 방향. 크기는 입력 크기 그대로 유지 */
+  screenAxisToWorld(axis) {
+    const mag = Math.hypot(axis.x, axis.y);
+    if (!mag) return { x: 0, y: 0 };
+    const w = unproject(axis.x, axis.y);
+    const wm = Math.hypot(w.x, w.y) || 1;
+    return { x: (w.x / wm) * mag, y: (w.y / wm) * mag };
   }
 
   /* ---------------- 프레임 ---------------- */
@@ -187,8 +219,19 @@ export class Renderer {
       ctx.fillText('🌙 도시로 이동 중…', this.canvas.width / 2, this.canvas.height / 2);
       return;
     }
-    ctx.setTransform(S, 0, 0, S, -camX * S, -camY * S);
-
+    // ── 쿼터뷰 지면: 월드 평면을 아이소메트릭으로 기울여 투영
+    const ground = () => ctx.setTransform(S * ISO_C, S * ISO_S, -S * ISO_C, S * ISO_S, -camX * S, -camY * S);
+    const upright = () => ctx.setTransform(S, 0, 0, S, -camX * S, -camY * S);
+    ground();
+    // 슬래브 그림자 (맵이 떠 있는 깊이감) — 화면 아래쪽으로 밀어 그림
+    if (this.silhouette) {
+      ctx.save();
+      ctx.globalAlpha = 0.55;
+      ctx.setTransform(S * ISO_C, S * ISO_S, -S * ISO_C, S * ISO_S, -camX * S, (-camY + 14) * S);
+      ctx.drawImage(this.silhouette, 0, 0, WORLD_W, WORLD_H);
+      ctx.restore();
+      ground();
+    }
     // ── 실사 맵 배경
     if (this.photo) {
       ctx.drawImage(this.photo, 0, 0, WORLD_W, WORLD_H);
@@ -202,18 +245,7 @@ export class Renderer {
     // ── 바닥 마커 · 번짐
     if (this.static) ctx.drawImage(this.static, 0, 0, WORLD_W, WORLD_H);
 
-    // 인물 (뒤 → 앞: y 정렬)
-    const actors = [];
-    npcs.forEach((n) => actors.push({ y: n.y, draw: () => this.drawActor(n, false) }));
-    // 2.5D 실사 캐릭터 — 발밑 그림자 + Y 깊이 정렬 + 원근 스케일
-    (world.spots || []).filter((s) => s.char).forEach((s) => {
-      actors.push({ y: s.y, draw: () => this.drawPhotoChar(s) });
-    });
-    actors.push({ y: player.y, draw: () => this.drawPlayer(player) });
-    actors.sort((a, b) => a.y - b.y);
-    actors.forEach((a) => a.draw());
-
-    // 밤 조명 (프리렌더 레이어)
+    // 밤 조명 (지면과 같은 투영)
     if (this.dark) {
       ctx.drawImage(this.dark, 0, 0, WORLD_W, WORLD_H);
       ctx.save();
@@ -221,6 +253,17 @@ export class Renderer {
       ctx.drawImage(this.glow, 0, 0, WORLD_W, WORLD_H);
       ctx.restore();
     }
+
+    // 인물 — 투영된 발밑에 세워서, 깊이(x+y) 정렬
+    upright();
+    const actors = [];
+    npcs.forEach((n) => actors.push({ d: n.x + n.y, draw: () => this.drawActor(n, false) }));
+    (world.spots || []).filter((s) => s.char).forEach((s) => {
+      actors.push({ d: s.x + s.y, draw: () => this.drawPhotoChar(s) });
+    });
+    actors.push({ d: player.x + player.y, draw: () => this.drawPlayer(player) });
+    actors.sort((a, b) => a.d - b.d);
+    actors.forEach((a) => a.draw());
 
     // 스팟 네온 호흡 (가까운 곳만)
     this.drawSpotGlow(ctx, world);
@@ -232,22 +275,23 @@ export class Renderer {
 
   drawActor(a, isPlayer) {
     const ctx = this.ctx;
-    drawShadow(ctx, Math.round(a.x), Math.round(a.y) - 1, 13);
+    const q = project(a.x, a.y);
+    drawShadow(ctx, Math.round(q.x), Math.round(q.y) - 1, 13);
     const spr = heroFrame(a.dir, a.frame, a.set || 'hero');
-    const sw = 13, sh = 20; // r50: 행인도 조금 축소
-    const dx = Math.round(a.x) - sw / 2;
-    const dy = Math.round(a.y) - sh;
+    const sw = 15, sh = 23;
+    const dx = Math.round(q.x) - sw / 2;
+    const dy = Math.round(q.y) - sh;
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(spr, dx, dy, sw, sh);
     ctx.imageSmoothingEnabled = true;
     if (isPlayer) {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
-      const g = ctx.createRadialGradient(a.x, a.y - 2, 0, a.x, a.y - 2, 18);
+      const g = ctx.createRadialGradient(q.x, q.y - 2, 0, q.x, q.y - 2, 18);
       g.addColorStop(0, 'rgba(150,195,255,.16)');
       g.addColorStop(1, 'rgba(150,195,255,0)');
       ctx.fillStyle = g;
-      ctx.beginPath(); ctx.ellipse(a.x, a.y - 2, 18, 10, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(q.x, q.y - 2, 18, 9, 0, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
   }
@@ -255,26 +299,27 @@ export class Renderer {
   /** 주인공 실사 전신 — 그림자 + Y 원근 + 이동 방향 반전/보행 바운스 */
   drawPlayer(player) {
     const ctx = this.ctx;
-    const persp = 0.82 + (player.y / WORLD_H) * 0.36;
-    const h = 68 * persp;
+    const q = project(player.x, player.y);
+    const persp = 0.8 + ((player.x + player.y) / (WORLD_W + WORLD_H)) * 0.4;
+    const h = 72 * persp;
     ctx.save();
     ctx.fillStyle = 'rgba(0,0,0,.55)';
-    ctx.beginPath(); ctx.ellipse(player.x, player.y + 1, 11 * persp, 3.8 * persp, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(q.x, q.y + 1, 12 * persp, 5 * persp, 0, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = 'rgba(110,205,255,.85)';
     ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.ellipse(player.x, player.y + 1, 13 * persp, 4.8 * persp, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(q.x, q.y + 1, 14 * persp, 6 * persp, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.globalCompositeOperation = 'lighter';
-    const g = ctx.createRadialGradient(player.x, player.y - 2, 0, player.x, player.y - 2, 18);
+    const g = ctx.createRadialGradient(q.x, q.y - 2, 0, q.x, q.y - 2, 18);
     g.addColorStop(0, 'rgba(130,205,255,.24)'); g.addColorStop(1, 'rgba(130,205,255,0)');
     ctx.fillStyle = g;
-    ctx.beginPath(); ctx.ellipse(player.x, player.y - 2, 18, 10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(q.x, q.y - 2, 18, 9, 0, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
     const img = this.charImg('00-protagonist');
     if (img.complete && img.naturalWidth) {
       const w = h * (img.naturalWidth / img.naturalHeight);
       const bob = player.moving ? Math.abs(Math.sin(this.time * 9)) * 1.6 : Math.sin(this.time * 1.8) * 0.5;
       ctx.save();
-      ctx.translate(player.x, player.y - bob);
+      ctx.translate(q.x, q.y - bob);
       if (player.dir === 'left') ctx.scale(-1, 1);
       if (player.moving && (player.dir === 'left' || player.dir === 'right')) ctx.rotate(Math.sin(this.time * 9) * 0.02);
       ctx.drawImage(img, -w / 2, -h, w, h);
@@ -295,18 +340,19 @@ export class Renderer {
 
   drawPhotoChar(s) {
     const ctx = this.ctx;
-    const persp = 0.82 + (s.y / WORLD_H) * 0.36;   // 아래쪽일수록 크게
-    const h = 66 * persp; // r50: 맵 캐릭터 약 25% 축소
+    const q = project(s.x, s.y);
+    const persp = 0.8 + ((s.x + s.y) / (WORLD_W + WORLD_H)) * 0.4; // 앞쪽일수록 크게
+    const h = 70 * persp;
     // 발밑 그림자
     ctx.save();
     ctx.fillStyle = 'rgba(0,0,0,.45)';
-    ctx.beginPath(); ctx.ellipse(s.x, s.y + 1, 11 * persp, 3.6 * persp, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(q.x, q.y + 1, 12 * persp, 5 * persp, 0, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
     const img = this.charImg(s.char);
     if (img.complete && img.naturalWidth) {
       const w = h * (img.naturalWidth / img.naturalHeight);
       const bob = Math.sin(this.time * 1.8 + s.x * 0.05) * 0.7;
-      ctx.drawImage(img, s.x - w / 2, s.y - h + bob, w, h);
+      ctx.drawImage(img, q.x - w / 2, q.y - h + bob, w, h);
     } // 로딩 전 점 표시 금지 — 프리로드 완료 후에만 그려진다
     // 이름표
     ctx.save();
@@ -315,25 +361,25 @@ export class Renderer {
     const label = s.name || '';
     const tw = ctx.measureText(label).width + 8;
     ctx.fillStyle = 'rgba(8,10,20,.72)';
-    ctx.beginPath(); ctx.roundRect(s.x - tw / 2, s.y - h - 13 * persp, tw, 10 * persp, 5); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.fillText(label, s.x, s.y - h - 5.5 * persp);
+    ctx.beginPath(); ctx.roundRect(q.x - tw / 2, q.y - h - 13 * persp, tw, 10 * persp, 5); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText(label, q.x, q.y - h - 5.5 * persp);
     ctx.restore();
   }
 
   drawSpotGlow(ctx, world) {
     const t = this.time;
-    const pad = 80;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     for (const s of world.spots) {
-      if (s.x < this.cam.x - pad || s.x > this.cam.x + this.viewW + pad) continue;
-      if (s.y < this.cam.y - pad || s.y > this.cam.y + this.viewH + pad) continue;
+      const q = project(s.x, s.y);
+      if (q.x < this.cam.x - 80 || q.x > this.cam.x + this.viewW + 80) continue;
+      if (q.y < this.cam.y - 80 || q.y > this.cam.y + this.viewH + 80) continue;
       const a = 0.05 + 0.03 * (Math.sin(t * 1.6 + s.x * 0.01) * 0.5 + 0.5);
-      const g = ctx.createRadialGradient(s.x, s.y - 4, 0, s.x, s.y - 4, 46);
+      const g = ctx.createRadialGradient(q.x, q.y - 4, 0, q.x, q.y - 4, 46);
       g.addColorStop(0, hexA(s.color || '#ffb35c', a));
       g.addColorStop(1, hexA(s.color || '#ffb35c', 0));
       ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(s.x, s.y - 4, 46, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(q.x, q.y - 4, 46, 23, 0, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
   }
@@ -353,7 +399,7 @@ export class Renderer {
       const k = Math.sin((p.life / p.max) * Math.PI);
       ctx.globalAlpha = 0.24 * k;
       ctx.fillStyle = p.color;
-      ctx.fillRect(p.x, p.y, p.r, p.r);
+      const q = project(p.x, p.y); ctx.fillRect(q.x, q.y, p.r, p.r);
     }
     ctx.restore();
   }
@@ -376,8 +422,7 @@ export class Renderer {
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     const S = this.scale * this.dpr;
-    ctx.scale(S, S);
-    ctx.translate(-this.cam.x, -this.cam.y);
+    ctx.setTransform(S * ISO_C, S * ISO_S, -S * ISO_C, S * ISO_S, -this.cam.x * S, -this.cam.y * S);
     for (let ty = 0; ty < MAP_H; ty++) {
       for (let tx = 0; tx < MAP_W; tx++) {
         if (world.solid[ty * MAP_W + tx] === 0) {
