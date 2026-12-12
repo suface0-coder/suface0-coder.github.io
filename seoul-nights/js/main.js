@@ -1,17 +1,17 @@
 /* ============================================================
    main.js — 서울 나이트 · 전국 10개 도시
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r51';
-import { buildSprites } from './sprites.js?v=r51';
-import { createWorld } from './world.js?v=r51';
-import { Renderer } from './render.js?v=r51';
-import { Player } from './player.js?v=r51';
-import { Input } from './input.js?v=r51';
-import { Dialogue } from './dialogue.js?v=r51';
-import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r51';
-import { Audio } from './audio.js?v=r51';
-import { pad2 } from './util.js?v=r51';
-import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r51';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r52';
+import { buildSprites } from './sprites.js?v=r52';
+import { createWorld } from './world.js?v=r52';
+import { Renderer } from './render.js?v=r52';
+import { Player } from './player.js?v=r52';
+import { Input } from './input.js?v=r52';
+import { Dialogue } from './dialogue.js?v=r52';
+import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r52';
+import { Audio } from './audio.js?v=r52';
+import { pad2 } from './util.js?v=r52';
+import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r52';
 
 const $ = (s) => document.querySelector(s);
 
@@ -154,6 +154,55 @@ function buildSpecialParticles() {
     el.spParticles.appendChild(sp);
   }
 }
+
+/* r52 컷신 캐릭터 워프 — 사진 전체가 아니라 몸 부위만 움직인다.
+   투명 컷아웃을 가로 스트립으로 나눠 머리/머리카락은 크게, 발밑은 고정. */
+let spWarpRaf = 0, spWarpImg = null;
+const spReduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+function stopSpWarp() { if (spWarpRaf) cancelAnimationFrame(spWarpRaf); spWarpRaf = 0; }
+function drawSpWarp(t) {
+  const cv = el.spPortrait, img = spWarpImg;
+  if (!cv || !img || !img.naturalWidth) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const cssH = cv.clientHeight || 480;
+  const cssW = Math.round(cssH * img.naturalWidth / img.naturalHeight);
+  if (cv.width !== cssW * dpr || cv.height !== cssH * dpr) {
+    cv.width = cssW * dpr; cv.height = cssH * dpr; cv.style.width = cssW + 'px';
+  }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssW, cssH);
+  const strips = 150, sh = cssH / strips, srcSh = img.naturalHeight / strips;
+  const time = t / 1000;
+  for (let i = 0; i < strips; i++) {
+    const y = i / strips;               // 0 머리 ~ 1 발
+    const topness = Math.max(0, 1 - y / 0.8);          // 아래 20% 진폭 0 (발 고정)
+    const sway = Math.sin(time * 1.15 - y * 2.6) * 7 * topness * topness
+               + Math.sin(time * 2.3 - y * 5.0) * 1.6 * topness; // 머리카락 잔흔들림
+    const chest = Math.exp(-Math.pow((y - 0.30) / 0.09, 2));     // 가슴 호흡
+    const shoulder = Math.exp(-Math.pow((y - 0.22) / 0.06, 2));  // 어깨
+    const arm = Math.exp(-Math.pow((y - 0.42) / 0.12, 2));       // 팔
+    const breathe = Math.sin(time * 1.5);
+    const wScale = 1 + chest * 0.018 * breathe + arm * 0.006 * Math.sin(time * 1.5 + 0.6);
+    const dy = shoulder * -2.2 * breathe - chest * 1.2 * breathe;
+    const dw = cssW * wScale;
+    ctx.drawImage(img, 0, i * srcSh, img.naturalWidth, srcSh + 1,
+                  sway - (dw - cssW) / 2, i * sh + dy, dw, sh + 1);
+  }
+}
+function startSpWarp(src) {
+  stopSpWarp(); spWarpImg = null;
+  const img = new Image();
+  img.onload = () => {
+    if (!specialPlaying) return;
+    spWarpImg = img;
+    if (spReduced()) { drawSpWarp(0); return; }
+    const loop = (t) => { drawSpWarp(t); spWarpRaf = requestAnimationFrame(loop); };
+    spWarpRaf = requestAnimationFrame(loop);
+  };
+  img.src = src;
+}
+
 async function playSpecialCutscene(num) {
   const main = mainOf(num); const canon = canonOf(num);
   if (!main || !el.special || specialPlaying) return false;
@@ -165,11 +214,8 @@ async function playSpecialCutscene(num) {
   el.spTitle.textContent = `💘 ${name} · 스페셜 컷신`;
   el.spDiary.innerHTML = `<b>“${main.ending?.confession || ''}”</b><span>${main.ending?.diary || ''}</span>`;
   if (el.spBg) el.spBg.style.backgroundImage = bg ? `url(${bg})` : '';
-  if (el.spPortrait) {
-    el.spPortrait.removeAttribute('src');
-    el.spPortrait.src = outfitPath(num, '데이트복') || `assets/characters/${canon?.spot?.char || num}.webp`;
-    el.spPortrait.alt = name;
-  }
+  // 투명 컷아웃만 워프 (데이트복은 회색 배경 포함이라 사진째 움직임)
+  startSpWarp(`assets/characters/${canon?.spot?.char || num}.webp`);
   buildSpecialParticles();
   el.special.hidden = false;
   document.body.classList.add('special-open');
@@ -178,6 +224,7 @@ async function playSpecialCutscene(num) {
   let hasVideo = false;
   try { const r = await fetch(videoSrc, { method: 'HEAD' }); hasVideo = r.ok; } catch (_) {}
   if (hasVideo && el.spVideo) {
+    stopSpWarp();
     el.spFallback.hidden = true;
     el.spVideo.hidden = false;
     el.spVideo.src = videoSrc;
@@ -196,6 +243,7 @@ function closeSpecialCutscene(e) {
   // 오버레이가 사라진 뒤 같은 좌표의 상점 등 HUD 버튼으로 합성 클릭이
   // 재타깃되는 모바일 고스트 클릭을 잠시 전부 삼킨다.
   suppressUiUntil = Date.now() + 700;
+  stopSpWarp(); spWarpImg = null;
   if (el.spVideo) { el.spVideo.pause(); el.spVideo.removeAttribute('src'); el.spVideo.load?.(); el.spVideo.hidden = true; }
   el.special.hidden = true;
   document.body.classList.remove('special-open');
@@ -218,7 +266,7 @@ function advanceMinutes(min) {
 function updateMoney() { if (el.money) el.money.textContent = `💰 ${won(state.money)}`; }
 async function loadScenarios() {
   try {
-    const r = await fetch('muse-pack/game_scenarios.json?v=r51');
+    const r = await fetch('muse-pack/game_scenarios.json?v=r52');
     if (r.ok) state.scenarios = await r.json();
   } catch (_) {}
   buildTravelList(); updateMoney();
@@ -268,7 +316,7 @@ async function boot() {
     el.touch.hidden = false;
   }
   el.promptKey.textContent = input.isTouch ? 'A' : 'Space';
-  el.day.textContent = `DAY ${state.day} · r51`;
+  el.day.textContent = `DAY ${state.day} · r52`;
   updateObjective();
   updateClock();
   requestAnimationFrame(loop);
@@ -862,7 +910,7 @@ function updateClock() {
   const hh = Math.floor(m / 60) % 24;
   const mm = m % 60;
   el.clock.textContent = `${pad2(hh)}:${pad2(mm)}`;
-  if (el.day) el.day.textContent = `DAY ${state.day} · r51`;
+  if (el.day) el.day.textContent = `DAY ${state.day} · r52`;
 }
 
 let lastCity = '';
