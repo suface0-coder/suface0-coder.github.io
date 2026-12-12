@@ -1,17 +1,17 @@
 /* ============================================================
    main.js — 서울 나이트 · 전국 10개 도시
    ============================================================ */
-import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r52';
-import { buildSprites } from './sprites.js?v=r52';
-import { createWorld } from './world.js?v=r52';
-import { Renderer } from './render.js?v=r52';
-import { Player } from './player.js?v=r52';
-import { Input } from './input.js?v=r52';
-import { Dialogue } from './dialogue.js?v=r52';
-import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r52';
-import { Audio } from './audio.js?v=r52';
-import { pad2 } from './util.js?v=r52';
-import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r52';
+import { CLOCK_START_MIN, CLOCK_MIN_PER_SEC, TILE } from './config.js?v=r53';
+import { buildSprites } from './sprites.js?v=r53';
+import { createWorld } from './world.js?v=r53';
+import { Renderer } from './render.js?v=r53';
+import { Player } from './player.js?v=r53';
+import { Input } from './input.js?v=r53';
+import { Dialogue } from './dialogue.js?v=r53';
+import { CutscenePlayer, CUTSCENES, preloadCutsceneAssets } from './cutscene.js?v=r53';
+import { Audio } from './audio.js?v=r53';
+import { pad2 } from './util.js?v=r53';
+import { CITIES, TOTAL_CHARACTERS, cityById } from './cities.js?v=r53';
 
 const $ = (s) => document.querySelector(s);
 
@@ -155,7 +155,7 @@ function buildSpecialParticles() {
   }
 }
 
-/* r52 컷신 캐릭터 워프 — 사진 전체가 아니라 몸 부위만 움직인다.
+/* r53 컷신 캐릭터 워프 — 사진 전체가 아니라 몸 부위만 움직인다.
    투명 컷아웃을 가로 스트립으로 나눠 머리/머리카락은 크게, 발밑은 고정. */
 let spWarpRaf = 0, spWarpImg = null;
 const spReduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -164,10 +164,14 @@ function drawSpWarp(t) {
   const cv = el.spPortrait, img = spWarpImg;
   if (!cv || !img || !img.naturalWidth) return;
   const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const cssH = cv.clientHeight || 480;
-  const cssW = Math.round(cssH * img.naturalWidth / img.naturalHeight);
-  if (cv.width !== cssW * dpr || cv.height !== cssH * dpr) {
-    cv.width = cssW * dpr; cv.height = cssH * dpr; cv.style.width = cssW + 'px';
+  // r53: contain fit — 가로/세로 상한을 동시에 적용해 원본 비율 유지.
+  // (기존: 높이 고정 + CSS max-width 클램프가 가로만 눌러 세로로 늘어져 보였음)
+  const maxW = window.innerWidth * 0.88, maxH = Math.min(window.innerHeight * 0.64, 640);
+  const fit = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight);
+  const cssW = Math.round(img.naturalWidth * fit), cssH = Math.round(img.naturalHeight * fit);
+  if (cv.width !== Math.round(cssW * dpr) || cv.height !== Math.round(cssH * dpr)) {
+    cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr);
+    cv.style.width = cssW + 'px'; cv.style.height = cssH + 'px';
   }
   const ctx = cv.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -266,7 +270,7 @@ function advanceMinutes(min) {
 function updateMoney() { if (el.money) el.money.textContent = `💰 ${won(state.money)}`; }
 async function loadScenarios() {
   try {
-    const r = await fetch('muse-pack/game_scenarios.json?v=r52');
+    const r = await fetch('muse-pack/game_scenarios.json?v=r53');
     if (r.ok) state.scenarios = await r.json();
   } catch (_) {}
   buildTravelList(); updateMoney();
@@ -316,7 +320,7 @@ async function boot() {
     el.touch.hidden = false;
   }
   el.promptKey.textContent = input.isTouch ? 'A' : 'Space';
-  el.day.textContent = `DAY ${state.day} · r52`;
+  el.day.textContent = `DAY ${state.day} · r53`;
   updateObjective();
   updateClock();
   requestAnimationFrame(loop);
@@ -910,7 +914,7 @@ function updateClock() {
   const hh = Math.floor(m / 60) % 24;
   const mm = m % 60;
   el.clock.textContent = `${pad2(hh)}:${pad2(mm)}`;
-  if (el.day) el.day.textContent = `DAY ${state.day} · r52`;
+  if (el.day) el.day.textContent = `DAY ${state.day} · r53`;
 }
 
 let lastCity = '';
