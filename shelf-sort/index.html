@@ -4,22 +4,26 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta name="description" content="뒤섞인 편의점 선반을 정리하는 3매치 퍼즐. 같은 상품 3개를 모아 30스테이지를 클리어하세요." />
+<meta name="theme-color" content="#14332f" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="icon" href="data:," />
-<title>편의점 선반 정리왕 프로토타입</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<title>편의점 선반 정리왕</title>
+<!-- 외부 리소스 없음: 오프라인에서도 그대로 동작하는 단일 페이지 -->
 <style>
   :root{
     --ink:#fff3d9; --sub:#d8c9a8; --dim:#b7a37e;
     --teal:#14a37f; --teal-dark:#0b6e57; --coral:#ff6b57; --yellow:#ffc93c;
     --panel:#1d3833; --chip:#24463f;
     --shadow:0 12px 30px rgba(0,0,0,.45);
+    --display:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
   }
-  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent; touch-action:manipulation;}
   html,body{margin:0;padding:0;}
   body{
-    font-family:"Noto Sans KR",system-ui,sans-serif; color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif; color:var(--ink);
     background:
       radial-gradient(640px 340px at 50% -90px, rgba(255,183,71,.5), transparent 65%),
       radial-gradient(420px 300px at 8% 30%, rgba(20,163,127,.28), transparent 70%),
@@ -56,7 +60,7 @@
   }
   .sign::before{top:4px;} .sign::after{bottom:4px;}
   .sign-text{
-    font-family:"Jua",sans-serif; font-size:29px; letter-spacing:.14em; color:#ffe9b0;
+    font-family:var(--display);font-weight:900; font-size:29px; letter-spacing:.14em; color:#ffe9b0;
     text-shadow:0 0 6px rgba(255,201,60,.95),0 0 18px rgba(255,160,40,.65),0 3px 0 rgba(0,0,0,.35);
     padding-left:.14em;
   }
@@ -78,12 +82,12 @@
   }
   .hud .box.stage-box{background:linear-gradient(180deg,#17b08a,#0b6e57);color:#fff7e8;min-width:92px;border-color:rgba(255,255,255,.3);}
   .stage-box .small{font-size:11px;font-weight:700;opacity:.9;letter-spacing:.04em;}
-  .stage-box .big{font-family:"Jua",sans-serif;font-size:22px;line-height:1.05;text-shadow:0 2px 0 rgba(0,0,0,.25);}
+  .stage-box .big{font-family:var(--display);font-weight:900;font-size:22px;line-height:1.05;text-shadow:0 2px 0 rgba(0,0,0,.25);}
   .score-box{flex:1;}
   .score-box .small,.coin-box .small{font-size:11px;font-weight:700;color:var(--dim);}
-  .score-box .big{font-family:"Jua",sans-serif;font-size:24px;line-height:1.05;color:#ffe9b0;}
+  .score-box .big{font-family:var(--display);font-weight:900;font-size:24px;line-height:1.05;color:#ffe9b0;}
   .coin-box{min-width:82px;align-items:flex-end;text-align:right;}
-  .coin-box .big{font-family:"Jua",sans-serif;font-size:20px;line-height:1.1;color:var(--yellow);display:flex;align-items:center;gap:5px;}
+  .coin-box .big{font-family:var(--display);font-weight:900;font-size:20px;line-height:1.1;color:var(--yellow);display:flex;align-items:center;gap:5px;}
   .coin-icon{
     width:17px;height:17px;border-radius:50%;flex:none;position:relative;
     background:radial-gradient(circle at 35% 30%,#ffe89a,#ffc93c 55%,#d9930d);
@@ -91,7 +95,7 @@
   }
   .coin-icon::after{
     content:"₩"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    font-size:10px; font-weight:900; color:#7a5200; font-family:"Noto Sans KR",sans-serif;
+    font-size:10px; font-weight:900; color:#7a5200; font-family:var(--display);
   }
   .icon-btn{
     width:56px;border-radius:16px;box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.16);
@@ -101,7 +105,7 @@
   .icon-btn:active{transform:scale(.96);}
 
   .timer-row{display:flex;align-items:center;gap:10px;margin:12px 2px 10px;}
-  .timer-num{font-family:"Jua",sans-serif;font-size:22px;min-width:58px;color:#ffe9b0;text-shadow:0 2px 6px rgba(0,0,0,.5);}
+  .timer-num{font-family:var(--display);font-weight:900;font-size:22px;min-width:58px;color:#ffe9b0;text-shadow:0 2px 6px rgba(0,0,0,.5);}
   .timer-num.danger{color:var(--coral);animation:pulse .6s infinite alternate;}
   @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.12)}}
   .timer-track{flex:1;height:15px;border-radius:99px;background:rgba(0,0,0,.5);border:1px solid rgba(255,214,140,.25);overflow:hidden;box-shadow:inset 0 2px 5px rgba(0,0,0,.7);}
@@ -127,6 +131,7 @@
     box-shadow:0 6px 12px rgba(0,0,0,.4);
   }
   .board{
+    -webkit-user-select:none;user-select:none;
     display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;position:relative;
     padding:11px 9px;border-radius:16px;
     background:
@@ -237,7 +242,7 @@
     100%{transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(90deg);opacity:0}
   }
   .float-score{
-    position:absolute;z-index:6;pointer-events:none;font-family:"Jua",sans-serif;font-size:22px;
+    position:absolute;z-index:6;pointer-events:none;font-family:var(--display);font-weight:900;font-size:22px;
     color:#ffd76e;text-shadow:0 2px 0 rgba(60,35,0,.85),0 0 14px rgba(255,201,60,.85);
     animation:floatUp 1s ease-out forwards;transform:translateX(-50%);white-space:nowrap;
   }
@@ -318,7 +323,7 @@
   }
   @keyframes cardIn{from{transform:scale(.85) translateY(18px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
   .card-art{width:92px;height:92px;margin:0 auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5));}
-  .card h2{font-family:"Jua",sans-serif;font-size:30px;margin:8px 0 8px;font-weight:400;color:#ffe9b0;
+  .card h2{font-family:var(--display);font-weight:900;font-size:30px;margin:8px 0 8px;font-weight:400;color:#ffe9b0;
     text-shadow:0 0 14px rgba(255,183,71,.55),0 3px 0 rgba(0,0,0,.35);}
   .card p{margin:0 0 8px;color:var(--sub);line-height:1.65;font-size:15px;}
   .card p b{color:var(--ink);}
@@ -343,10 +348,10 @@
   .result-grid .cell{flex:1;background:rgba(0,0,0,.32);border:1px solid rgba(255,214,140,.28);
     border-radius:15px;padding:10px 6px;box-shadow:inset 0 2px 6px rgba(0,0,0,.5);}
   .result-grid .cell .k{font-size:11px;font-weight:900;color:var(--dim);}
-  .result-grid .cell .v{font-family:"Jua",sans-serif;font-size:22px;color:#ffe9b0;}
+  .result-grid .cell .v{font-family:var(--display);font-weight:900;font-size:22px;color:#ffe9b0;}
   .btn{
     display:block;width:100%;min-height:54px;border-radius:16px;margin-top:11px;
-    font-family:"Jua",sans-serif;font-size:19px;padding:13px;
+    font-family:var(--display);font-weight:900;font-size:19px;padding:13px;
   }
   .btn:active{transform:translateY(3px);}
   .btn.main{background:linear-gradient(180deg,#1cb98f,#0b7a5f);color:#fff7e8;
@@ -364,7 +369,7 @@
   .steps .n{
     flex:none;width:26px;height:26px;border-radius:50%;color:#5c3a00;
     background:linear-gradient(180deg,#ffd76e,#f5a623);
-    font-family:"Jua",sans-serif;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px;
+    font-family:var(--display);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px;
     box-shadow:0 3px 7px rgba(0,0,0,.45);
   }
   /* 보상형 광고 자리 */
@@ -384,7 +389,7 @@
   }
   .ad-play::after{content:"";border-left:20px solid #fff7e8;border-top:12px solid transparent;
     border-bottom:12px solid transparent;margin-left:5px;}
-  .ad-box .ad-title{font-family:"Jua",sans-serif;font-size:24px;margin:4px 0 2px;text-shadow:0 2px 0 rgba(0,0,0,.3);}
+  .ad-box .ad-title{font-family:var(--display);font-weight:900;font-size:24px;margin:4px 0 2px;text-shadow:0 2px 0 rgba(0,0,0,.3);}
   .ad-box .ad-sub{font-size:13px;opacity:.92;}
   .ad-track{height:9px;border-radius:99px;background:rgba(0,0,0,.45);overflow:hidden;margin:14px 0 4px;
     box-shadow:inset 0 2px 4px rgba(0,0,0,.7);}
@@ -401,9 +406,28 @@
   .filler.crate svg{width:52px;height:44px;}
   .filler .filler-label{font-size:10px;font-weight:900;color:#ffe9b0;text-shadow:0 1px 3px rgba(0,0,0,.6);}
   .filler.poster{background:linear-gradient(160deg,#ff8a70,#e64533 70%);border:1px solid rgba(255,255,255,.45);}
-  .filler.poster .poster-big{font-family:"Jua",sans-serif;font-size:30px;color:#fff7e8;line-height:1;
+  .filler.poster .poster-big{font-family:var(--display);font-weight:900;font-size:30px;color:#fff7e8;line-height:1;
     text-shadow:0 3px 0 rgba(120,30,10,.6);}
   .filler.poster .filler-label{color:#ffe9b0;}
+  .stage-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 4px;}
+  .stage-cell{
+    min-height:58px;border-radius:14px;padding:6px 2px 5px;
+    background:linear-gradient(180deg,#2b5a50,#1a3d36);
+    border:1px solid rgba(255,214,140,.35);color:#fff3d9;
+    box-shadow:0 3px 0 #0b2420, 0 6px 12px rgba(0,0,0,.4);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  }
+  .stage-cell .num{font-family:var(--display);font-weight:900;font-size:19px;line-height:1.1;}
+  .stage-cell .st{font-size:11px;letter-spacing:1px;color:var(--yellow);min-height:14px;}
+  .stage-cell .st .off{color:rgba(255,243,217,.25);}
+  .stage-cell.current{outline:3px solid var(--yellow);outline-offset:-1px;}
+  .stage-cell.locked{opacity:.42;box-shadow:none;}
+  .stage-cell.locked .st{color:var(--dim);font-size:10px;font-weight:900;letter-spacing:0;}
+  .stage-cell:not(.locked):active{transform:translateY(2px);}
+  .progress-line{font-size:13px;font-weight:900;color:var(--sub);}
+  .progress-line b{color:var(--yellow);}
+  .footer{margin:16px 4px 0;text-align:center;font-size:11.5px;line-height:1.7;color:var(--dim);word-break:keep-all;}
+  .chip.wide{padding:6px 16px;font-size:14px;}
   @media (max-width:440px){
     .wrap{padding:12px 8px 20px;}
     .sign-text{font-size:24px;}
@@ -489,10 +513,13 @@
   </div>
 
   <div class="stage-row" id="stageRow">
-    <span class="label">스테이지</span>
+    <button class="chip wide" id="stageSelectBtn">스테이지 선택</button>
+    <span class="progress-line" id="progressLine"></span>
+    <button class="chip daily" id="dailyChip">오늘의 선반</button>
   </div>
 
-  <p class="howto"><b>같은 상품 3개</b>를 한 칸에 모으면 정리 완료! 오른쪽 위 <b>동그란 표시</b>가 있는 상품 뒤에는 다른 상품이 숨어 있어서, 앞 상품을 치워야 나와요. 빈 칸이 적으니 옮기는 순서를 잘 생각하세요.</p>
+  <p class="howto" id="howto"><b>같은 상품 3개</b>를 한 칸에 모으면 정리 완료! 오른쪽 위 <b>동그란 표시</b>가 있는 상품 뒤에는 다른 상품이 숨어 있어서, 앞 상품을 치워야 나와요. 빈 칸이 적으니 옮기는 순서를 잘 생각하세요.</p>
+  <p class="footer">개인정보를 수집하지 않아요. 진행 상황은 이 기기에만 저장돼요.<br>편의점 선반 정리왕 v1.0.0</p>
 </div>
 
 <!-- 시작 안내 -->
@@ -510,8 +537,8 @@
       <path d="M24 16 L21 33 M40 16 L38.5 33 M56 16 L57.5 33 M72 16 L75 33" stroke="#f7e3b8" stroke-width="7"/>
       <defs><linearGradient id="winGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#f5a623"/></linearGradient></defs>
     </svg>
-    <h2>선반 정리를 시작해요</h2>
-    <p>뒤섞인 편의점 선반을 깔끔하게 정리하는<br>3매치 퍼즐 프로토타입이에요. 시간이 빠듯하니<br>막히면 힌트·섞기·시간 추가를 써보세요.</p>
+    <h2>편의점 선반 정리왕</h2>
+    <p>뒤섞인 편의점 선반을 깔끔하게 정리하는 3매치 퍼즐이에요.<br>30스테이지를 차례로 클리어하고, 매일 바뀌는<br>오늘의 선반에도 도전해보세요.</p>
     <ul class="steps">
       <li><span class="n">1</span><span>상품을 <b>눌러</b> 집어 드세요.</span></li>
       <li><span class="n">2</span><span>빛나는 <b>빈 칸</b>을 눌러 옮기세요.</span></li>
@@ -519,6 +546,8 @@
       <li><span class="n">4</span><span>오른쪽 위 <b>동그란 표시</b> 뒤에는 다른 상품이 숨어 있어요. 앞 상품을 치우면 나와요!</span></li>
     </ul>
     <button class="btn main" id="startBtn">정리 시작하기</button>
+    <button class="btn gold" id="homeDailyBtn">오늘의 선반 도전</button>
+    <button class="btn ghost" id="homeStageBtn">스테이지 선택</button>
   </div>
 </div>
 
@@ -537,6 +566,8 @@
     <p>타이머가 멈춰 있어요.</p>
     <button class="btn main" id="resumeBtn">계속 정리하기</button>
     <button class="btn ghost" id="pauseRestartBtn">이 스테이지 다시 하기</button>
+    <button class="btn ghost" id="pauseStageBtn">스테이지 선택</button>
+    <button class="btn ghost" id="resetBtn">진행 상황 초기화</button>
   </div>
 </div>
 
@@ -591,14 +622,24 @@
   </div>
 </div>
 
-<!-- 보상형 광고 자리 -->
+<!-- 스테이지 선택 -->
+<div class="overlay" id="stageOverlay">
+  <div class="card">
+    <h2>스테이지 선택</h2>
+    <p class="progress-line" id="stageProgress"></p>
+    <div class="stage-grid" id="stageGrid"></div>
+    <button class="btn ghost" id="stageCloseBtn">닫기</button>
+  </div>
+</div>
+
+<!-- 보상형 광고 -->
 <div class="overlay" id="adOverlay">
   <div class="card">
     <div class="ad-box">
       <span class="ad-tag">광고</span>
       <div class="ad-play" aria-hidden="true"></div>
-      <div class="ad-title">보상형 광고 자리</div>
-      <div class="ad-sub">실제 출시 버전에서는 여기에 광고가 재생돼요</div>
+      <div class="ad-title">광고</div>
+      <div class="ad-sub">광고가 끝나면 보상이 지급돼요</div>
     </div>
     <div class="ad-track"><div class="ad-fill" id="adFill"></div></div>
     <p class="ad-note" id="adNote">광고가 끝나면 보상을 드려요…</p>
@@ -660,14 +701,38 @@
      time: 제한시간(초). 1~2는 튜토리얼처럼 쉽게, 3부터 숨은 상품 등장,
      후반으로 갈수록 종류↑ 숨은 상품↑ 빈 칸↓ 시간 압박↑.
      광고(힌트/섞기/+20초/부활)를 볼 만하되, 부활 30초면 충분히
-     마무리할 수 있는 수준으로 맞췄다. */
+     마무리할 수 있는 수준으로 맞췄다. 총 30스테이지. */
   var STAGES = [
-    {types:6,  hidden:0,  empty:6, time:45, scatter:false},
-    {types:8,  hidden:0,  empty:3, time:55, scatter:true},
-    {types:9,  hidden:3,  empty:3, time:60, scatter:true},
-    {types:11, hidden:6,  empty:3, time:70, scatter:true},
-    {types:12, hidden:8,  empty:2, time:75, scatter:true},
-    {types:14, hidden:11, empty:2, time:85, scatter:true}
+    {types:6, hidden:0, empty:6, time:50, scatter:false},
+    {types:7, hidden:0, empty:3, time:55, scatter:true},
+    {types:8, hidden:3, empty:3, time:60, scatter:true},
+    {types:9, hidden:3, empty:3, time:65, scatter:true},
+    {types:9, hidden:5, empty:2, time:65, scatter:true},
+    {types:10, hidden:6, empty:3, time:70, scatter:true},
+    {types:10, hidden:8, empty:2, time:70, scatter:true},
+    {types:11, hidden:6, empty:3, time:75, scatter:true},
+    {types:11, hidden:8, empty:2, time:75, scatter:true},
+    {types:12, hidden:9, empty:3, time:80, scatter:true},
+    {types:12, hidden:11, empty:2, time:80, scatter:true},
+    {types:13, hidden:9, empty:3, time:85, scatter:true},
+    {types:13, hidden:11, empty:2, time:85, scatter:true},
+    {types:14, hidden:12, empty:3, time:90, scatter:true},
+    {types:14, hidden:14, empty:2, time:90, scatter:true},
+    {types:15, hidden:12, empty:3, time:95, scatter:true},
+    {types:15, hidden:14, empty:2, time:95, scatter:true},
+    {types:15, hidden:15, empty:3, time:95, scatter:true},
+    {types:16, hidden:14, empty:2, time:100, scatter:true},
+    {types:16, hidden:15, empty:3, time:100, scatter:true},
+    {types:16, hidden:17, empty:2, time:100, scatter:true},
+    {types:16, hidden:18, empty:3, time:105, scatter:true},
+    {types:16, hidden:20, empty:2, time:105, scatter:true},
+    {types:16, hidden:21, empty:3, time:110, scatter:true},
+    {types:16, hidden:23, empty:2, time:110, scatter:true},
+    {types:16, hidden:24, empty:3, time:115, scatter:true},
+    {types:15, hidden:21, empty:3, time:105, scatter:true},
+    {types:16, hidden:23, empty:2, time:110, scatter:true},
+    {types:16, hidden:24, empty:3, time:105, scatter:true},
+    {types:16, hidden:23, empty:2, time:100, scatter:true}
   ];
 
   /* ---------------- 상태 ---------------- */
@@ -688,6 +753,32 @@
   var itemSeq = 0;
   var timerId = null, lastTick = 0;
   var soundOn = true, audioCtx = null;
+  /* 진행 저장: 이 기기의 localStorage에만 저장, 개인정보 수집 없음 */
+  var SAVE_KEY = "shelf-king-save-v1";
+  var save = {unlocked:1, stars:{}, best:{}, coins:0, sound:true,
+              dailyDate:"", dailyStreak:0};
+  try{
+    var raw = window.localStorage.getItem(SAVE_KEY);
+    if(raw){
+      var parsed = JSON.parse(raw);
+      if(parsed && typeof parsed === "object"){
+        for(var sk in save) if(sk in parsed) save[sk] = parsed[sk];
+      }
+    }
+  }catch(e){}
+  save.unlocked = Math.min(Math.max(1, save.unlocked|0 || 1), STAGES.length);
+  coins = Math.max(0, save.coins|0);
+  soundOn = save.sound !== false;
+  function persist(){
+    save.coins = coins;
+    save.sound = soundOn;
+    try{ window.localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){}
+  }
+  function totalStars(){
+    var n = 0;
+    for(var k in save.stars) n += save.stars[k]|0;
+    return n;
+  }
   var adTimer = null, adReward = null;
 
   function $(id){ return document.getElementById(id); }
@@ -759,14 +850,20 @@
     var shelfCount = Math.round((cfg.types * 3 - cfg.hidden + cfg.empty) / 3);
     var best = null;
     for(var attempt = 0; attempt < 300; attempt++){
-      /* 숨은 상품: 종류마다 최대 1개씩 뒤에 숨긴다 (한 종류가 전부
+      /* 숨은 상품: 종류마다 최대 2개까지 뒤에 숨긴다 (한 종류가 전부
          숨어버리는 억울한 배치는 만들지 않는다) */
-      var hiddenTypes = shuffleArr(types.slice(), rng).slice(0, cfg.hidden);
-      var hiddenSet = {};
-      hiddenTypes.forEach(function(t){ hiddenSet[t] = true; });
+      var hiddenTypes = [];
+      while(hiddenTypes.length < cfg.hidden){
+        var round = shuffleArr(types.slice(), rng);
+        for(var r = 0; r < round.length && hiddenTypes.length < cfg.hidden; r++){
+          hiddenTypes.push(round[r]);
+        }
+      }
+      var hiddenCount = {};
+      hiddenTypes.forEach(function(t){ hiddenCount[t] = (hiddenCount[t]||0) + 1; });
       var frontPool = [];
       types.forEach(function(t){
-        var n = hiddenSet[t] ? 2 : 3;
+        var n = 3 - (hiddenCount[t] || 0);
         for(var k = 0; k < n; k++) frontPool.push({id: ++itemSeq, type: t});
       });
       shuffleArr(frontPool, rng);
@@ -916,11 +1013,11 @@
     num.classList.toggle("danger", danger);
     fill.classList.toggle("danger", danger);
     fill.style.width = Math.max(0, Math.min(100, timeLeft / timeTotal * 100)) + "%";
-    document.querySelectorAll("#stageRow .chip[data-stage]").forEach(function(ch){
-      ch.classList.toggle("on", mode === "stage" && +ch.dataset.stage === stage);
-    });
     var dailyChip = $("dailyChip");
     if(dailyChip) dailyChip.classList.toggle("on", mode === "daily");
+    var pl = $("progressLine");
+    if(pl) pl.innerHTML = "★ <b>" + totalStars() + "</b>/" + (STAGES.length*3) +
+      " · " + Math.min(save.unlocked, STAGES.length) + "/" + STAGES.length + " 스테이지";
   }
 
   /* ---------------- 게임 흐름 ---------------- */
@@ -931,6 +1028,7 @@
     var cfg = STAGES[stage - 1];
     setup(cfg, Math.random);
     if(stage === 3) toast("뒤 상품 등장! 오른쪽 위 표시 뒤에 숨은 상품이 있어요");
+    else if(stage === STAGES.length) toast("마지막 스테이지! 숨은 상품 " + cfg.hidden + "개, 빈 칸 " + cfg.empty + "개. 행운을 빌어요!");
     else if(stage >= 5) toast("스테이지 " + stage + " — 빈 칸 " + cfg.empty + "개, 숨은 상품 " + cfg.hidden + "개. 순서가 중요해요!");
     else toast("스테이지 " + stage + " — 상품 " + cfg.types + "종류를 " + fmtTime(cfg.time) + " 안에 정리하세요");
   }
@@ -1098,6 +1196,7 @@
     var gained = 300 + (combo - 1) * 100;
     score += gained;
     coins += 10;
+    persist();
     clearedSets++;
     if(combo > 1) timeLeft += 2;   // 빠른 연속 정리는 시간 보너스
 
@@ -1173,8 +1272,27 @@
     $("clearScore").textContent = score.toLocaleString("ko-KR");
     $("clearBonus").textContent = "+" + bonus.toLocaleString("ko-KR");
     $("clearCoins").textContent = "+" + coinGain;
+    if(mode === "daily"){
+      var d = new Date();
+      var today = d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+      if(save.dailyDate !== today){
+        var y = new Date(d.getTime() - 86400000);
+        var yesterday = y.getFullYear() + "-" + (y.getMonth()+1) + "-" + y.getDate();
+        save.dailyStreak = (save.dailyDate === yesterday) ? (save.dailyStreak|0) + 1 : 1;
+        save.dailyDate = today;
+      }
+      if(save.dailyStreak > 1)
+        $("clearMsg").textContent += " 오늘의 선반 " + save.dailyStreak + "일 연속 클리어!";
+    } else {
+      if(stars > (save.stars[stage]|0)) save.stars[stage] = stars;
+      if(score > (save.best[stage]|0)) save.best[stage] = score;
+      if(stage >= save.unlocked && stage < STAGES.length) save.unlocked = stage + 1;
+      if(stage >= STAGES.length)
+        $("clearMsg").textContent = "30스테이지를 모두 정복했어요. 편의점 선반 정리왕 등극!";
+    }
+    persist();
     $("nextBtn").textContent = mode === "daily" ? "스테이지 모드로 →" :
-      (stage >= STAGES.length ? "처음부터 다시 →" : "다음 스테이지 →");
+      (stage >= STAGES.length ? "스테이지 선택 →" : "다음 스테이지 →");
     sfx("win");
     updateHud();
     showOverlay("clearOverlay");
@@ -1272,8 +1390,26 @@
     render(true);
   }
 
-  /* ---------------- 보상형 광고 (프로토타입 자리) ---------------- */
+  /* ---------------- 보상형 광고 ----------------
+     출시 연동 지점: 호스트(앱인토스 등)가
+     window.ShelfKingAds.showRewarded(onReward, onClose)를 제공하면
+     그 광고를 재생하고, 없으면 아래 자리 표시 광고를 보여준다. */
   function showAd(rewardFn){
+    if(window.ShelfKingAds && typeof window.ShelfKingAds.showRewarded === "function"){
+      paused = true;
+      var done = false;
+      window.ShelfKingAds.showRewarded(function(){
+        if(done) return; done = true;
+        paused = false; lastTick = Date.now();
+        rewardFn();
+      }, function(){
+        if(done) return; done = true;
+        paused = false; lastTick = Date.now();
+        if(finished && timeLeft <= 0) showOverlay("failOverlay");
+        toast("광고를 끝까지 봐야 보상을 받아요");
+      });
+      return;
+    }
     adReward = rewardFn;
     paused = true;
     showOverlay("adOverlay");
@@ -1309,7 +1445,7 @@
   function showOverlay(id){ $(id).classList.add("show"); }
   function hideOverlay(id){ $(id).classList.remove("show"); }
   function hideAllOverlays(){
-    ["startOverlay","pauseOverlay","clearOverlay","failOverlay","adOverlay"].forEach(hideOverlay);
+    ["startOverlay","pauseOverlay","clearOverlay","failOverlay","adOverlay","stageOverlay"].forEach(hideOverlay);
   }
 
   /* ---------------- 버튼 연결 ---------------- */
@@ -1357,8 +1493,8 @@
   $("pauseRestartBtn").addEventListener("click", function(){ restartCurrent(); });
   $("nextBtn").addEventListener("click", function(){
     ensureAudio();
-    if(mode === "daily") startStage(1, false);
-    else if(stage >= STAGES.length) startStage(1, false);
+    if(mode === "daily") startStage(save.unlocked, false);
+    else if(stage >= STAGES.length){ hideAllOverlays(); openStageSelect("play"); }
     else startStage(stage + 1, true);
   });
   $("clearReplayBtn").addEventListener("click", function(){ restartCurrent(); });
@@ -1378,6 +1514,7 @@
   });
   $("soundBtn").addEventListener("click", function(){
     soundOn = !soundOn;
+    persist();
     this.textContent = soundOn ? "♪" : "✕";
     this.style.opacity = soundOn ? "1" : ".45";
     if(soundOn){ ensureAudio(); sfx("pick"); }
@@ -1391,25 +1528,93 @@
     lastTick = Date.now();
   });
 
-  /* 스테이지 선택 칩 */
-  (function buildStageRow(){
-    var row = $("stageRow");
+  /* ---------------- 스테이지 선택 / 홈 ---------------- */
+  var stageSelectFrom = "play";
+  function buildStageGrid(){
+    var grid = $("stageGrid");
+    grid.innerHTML = "";
+    $("stageProgress").innerHTML = "★ <b>" + totalStars() + "</b>/" + (STAGES.length*3) +
+      " · 열린 스테이지 " + save.unlocked + "/" + STAGES.length;
     STAGES.forEach(function(_, idx){
+      var n = idx + 1;
+      var lockedStage = n > save.unlocked;
       var b = document.createElement("button");
-      b.className = "chip";
-      b.dataset.stage = idx + 1;
-      b.textContent = idx + 1;
-      b.setAttribute("aria-label", "스테이지 " + (idx + 1));
-      b.addEventListener("click", function(){ ensureAudio(); startStage(idx + 1, false); });
-      row.appendChild(b);
+      b.className = "stage-cell" + (lockedStage ? " locked" : "") +
+        (mode === "stage" && n === stage ? " current" : "");
+      var st = save.stars[n]|0;
+      b.innerHTML = '<span class="num">' + n + '</span><span class="st">' +
+        (lockedStage ? "잠김" : [1,2,3].map(function(k){
+          return '<span class="' + (k <= st ? "" : "off") + '">★</span>';
+        }).join("")) + "</span>";
+      b.setAttribute("aria-label", "스테이지 " + n + (lockedStage ? " (잠김)" : ""));
+      if(lockedStage) b.disabled = true;
+      else b.addEventListener("click", function(){
+        ensureAudio();
+        hideOverlay("stageOverlay");
+        startStage(n, false);
+      });
+      grid.appendChild(b);
     });
-    var daily = document.createElement("button");
-    daily.className = "chip daily";
-    daily.id = "dailyChip";
-    daily.textContent = "오늘의 선반";
-    daily.addEventListener("click", function(){ ensureAudio(); startDaily(); });
-    row.appendChild(daily);
-  })();
+  }
+  function openStageSelect(from){
+    stageSelectFrom = from || "play";
+    paused = true;
+    hideOverlay("startOverlay");
+    hideOverlay("pauseOverlay");
+    buildStageGrid();
+    showOverlay("stageOverlay");
+  }
+  $("stageSelectBtn").addEventListener("click", function(){
+    if(finished) return;
+    ensureAudio();
+    openStageSelect("play");
+  });
+  $("dailyChip").addEventListener("click", function(){ ensureAudio(); startDaily(); });
+  $("homeStageBtn").addEventListener("click", function(){ ensureAudio(); openStageSelect("home"); });
+  $("pauseStageBtn").addEventListener("click", function(){ ensureAudio(); openStageSelect("pause"); });
+  $("stageCloseBtn").addEventListener("click", function(){
+    hideOverlay("stageOverlay");
+    if(stageSelectFrom === "home") showOverlay("startOverlay");
+    else if(stageSelectFrom === "pause") showOverlay("pauseOverlay");
+    else if(!finished){ paused = false; lastTick = Date.now(); }
+  });
+  $("homeDailyBtn").addEventListener("click", function(){
+    ensureAudio();
+    hideOverlay("startOverlay");
+    startDaily();
+  });
+
+  /* 진행 초기화 (두 번 눌러 확인) */
+  var resetArmed = false, resetTimer = null;
+  $("resetBtn").addEventListener("click", function(){
+    if(!resetArmed){
+      resetArmed = true;
+      this.textContent = "정말 초기화할까요? 한 번 더 눌러주세요";
+      var btn = this;
+      resetTimer = setTimeout(function(){
+        resetArmed = false;
+        btn.textContent = "진행 상황 초기화";
+      }, 3000);
+      return;
+    }
+    clearTimeout(resetTimer);
+    resetArmed = false;
+    this.textContent = "진행 상황 초기화";
+    save = {unlocked:1, stars:{}, best:{}, coins:0, sound:soundOn,
+            dailyDate:"", dailyStreak:0};
+    coins = 0;
+    persist();
+    hideAllOverlays();
+    startStage(1, false);
+    paused = true;
+    refreshHome();
+    showOverlay("startOverlay");
+    toast("진행 상황을 초기화했어요");
+  });
+  function refreshHome(){
+    $("startBtn").textContent = save.unlocked > 1 ?
+      "스테이지 " + save.unlocked + " 이어하기" : "정리 시작하기";
+  }
 
   /* 앱을 벗어나면 자동 일시정지 (타이머가 몰래 흐르지 않게) */
   document.addEventListener("visibilitychange", function(){
@@ -1420,8 +1625,13 @@
   });
 
   /* ---------------- 시작 ---------------- */
-  startStage(1, false);
-  paused = true;               // 안내를 읽는 동안 타이머 정지
+  if(!soundOn){
+    $("soundBtn").textContent = "✕";
+    $("soundBtn").style.opacity = ".45";
+  }
+  startStage(save.unlocked, false);
+  paused = true;               // 홈 화면을 보는 동안 타이머 정지
+  refreshHome();
   showOverlay("startOverlay");
 })();
 </script>
