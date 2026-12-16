@@ -22,8 +22,8 @@
       --coral-deep: #f26a3c;
       --yellow: #ffd54f;
       --peach: #ffe0b2;
-      --goldie-bg: #fff7d9;
-      --ginger-bg: #ffefe4;
+      --goldie-bg: #fff2bf;
+      --ginger-bg: #ffdfc9;
       --yt: #ff2d46;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -38,7 +38,7 @@
       background-color: var(--cream);
       background-image:
         radial-gradient(110% 45% at 50% 0%, #ffe9c6 0%, rgba(255,249,240,0) 62%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 110 110'%3E%3Cg fill='%23d39b6a' fill-opacity='0.14'%3E%3Cellipse cx='34' cy='46' rx='9' ry='10.6'/%3E%3Cellipse cx='16' cy='28' rx='4.2' ry='5.4'/%3E%3Cellipse cx='27' cy='21' rx='4.2' ry='5.4'/%3E%3Cellipse cx='39' cy='22' rx='4.2' ry='5.4'/%3E%3Cellipse cx='49' cy='31' rx='4.2' ry='5.4'/%3E%3Cellipse cx='88' cy='94' rx='9' ry='10.6'/%3E%3Cellipse cx='70' cy='76' rx='4.2' ry='5.4'/%3E%3Cellipse cx='81' cy='69' rx='4.2' ry='5.4'/%3E%3Cellipse cx='93' cy='70' rx='4.2' ry='5.4'/%3E%3Cellipse cx='103' cy='79' rx='4.2' ry='5.4'/%3E%3C/g%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 110 110'%3E%3Cg fill='%23d39b6a' fill-opacity='0.17'%3E%3Cellipse cx='34' cy='46' rx='9' ry='10.6'/%3E%3Cellipse cx='16' cy='28' rx='4.2' ry='5.4'/%3E%3Cellipse cx='27' cy='21' rx='4.2' ry='5.4'/%3E%3Cellipse cx='39' cy='22' rx='4.2' ry='5.4'/%3E%3Cellipse cx='49' cy='31' rx='4.2' ry='5.4'/%3E%3Cellipse cx='88' cy='94' rx='9' ry='10.6'/%3E%3Cellipse cx='70' cy='76' rx='4.2' ry='5.4'/%3E%3Cellipse cx='81' cy='69' rx='4.2' ry='5.4'/%3E%3Cellipse cx='93' cy='70' rx='4.2' ry='5.4'/%3E%3Cellipse cx='103' cy='79' rx='4.2' ry='5.4'/%3E%3C/g%3E%3C/svg%3E");
     }
     .wrap {
       max-width: 480px;
@@ -51,8 +51,8 @@
       position: relative; text-align: center;
       padding: 22px 16px 20px;
       border-radius: 32px;
-      background: linear-gradient(175deg, #fffdf6 0%, #ffefd4 100%);
-      border: 3px solid #fff;
+      background: linear-gradient(178deg, #fff9ea 0%, #ffe2ad 100%);
+      border: 4px solid #fff;
       box-shadow: 0 14px 30px rgba(226, 140, 86, .18), 0 2px 0 #fff inset;
       overflow: hidden;
     }
@@ -129,12 +129,12 @@
       transition: transform .16s ease, box-shadow .16s ease;
     }
     .item.goldie {
-      background: linear-gradient(180deg, #fffdf3 0%, var(--goldie-bg) 100%);
-      box-shadow: 0 10px 22px rgba(206, 158, 58, .16), 0 2px 0 #fff inset;
+      background: linear-gradient(180deg, #fffdf0 0%, var(--goldie-bg) 100%);
+      box-shadow: 0 6px 0 #ffe08a, 0 16px 24px rgba(198, 150, 48, .22), 0 2px 0 #fff inset;
     }
     .item.ginger {
-      background: linear-gradient(180deg, #fffaf6 0%, var(--ginger-bg) 100%);
-      box-shadow: 0 10px 22px rgba(226, 140, 86, .16), 0 2px 0 #fff inset;
+      background: linear-gradient(180deg, #fffaf4 0%, var(--ginger-bg) 100%);
+      box-shadow: 0 6px 0 #ffc3a3, 0 16px 24px rgba(226, 130, 76, .22), 0 2px 0 #fff inset;
     }
     .item:nth-child(odd) { transform: rotate(-.35deg); }
     .item:nth-child(even) { transform: rotate(.35deg); }
@@ -170,6 +170,11 @@
       color: #ab9377; background: #fff;
       border: 2px dashed #f3ddc4; padding: 2px 8px; border-radius: 999px;
       transform: rotate(-2deg);
+    }
+    .time {
+      display: inline-block; font-size: 10.5px; font-weight: 800;
+      letter-spacing: .04em; color: #4d7a5f; background: #e6f7e9;
+      border: 1.5px solid #fff; padding: 2px 8px; border-radius: 999px;
     }
     .title {
       margin: 7px 0 0; font-size: 15.5px; font-weight: 800;
@@ -244,6 +249,15 @@
     }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
 
+    .divider {
+      display: flex; align-items: center; gap: 10px; margin: 22px 4px 0;
+      font-size: 13px; color: #d9a97a;
+    }
+    .divider::before, .divider::after {
+      content: ""; flex: 1; height: 0;
+      border-top: 2px dashed #f0d3b2;
+    }
+
     /* ── info / footer ── */
     .info {
       margin-top: 24px; padding: 17px 17px;
@@ -315,6 +329,8 @@
         Watch on YouTube ↗
       </a>
     </header>
+
+    <div class="divider" aria-hidden="true">🐾</div>
 
     <main class="list" id="list" aria-live="polite"></main>
 
@@ -435,6 +451,7 @@
                 '<div class="tag-row">' +
                   '<span class="chef-tag ' + chefKey + '">' + esc(it.chefName || "🐾 Chef") + "</span>" +
                   '<span class="ep">Ep.' + esc(it.ep) + "</span>" +
+                  '<span class="time">⏱ 40 sec</span>' +
                 "</div>" +
                 '<h2 class="title">' + esc(it.title) + "</h2>" +
               "</div>" +
