@@ -116,7 +116,7 @@
     <main class="list" id="list" aria-live="polite"></main></div>
     
 
-    <section style="margin-bottom:30px"><h2 style="text-align:center;margin:0 0 14px;font-size:20px;font-weight:800">토스 오늘의 특가 <span id="dealTimer" style="color:#e5484d;font-size:16px"></span></h2><div id="tossList" style="display:grid;gap:12px"></div></section><section class="info">
+    <section style="margin-bottom:30px"><h2 style="text-align:center;margin:0 0 14px;font-size:20px;font-weight:800">토스 오늘의 특가 <span id="dealTimer" style="color:#e5484d;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap"></span></h2><div id="tossList" style="display:grid;gap:12px"></div></section><section class="info">
       <p><strong>이용 안내</strong> — 각 회차 영상에 고정해 둔 상품과 같은 링크입니다. 버튼을 누르면 상품 페이지로 이동합니다.</p>
       <p>가격·재고·배송 조건은 각 쇼핑몰 기준이며, 시점에 따라 달라질 수 있습니다.</p>
     </section>
@@ -268,5 +268,23 @@ render();
       gtag("event", "select_content", { content_type: kind, link_url: a.href, outbound: true });
     }, true);
   </script>
-<script>setInterval(function(){var n=new Date(),e=new Date(n);e.setHours(24,0,0,0);var d=Math.floor((e-n)/1000),h=String(Math.floor(d/3600)).padStart(2,"0"),m=String(Math.floor(d%3600/60)).padStart(2,"0"),sec=String(d%60).padStart(2,"0");document.getElementById("dealTimer").textContent=h+":"+m+":"+sec+" 남음"},1000)</script></body>
+<script>
+    /* 토스 하루특가는 한국시간 자정에 끝나므로, 보는 사람 위치와 상관없이 한국시간 기준으로 남은시간을 셉니다. */
+    (function () {
+      var el = document.getElementById("dealTimer");
+      if (!el) return;
+      function tick() {
+        var now = new Date();
+        var kst = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+        var end = new Date(kst); end.setHours(24, 0, 0, 0);
+        var d = Math.max(0, Math.floor((end - kst) / 1000));
+        var h = String(Math.floor(d / 3600)).padStart(2, "0");
+        var m = String(Math.floor(d % 3600 / 60)).padStart(2, "0");
+        var sec = String(d % 60).padStart(2, "0");
+        el.textContent = "남은시간 " + h + ":" + m + ":" + sec;
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script></body>
 </html>
