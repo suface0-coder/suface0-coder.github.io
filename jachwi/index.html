@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#fff7f0" />
   <title>자취백과 | 쇼츠에 나온 살림 꿀템 모음</title>
-  <meta name="description" content="유튜브 쇼츠 '자취백과'에서 소개한 살림 꿀템을 한 번에 모았습니다. 세탁기 쉰내, 싱크대 냄새, 옷장 정리, 욕실 거울 김서림까지 회차별로 확인하세요." />
+  <meta name="description" content="유튜브 쇼츠 '자취백과'에서 소개한 살림 꿀템과 쿠팡 링크를 한 번에 모았습니다. 세탁기 쉰내, 싱크대 냄새, 옷장 정리, 욕실 거울 김서림, 전자레인지 청소, 가구 먼지까지 회차별로 확인하세요." />
   <link rel="canonical" href="https://suface0-coder.github.io/jachwi/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="자취백과 | 쇼츠에 나온 살림 꿀템 모음" />
-  <meta property="og:description" content="쇼츠에 나온 살림 꿀템 모음 — 회차별로 한눈에 보고 바로 확인하세요." />
+  <meta property="og:description" content="쇼츠에 나온 살림 꿀템 모음 — 회차별 상품 링크를 한눈에 보고 바로 확인하세요." />
   <meta property="og:url" content="https://suface0-coder.github.io/jachwi/" />
   <meta property="og:site_name" content="자취백과" />
   <meta name="twitter:card" content="summary" />
@@ -45,7 +45,7 @@
     }
 
     /* ── header ── */
-    header { text-align: center; margin-bottom: 26px; }
+    header { text-align: center; margin-bottom: 24px; }
     .logo {
       width: 62px; height: 62px; margin: 0 auto 12px;
       display: flex; align-items: center; justify-content: center;
@@ -70,7 +70,7 @@
     .channel svg { flex: none; }
 
     /* ── list ── */
-    .list { display: grid; gap: 12px; margin-top: 24px; }
+    .list { display: grid; gap: 12px; margin-top: 22px; }
     .item {
       display: block; background: var(--card);
       border: 1px solid var(--line); border-radius: 18px;
@@ -83,18 +83,25 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 21px; background: var(--accent-soft);
     }
+    .head-text { min-width: 0; flex: 1; }
     .ep {
       display: inline-block; font-size: 11.5px; font-weight: 800;
       letter-spacing: .02em; color: var(--accent);
       background: var(--accent-soft); padding: 3px 9px; border-radius: 8px;
     }
-    .name { margin: 3px 0 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
-    .desc { margin: 0 0 12px; font-size: 13.5px; color: var(--sub); }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 13px; }
-    .tag {
-      font-size: 12px; font-weight: 600; color: #8a5a44;
-      background: #fdf1e8; border-radius: 7px; padding: 3px 8px;
+    .title { margin: 5px 0 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.38; }
+    .video-link {
+      flex: none; align-self: flex-start;
+      font-size: 12px; font-weight: 700; color: var(--yt);
+      text-decoration: none; white-space: nowrap;
+      padding: 5px 9px; border-radius: 8px; background: #fff2f4;
     }
+    .product {
+      margin: 0 0 12px; font-size: 14px; color: #4a3f38;
+      background: #fdf6f0; border-left: 3px solid #f3d2bd;
+      padding: 9px 11px; border-radius: 0 9px 9px 0;
+    }
+    .product b { display: block; font-size: 11.5px; font-weight: 800; color: #a4705a; letter-spacing: .02em; margin-bottom: 2px; }
 
     /* ── buttons ── */
     .btn {
@@ -152,19 +159,19 @@
       <div class="logo" aria-hidden="true">🏠</div>
       <h1>자취백과</h1>
       <p class="lead">쇼츠에 나온 살림 꿀템 모음</p>
-      <a class="channel" href="https://www.youtube.com/@jachwi_wiki" target="_blank" rel="noopener">
+      <a class="channel" href="https://www.youtube.com/@jachwi_wiki" target="_blank" rel="noopener noreferrer">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M9 7.5v9l7.5-4.5L9 7.5z" />
         </svg>
-        유튜브에서 영상 보기
+        유튜브 채널 열기
       </a>
     </header>
 
     <main class="list" id="list" aria-live="polite"></main>
 
     <section class="info">
-      <p><strong>링크 안내</strong> — 상품 링크는 쿠팡 파트너스 승인 후 회차별로 연결됩니다.</p>
-      <p>그동안에는 영상에 나온 소품 이름을 그대로 검색해 보세요. 이름이 가장 정확합니다.</p>
+      <p><strong>이용 안내</strong> — 각 회차 영상에 고정해 둔 상품과 같은 링크입니다. 버튼을 누르면 쿠팡 상품 페이지로 이동합니다.</p>
+      <p>가격·재고·배송 조건은 쿠팡 기준이며, 시점에 따라 달라질 수 있습니다.</p>
     </section>
 
     <footer>
@@ -179,41 +186,58 @@
     /* ───────────────────────────────────────────────
        회차 추가 방법:
        아래 배열 맨 위에 한 덩어리만 붙여 넣으면 됩니다.
-       link 에 실제 쿠팡 파트너스 URL 을 넣으면 버튼이 자동으로 활성화되고,
-       비워두면 '링크 준비 중' 상태로 표시됩니다.
+       link 에 상품 URL 을 넣으면 버튼이 바로 활성화되고,
+       비워두면 '링크 준비 중' 안내로 표시됩니다.
+       title  = 영상 제목,  product = 영상 고정댓글에 적힌 상품명 그대로
     ─────────────────────────────────────────────── */
     const ITEMS = [
       {
+        ep: 6,
+        emoji: "🧽",
+        title: "가구 먼지, 2주에 한 번이면 끝납니다",
+        product: "청소해결사 초극세사 손걸레 40x60cm 5개",
+        video: "https://www.youtube.com/shorts/9P280-BNxvI",
+        link: "https://link.coupang.com/a/jwAqnQTwaq"
+      },
+      {
+        ep: 5,
+        emoji: "🍜",
+        title: "전자레인지 기름때, 물 한 컵이면 끝납니다",
+        product: "홈백신 1분 스팀 전자레인지 클리너 10p",
+        video: "https://www.youtube.com/shorts/IWeBAyUuWsk",
+        link: "https://link.coupang.com/a/jwArI264Jw"
+      },
+      {
         ep: 4,
         emoji: "🪞",
-        name: "욕실 거울 김서림 방지",
-        desc: "샤워할 때마다 뿌옇게 되는 거울, 한 번 발라두면 다음 날까지 맑게.",
-        tags: ["린스", "발수 코팅"],
-        link: ""
+        title: "욕실 거울 물때·김서림, 린스 한 방울이면 끝납니다",
+        product: "불스원 레인OK 김서림방지 스프레이 280ml 2개",
+        video: "https://www.youtube.com/shorts/WNlrCMpek48",
+        link: "https://link.coupang.com/a/jwAsMNLPfE"
       },
       {
         ep: 3,
         emoji: "🧺",
-        name: "옷장 공간 2배 활용",
-        desc: "좁은 옷장에 옷을 두 배로 거는 방법. 고리 두 개면 충분합니다.",
-        tags: ["캔 고리", "옷걸이 연결 고리"],
-        link: ""
+        title: "좁은 원룸 옷장, 옷걸이 안 바꾸고 2배 넓히는 법",
+        product: "리빙홈디테일 옷걸이 연결고리 60개",
+        video: "https://www.youtube.com/shorts/MjmYzw4LL4g",
+        link: "https://link.coupang.com/a/jwAtMnz3q8"
       },
       {
         ep: 2,
         emoji: "🚿",
-        name: "싱크대 배수구 냄새 차단",
-        desc: "올라오는 하수구 냄새를 막는 가장 단순한 교체품.",
-        tags: ["스텐 얕은 거름망"],
-        link: ""
+        title: "싱크대 배수구 냄새 올라올 때 락스 붓지 마세요",
+        product: "레인보우샵 과탄산소다 프리미엄 1kg",
+        video: "https://www.youtube.com/shorts/JTk92p7okRk",
+        link: "https://link.coupang.com/a/jwAuRh5zr2"
       },
       {
         ep: 1,
         emoji: "🫧",
-        name: "세탁기 쉰내 제거",
-        desc: "꿉꿉한 세탁기 냄새, 통세척 한 번으로 잡는 재료.",
-        tags: ["과탄산소다 100%"],
-        link: ""
+        title: "빨래에서 쉰내 나면 90%가 여기 때문입니다",
+        product: "홈스타 바르는 곰팡이 싹 120ml",
+        video: "https://www.youtube.com/shorts/2pJHo9GApIE",
+        link: "https://link.coupang.com/a/jwBm0RuDoy"
       }
     ];
 
@@ -237,27 +261,28 @@
     function render() {
       LIST.innerHTML = ITEMS.map(function (it, i) {
         const hasLink = typeof it.link === "string" && it.link.trim() !== "";
-        const tags = (it.tags || []).map(function (t) {
-          return '<span class="tag">' + esc(t) + "</span>";
-        }).join("");
 
         const action = hasLink
-          ? '<a class="btn btn-ready" href="' + esc(it.link) + '" target="_blank" rel="noopener sponsored nofollow">' +
-              "상품 링크 열기 ↗</a>"
+          ? '<a class="btn btn-ready" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer sponsored nofollow">' +
+              "쿠팡에서 상품 보기 ↗</a>"
           : '<button class="btn btn-soon" type="button" data-idx="' + i + '" title="곧 상품 링크가 연결됩니다">' +
               "링크 준비 중</button>";
+
+        const videoBtn = it.video
+          ? '<a class="video-link" href="' + esc(it.video) + '" target="_blank" rel="noopener noreferrer">영상 보기 ↗</a>'
+          : "";
 
         return (
           '<article class="item">' +
             '<div class="item-top">' +
               '<div class="emoji" aria-hidden="true">' + esc(it.emoji || "🧼") + "</div>" +
-              "<div>" +
+              '<div class="head-text">' +
                 '<span class="ep">' + esc(it.ep) + "화</span>" +
-                '<h2 class="name">' + esc(it.name) + "</h2>" +
+                '<h2 class="title">' + esc(it.title) + "</h2>" +
               "</div>" +
+              videoBtn +
             "</div>" +
-            '<p class="desc">' + esc(it.desc) + "</p>" +
-            (tags ? '<div class="tags">' + tags + "</div>" : "") +
+            '<p class="product"><b>영상 속 상품</b>' + esc(it.product) + "</p>" +
             action +
           "</article>"
         );
