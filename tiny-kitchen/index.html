@@ -180,17 +180,7 @@
       margin: 7px 0 0; font-size: 15.5px; font-weight: 800;
       letter-spacing: -0.02em; line-height: 1.35; color: #3b2c20;
     }
-    .watch {
-      flex: none; align-self: flex-start; margin-top: 1px;
-      display: inline-flex; align-items: center; gap: 3px;
-      font-size: 11.5px; font-weight: 800; color: #e0243f;
-      text-decoration: none; white-space: nowrap;
-      padding: 7px 11px; border-radius: 999px;
-      background: #fff; border: 2px solid #ffd6dd;
-      box-shadow: 0 3px 0 #ffe3e8;
-      transition: transform .12s ease, box-shadow .12s ease;
-    }
-    .watch:active, .watch:hover { transform: translateY(2px); box-shadow: 0 1px 0 #ffe3e8; }
+    .actions { display: grid; gap: 9px; }
 
     .new {
       position: absolute; top: -11px; right: 16px;
@@ -230,6 +220,13 @@
       box-shadow: 0 6px 0 #c9502a, 0 12px 20px rgba(242, 106, 60, .25);
     }
     .btn-ready:active, .btn-ready:hover { transform: translateY(4px); box-shadow: 0 2px 0 #c9502a, 0 7px 13px rgba(242, 106, 60, .2); }
+    .btn-watch {
+      color: #dc1f3b; background: #fff; border: 2px solid #ffd6dd;
+      box-shadow: 0 5px 0 #ffe1e7;
+      min-height: 50px; font-size: 14px;
+    }
+    .btn-watch:active, .btn-watch:hover { transform: translateY(3px); box-shadow: 0 2px 0 #ffe1e7; background: #fff7f9; }
+    .btn-watch svg { flex: none; }
     .btn-soon {
       color: #c09468; background: #fffaf0;
       border: 3px dashed #f2cba4;
@@ -299,7 +296,7 @@
       .emoji { width: 46px; height: 46px; font-size: 21px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .item, .btn, .channel, .watch, .toast { transition: none; }
+      .item, .btn, .channel, .toast { transition: none; }
       .logo, .soon-note .dot { animation: none; }
       .item:nth-child(n) { transform: none; }
     }
@@ -436,8 +433,10 @@
               "Shop on AliExpress ↗</button>" +
             '<p class="soon-note"><span class="dot"></span>Coming Soon</p>';
 
-        const watchLink = it.video
-          ? '<a class="watch" href="' + esc(it.video) + '" target="_blank" rel="noopener noreferrer">Watch ↗</a>'
+        const watchBtn = it.video
+          ? '<a class="btn btn-watch" href="' + esc(it.video) + '" target="_blank" rel="noopener noreferrer">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>' +
+              "Watch the short ↗</a>"
           : "";
 
         const newBadge = it.isNew ? '<span class="new">New</span>' : "";
@@ -455,11 +454,10 @@
                 "</div>" +
                 '<h2 class="title">' + esc(it.title) + "</h2>" +
               "</div>" +
-              watchLink +
             "</div>" +
             '<p class="desc">' + esc(it.desc) + "</p>" +
             '<p class="product"><b>🍴 Kitchen pick</b>' + esc(it.shop) + "</p>" +
-            action +
+            '<div class="actions">' + watchBtn + action + "</div>" +
           "</article>"
         );
       }).join("");
