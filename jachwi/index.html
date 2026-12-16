@@ -25,7 +25,7 @@
     :root{
       --bg:#f7f7f5; --card:#fff; --ink:#1c1c1a; --sub:#76736c;
       --line:#e9e7e1; --accent:#e8552f; --accent-dark:#c93f1d;
-      --ohou:#35c5f0; --soft:#f4f3ef; --radius:20px;
+      --toss:#3182f6; --soft:#f4f3ef; --radius:20px;
     }
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     html{-webkit-text-size-adjust:100%}
@@ -76,7 +76,7 @@
     .btn:active{transform:scale(.985)}
     .btn-coupang{background:var(--accent);color:#fff}
     .btn-coupang:active{background:var(--accent-dark)}
-    .btn-ohou{background:var(--ohou);color:#fff}
+    .btn-toss{background:var(--toss);color:#fff}
     .btn-watch{background:#fff;color:var(--ink);border-color:var(--line)}
     .btn-soon{background:var(--soft);color:#a19a8d;border:1px dashed #ddd9cf}
     .btn svg{flex:none}
@@ -114,6 +114,7 @@
     </header>
 
     <main class="list" id="list" aria-live="polite"></main>
+    <section style="margin-top:34px"><p class="eyebrow" style="text-align:center">토스쇼핑 특가</p><h2 style="text-align:center;margin:0 0 18px;font-size:22px;font-weight:800">오늘의 특가</h2><div class="list" id="tossList"></div></section>
 
     <section class="info">
       <p><strong>이용 안내</strong> — 각 회차 영상에 고정해 둔 상품과 같은 링크입니다. 버튼을 누르면 상품 페이지로 이동합니다.</p>
@@ -121,7 +122,7 @@
     </section>
 
     <footer>
-      <p class="fair">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p class="fair">이 포스팅은 쿠팡 파트너스 및 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       <p class="copy">&copy; 2026 자취백과</p>
     </footer>
   </div>
@@ -216,7 +217,7 @@
         return '<button class="btn btn-soon" type="button" data-idx="' + i + '" title="곧 상품 링크가 연결됩니다">링크 준비 중</button>';
       }
       return shops.map(function (s) {
-        const cls = s.store === "ohou" ? "btn btn-ohou" : "btn btn-coupang";
+        const cls = s.store === "toss" ? "btn btn-toss" : "btn btn-coupang";
         return '<a class="' + cls + '" data-store="' + esc(s.store || "shop") + '" href="' + esc(s.url) +
           '" target="_blank" rel="noopener noreferrer sponsored nofollow">' + esc(s.label || "상품 보기") + "</a>";
       }).join("");
@@ -250,7 +251,16 @@
         btn.addEventListener("click", function () { showToast("곧 상품 링크가 연결됩니다!"); });
       });
     }
-    render();
+    const TOSS_ITEMS=[
+{title:"허만두 잎새만두 세트",product:"알찬고기 1.4kg + 알찬김치 1.4kg",url:"https://toss.shopping/_m/3iYFI8Vc",img:""},
+{title:"스파클 생수 80개",product:"무라벨 500ml 80개",url:"https://toss.shopping/_m/XNdYFJ8e",img:""},
+{title:"청우 초코파이 찰떡",product:"860g 1박스",url:"https://toss.shopping/_m/zpumUrrf",img:""},
+{title:"서귀포 조생 감귤 10kg",product:"최고 15Brix",url:"https://toss.shopping/_m/BKhXe0Vh",img:""},
+{title:"농심 신라면 20개",product:"120g 20개",url:"https://toss.shopping/_m/pN5MPWnk",img:""},
+{title:"스파클 생수 40병",product:"무라벨 500ml 40병",url:"https://toss.shopping/_m/d0FWpC79",img:""}
+];
+document.getElementById("tossList").innerHTML=TOSS_ITEMS.map(function(it){return '<article class="item"><div class="body"><h2 class="title">'+esc(it.title)+'</h2><p class="product"><b>토스쇼핑</b><span>'+esc(it.product)+'</span></p><div class="actions"><a class="btn btn-toss" data-store="toss" href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer sponsored nofollow">토스에서 상품 보기</a></div></div></article>'}).join("");
+render();
   </script>
 
   <script>
