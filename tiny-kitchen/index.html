@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fffaf2" />
+  <title>Tiny Animal Kitchen | Kitchen Picks &amp; Recipes</title>
+  <meta name="description" content="Cute animal chefs making Korean food in 40 seconds. Watch every Tiny Animal Kitchen short and find the kitchen gear used in each episode — mini stone bowls, frypans, skillets and saucepans." />
+  <link rel="canonical" href="https://suface0-coder.github.io/tiny-kitchen/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tiny Animal Kitchen | Kitchen Picks &amp; Recipes" />
+  <meta property="og:description" content="Cute animal chefs, tiny kitchens, real recipes. Watch the shorts and shop the gear from each episode." />
+  <meta property="og:url" content="https://suface0-coder.github.io/tiny-kitchen/" />
+  <meta property="og:site_name" content="Tiny Animal Kitchen" />
+  <meta name="twitter:card" content="summary" />
+  <style>
+    :root {
+      --bg: #fffaf2;
+      --bg2: #ffeed9;
+      --card: #ffffff;
+      --ink: #241d17;
+      --sub: #6f635a;
+      --line: #f0dfcb;
+      --accent: #e8552f;
+      --accent-soft: #ffe9e0;
+      --yt: #ff0033;
+      --ali: #ff6a00;
+      --ali-soft: #fff1e6;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+        Arial, sans-serif;
+      background: var(--bg);
+      background-image: radial-gradient(120% 60% at 50% 0%, var(--bg2) 0%, rgba(255,250,242,0) 62%);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-wrap: break-word;
+    }
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: calc(28px + env(safe-area-inset-top)) 18px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    /* ── header ── */
+    header { text-align: center; margin-bottom: 24px; }
+    .logo {
+      width: 66px; height: 66px; margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 1px; font-size: 27px; border-radius: 21px;
+      background: #fff; border: 1px solid var(--line);
+      box-shadow: 0 8px 22px rgba(232, 85, 47, .10);
+    }
+    h1 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: -0.03em; }
+    .lead { margin: 6px 0 0; font-size: 14px; color: var(--sub); }
+
+    /* ── channel button ── */
+    .channel {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin: 18px auto 0; width: 100%;
+      min-height: 50px; padding: 13px 18px;
+      font-size: 15px; font-weight: 700; color: #fff; text-decoration: none;
+      background: var(--yt); border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(255, 0, 51, .18);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .channel:active { transform: scale(.985); box-shadow: 0 4px 12px rgba(255, 0, 51, .2); }
+    .channel svg { flex: none; }
+
+    /* ── list ── */
+    .list { display: grid; gap: 12px; margin-top: 22px; }
+    .item {
+      display: block; background: var(--card);
+      border: 1px solid var(--line); border-radius: 18px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 6px 18px rgba(36, 29, 23, .045);
+    }
+    .item-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .emoji {
+      flex: none; width: 42px; height: 42px; border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; background: var(--accent-soft); line-height: 1;
+    }
+    .head-text { min-width: 0; flex: 1; }
+    .ep {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      letter-spacing: .06em; text-transform: uppercase; color: var(--accent);
+      background: var(--accent-soft); padding: 3px 9px; border-radius: 8px;
+    }
+    .title { margin: 6px 0 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+    .video-link {
+      flex: none; align-self: flex-start; margin-top: 2px;
+      font-size: 12px; font-weight: 700; color: var(--yt);
+      text-decoration: none; white-space: nowrap;
+      padding: 5px 9px; border-radius: 8px; background: #fff2f4;
+    }
+    .desc { margin: 0 0 10px; font-size: 13.5px; color: var(--sub); }
+    .product {
+      margin: 0 0 12px; font-size: 14px; color: #4a3f38;
+      background: #fdf6f0; border-left: 3px solid #f3d2bd;
+      padding: 9px 11px; border-radius: 0 9px 9px 0;
+    }
+    .product b {
+      display: block; font-size: 11px; font-weight: 800; color: #a4705a;
+      letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px;
+    }
+
+    /* ── buttons ── */
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      width: 100%; min-height: 48px; padding: 12px 14px;
+      font-family: inherit; font-size: 14.5px; font-weight: 700;
+      border-radius: 12px; border: 1px solid transparent;
+      cursor: pointer; text-decoration: none;
+      transition: transform .12s ease, background .15s ease;
+    }
+    .btn:active { transform: scale(.985); }
+    .btn-ready { background: var(--ali); color: #fff; box-shadow: 0 6px 16px rgba(255, 106, 0, .18); }
+    .btn-soon {
+      background: #f8f1ea; color: #a3927f;
+      border-color: #ecdccb; border-style: dashed;
+    }
+    .soon-note {
+      margin: 7px 0 0; text-align: center;
+      font-size: 11px; font-weight: 700; letter-spacing: .05em;
+      text-transform: uppercase; color: #b9a795;
+    }
+
+    /* ── info / footer ── */
+    .info {
+      margin-top: 22px; padding: 16px;
+      background: #fffdfb; border: 1px solid var(--line); border-radius: 16px;
+      font-size: 13px; color: var(--sub);
+    }
+    .info p { margin: 0 0 8px; }
+    .info p:last-child { margin-bottom: 0; }
+    .info strong { color: var(--ink); }
+    footer { margin-top: 24px; text-align: center; }
+    .fair {
+      margin: 0 auto; max-width: 420px;
+      font-size: 11px; line-height: 1.65; color: #9c8d80;
+    }
+    .copy { margin: 14px 0 0; font-size: 11.5px; color: #b6a79a; }
+
+    /* ── toast ── */
+    .toast {
+      position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 18px);
+      max-width: calc(100% - 36px);
+      padding: 12px 18px; border-radius: 999px;
+      background: rgba(36, 29, 23, .93); color: #fff;
+      font-size: 13.5px; font-weight: 600; white-space: nowrap;
+      opacity: 0; pointer-events: none; z-index: 50;
+      transition: opacity .22s ease, transform .22s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    :focus-visible { outline: 3px solid rgba(232, 85, 47, .55); outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .item, .btn, .channel, .toast { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo" aria-hidden="true"><span>🐾</span><span>🍳</span></div>
+      <h1>Tiny Animal Kitchen</h1>
+      <p class="lead">Cute Animal Chefs · Kitchen Picks &amp; Recipes</p>
+      <a class="channel" href="https://www.youtube.com/@TinyAnimalKitchenShorts" target="_blank" rel="noopener noreferrer">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M9 7.5v9l7.5-4.5L9 7.5z" />
+        </svg>
+        Watch on YouTube ↗
+      </a>
+    </header>
+
+    <main class="list" id="list" aria-live="polite"></main>
+
+    <section class="info">
+      <p><strong>How this page works</strong> — Every short is a 40-second recipe from a tiny animal chef. Tap <em>Watch</em> to open the video; the full recipe is pinned in its comments.</p>
+      <p><strong>Kitchen picks</strong> — Each episode lists the gear that suits the dish. Product buttons are being connected now and switch on as soon as each link is live.</p>
+    </section>
+
+    <footer>
+      <p class="fair">Disclosure: Some links on this page are affiliate links. As an AliExpress Associate, I may earn a small commission from qualifying purchases at no extra cost to you.</p>
+      <p class="copy">© 2026 Tiny Animal Kitchen</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ───────────────────────────────────────────────
+       To add an episode: copy one block to the top of ITEMS.
+       link  — put the AliExpress affiliate URL in and the button
+               goes live instantly (orange, "sponsored nofollow").
+               Leave it "" and the card shows the Coming Soon state.
+       shop  — the kitchen item recommended for that episode.
+       video — the YouTube Shorts URL.
+    ─────────────────────────────────────────────── */
+    const ITEMS = [
+      {
+        ep: 4,
+        emoji: "🐱🍳",
+        title: "Cheese Cat Chef Makes Bibimbap",
+        desc: "Rice, rainbow vegetables and a runny egg, sizzled in a hot stone bowl by the fluffiest cat chef.",
+        shop: "Mini Stone Bowl / Bibimbap Pan",
+        video: "https://www.youtube.com/shorts/i9QNdFs1PQU",
+        link: ""
+      },
+      {
+        ep: 3,
+        emoji: "🐱🍝",
+        title: "Cheese Cat Chef Makes Creamy Carbonara Buldak",
+        desc: "Fire noodles tamed with a creamy carbonara sauce and a snowfall of cheese.",
+        shop: "Mini Non-Stick Frypan & Cute Silicone Spatula",
+        video: "https://www.youtube.com/shorts/m-jVW1PVdhI",
+        link: ""
+      },
+      {
+        ep: 2,
+        emoji: "🐶🍳",
+        title: "Golden Retriever Chef Makes Kimchi Fried Rice",
+        desc: "Day-old rice, punchy kimchi and a sunny-side-up egg — weeknight dinner, dog-approved.",
+        shop: "Mini Cast Iron Skillet & Egg Mold",
+        video: "https://www.youtube.com/shorts/e4jbp3K1cAg",
+        link: ""
+      },
+      {
+        ep: 1,
+        emoji: "🐶🌶️",
+        title: "Golden Retriever Chef Makes Tteokbokki",
+        desc: "Chewy rice cakes simmered in sweet-and-spicy gochujang sauce, straight from the street stall.",
+        shop: "Mini Ceramic Saucepan & Tongs",
+        video: "https://www.youtube.com/shorts/bbkxIhklYPc",
+        link: ""
+      }
+    ];
+
+    const LIST = document.getElementById("list");
+    const TOAST = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      TOAST.textContent = msg;
+      TOAST.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { TOAST.classList.remove("show"); }, 2200);
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function render() {
+      LIST.innerHTML = ITEMS.map(function (it, i) {
+        const hasLink = typeof it.link === "string" && it.link.trim() !== "";
+
+        const action = hasLink
+          ? '<a class="btn btn-ready" href="' + esc(it.link.trim()) + '" target="_blank" rel="noopener noreferrer sponsored nofollow">' +
+              "Shop on AliExpress ↗</a>"
+          : '<button class="btn btn-soon" type="button" data-idx="' + i + '">' +
+              "Shop on AliExpress ↗</button>" +
+            '<p class="soon-note">Coming Soon</p>';
+
+        const videoLink = it.video
+          ? '<a class="video-link" href="' + esc(it.video) + '" target="_blank" rel="noopener noreferrer">Watch ↗</a>'
+          : "";
+
+        return (
+          '<article class="item">' +
+            '<div class="item-top">' +
+              '<div class="emoji" aria-hidden="true">' + esc(it.emoji || "🐾") + "</div>" +
+              '<div class="head-text">' +
+                '<span class="ep">Ep.' + esc(it.ep) + "</span>" +
+                '<h2 class="title">' + esc(it.title) + "</h2>" +
+              "</div>" +
+              videoLink +
+            "</div>" +
+            '<p class="desc">' + esc(it.desc) + "</p>" +
+            '<p class="product"><b>Kitchen pick</b>' + esc(it.shop) + "</p>" +
+            action +
+          "</article>"
+        );
+      }).join("");
+
+      LIST.querySelectorAll(".btn-soon").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          showToast("AliExpress link coming soon!");
+        });
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
