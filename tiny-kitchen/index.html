@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#fffaf2" />
+  <meta name="theme-color" content="#FFF9F0" />
   <title>Tiny Animal Kitchen | Kitchen Picks &amp; Recipes</title>
   <meta name="description" content="Cute animal chefs making Korean food in 40 seconds. Watch every Tiny Animal Kitchen short and find the kitchen gear used in each episode — mini stone bowls, frypans, skillets and saucepans." />
   <link rel="canonical" href="https://suface0-coder.github.io/tiny-kitchen/" />
@@ -15,17 +15,19 @@
   <meta name="twitter:card" content="summary" />
   <style>
     :root {
-      --bg: #fffaf2;
-      --bg2: #ffeed9;
+      --cream: #fff9f0;
+      --butter: #fff3dc;
       --card: #ffffff;
-      --ink: #241d17;
-      --sub: #6f635a;
-      --line: #f0dfcb;
-      --accent: #e8552f;
-      --accent-soft: #ffe9e0;
-      --yt: #ff0033;
-      --ali: #ff6a00;
-      --ali-soft: #fff1e6;
+      --ink: #35291f;
+      --sub: #7d6b5b;
+      --line: #f4e3cd;
+      --coral: #ff8a65;
+      --coral-deep: #f4703f;
+      --yellow: #ffd54f;
+      --peach: #ffe0b2;
+      --pink: #fff1e6;
+      --yt: #ff2d46;
+      --mint: #d9f2e6;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { -webkit-text-size-adjust: 100%; }
@@ -33,145 +35,228 @@
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
         Arial, sans-serif;
-      background: var(--bg);
-      background-image: radial-gradient(120% 60% at 50% 0%, var(--bg2) 0%, rgba(255,250,242,0) 62%);
       color: var(--ink);
       line-height: 1.6;
       overflow-wrap: break-word;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(120% 55% at 50% 0%, #ffeccd 0%, rgba(255,249,240,0) 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%23d8a273' fill-opacity='0.10'%3E%3Cellipse cx='30' cy='40' rx='8.5' ry='10'/%3E%3Cellipse cx='14' cy='24' rx='4' ry='5.2'/%3E%3Cellipse cx='24' cy='17' rx='4' ry='5.2'/%3E%3Cellipse cx='35' cy='18' rx='4' ry='5.2'/%3E%3Cellipse cx='44' cy='27' rx='4' ry='5.2'/%3E%3Cellipse cx='76' cy='82' rx='8.5' ry='10'/%3E%3Cellipse cx='60' cy='66' rx='4' ry='5.2'/%3E%3Cellipse cx='70' cy='59' rx='4' ry='5.2'/%3E%3Cellipse cx='81' cy='60' rx='4' ry='5.2'/%3E%3Cellipse cx='90' cy='69' rx='4' ry='5.2'/%3E%3C/g%3E%3C/svg%3E");
+      background-attachment: scroll;
     }
     .wrap {
       max-width: 480px;
       margin: 0 auto;
-      padding: calc(28px + env(safe-area-inset-top)) 18px calc(36px + env(safe-area-inset-bottom));
+      padding: calc(24px + env(safe-area-inset-top)) 18px calc(34px + env(safe-area-inset-bottom));
+      position: relative;
     }
 
-    /* ── header ── */
-    header { text-align: center; margin-bottom: 24px; }
+    /* ── hero ── */
+    .hero { text-align: center; position: relative; margin-bottom: 6px; }
+    .paw { position: absolute; font-size: 15px; opacity: .45; pointer-events: none; }
+    .paw.p1 { top: 6px; left: 4px; transform: rotate(-18deg); }
+    .paw.p2 { top: 54px; right: 2px; transform: rotate(14deg); font-size: 13px; }
+    .paw.p3 { top: 128px; left: -2px; transform: rotate(8deg); font-size: 12px; opacity: .32; }
+
     .logo {
-      width: 66px; height: 66px; margin: 0 auto 12px;
+      width: 78px; height: 78px; margin: 0 auto 10px;
       display: flex; align-items: center; justify-content: center;
-      gap: 0; font-size: 23px; line-height: 1; border-radius: 21px;
-      background: #fff; border: 1px solid var(--line);
-      box-shadow: 0 8px 22px rgba(232, 85, 47, .10);
+      font-size: 40px; line-height: 1; border-radius: 28px;
+      background: linear-gradient(160deg, #fffdf7 0%, var(--peach) 100%);
+      border: 3px solid #fff;
+      box-shadow: 0 10px 22px rgba(244, 112, 63, .18), 0 2px 0 #ffe7c9 inset;
+      animation: bob 4.5s ease-in-out infinite;
     }
-    h1 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: -0.03em; }
-    .lead { margin: 6px 0 0; font-size: 14px; color: var(--sub); }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-4px) rotate(2deg); }
+    }
+    h1 {
+      margin: 0; font-size: 27px; font-weight: 800; letter-spacing: -0.035em;
+      color: #3d2c1f;
+    }
+    .lead { margin: 6px 0 0; font-size: 13.5px; color: var(--sub); }
+
+    .chefs { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .chef {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 800; letter-spacing: .01em;
+      border: 1.5px solid #fff;
+      box-shadow: 0 3px 10px rgba(160, 120, 80, .10);
+    }
+    .chef.goldie { background: #fff2bd; color: #8a6b12; }
+    .chef.ginger { background: #ffddcd; color: #b04c28; }
 
     /* ── channel button ── */
     .channel {
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      margin: 18px auto 0; width: 100%;
-      min-height: 50px; padding: 13px 18px;
-      font-size: 15px; font-weight: 700; color: #fff; text-decoration: none;
-      background: var(--yt); border-radius: 14px;
-      box-shadow: 0 8px 20px rgba(255, 0, 51, .18);
+      margin: 16px auto 0; width: 100%;
+      min-height: 52px; padding: 14px 20px;
+      font-size: 15px; font-weight: 800; color: #fff; text-decoration: none;
+      background: linear-gradient(180deg, #ff4a60 0%, var(--yt) 100%);
+      border-radius: 999px; border: 3px solid #ffe3e6;
+      box-shadow: 0 7px 0 #e01a33, 0 12px 22px rgba(255, 45, 70, .22);
       transition: transform .12s ease, box-shadow .12s ease;
     }
-    .channel:active { transform: scale(.985); box-shadow: 0 4px 12px rgba(255, 0, 51, .2); }
+    .channel:active, .channel:hover { transform: translateY(3px); box-shadow: 0 4px 0 #e01a33, 0 8px 14px rgba(255, 45, 70, .2); }
     .channel svg { flex: none; }
 
     /* ── list ── */
-    .list { display: grid; gap: 12px; margin-top: 22px; }
+    .list { display: grid; gap: 15px; margin-top: 24px; }
     .item {
-      display: block; background: var(--card);
-      border: 1px solid var(--line); border-radius: 18px;
-      padding: 16px 16px 14px;
-      box-shadow: 0 6px 18px rgba(36, 29, 23, .045);
+      position: relative; background: var(--card);
+      border: 2px solid #fff; border-radius: 24px;
+      padding: 16px 16px 15px;
+      box-shadow: 0 8px 20px rgba(180, 130, 85, .12), 0 1px 0 #fff inset;
+      transition: transform .16s ease, box-shadow .16s ease;
     }
-    .item-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .item:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(180, 130, 85, .16); }
+
+    .item-top { display: flex; align-items: flex-start; gap: 10px; }
     .emoji {
-      flex: none; width: 44px; height: 44px; border-radius: 13px;
+      flex: none; width: 50px; height: 50px; border-radius: 18px;
       display: flex; align-items: center; justify-content: center;
-      gap: 1px; font-size: 19px; background: var(--accent-soft); line-height: 1;
+      font-size: 23px; line-height: 1;
+      background: linear-gradient(160deg, #fff6e6 0%, var(--peach) 100%);
+      border: 2px solid #fff;
+      box-shadow: 0 4px 10px rgba(244, 112, 63, .14);
+      transform: rotate(-4deg);
     }
-    .emoji span { display: block; }
     .head-text { min-width: 0; flex: 1; }
+    .tag-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+    .chef-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 800; letter-spacing: .01em;
+      padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .chef-tag.goldie { background: #fff3bd; color: #8a6b12; }
+    .chef-tag.ginger { background: #ffddcd; color: #b04c28; }
     .ep {
-      display: inline-block; font-size: 11px; font-weight: 800;
-      letter-spacing: .06em; text-transform: uppercase; color: var(--accent);
-      background: var(--accent-soft); padding: 3px 9px; border-radius: 8px;
+      display: inline-block; font-size: 10.5px; font-weight: 800;
+      letter-spacing: .07em; text-transform: uppercase;
+      color: #a5907a; background: #fffaf3;
+      border: 1.5px dashed #f0dcc4; padding: 2px 8px; border-radius: 999px;
     }
-    .title { margin: 6px 0 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
-    .video-link {
+    .title {
+      margin: 6px 0 0; font-size: 15.5px; font-weight: 800;
+      letter-spacing: -0.02em; line-height: 1.35; color: #3b2c20;
+    }
+    .watch {
       flex: none; align-self: flex-start; margin-top: 2px;
-      font-size: 12px; font-weight: 700; color: var(--yt);
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 11.5px; font-weight: 800; color: #e0243f;
       text-decoration: none; white-space: nowrap;
-      padding: 5px 9px; border-radius: 8px; background: #fff2f4;
+      padding: 6px 11px; border-radius: 999px;
+      background: #fff0f2; border: 1.5px solid #ffd9de;
+      transition: transform .12s ease, background .15s ease;
     }
-    .desc { margin: 0 0 10px; font-size: 13.5px; color: var(--sub); }
+    .watch:active, .watch:hover { transform: scale(.95); background: #ffe6ea; }
+
+    .desc { margin: 9px 0 11px; font-size: 13px; color: var(--sub); }
+
     .product {
-      margin: 0 0 12px; font-size: 14px; color: #4a3f38;
-      background: #fdf6f0; border-left: 3px solid #f3d2bd;
-      padding: 9px 11px; border-radius: 0 9px 9px 0;
+      margin: 0 0 12px; font-size: 13.5px; color: #5a4636;
+      background: #fffaf1; border: 1.5px dashed #f6dfc2;
+      padding: 10px 12px; border-radius: 16px;
     }
     .product b {
-      display: block; font-size: 11px; font-weight: 800; color: #a4705a;
-      letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px;
+      display: flex; align-items: center; gap: 5px;
+      font-size: 10.5px; font-weight: 800; color: #bf8a5e;
+      letter-spacing: .07em; text-transform: uppercase; margin-bottom: 3px;
     }
 
     /* ── buttons ── */
     .btn {
       display: flex; align-items: center; justify-content: center; gap: 7px;
-      width: 100%; min-height: 48px; padding: 12px 14px;
-      font-family: inherit; font-size: 14.5px; font-weight: 700;
-      border-radius: 12px; border: 1px solid transparent;
-      cursor: pointer; text-decoration: none;
-      transition: transform .12s ease, background .15s ease;
+      width: 100%; min-height: 50px; padding: 12px 16px;
+      font-family: inherit; font-size: 14.5px; font-weight: 800;
+      border-radius: 999px; cursor: pointer; text-decoration: none;
+      transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
     }
-    .btn:active { transform: scale(.985); }
-    .btn-ready { background: var(--ali); color: #fff; box-shadow: 0 6px 16px rgba(255, 106, 0, .18); }
+    .btn-ready {
+      color: #fff; border: 2px solid #fff;
+      background: linear-gradient(180deg, #ff9a78 0%, var(--coral-deep) 100%);
+      box-shadow: 0 5px 0 #d9572a, 0 10px 18px rgba(244, 112, 63, .2);
+    }
+    .btn-ready:active, .btn-ready:hover { transform: translateY(3px); box-shadow: 0 2px 0 #d9572a, 0 6px 12px rgba(244, 112, 63, .18); }
     .btn-soon {
-      background: #f8f1ea; color: #a3927f;
-      border-color: #ecdccb; border-style: dashed;
+      color: #bd9c7d; background: #fff7ea;
+      border: 2px dashed #f6d7b4;
+      box-shadow: 0 4px 0 #f8e6cf;
     }
+    .btn-soon:active, .btn-soon:hover { transform: translateY(3px); box-shadow: 0 1px 0 #f8e6cf; background: #fff1de; }
     .soon-note {
-      margin: 7px 0 0; text-align: center;
-      font-size: 11px; font-weight: 700; letter-spacing: .05em;
-      text-transform: uppercase; color: #b9a795;
+      margin: 8px 0 0; text-align: center;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      font-size: 10.5px; font-weight: 800; letter-spacing: .08em;
+      text-transform: uppercase; color: #c3a689;
     }
+    .soon-note .dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--yellow);
+      box-shadow: 0 0 0 3px rgba(255, 213, 79, .25);
+      animation: blink 1.8s ease-in-out infinite;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
     /* ── info / footer ── */
     .info {
-      margin-top: 22px; padding: 16px;
-      background: #fffdfb; border: 1px solid var(--line); border-radius: 16px;
-      font-size: 13px; color: var(--sub);
+      margin-top: 22px; padding: 16px 17px;
+      background: linear-gradient(180deg, #fffdf8 0%, #fff8ec 100%);
+      border: 2px solid #fff; border-radius: 22px;
+      box-shadow: 0 6px 16px rgba(180, 130, 85, .09);
+      font-size: 12.5px; color: var(--sub);
     }
-    .info p { margin: 0 0 8px; }
+    .info p { margin: 0 0 9px; }
     .info p:last-child { margin-bottom: 0; }
-    .info strong { color: var(--ink); }
-    footer { margin-top: 24px; text-align: center; }
+    .info strong { color: #4b3826; }
+    footer { margin-top: 22px; text-align: center; }
+    .paw-row { font-size: 13px; letter-spacing: 6px; opacity: .5; margin: 0 0 10px; }
     .fair {
       margin: 0 auto; max-width: 420px;
-      font-size: 11px; line-height: 1.65; color: #9c8d80;
+      font-size: 10.5px; line-height: 1.65; color: #a89786;
     }
-    .copy { margin: 14px 0 0; font-size: 11.5px; color: #b6a79a; }
+    .copy { margin: 12px 0 0; font-size: 11px; color: #bdad9c; }
 
     /* ── toast ── */
     .toast {
       position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom));
       transform: translate(-50%, 18px);
       max-width: calc(100% - 36px);
-      padding: 12px 18px; border-radius: 999px;
-      background: rgba(36, 29, 23, .93); color: #fff;
-      font-size: 13.5px; font-weight: 600; white-space: nowrap;
+      padding: 12px 20px; border-radius: 999px;
+      background: #40301f; color: #fff7ea;
+      font-size: 13px; font-weight: 800; white-space: nowrap;
+      border: 2px solid #fff3dd;
+      box-shadow: 0 10px 24px rgba(64, 48, 31, .25);
       opacity: 0; pointer-events: none; z-index: 50;
       transition: opacity .22s ease, transform .22s ease;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    :focus-visible { outline: 3px solid rgba(232, 85, 47, .55); outline-offset: 2px; }
+    :focus-visible { outline: 3px solid rgba(255, 138, 101, .7); outline-offset: 3px; border-radius: 999px; }
 
     @media (prefers-reduced-motion: reduce) {
-      .item, .btn, .channel, .toast { transition: none; }
+      .item, .btn, .channel, .watch, .toast { transition: none; }
+      .logo, .soon-note .dot { animation: none; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div class="logo" aria-hidden="true"><span>🐾</span><span>🍳</span></div>
+    <header class="hero">
+      <span class="paw p1" aria-hidden="true">🐾</span>
+      <span class="paw p2" aria-hidden="true">🐾</span>
+      <span class="paw p3" aria-hidden="true">🐾</span>
+
+      <div class="logo" aria-hidden="true">🍳</div>
       <h1>Tiny Animal Kitchen</h1>
       <p class="lead">Cute Animal Chefs · Kitchen Picks &amp; Recipes</p>
+
+      <div class="chefs">
+        <span class="chef goldie">🐶🍳 Chef Goldie</span>
+        <span class="chef ginger">🐱🧀 Chef Ginger</span>
+      </div>
+
       <a class="channel" href="https://www.youtube.com/@TinyAnimalKitchenShorts" target="_blank" rel="noopener noreferrer">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M9 7.5v9l7.5-4.5L9 7.5z" />
@@ -188,6 +273,7 @@
     </section>
 
     <footer>
+      <p class="paw-row" aria-hidden="true">🐾 🐾 🐾</p>
       <p class="fair">Disclosure: Some links on this page are affiliate links. As an AliExpress Associate, I may earn a small commission from qualifying purchases at no extra cost to you.</p>
       <p class="copy">© 2026 Tiny Animal Kitchen</p>
     </footer>
@@ -198,8 +284,9 @@
   <script>
     /* ───────────────────────────────────────────────
        To add an episode: copy one block to the top of ITEMS.
+       chef  — "goldie" (yellow badge) or "ginger" (peach badge)
        link  — put the AliExpress affiliate URL in and the button
-               goes live instantly (orange, "sponsored nofollow").
+               goes live instantly (coral pill, "sponsored nofollow").
                Leave it "" and the card shows the Coming Soon state.
        shop  — the kitchen item recommended for that episode.
        video — the YouTube Shorts URL.
@@ -207,6 +294,8 @@
     const ITEMS = [
       {
         ep: 4,
+        chef: "ginger",
+        chefName: "🐱 Chef Ginger",
         emoji: "🍲",
         title: "Cheese Cat Chef Makes Bibimbap 🐱🍳",
         desc: "Rice, rainbow vegetables and a runny egg, sizzled in a hot stone bowl by the fluffiest cat chef.",
@@ -216,6 +305,8 @@
       },
       {
         ep: 3,
+        chef: "ginger",
+        chefName: "🐱 Chef Ginger",
         emoji: "🍝",
         title: "Cheese Cat Chef Makes Creamy Carbonara Buldak 🐱🍝",
         desc: "Fire noodles tamed with a creamy carbonara sauce and a snowfall of cheese.",
@@ -225,6 +316,8 @@
       },
       {
         ep: 2,
+        chef: "goldie",
+        chefName: "🐶 Chef Goldie",
         emoji: "🍳",
         title: "Golden Retriever Chef Makes Kimchi Fried Rice 🐶🍳",
         desc: "Day-old rice, punchy kimchi and a sunny-side-up egg — weeknight dinner, dog-approved.",
@@ -234,6 +327,8 @@
       },
       {
         ep: 1,
+        chef: "goldie",
+        chefName: "🐶 Chef Goldie",
         emoji: "🌶️",
         title: "Golden Retriever Chef Makes Tteokbokki 🐶🌶️",
         desc: "Chewy rice cakes simmered in sweet-and-spicy gochujang sauce, straight from the street stall.",
@@ -260,48 +355,37 @@
       });
     }
 
-    /* split an emoji string into whole glyphs (keeps 🌶️ and ZWJ sequences intact) */
-    function glyphs(s) {
-      s = String(s || "🐾");
-      try {
-        if (typeof Intl !== "undefined" && Intl.Segmenter) {
-          return Array.from(new Intl.Segmenter("en", { granularity: "grapheme" }).segment(s), function (g) {
-            return g.segment;
-          }).filter(function (g) { return g.trim() !== ""; });
-        }
-      } catch (e) { /* fall through */ }
-      return Array.from(s).filter(function (g) { return g.trim() !== ""; });
-    }
-
     function render() {
       LIST.innerHTML = ITEMS.map(function (it, i) {
         const hasLink = typeof it.link === "string" && it.link.trim() !== "";
+        const chefKey = it.chef === "ginger" ? "ginger" : "goldie";
 
         const action = hasLink
           ? '<a class="btn btn-ready" href="' + esc(it.link.trim()) + '" target="_blank" rel="noopener noreferrer sponsored nofollow">' +
               "Shop on AliExpress ↗</a>"
           : '<button class="btn btn-soon" type="button" data-idx="' + i + '">' +
               "Shop on AliExpress ↗</button>" +
-            '<p class="soon-note">Coming Soon</p>';
+            '<p class="soon-note"><span class="dot"></span>Coming Soon</p>';
 
-        const videoLink = it.video
-          ? '<a class="video-link" href="' + esc(it.video) + '" target="_blank" rel="noopener noreferrer">Watch ↗</a>'
+        const watchLink = it.video
+          ? '<a class="watch" href="' + esc(it.video) + '" target="_blank" rel="noopener noreferrer">Watch ↗</a>'
           : "";
-
-        const emojiSpans = glyphs(it.emoji).map(function (g) { return "<span>" + esc(g) + "</span>"; }).join("");
 
         return (
           '<article class="item">' +
             '<div class="item-top">' +
-              '<div class="emoji" aria-hidden="true">' + emojiSpans + "</div>" +
+              '<div class="emoji" aria-hidden="true">' + esc(it.emoji || "🐾") + "</div>" +
               '<div class="head-text">' +
-                '<span class="ep">Ep.' + esc(it.ep) + "</span>" +
+                '<div class="tag-row">' +
+                  '<span class="chef-tag ' + chefKey + '">' + esc(it.chefName || "🐾 Chef") + "</span>" +
+                  '<span class="ep">Ep.' + esc(it.ep) + "</span>" +
+                "</div>" +
                 '<h2 class="title">' + esc(it.title) + "</h2>" +
               "</div>" +
-              videoLink +
+              watchLink +
             "</div>" +
             '<p class="desc">' + esc(it.desc) + "</p>" +
-            '<p class="product"><b>Kitchen pick</b>' + esc(it.shop) + "</p>" +
+            '<p class="product"><b>🍴 Kitchen pick</b>' + esc(it.shop) + "</p>" +
             action +
           "</article>"
         );
