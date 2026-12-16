@@ -251,8 +251,8 @@
         btn.addEventListener("click", function () { showToast("곧 상품 링크가 연결됩니다!"); });
       });
     }
-    const TOSS_ITEMS=[{title:"셰프초이스 육즙가득 도톰도톰 떡갈비 2kg",product:"선착순특가 7,900원 · 69% 할인",url:"https://toss.shopping/_m/f86BB0l1",img:""}];
-document.getElementById("tossList").innerHTML=TOSS_ITEMS.map(function(it){return '<article class="item"><div class="body"><h2 class="title">'+esc(it.title)+'</h2><p class="product"><b>토스쇼핑</b><span>'+esc(it.product)+'</span></p><div class="actions"><a class="btn btn-toss" data-store="toss" href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer sponsored nofollow">토스에서 상품 보기</a></div></div></article>'}).join("");
+    const TOSS_ITEMS=[{title:"셰프초이스 육즙가득 도톰도톰 떡갈비 2kg",product:"선착순특가 7,900원 · 69% 할인",url:"https://toss.shopping/_m/f86BB0l1",img:"https://shopping.toss.im/live/temp/2026-06-23/f38ffe28-178e-40c9-aae9-4f118e14eb6c.png"}];
+document.getElementById("tossList").innerHTML=TOSS_ITEMS.map(function(it){return '<article class="item"><div class="photo"><img src="'+esc(it.img)+'" loading="lazy"></div><div class="body"><h2 class="title">'+esc(it.title)+'</h2><p class="product"><b>토스쇼핑</b><span>'+esc(it.product)+'</span></p><div class="actions"><a class="btn btn-toss" data-store="toss" href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer sponsored nofollow">토스에서 상품 보기</a></div></div></article>'}).join("");
 render();
   </script>
 
