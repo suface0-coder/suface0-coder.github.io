@@ -50,7 +50,7 @@
     .logo {
       width: 66px; height: 66px; margin: 0 auto 12px;
       display: flex; align-items: center; justify-content: center;
-      gap: 1px; font-size: 27px; border-radius: 21px;
+      gap: 0; font-size: 23px; line-height: 1; border-radius: 21px;
       background: #fff; border: 1px solid var(--line);
       box-shadow: 0 8px 22px rgba(232, 85, 47, .10);
     }
@@ -80,10 +80,11 @@
     }
     .item-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
     .emoji {
-      flex: none; width: 42px; height: 42px; border-radius: 13px;
+      flex: none; width: 44px; height: 44px; border-radius: 13px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 18px; background: var(--accent-soft); line-height: 1;
+      gap: 1px; font-size: 15px; background: var(--accent-soft); line-height: 1;
     }
+    .emoji span { display: block; }
     .head-text { min-width: 0; flex: 1; }
     .ep {
       display: inline-block; font-size: 11px; font-weight: 800;
@@ -259,6 +260,19 @@
       });
     }
 
+    /* split an emoji string into whole glyphs (keeps 🌶️ and ZWJ sequences intact) */
+    function glyphs(s) {
+      s = String(s || "🐾");
+      try {
+        if (typeof Intl !== "undefined" && Intl.Segmenter) {
+          return Array.from(new Intl.Segmenter("en", { granularity: "grapheme" }).segment(s), function (g) {
+            return g.segment;
+          }).filter(function (g) { return g.trim() !== ""; });
+        }
+      } catch (e) { /* fall through */ }
+      return Array.from(s).filter(function (g) { return g.trim() !== ""; });
+    }
+
     function render() {
       LIST.innerHTML = ITEMS.map(function (it, i) {
         const hasLink = typeof it.link === "string" && it.link.trim() !== "";
@@ -274,10 +288,12 @@
           ? '<a class="video-link" href="' + esc(it.video) + '" target="_blank" rel="noopener noreferrer">Watch ↗</a>'
           : "";
 
+        const emojiSpans = glyphs(it.emoji).map(function (g) { return "<span>" + esc(g) + "</span>"; }).join("");
+
         return (
           '<article class="item">' +
             '<div class="item-top">' +
-              '<div class="emoji" aria-hidden="true">' + esc(it.emoji || "🐾") + "</div>" +
+              '<div class="emoji" aria-hidden="true">' + emojiSpans + "</div>" +
               '<div class="head-text">' +
                 '<span class="ep">Ep.' + esc(it.ep) + "</span>" +
                 '<h2 class="title">' + esc(it.title) + "</h2>" +
