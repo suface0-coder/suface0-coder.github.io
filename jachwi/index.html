@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff7f0" />
+  <title>자취백과 | 쇼츠에 나온 살림 꿀템 모음</title>
+  <meta name="description" content="유튜브 쇼츠 '자취백과'에서 소개한 살림 꿀템을 한 번에 모았습니다. 세탁기 쉰내, 싱크대 냄새, 옷장 정리, 욕실 거울 김서림까지 회차별로 확인하세요." />
+  <link rel="canonical" href="https://suface0-coder.github.io/jachwi/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="자취백과 | 쇼츠에 나온 살림 꿀템 모음" />
+  <meta property="og:description" content="쇼츠에 나온 살림 꿀템 모음 — 회차별로 한눈에 보고 바로 확인하세요." />
+  <meta property="og:url" content="https://suface0-coder.github.io/jachwi/" />
+  <meta property="og:site_name" content="자취백과" />
+  <meta name="twitter:card" content="summary" />
+  <style>
+    :root {
+      --bg: #fff7f0;
+      --bg2: #ffeede;
+      --card: #ffffff;
+      --ink: #221c18;
+      --sub: #6f645c;
+      --line: #f0dfd1;
+      --accent: #e8552f;
+      --accent-soft: #ffe9e1;
+      --yt: #ff0033;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+        "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      background-image: radial-gradient(120% 60% at 50% 0%, var(--bg2) 0%, rgba(255,247,240,0) 62%);
+      color: var(--ink);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: calc(28px + env(safe-area-inset-top)) 18px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    /* ── header ── */
+    header { text-align: center; margin-bottom: 26px; }
+    .logo {
+      width: 62px; height: 62px; margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px; border-radius: 20px;
+      background: #fff; border: 1px solid var(--line);
+      box-shadow: 0 8px 22px rgba(232, 85, 47, .10);
+    }
+    h1 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: -0.03em; }
+    .lead { margin: 6px 0 0; font-size: 14.5px; color: var(--sub); }
+
+    /* ── channel button ── */
+    .channel {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin: 18px auto 0; width: 100%;
+      min-height: 50px; padding: 13px 18px;
+      font-size: 15px; font-weight: 700; color: #fff; text-decoration: none;
+      background: var(--yt); border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(255, 0, 51, .18);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .channel:active { transform: scale(.985); box-shadow: 0 4px 12px rgba(255, 0, 51, .2); }
+    .channel svg { flex: none; }
+
+    /* ── list ── */
+    .list { display: grid; gap: 12px; margin-top: 24px; }
+    .item {
+      display: block; background: var(--card);
+      border: 1px solid var(--line); border-radius: 18px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 6px 18px rgba(34, 28, 24, .045);
+    }
+    .item-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .emoji {
+      flex: none; width: 42px; height: 42px; border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 21px; background: var(--accent-soft);
+    }
+    .ep {
+      display: inline-block; font-size: 11.5px; font-weight: 800;
+      letter-spacing: .02em; color: var(--accent);
+      background: var(--accent-soft); padding: 3px 9px; border-radius: 8px;
+    }
+    .name { margin: 3px 0 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+    .desc { margin: 0 0 12px; font-size: 13.5px; color: var(--sub); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 13px; }
+    .tag {
+      font-size: 12px; font-weight: 600; color: #8a5a44;
+      background: #fdf1e8; border-radius: 7px; padding: 3px 8px;
+    }
+
+    /* ── buttons ── */
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      width: 100%; min-height: 48px; padding: 12px 14px;
+      font-family: inherit; font-size: 14.5px; font-weight: 700;
+      border-radius: 12px; border: 1px solid transparent;
+      cursor: pointer; text-decoration: none;
+      transition: transform .12s ease, background .15s ease;
+    }
+    .btn:active { transform: scale(.985); }
+    .btn-ready { background: var(--accent); color: #fff; }
+    .btn-soon {
+      background: #f7efe9; color: #a08d80;
+      border-color: #efdfd2; border-style: dashed;
+    }
+
+    /* ── info / footer ── */
+    .info {
+      margin-top: 22px; padding: 16px;
+      background: #fffdfb; border: 1px solid var(--line); border-radius: 16px;
+      font-size: 13px; color: var(--sub);
+    }
+    .info p { margin: 0 0 8px; }
+    .info p:last-child { margin-bottom: 0; }
+    .info strong { color: var(--ink); }
+    footer { margin-top: 24px; text-align: center; }
+    .fair {
+      margin: 0 auto; max-width: 400px;
+      font-size: 11px; line-height: 1.65; color: #9a8b80;
+    }
+    .copy { margin: 14px 0 0; font-size: 11.5px; color: #b3a49a; }
+
+    /* ── toast ── */
+    .toast {
+      position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 18px);
+      max-width: calc(100% - 36px);
+      padding: 12px 18px; border-radius: 999px;
+      background: rgba(34, 28, 24, .93); color: #fff;
+      font-size: 13.5px; font-weight: 600; white-space: nowrap;
+      opacity: 0; pointer-events: none; z-index: 50;
+      transition: opacity .22s ease, transform .22s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .item, .btn, .channel, .toast { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo" aria-hidden="true">🏠</div>
+      <h1>자취백과</h1>
+      <p class="lead">쇼츠에 나온 살림 꿀템 모음</p>
+      <a class="channel" href="https://www.youtube.com/@jachwi_wiki" target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M9 7.5v9l7.5-4.5L9 7.5z" />
+        </svg>
+        유튜브에서 영상 보기
+      </a>
+    </header>
+
+    <main class="list" id="list" aria-live="polite"></main>
+
+    <section class="info">
+      <p><strong>링크 안내</strong> — 상품 링크는 쿠팡 파트너스 승인 후 회차별로 연결됩니다.</p>
+      <p>그동안에는 영상에 나온 소품 이름을 그대로 검색해 보세요. 이름이 가장 정확합니다.</p>
+    </section>
+
+    <footer>
+      <p class="fair">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p class="copy">© 2026 자취백과</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ───────────────────────────────────────────────
+       회차 추가 방법:
+       아래 배열 맨 위에 한 덩어리만 붙여 넣으면 됩니다.
+       link 에 실제 쿠팡 파트너스 URL 을 넣으면 버튼이 자동으로 활성화되고,
+       비워두면 '링크 준비 중' 상태로 표시됩니다.
+    ─────────────────────────────────────────────── */
+    const ITEMS = [
+      {
+        ep: 4,
+        emoji: "🪞",
+        name: "욕실 거울 김서림 방지",
+        desc: "샤워할 때마다 뿌옇게 되는 거울, 한 번 발라두면 다음 날까지 맑게.",
+        tags: ["린스", "발수 코팅"],
+        link: ""
+      },
+      {
+        ep: 3,
+        emoji: "🧺",
+        name: "옷장 공간 2배 활용",
+        desc: "좁은 옷장에 옷을 두 배로 거는 방법. 고리 두 개면 충분합니다.",
+        tags: ["캔 고리", "옷걸이 연결 고리"],
+        link: ""
+      },
+      {
+        ep: 2,
+        emoji: "🚿",
+        name: "싱크대 배수구 냄새 차단",
+        desc: "올라오는 하수구 냄새를 막는 가장 단순한 교체품.",
+        tags: ["스텐 얕은 거름망"],
+        link: ""
+      },
+      {
+        ep: 1,
+        emoji: "🫧",
+        name: "세탁기 쉰내 제거",
+        desc: "꿉꿉한 세탁기 냄새, 통세척 한 번으로 잡는 재료.",
+        tags: ["과탄산소다 100%"],
+        link: ""
+      }
+    ];
+
+    const LIST = document.getElementById("list");
+    const TOAST = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      TOAST.textContent = msg;
+      TOAST.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => TOAST.classList.remove("show"), 2200);
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function render() {
+      LIST.innerHTML = ITEMS.map(function (it, i) {
+        const hasLink = typeof it.link === "string" && it.link.trim() !== "";
+        const tags = (it.tags || []).map(function (t) {
+          return '<span class="tag">' + esc(t) + "</span>";
+        }).join("");
+
+        const action = hasLink
+          ? '<a class="btn btn-ready" href="' + esc(it.link) + '" target="_blank" rel="noopener sponsored nofollow">' +
+              "상품 링크 열기 ↗</a>"
+          : '<button class="btn btn-soon" type="button" data-idx="' + i + '" aria-disabled="true">' +
+              "링크 준비 중</button>";
+
+        return (
+          '<article class="item">' +
+            '<div class="item-top">' +
+              '<div class="emoji" aria-hidden="true">' + esc(it.emoji || "🧼") + "</div>" +
+              "<div>" +
+                '<span class="ep">' + esc(it.ep) + "화</span>" +
+                '<h2 class="name">' + esc(it.name) + "</h2>" +
+              "</div>" +
+            "</div>" +
+            '<p class="desc">' + esc(it.desc) + "</p>" +
+            (tags ? '<div class="tags">' + tags + "</div>" : "") +
+            action +
+          "</article>"
+        );
+      }).join("");
+
+      LIST.querySelectorAll(".btn-soon").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          showToast("곧 상품 링크가 연결됩니다!");
+        });
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
