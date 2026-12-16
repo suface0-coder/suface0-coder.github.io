@@ -68,7 +68,7 @@
     .product b{display:block;margin-bottom:3px;font-size:10.5px;font-weight:800;
       letter-spacing:.12em;color:#a19a8d}
     .product span{font-size:14.5px;font-weight:650}
-    .actions{display:grid;gap:9px;margin-top:14px}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
     .btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
       min-height:50px;padding:12px 16px;font-family:inherit;font-size:14.5px;font-weight:700;
       border-radius:13px;border:1px solid transparent;cursor:pointer;text-decoration:none;
@@ -77,7 +77,7 @@
     .btn-coupang{background:var(--accent);color:#fff}
     .btn-coupang:active{background:var(--accent-dark)}
     .btn-toss{background:var(--toss);color:#fff}
-    .btn-watch{background:#fff;color:var(--ink);border-color:var(--line)}
+    .btn-watch{background:#fff;color:var(--ink);border-color:var(--line);grid-column:1/-1}
     .btn-soon{background:var(--soft);color:#a19a8d;border:1px dashed #ddd9cf}
     .btn svg{flex:none}
 
@@ -113,8 +113,9 @@
       </a>
     </header>
 
+    <section style="margin-bottom:34px"><p class="eyebrow" style="text-align:center">토스쇼핑 하루특가</p><h2 style="text-align:center;margin:0 0 18px;font-size:22px;font-weight:800">오늘의 특가</h2><div class="list" id="tossList"></div></section>
     <main class="list" id="list" aria-live="polite"></main>
-    <section style="margin-top:34px"><p class="eyebrow" style="text-align:center">토스쇼핑 특가</p><h2 style="text-align:center;margin:0 0 18px;font-size:22px;font-weight:800">오늘의 특가</h2><div class="list" id="tossList"></div></section>
+    
 
     <section class="info">
       <p><strong>이용 안내</strong> — 각 회차 영상에 고정해 둔 상품과 같은 링크입니다. 버튼을 누르면 상품 페이지로 이동합니다.</p>
@@ -251,14 +252,7 @@
         btn.addEventListener("click", function () { showToast("곧 상품 링크가 연결됩니다!"); });
       });
     }
-    const TOSS_ITEMS=[
-{title:"허만두 잎새만두 세트",product:"알찬고기 1.4kg + 알찬김치 1.4kg",url:"https://toss.shopping/_m/3iYFI8Vc",img:""},
-{title:"스파클 생수 80개",product:"무라벨 500ml 80개",url:"https://toss.shopping/_m/XNdYFJ8e",img:""},
-{title:"청우 초코파이 찰떡",product:"860g 1박스",url:"https://toss.shopping/_m/zpumUrrf",img:""},
-{title:"서귀포 조생 감귤 10kg",product:"최고 15Brix",url:"https://toss.shopping/_m/BKhXe0Vh",img:""},
-{title:"농심 신라면 20개",product:"120g 20개",url:"https://toss.shopping/_m/pN5MPWnk",img:""},
-{title:"스파클 생수 40병",product:"무라벨 500ml 40병",url:"https://toss.shopping/_m/d0FWpC79",img:""}
-];
+    const TOSS_ITEMS=[{title:"셰프초이스 육즙가득 도톰도톰 떡갈비 2kg",product:"선착순특가 7,900원 · 69% 할인",url:"https://toss.shopping/_m/f86BB0l1",img:""}];
 document.getElementById("tossList").innerHTML=TOSS_ITEMS.map(function(it){return '<article class="item"><div class="body"><h2 class="title">'+esc(it.title)+'</h2><p class="product"><b>토스쇼핑</b><span>'+esc(it.product)+'</span></p><div class="actions"><a class="btn btn-toss" data-store="toss" href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer sponsored nofollow">토스에서 상품 보기</a></div></div></article>'}).join("");
 render();
   </script>
