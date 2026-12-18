@@ -142,9 +142,13 @@
 
     :focus-visible{outline:3px solid rgba(49,130,246,.55);outline-offset:3px}
     @media (prefers-reduced-motion:reduce){.card .photo img,.cta{transition:none}}
+    @media (max-width:380px){
+      .grid{gap:8px}
+      .card-grid .body{padding:10px 9px 11px}
+      .card-grid .cta{font-size:11px;letter-spacing:-.04em;padding:9px 3px}
+    }
     @media (max-width:350px){
       .hero h1{font-size:26px}
-      .card-grid .cta{font-size:11px;letter-spacing:-.04em}
       .card-grid .price{font-size:15px}
     }
   </style>
@@ -290,7 +294,7 @@
         if (!isNaN(t.getTime())) {
           try {
             UPDATED.textContent = new Intl.DateTimeFormat("ko-KR", {
-              timeZone: "Asia/Seoul", month: "numeric", day: "numeric",
+              timeZone: "Asia/Seoul", month: "long", day: "numeric",
               hour: "2-digit", minute: "2-digit", hour12: false
             }).format(t) + " 업데이트";
           } catch (e) {
