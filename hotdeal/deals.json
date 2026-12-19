@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T09:40:28+09:00",
+ "updated_at": "2026-12-19T19:39:50+09:00",
  "disclosure": "이 페이지는 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
  "category_labels": {
   "food": "🍜 식품·간식",
@@ -11,10 +11,44 @@
  },
  "deals": [
   {
+   "id": "39181651",
+   "name": "소소락 우리쌀 일반미 쌀떡국떡, 1kg, 3개",
+   "category": "food",
+   "featured": true,
+   "price": 9900,
+   "original_price": 20900,
+   "discount": 52,
+   "unit_price": "100g당 330원",
+   "rating": 4.5,
+   "reviews": 6452,
+   "tags": [
+    "베스트 5위"
+   ],
+   "image": "images/39181651.jpg",
+   "url": "https://toss.shopping/_m/hHSVs2i1"
+  },
+  {
+   "id": "366071583",
+   "name": "맥스 앤 맥스 전자레인지 라면 용기, 아이보리 1L 1개 + 올리브그린 1L 1개 + 뚜껑, 2개",
+   "category": "home",
+   "featured": true,
+   "price": 5900,
+   "original_price": 18900,
+   "discount": 68,
+   "unit_price": "개당 2,950원",
+   "rating": 4.5,
+   "reviews": 12370,
+   "tags": [
+    "베스트 11위"
+   ],
+   "image": "images/366071583.jpg",
+   "url": "https://toss.shopping/_m/fCxkBSyh"
+  },
+  {
    "id": "13017669",
    "name": "베베앙 시그니처 물티슈 캡형, 100매, 10팩",
    "category": "living",
-   "featured": true,
+   "featured": false,
    "price": 9900,
    "original_price": 22300,
    "discount": 55,
@@ -31,7 +65,7 @@
    "id": "675441533",
    "name": "고기중독 통삼겹살, 2kg, 1개",
    "category": "food",
-   "featured": true,
+   "featured": false,
    "price": 16900,
    "original_price": 49900,
    "discount": 66,
