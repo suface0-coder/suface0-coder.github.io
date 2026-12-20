@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T09:39:22+09:00",
+ "updated_at": "2026-12-20T19:47:31+09:00",
  "disclosure": "이 페이지는 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
  "category_labels": {
   "food": "🍜 식품·간식",
@@ -11,10 +11,27 @@
  },
  "deals": [
   {
+   "id": "2637055651",
+   "name": "예진원 ABC주스, 80ml, 35개",
+   "category": "drink",
+   "featured": true,
+   "price": 8500,
+   "original_price": 19900,
+   "discount": 57,
+   "unit_price": "팩당 243원",
+   "rating": 4.7,
+   "reviews": 22060,
+   "tags": [
+    "베스트 5위"
+   ],
+   "image": "images/2637055651.jpg",
+   "url": "https://toss.shopping/_m/DARTrz0D"
+  },
+  {
    "id": "106743493",
    "name": "할리스 블랙아리아 아메리카노, 550ml, 24개",
    "category": "drink",
-   "featured": true,
+   "featured": false,
    "price": 21700,
    "original_price": 76800,
    "discount": 71,
@@ -31,7 +48,7 @@
    "id": "2363230809",
    "name": "빌리스홈 퍼팩트 클린 실내건조 캡슐세제, 라벤더, 8g, 200개입, 1팩",
    "category": "living",
-   "featured": true,
+   "featured": false,
    "price": 8000,
    "original_price": 20000,
    "discount": 60,
