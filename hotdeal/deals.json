@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T19:39:50+09:00",
+ "updated_at": "2026-12-20T09:39:22+09:00",
  "disclosure": "이 페이지는 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
  "category_labels": {
   "food": "🍜 식품·간식",
@@ -11,10 +11,44 @@
  },
  "deals": [
   {
+   "id": "106743493",
+   "name": "할리스 블랙아리아 아메리카노, 550ml, 24개",
+   "category": "drink",
+   "featured": true,
+   "price": 21700,
+   "original_price": 76800,
+   "discount": 71,
+   "unit_price": "병당 904원",
+   "rating": 4.8,
+   "reviews": 1696,
+   "tags": [
+    "베스트 4위"
+   ],
+   "image": "images/106743493.jpg",
+   "url": "https://toss.shopping/_m/Vs5leV2a"
+  },
+  {
+   "id": "2363230809",
+   "name": "빌리스홈 퍼팩트 클린 실내건조 캡슐세제, 라벤더, 8g, 200개입, 1팩",
+   "category": "living",
+   "featured": true,
+   "price": 8000,
+   "original_price": 20000,
+   "discount": 60,
+   "unit_price": "캡슐당 40원",
+   "rating": 4.7,
+   "reviews": 10088,
+   "tags": [
+    "베스트 11위"
+   ],
+   "image": "images/2363230809.jpg",
+   "url": "https://toss.shopping/_m/V9i4y58f"
+  },
+  {
    "id": "39181651",
    "name": "소소락 우리쌀 일반미 쌀떡국떡, 1kg, 3개",
    "category": "food",
-   "featured": true,
+   "featured": false,
    "price": 9900,
    "original_price": 20900,
    "discount": 52,
@@ -31,7 +65,7 @@
    "id": "366071583",
    "name": "맥스 앤 맥스 전자레인지 라면 용기, 아이보리 1L 1개 + 올리브그린 1L 1개 + 뚜껑, 2개",
    "category": "home",
-   "featured": true,
+   "featured": false,
    "price": 5900,
    "original_price": 18900,
    "discount": 68,
