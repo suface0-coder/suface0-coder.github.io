@@ -11,7 +11,7 @@
    -------------------------------------------------------------------------- */
 const CONFIG = {
   DATA_URL: "./data/trades.json",
-  PARTNER_URL: "",
+  PARTNER_URL: "https://www.tradingview.com/?aff_id=1178176",
   NEWSLETTER_URL: "",
   KR_PROMO_URL: "https://play.google.com/store/apps/details?id=com.jake.mossol",
 };
@@ -122,6 +122,9 @@ const I18N = {
     sidePartnerTitle: "광고 · 제휴 문의",
     sidePartnerDesc:
       "이 자리는 제휴 링크(차트·증권 서비스 등)가 승인되면 교체되는 슬롯입니다. 지금은 일반 안내 링크만 표시합니다.",
+    sidePartnerTitleLive: "제휴 추천 · TradingView",
+    sidePartnerDescLive:
+      "TradingView 파트너 링크입니다. 차트·시장 분석 도구를 확인해 보세요. 이 링크를 통해 가입하면 운영자가 수수료를 받을 수 있습니다.",
     sidePartnerBtnSoon: "제휴 링크 표시 예정",
     sidePartnerBtn: "바로 가기",
     sidePartnerGuide: "일반 투자자 보호 안내 (investor.gov)",
@@ -253,6 +256,9 @@ const I18N = {
     sidePartnerTitle: "Advertising & partnerships",
     sidePartnerDesc:
       "This slot will host a partner link (charting or brokerage tools) once approved. For now it only shows a general guide.",
+    sidePartnerTitleLive: "Partner · TradingView",
+    sidePartnerDescLive:
+      "TradingView partner link — explore charts and market analysis tools. We may earn a commission if you sign up through this link.",
     sidePartnerBtnSoon: "Partner link coming soon",
     sidePartnerBtn: "Visit",
     sidePartnerGuide: "Investor protection guide (investor.gov)",
@@ -462,8 +468,8 @@ function renderSide() {
       }
     </section>
     <section class="panel side-card">
-      <h3>${esc(t("sidePartnerTitle"))}</h3>
-      <p>${esc(t("sidePartnerDesc"))}</p>
+      <h3>${esc(t(partnerUrl ? "sidePartnerTitleLive" : "sidePartnerTitle"))}</h3>
+      <p>${esc(t(partnerUrl ? "sidePartnerDescLive" : "sidePartnerDesc"))}</p>
       ${
         partnerUrl
           ? `<a class="side-btn" href="${esc(partnerUrl)}" target="_blank" rel="noopener">${esc(t("sidePartnerBtn"))}</a>`
@@ -725,12 +731,25 @@ function bindEvents() {
 /* --------------------------------------------------------------------------
    Boot
    -------------------------------------------------------------------------- */
-function boot() {
+/* 초기 언어: 사용자가 직접 고른 값(localStorage)이 있으면 그것을 우선,
+   없으면 브라우저 선호 언어가 ko로 시작할 때만 한국어, 그 외는 영어. */
+function detectInitialLang() {
   let saved = null;
   try {
     saved = localStorage.getItem("congressRadarLang");
   } catch (e) { /* ignore */ }
-  state.lang = saved === "en" ? "en" : "kr";
+  if (saved === "kr" || saved === "en") return saved;
+
+  const prefs = (Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || ""]
+  ).filter(Boolean);
+  const primary = String(prefs[0] || "").toLowerCase();
+  return primary.startsWith("ko") ? "kr" : "en";
+}
+
+function boot() {
+  state.lang = detectInitialLang();
   applyI18n();
   bindEvents();
   $("#list").innerHTML = `<div class="empty"><span>${esc(t("loading"))}</span></div>`;
