@@ -13,7 +13,11 @@ GitHub Pages: <https://suface0-coder.github.io/congress-radar/>
 | `assets/favicon.svg` | 레이더 로고 |
 | `data/trades.json` | 실제 API/공개 데이터로 만든 스냅샷 (매일 자동 갱신) |
 | `scripts/build_snapshot.py` | 스냅샷 빌더 (Python 표준 라이브러리만 사용) |
-| `../.github/workflows/update-congress.yml` | 매일 15:10 UTC 자동 갱신 워크플로 |
+| `scripts/github-workflow-update-congress.yml` | 매일 15:10 UTC 자동 갱신용 GitHub Actions 워크플로 **원본** (아래 참고) |
+
+> **자동 갱신**
+> · Pickle 예약 작업 `scheduled-actions/📊-의회-주식-레이더-일일-데이터-갱신`이 매일 23:40(필리핀)에 `scripts/build_snapshot.py`를 돌려 `data/trades.json`만 커밋·푸시합니다(등록 필요).
+> · GitHub Actions로 돌리려면 `scripts/github-workflow-update-congress.yml` 내용을 GitHub 웹에서 `.github/workflows/update-congress.yml`로 추가하세요. Pickle GitHub 연결 토큰에는 `workflows` 권한이 없어 `.github/workflows/` 파일은 자동 푸시가 거부됩니다.
 
 ## 데이터 출처
 
