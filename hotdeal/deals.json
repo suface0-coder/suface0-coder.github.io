@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T09:44:00+09:00",
+ "updated_at": "2026-12-21T19:42:00+09:00",
  "disclosure": "이 페이지는 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
  "category_labels": {
   "food": "🍜 식품·간식",
@@ -11,10 +11,27 @@
  },
  "deals": [
   {
+   "id": "1776162009",
+   "name": "베네틴 플랜트 프로틴 쉐이크 아이솔레이트 초코맛, 2kg, 1개",
+   "category": "health",
+   "featured": true,
+   "price": 24800,
+   "original_price": 53000,
+   "discount": 53,
+   "unit_price": "100g당 1,240원",
+   "rating": 4.8,
+   "reviews": 1748,
+   "tags": [
+    "베스트 2위"
+   ],
+   "image": "images/1776162009.jpg",
+   "url": "https://toss.shopping/_m/ZXmuTbXr"
+  },
+  {
    "id": "1157385337",
    "name": "페페브루노 엑스트라버진 올리브오일, 250ml, 4개",
    "category": "food",
-   "featured": true,
+   "featured": false,
    "price": 17000,
    "original_price": 59600,
    "discount": 71,
