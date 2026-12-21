@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T19:47:31+09:00",
+ "updated_at": "2026-12-21T09:44:00+09:00",
  "disclosure": "이 페이지는 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
  "category_labels": {
   "food": "🍜 식품·간식",
@@ -11,10 +11,27 @@
  },
  "deals": [
   {
+   "id": "1157385337",
+   "name": "페페브루노 엑스트라버진 올리브오일, 250ml, 4개",
+   "category": "food",
+   "featured": true,
+   "price": 17000,
+   "original_price": 59600,
+   "discount": 71,
+   "unit_price": "100ml당 1,700원",
+   "rating": 4.7,
+   "reviews": 2478,
+   "tags": [
+    "베스트 8위"
+   ],
+   "image": "images/1157385337.jpg",
+   "url": "https://toss.shopping/_m/ZT3BKkLB"
+  },
+  {
    "id": "2637055651",
    "name": "예진원 ABC주스, 80ml, 35개",
    "category": "drink",
-   "featured": true,
+   "featured": false,
    "price": 8500,
    "original_price": 19900,
    "discount": 57,
