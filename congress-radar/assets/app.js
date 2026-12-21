@@ -1,0 +1,749 @@
+/* ==========================================================================
+   Congress Stock Radar — app.js (vanilla, no dependencies)
+   ========================================================================== */
+"use strict";
+
+/* --------------------------------------------------------------------------
+   CONFIG — 바꿀 수 있는 값만 모아 둔 곳
+   · PARTNER_URL   : 승인된 제휴 링크(예: TradingView 제휴)가 생기면 넣으세요.
+   · NEWSLETTER_URL: Beehiiv 등 무료 주간 메일 구독 링크가 생기면 넣으세요.
+   비워 두면 해당 슬롯은 "준비 중 / 광고·제휴 문의" 상태로 표시됩니다.
+   -------------------------------------------------------------------------- */
+const CONFIG = {
+  DATA_URL: "./data/trades.json",
+  PARTNER_URL: "",
+  NEWSLETTER_URL: "",
+  KR_PROMO_URL: "https://play.google.com/store/apps/details?id=com.jake.mossol",
+};
+
+/* --------------------------------------------------------------------------
+   i18n
+   -------------------------------------------------------------------------- */
+const I18N = {
+  kr: {
+    docTitle: "미 의회 주식 레이더 · Congress Stock Radar",
+    brand: "의회 주식 레이더",
+    brandSub: "미 상·하원 의원 주식 공시 트래커",
+    langAria: "언어 선택",
+
+    heroTitle: '미 의회 의원들의 주식 매매를 <span class="grad">한눈에</span>',
+    heroDesc:
+      "STOCK Act에 따라 공개된 미국 상·하원 의원의 주식 매매 공시를 모았습니다. 거래 유형·금액·정당·섹터로 걸러 보고, 각 거래의 공시 원본까지 바로 확인하세요.",
+    pillNotAdvice: "⚠ 투자 권유 아님",
+    pillLag: "STOCK Act 최대 45일 공시 지연",
+
+    srcCredit:
+      '<strong>데이터 출처</strong> <a href="https://greederboard.com/data/" target="_blank" rel="noopener">Greederboard 공개 데이터 (CC BY 4.0)</a> <span class="sep">·</span> 원본 공시 <a href="https://disclosures-clerk.house.gov/FinancialDisclosure" target="_blank" rel="noopener">U.S. House Clerk</a> <a href="https://efdsearch.senate.gov/search/" target="_blank" rel="noopener">Senate eFD</a> <span class="sep">·</span> 주가 Yahoo Finance',
+    srcLatest: "최근 공시 {date}",
+    srcSnapshot: "스냅샷 {date}",
+
+    statTradesLabel: "추적 중인 매매",
+    statTradesSub: "최근 {days}일 공시 · 의원 {members}명",
+    statLatestLabel: "최근 공시일",
+    statDaysAgo: "{n}일 전",
+    statToday: "오늘",
+    statBuySellLabel: "매수 vs 매도",
+    statBuySellExcluded: "교환 {n}건 제외",
+    statTopLabel: "최다 거래 티커 TOP 5",
+
+    fType: "거래 유형",
+    fAmount: "금액 구간",
+    fParty: "정당",
+    fSector: "테마·섹터",
+    all: "전체",
+    typeBuy: "매수",
+    typeSell: "매도",
+    amount100k: "$100K+ · 큰손",
+    amount50k: "$50K+",
+    partyD: "민주당 (D)",
+    partyR: "공화당 (R)",
+    sector_ai_semi: "AI·반도체",
+    sector_defense: "방산",
+    sector_health: "바이오·헬스케어",
+    sector_bigtech: "빅테크",
+    searchPlaceholder: "티커 · 의원 이름 · 종목명 검색",
+    searchAria: "티커, 의원 이름, 종목명 검색",
+    filtersAria: "매매 필터",
+
+    resultCount: "조건에 맞는 <strong>{total}건</strong> 중 {shown}건 표시",
+    sortLabel: "정렬",
+    sortFiled: "공시일 최신순",
+    sortTraded: "거래일 최신순",
+    sortAmount: "금액 큰 순",
+    sortPerf: "등락률 높은 순",
+    reset: "필터 초기화",
+    loadMore: "더 보기 · {n}건 남음",
+
+    colMember: "의원",
+    colAsset: "종목",
+    colTrade: "거래",
+    colDates: "거래일 → 공시일",
+    colPerf: "이후 등락 · 원본",
+
+    chamber_house: "하원",
+    chamber_senate: "상원",
+    badgeParty_D: "민주",
+    badgeParty_R: "공화",
+    badgeParty_other: "기타",
+    type_purchase: "매수",
+    type_sale: "매도",
+    type_sale_partial: "부분매도",
+    type_exchange: "교환",
+    owner_self: "본인",
+    owner_sp: "배우자",
+    owner_dc: "자녀",
+    owner_jt: "공동",
+    assetGovt: "국채·정부증권",
+    assetMuni: "지방채",
+    assetOther: "기타",
+
+    labelTraded: "거래일",
+    labelFiled: "공시일",
+    lagTitle: "거래일로부터 {n}일 뒤 공시",
+    lateBadge: "45일 초과 지연",
+    lateTitle: "STOCK Act 공시 기한(45일)을 넘겨 공시된 거래입니다.",
+    perfSince: "거래일 이후",
+    noPerfTitle: "가격 데이터 없음 (거래일 종가 없음)",
+    srcLink: "공시 원본 ↗",
+
+    emptyTitle: "조건에 맞는 매매가 없습니다",
+    emptySub: "필터를 바꾸거나 초기화해 보세요.",
+    loading: "데이터 불러오는 중…",
+    loadErrTitle: "데이터를 불러오지 못했습니다",
+
+    sideNewsTitle: "주간 의회 매매 요약",
+    sideNewsBadgeSoon: "곧 오픈 예정",
+    sideNewsBadgeLive: "구독 가능",
+    sideNewsDesc:
+      "매주 주목할 만한 의원 매매를 골라 이메일로 정리해 보내드릴 예정입니다. 구독 폼은 아직 준비 중입니다.",
+    sideNewsBtnSoon: "구독 오픈 준비 중",
+    sideNewsBtn: "구독하기",
+
+    sidePartnerTitle: "광고 · 제휴 문의",
+    sidePartnerDesc:
+      "이 자리는 제휴 링크(차트·증권 서비스 등)가 승인되면 교체되는 슬롯입니다. 지금은 일반 안내 링크만 표시합니다.",
+    sidePartnerBtnSoon: "제휴 링크 표시 예정",
+    sidePartnerBtn: "바로 가기",
+    sidePartnerGuide: "일반 투자자 보호 안내 (investor.gov)",
+
+    sideSourcesTitle: "공식 원문 · 출처",
+    sideSrcHouse: "U.S. 하원 Clerk 공시",
+    sideSrcSenate: "U.S. 상원 eFD",
+    sideSrcGreeder: "Greederboard 공개 데이터",
+    sideSrcNote:
+      "각 카드의 '공시 원본' 링크는 의원이 실제로 제출한 공시 문서(PDF·eFD)로 연결됩니다.",
+
+    promoTag: "프로모션",
+    promoTitle: "모쏠아재의 이세계: 인생 2회차 회귀 재테크",
+    promoDesc: "빚더미에서 시작해 주식·재테크로 인생 2회차를 사는 회귀 시뮬레이션 게임",
+    promoBtn: "Google Play에서 보기",
+
+    legalTitle: "고지 및 출처",
+    legal: [
+      "<strong>투자 권유 아님</strong> — 이 페이지는 공개된 의회 공시를 정리한 뉴스·참고 자료이며, 투자 자문이나 매매 추천이 아닙니다. 투자 판단과 그 결과는 본인에게 있습니다.",
+      "<strong>STOCK Act 공시 시차</strong> — 의원은 매매 후 최대 45일 안에 공시할 수 있습니다. 따라서 이 목록은 실시간 매매가 아니라 최근 몇 주 사이에 공개된 공시입니다.",
+      "<strong>5 U.S.C. §13107</strong> — 공시 정보는 뉴스·분석 및 정보 요약 목적으로만 제공하며, 공시 원문 데이터를 재판매하거나 상업적으로 재배포하지 않습니다.",
+      "<strong>금액은 구간</strong> — 표시된 금액은 의원이 신고한 범위(구간)이며 실제 체결 금액이 아닙니다.",
+      "<strong>등락률</strong> — '거래일 이후' 수치는 거래일 종가 대비 최신 종가의 변동률(Yahoo Finance 일별 종가, 배당·수수료 미반영)로 참고용입니다.",
+      "<strong>데이터 출처</strong> — 거래: Greederboard 공개 데이터(CC BY 4.0) · 원본: U.S. House Clerk Financial Disclosure, U.S. Senate eFD. 일부 행은 원문 파싱 결과이므로 정확한 내용은 각 카드의 공시 원본에서 확인하세요.",
+    ],
+    footerMeta: "스냅샷 {gen} · 최신 공시일 {latest} · 가격 기준일 {price}",
+  },
+
+  en: {
+    docTitle: "Congress Stock Radar · U.S. Lawmaker Trade Tracker",
+    brand: "Congress Stock Radar",
+    brandSub: "U.S. House & Senate trade disclosures",
+    langAria: "Language",
+
+    heroTitle: 'U.S. lawmakers\' stock trades <span class="grad">at a glance</span>',
+    heroDesc:
+      "Stock trades disclosed by members of the U.S. House and Senate under the STOCK Act. Filter by trade type, size, party and sector, and open the original filing for every trade.",
+    pillNotAdvice: "⚠ Not investment advice",
+    pillLag: "Up to 45-day disclosure lag (STOCK Act)",
+
+    srcCredit:
+      '<strong>Data source</strong> <a href="https://greederboard.com/data/" target="_blank" rel="noopener">Greederboard open data (CC BY 4.0)</a> <span class="sep">·</span> original filings <a href="https://disclosures-clerk.house.gov/FinancialDisclosure" target="_blank" rel="noopener">U.S. House Clerk</a> <a href="https://efdsearch.senate.gov/search/" target="_blank" rel="noopener">Senate eFD</a> <span class="sep">·</span> prices Yahoo Finance',
+    srcLatest: "Latest filing {date}",
+    srcSnapshot: "snapshot {date}",
+
+    statTradesLabel: "Trades tracked",
+    statTradesSub: "Last {days} days of filings · {members} members",
+    statLatestLabel: "Latest disclosure",
+    statDaysAgo: "{n}d ago",
+    statToday: "today",
+    statBuySellLabel: "Buys vs sells",
+    statBuySellExcluded: "{n} exchanges excluded",
+    statTopLabel: "Most-traded tickers · Top 5",
+
+    fType: "Trade type",
+    fAmount: "Amount",
+    fParty: "Party",
+    fSector: "Theme / sector",
+    all: "All",
+    typeBuy: "Buy",
+    typeSell: "Sell",
+    amount100k: "$100K+ · big money",
+    amount50k: "$50K+",
+    partyD: "Democrat (D)",
+    partyR: "Republican (R)",
+    sector_ai_semi: "AI & Semis",
+    sector_defense: "Defense",
+    sector_health: "Biotech & Health",
+    sector_bigtech: "Big Tech",
+    searchPlaceholder: "Search ticker, member, or company",
+    searchAria: "Search by ticker, member, or company name",
+    filtersAria: "Trade filters",
+
+    resultCount: "Showing {shown} of <strong>{total}</strong> matching trades",
+    sortLabel: "Sort",
+    sortFiled: "Newest filing",
+    sortTraded: "Newest trade",
+    sortAmount: "Largest amount",
+    sortPerf: "Best performance",
+    reset: "Reset filters",
+    loadMore: "Show more · {n} left",
+
+    colMember: "Member",
+    colAsset: "Stock",
+    colTrade: "Trade",
+    colDates: "Traded → Filed",
+    colPerf: "Since trade · filing",
+
+    chamber_house: "House",
+    chamber_senate: "Senate",
+    badgeParty_D: "Dem",
+    badgeParty_R: "Rep",
+    badgeParty_other: "Other",
+    type_purchase: "Buy",
+    type_sale: "Sell",
+    type_sale_partial: "Partial sale",
+    type_exchange: "Exchange",
+    owner_self: "Self",
+    owner_sp: "Spouse",
+    owner_dc: "Child",
+    owner_jt: "Joint",
+    assetGovt: "Govt sec",
+    assetMuni: "Muni",
+    assetOther: "Other",
+
+    labelTraded: "Traded",
+    labelFiled: "Filed",
+    lagTitle: "Filed {n} days after the trade",
+    lateBadge: ">45d late",
+    lateTitle: "Filed after the 45-day STOCK Act deadline.",
+    perfSince: "since trade",
+    noPerfTitle: "No price data (no close on the trade date)",
+    srcLink: "Source filing ↗",
+
+    emptyTitle: "No trades match your filters",
+    emptySub: "Try a different filter or reset them.",
+    loading: "Loading data…",
+    loadErrTitle: "Couldn't load the data",
+
+    sideNewsTitle: "Weekly Congress trade digest",
+    sideNewsBadgeSoon: "Coming soon",
+    sideNewsBadgeLive: "Open",
+    sideNewsDesc:
+      "A weekly email rounding up the notable trades from Congress. The sign-up form is on its way.",
+    sideNewsBtnSoon: "Sign-up coming soon",
+    sideNewsBtn: "Subscribe",
+
+    sidePartnerTitle: "Advertising & partnerships",
+    sidePartnerDesc:
+      "This slot will host a partner link (charting or brokerage tools) once approved. For now it only shows a general guide.",
+    sidePartnerBtnSoon: "Partner link coming soon",
+    sidePartnerBtn: "Visit",
+    sidePartnerGuide: "Investor protection guide (investor.gov)",
+
+    sideSourcesTitle: "Official sources",
+    sideSrcHouse: "U.S. House Clerk disclosures",
+    sideSrcSenate: "U.S. Senate eFD",
+    sideSrcGreeder: "Greederboard open data",
+    sideSrcNote:
+      "The “Source filing” link on each card opens the document the member actually filed (PDF / eFD).",
+
+    promoTag: "Promo",
+    promoTitle: "모쏠아재의 이세계: 인생 2회차 회귀 재테크",
+    promoDesc: "A second-life regression sim about rebuilding through stocks and personal finance (Korean).",
+    promoBtn: "Get it on Google Play",
+
+    legalTitle: "Disclosures & sources",
+    legal: [
+      "<strong>Not investment advice</strong> — this page organizes public congressional disclosures as news and reference material. It is not investment, legal or tax advice, nor a recommendation to buy or sell any security.",
+      "<strong>STOCK Act lag</strong> — members may disclose a trade up to 45 days after it happens. Treat this list as recent disclosures, not real-time trading.",
+      "<strong>5 U.S.C. §13107</strong> — the disclosure data is presented for news, analysis and informational summary only. The raw filing data is not resold or commercially redistributed.",
+      "<strong>Amounts are ranges</strong> — each amount is the band the member reported, not the exact transaction value.",
+      "<strong>Performance</strong> — “since trade” is the change from the trade-date close to the latest close (Yahoo Finance daily closes; excludes dividends and fees), for reference only.",
+      "<strong>Sources</strong> — trades: Greederboard open data (CC BY 4.0) · originals: U.S. House Clerk Financial Disclosure, U.S. Senate eFD. Some rows come from parsed filings; verify details in the linked original filing.",
+    ],
+    footerMeta: "Snapshot {gen} · latest disclosure {latest} · prices as of {price}",
+  },
+};
+
+/* --------------------------------------------------------------------------
+   State + helpers
+   -------------------------------------------------------------------------- */
+const PAGE_SIZE = 30;
+const state = {
+  lang: "kr",
+  type: "all",
+  amount: "all",
+  party: "all",
+  sector: "all",
+  query: "",
+  sort: "filed",
+  visible: PAGE_SIZE,
+};
+let DATA = null;
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const esc = (s) =>
+  String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function t(key, vars) {
+  const dict = I18N[state.lang] || I18N.kr;
+  let s = key in dict ? dict[key] : key in I18N.kr ? I18N.kr[key] : key;
+  if (typeof s !== "string") return s;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : ""));
+  return s;
+}
+
+function daysAgo(dateStr) {
+  if (!dateStr) return null;
+  const parts = dateStr.slice(0, 10).split("-").map(Number);
+  if (parts.length !== 3) return null;
+  const d = new Date(parts[0], parts[1] - 1, parts[2]);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.max(0, Math.round((today - d) / 86400000));
+}
+
+function initialsOf(name) {
+  const clean = String(name || "").replace(/[.,]/g, " ").trim();
+  const parts = clean.split(/\s+/).filter((w) => !/^(jr|sr|ii|iii|iv|v|mr|ms|mrs|dr|hon)$/i.test(w));
+  if (!parts.length) return "?";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function stateLabel(tr) {
+  const st = (tr.state || "").toUpperCase();
+  if (!st) return "";
+  if (tr.chamber === "house" && tr.district && tr.district !== "0") {
+    return `${st}-${String(tr.district).padStart(2, "0")}`;
+  }
+  return st;
+}
+
+function assetTypeLabel(code) {
+  const c = String(code || "").toUpperCase();
+  if (c === "GS") return t("assetGovt");
+  if (c === "MUNICIPAL SECURITY" || c === "MUNI") return t("assetMuni");
+  if (!c || c === "ST" || c === "STOCK" || c === "CS" || c === "OP" || c === "OT") return t("assetOther");
+  return t("assetOther");
+}
+
+/* --------------------------------------------------------------------------
+   Static i18n pass
+   -------------------------------------------------------------------------- */
+function applyI18n() {
+  document.documentElement.lang = state.lang === "en" ? "en" : "ko";
+  document.title = t("docTitle");
+  $$("[data-i18n]").forEach((el) => {
+    el.textContent = t(el.getAttribute("data-i18n"));
+  });
+  $$("[data-i18n-html]").forEach((el) => {
+    el.innerHTML = t(el.getAttribute("data-i18n-html"));
+  });
+  $$("[data-i18n-placeholder]").forEach((el) => {
+    el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+  });
+  $$("[data-i18n-aria]").forEach((el) => {
+    el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+  });
+  $$(".lang-toggle [data-lang]").forEach((b) => {
+    b.setAttribute("aria-pressed", b.getAttribute("data-lang") === state.lang ? "true" : "false");
+  });
+}
+
+/* --------------------------------------------------------------------------
+   Render: source bar / stats / promo / side / footer
+   -------------------------------------------------------------------------- */
+function renderSourceBar() {
+  const meta = DATA.meta;
+  const snap = (meta.generatedAt || "").slice(0, 10);
+  $("#sourceBar").innerHTML =
+    `<span class="dot" aria-hidden="true"></span><span>${t("srcCredit")}</span>` +
+    `<span class="right"><span class="live" aria-hidden="true"></span>${esc(
+      t("srcLatest", { date: meta.latestDisclosure })
+    )} · ${esc(t("srcSnapshot", { date: snap }))}</span>`;
+}
+
+function topTickers(n = 5) {
+  const counts = new Map();
+  for (const tr of DATA.trades) {
+    if (!tr.ticker) continue;
+    counts.set(tr.ticker, (counts.get(tr.ticker) || 0) + 1);
+  }
+  return Array.from(counts.entries())
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, n);
+}
+
+function renderStats() {
+  const m = DATA.meta;
+  const ago = daysAgo(m.latestDisclosure);
+  const agoText = ago === 0 ? t("statToday") : t("statDaysAgo", { n: ago });
+  const totalBS = Math.max(1, m.buyCount + m.sellCount);
+  const buyW = ((m.buyCount / totalBS) * 100).toFixed(1);
+  const tops = topTickers(5)
+    .map(
+      ([tk, n]) =>
+        `<button type="button" class="top-ticker" data-ticker="${esc(tk)}" aria-label="${esc(tk)} ${n}">${esc(tk)}<small>×${n}</small></button>`
+    )
+    .join("");
+  $("#stats").innerHTML = `
+    <div class="stat">
+      <div class="stat-label">${esc(t("statTradesLabel"))}</div>
+      <div class="stat-value">${Number(m.count).toLocaleString()}</div>
+      <div class="stat-sub">${esc(t("statTradesSub", { days: m.windowDays, members: m.members }))}</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">${esc(t("statLatestLabel"))}</div>
+      <div class="stat-value">${esc(m.latestDisclosure)}</div>
+      <div class="stat-sub">${esc(agoText)}</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">${esc(t("statBuySellLabel"))}</div>
+      <div class="stat-value"><span class="stat-buy">${m.buyCount}</span><span class="vs">vs</span><span class="stat-sell">${m.sellCount}</span></div>
+      <div class="split-bar" aria-hidden="true"><span class="b" style="width:${buyW}%"></span><span class="s" style="flex:1"></span></div>
+      <div class="stat-sub">${esc(t("statBuySellExcluded", { n: m.exchangeCount }))}</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">${esc(t("statTopLabel"))}</div>
+      <div class="top-tickers">${tops}</div>
+    </div>`;
+}
+
+function renderPromo() {
+  const el = $("#promo");
+  if (state.lang !== "kr" || !CONFIG.KR_PROMO_URL) {
+    el.innerHTML = "";
+    return;
+  }
+  el.innerHTML = `
+    <a class="promo" href="${esc(CONFIG.KR_PROMO_URL)}" target="_blank" rel="noopener">
+      <span class="promo-icon" aria-hidden="true">🕹️</span>
+      <span class="promo-body">
+        <span class="promo-tag">${esc(t("promoTag"))}</span>
+        <span class="promo-title" style="display:block">${esc(t("promoTitle"))}</span>
+        <span class="promo-desc" style="display:block">${esc(t("promoDesc"))}</span>
+      </span>
+      <span class="promo-btn">${esc(t("promoBtn"))} ↗</span>
+    </a>`;
+}
+
+function renderSide() {
+  const newsUrl = CONFIG.NEWSLETTER_URL;
+  const partnerUrl = CONFIG.PARTNER_URL;
+  $("#side").innerHTML = `
+    <section class="panel side-card">
+      <h3>${esc(t("sideNewsTitle"))} <span class="badge-soon ${newsUrl ? "on" : ""}">${esc(
+        newsUrl ? t("sideNewsBadgeLive") : t("sideNewsBadgeSoon")
+      )}</span></h3>
+      <p>${esc(t("sideNewsDesc"))}</p>
+      ${
+        newsUrl
+          ? `<a class="side-btn" href="${esc(newsUrl)}" target="_blank" rel="noopener">${esc(t("sideNewsBtn"))}</a>`
+          : `<span class="side-btn disabled" aria-disabled="true">${esc(t("sideNewsBtnSoon"))}</span>`
+      }
+    </section>
+    <section class="panel side-card">
+      <h3>${esc(t("sidePartnerTitle"))}</h3>
+      <p>${esc(t("sidePartnerDesc"))}</p>
+      ${
+        partnerUrl
+          ? `<a class="side-btn" href="${esc(partnerUrl)}" target="_blank" rel="noopener">${esc(t("sidePartnerBtn"))}</a>`
+          : `<span class="side-btn disabled" aria-disabled="true">${esc(t("sidePartnerBtnSoon"))}</span>`
+      }
+      <p class="side-note"><a href="https://www.investor.gov/introduction-investing" target="_blank" rel="noopener">${esc(
+        t("sidePartnerGuide")
+      )} ↗</a></p>
+    </section>
+    <section class="panel side-card">
+      <h3>${esc(t("sideSourcesTitle"))}</h3>
+      <a class="side-link" href="https://disclosures-clerk.house.gov/FinancialDisclosure" target="_blank" rel="noopener">${esc(
+        t("sideSrcHouse")
+      )} <span>PDF ↗</span></a>
+      <a class="side-link" href="https://efdsearch.senate.gov/search/" target="_blank" rel="noopener">${esc(
+        t("sideSrcSenate")
+      )} <span>eFD ↗</span></a>
+      <a class="side-link" href="https://greederboard.com/data/" target="_blank" rel="noopener">${esc(
+        t("sideSrcGreeder")
+      )} <span>CC BY 4.0 ↗</span></a>
+      <p class="side-note">${esc(t("sideSrcNote"))}</p>
+    </section>`;
+}
+
+function renderFooter() {
+  const m = DATA.meta;
+  const gen = (m.generatedAt || "").replace("T", " ").slice(0, 16) + " UTC";
+  const legal = t("legal");
+  $("#footer").innerHTML = `
+    <h2>${esc(t("legalTitle"))}</h2>
+    <ul>${(Array.isArray(legal) ? legal : []).map((x) => `<li>${x}</li>`).join("")}</ul>
+    <div class="footer-meta">
+      <span>${esc(t("footerMeta", { gen, latest: m.latestDisclosure, price: m.latestPriceDate || "—" }))}</span>
+      <span>Data: <a href="https://greederboard.com/data/" target="_blank" rel="noopener">Greederboard</a> (CC BY 4.0)</span>
+    </div>`;
+}
+
+/* --------------------------------------------------------------------------
+   Filtering / sorting / list
+   -------------------------------------------------------------------------- */
+function getRows() {
+  const q = state.query.trim().toLowerCase();
+  let rows = DATA.trades.filter((tr) => {
+    if (state.type === "buy" && tr.type !== "purchase") return false;
+    if (state.type === "sell" && !(tr.type === "sale" || tr.type === "sale_partial")) return false;
+    if (state.amount === "100k" && (tr.amountMin || 0) < 100000) return false;
+    if (state.amount === "50k" && (tr.amountMin || 0) < 50000) return false;
+    if (state.party !== "all" && tr.party !== state.party) return false;
+    if (state.sector !== "all" && tr.sector !== state.sector) return false;
+    if (q) {
+      const hay = `${tr.ticker} ${tr.member} ${tr.asset}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  const byStr = (a, b) => (a < b ? 1 : a > b ? -1 : 0);
+  if (state.sort === "filed") {
+    rows = rows.slice().sort((a, b) => byStr(a.filed, b.filed) || byStr(a.traded, b.traded) || b.amountMax - a.amountMax);
+  } else if (state.sort === "traded") {
+    rows = rows.slice().sort((a, b) => byStr(a.traded, b.traded) || byStr(a.filed, b.filed) || b.amountMax - a.amountMax);
+  } else if (state.sort === "amount") {
+    rows = rows.slice().sort((a, b) => b.amountMax - a.amountMax || b.amountMin - a.amountMin || byStr(a.filed, b.filed));
+  } else if (state.sort === "perf") {
+    rows = rows.slice().sort((a, b) => {
+      const pa = a.perfPct == null ? -Infinity : a.perfPct;
+      const pb = b.perfPct == null ? -Infinity : b.perfPct;
+      return pb - pa || byStr(a.filed, b.filed);
+    });
+  }
+  return rows;
+}
+
+function badgeClass(type) {
+  if (type === "purchase") return "buy";
+  if (type === "sale") return "sell";
+  if (type === "sale_partial") return "partial";
+  return "exchange";
+}
+
+function cardHTML(tr) {
+  const isBuy = tr.type === "purchase";
+  const partyKey = tr.party === "D" || tr.party === "R" ? tr.party : "X";
+  const partyShort = tr.party === "D" ? t("badgeParty_D") : tr.party === "R" ? t("badgeParty_R") : t("badgeParty_other");
+  const chamber = t("chamber_" + tr.chamber) || tr.chamber;
+  const loc = [chamber, stateLabel(tr)].filter(Boolean).join(" · ");
+  const initials = initialsOf(tr.member);
+  const chip = tr.ticker || assetTypeLabel(tr.assetType);
+  const typeLabel = t("type_" + tr.type) || tr.type;
+  const ownerKey = "owner_" + (tr.owner || "");
+  const ownerLabel = tr.owner && ("owner_" + tr.owner) in (I18N.kr) ? t(ownerKey) : "";
+  const amount = esc(String(tr.amount || "").replace(" - ", " – "));
+  const sectorHtml = tr.sector
+    ? `<span class="sector-tag s-${esc(tr.sector)}">${esc(t("sector_" + tr.sector))}</span>`
+    : "";
+  const lagHtml =
+    tr.lagDays == null
+      ? ""
+      : `<span class="lag" title="${esc(t("lagTitle", { n: tr.lagDays }))}">D+${tr.lagDays}</span>`;
+  const lateHtml = tr.lateDays > 0
+    ? `<span class="late" title="${esc(t("lateTitle"))}">${esc(t("lateBadge"))}</span>`
+    : "";
+  const perfHtml =
+    tr.perfPct == null
+      ? `<span class="perf none" title="${esc(t("noPerfTitle"))}">—</span>`
+      : `<span class="perf ${tr.perfPct >= 0 ? "up" : "down"}">${tr.perfPct >= 0 ? "+" : ""}${Number(tr.perfPct).toFixed(1)}%</span>`;
+  const srcHref = tr.url ? esc(tr.url) : "#";
+
+  return `
+  <article class="trade ${isBuy ? "is-buy" : "is-sell"}" data-id="${esc(tr.id)}">
+    <div class="c-member">
+      <span class="avatar p-${partyKey}" aria-hidden="true">${esc(initials)}</span>
+      <div class="m-text">
+        <div class="m-name">${esc(tr.member)} <span class="party p-${partyKey}">${esc(partyShort)}</span></div>
+        <div class="m-meta">${esc(loc)}</div>
+      </div>
+    </div>
+    <div class="c-asset">
+      <div class="a-top"><span class="ticker ${tr.ticker ? "" : "muted"}">${esc(chip)}</span>${sectorHtml}</div>
+      <div class="a-name">${esc(tr.asset)}</div>
+    </div>
+    <div class="c-trade">
+      <span class="badge ${badgeClass(tr.type)}">${esc(typeLabel)}</span>
+      <div class="amount">${amount}</div>
+      ${ownerLabel ? `<div class="owner">${esc(ownerLabel)}</div>` : ""}
+    </div>
+    <div class="c-dates">
+      <div class="d-line"><span class="d-k">${esc(t("labelTraded"))}</span><span class="d-v">${esc(tr.traded || "—")}</span></div>
+      <div class="d-line"><span class="d-k">${esc(t("labelFiled"))}</span><span class="d-v">${esc(tr.filed || "—")}</span>${lagHtml}</div>
+      ${lateHtml}
+    </div>
+    <div class="c-perf">
+      ${perfHtml}
+      <div class="perf-sub">${esc(t("perfSince"))}</div>
+      <a class="src-link" href="${srcHref}" target="_blank" rel="noopener noreferrer">${esc(t("srcLink"))}</a>
+    </div>
+  </article>`;
+}
+
+function renderList() {
+  if (!DATA) return;
+  const rows = getRows();
+  const shown = Math.min(state.visible, rows.length);
+  $("#resultCount").innerHTML = t("resultCount", { total: rows.length, shown });
+  $("#list").innerHTML = rows.slice(0, shown).map(cardHTML).join("");
+  $("#empty").hidden = rows.length !== 0;
+  const btn = $("#loadMore");
+  if (rows.length > shown) {
+    btn.hidden = false;
+    btn.textContent = t("loadMore", { n: rows.length - shown });
+  } else {
+    btn.hidden = true;
+    btn.textContent = "";
+  }
+}
+
+function syncChipUI() {
+  $$("#filters .chips").forEach((group) => {
+    const g = group.getAttribute("data-group");
+    $$(".chip", group).forEach((chip) => {
+      chip.setAttribute("aria-pressed", chip.getAttribute("data-value") === state[g] ? "true" : "false");
+    });
+  });
+}
+
+function renderAll() {
+  if (!DATA) return;
+  applyI18n();
+  syncChipUI();
+  renderSourceBar();
+  renderStats();
+  renderPromo();
+  renderSide();
+  renderFooter();
+  renderList();
+}
+
+/* --------------------------------------------------------------------------
+   Events
+   -------------------------------------------------------------------------- */
+function scrollToList() {
+  const y = $("#filters").getBoundingClientRect().top + window.scrollY - 70;
+  window.scrollTo({ top: y, behavior: "smooth" });
+}
+
+function setLanguage(lang) {
+  state.lang = lang === "en" ? "en" : "kr";
+  try {
+    localStorage.setItem("congressRadarLang", state.lang);
+  } catch (e) { /* private mode */ }
+  if (DATA) renderAll();
+  else applyI18n();
+}
+
+function bindEvents() {
+  $$(".lang-toggle [data-lang]").forEach((b) => {
+    b.addEventListener("click", () => setLanguage(b.getAttribute("data-lang")));
+  });
+
+  $("#filters").addEventListener("click", (e) => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    const group = chip.closest(".chips").getAttribute("data-group");
+    state[group] = chip.getAttribute("data-value");
+    state.visible = PAGE_SIZE;
+    syncChipUI();
+    renderList();
+  });
+
+  let searchTimer = null;
+  $("#searchInput").addEventListener("input", (e) => {
+    const v = e.target.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      state.query = v;
+      state.visible = PAGE_SIZE;
+      renderList();
+    }, 90);
+  });
+
+  $("#sort").addEventListener("change", (e) => {
+    state.sort = e.target.value;
+    state.visible = PAGE_SIZE;
+    renderList();
+  });
+
+  $("#resetBtn").addEventListener("click", () => {
+    state.type = "all";
+    state.amount = "all";
+    state.party = "all";
+    state.sector = "all";
+    state.query = "";
+    state.visible = PAGE_SIZE;
+    $("#searchInput").value = "";
+    syncChipUI();
+    renderList();
+  });
+
+  $("#loadMore").addEventListener("click", () => {
+    state.visible += PAGE_SIZE;
+    renderList();
+  });
+
+  $("#stats").addEventListener("click", (e) => {
+    const btn = e.target.closest(".top-ticker");
+    if (!btn) return;
+    const ticker = btn.getAttribute("data-ticker");
+    state.query = ticker;
+    $("#searchInput").value = ticker;
+    state.visible = PAGE_SIZE;
+    renderList();
+    scrollToList();
+  });
+}
+
+/* --------------------------------------------------------------------------
+   Boot
+   -------------------------------------------------------------------------- */
+function boot() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem("congressRadarLang");
+  } catch (e) { /* ignore */ }
+  state.lang = saved === "en" ? "en" : "kr";
+  applyI18n();
+  bindEvents();
+  $("#list").innerHTML = `<div class="empty"><span>${esc(t("loading"))}</span></div>`;
+
+  fetch(CONFIG.DATA_URL, { cache: "no-store" })
+    .then((r) => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then((json) => {
+      if (!json || !Array.isArray(json.trades) || !json.trades.length) throw new Error("empty snapshot");
+      DATA = json;
+      renderAll();
+    })
+    .catch((err) => {
+      $("#list").innerHTML = `<div class="empty"><strong>${esc(t("loadErrTitle"))}</strong><span>${esc(err.message || "")}</span></div>`;
+    });
+}
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();

@@ -1,0 +1,44 @@
+name: Update Congress Stock Radar snapshot
+
+# 매일 15:10 UTC (KST 00:10 / 필리핀 23:10) — Greederboard 공개 데이터가 14:15 UTC에 갱신된 뒤 실행
+on:
+  schedule:
+    - cron: "10 15 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-congress
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build snapshot (Greederboard CSV + Yahoo daily closes)
+        run: python congress-radar/scripts/build_snapshot.py
+
+      # 빌드가 실패하면 위 step에서 멈추므로 이전 data/trades.json 이 그대로 유지됩니다.
+      - name: Commit snapshot if changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add congress-radar/data/trades.json
+          if git diff --cached --quiet; then
+            echo "No changes in congress-radar/data/trades.json"
+            exit 0
+          fi
+          git commit -m "congress-radar: daily snapshot $(date -u +%Y-%m-%d)"
+          git push

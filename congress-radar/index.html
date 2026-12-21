@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>미 의회 주식 레이더 · Congress Stock Radar</title>
+  <meta name="description" content="미국 상·하원 의원의 주식 매매 공시(STOCK Act)를 한·영으로 정리한 무료 트래커. 거래 유형·금액·정당·섹터 필터와 공시 원본 링크 제공. 투자 권유 아님." />
+  <meta name="theme-color" content="#050912" />
+  <meta property="og:title" content="미 의회 주식 레이더 · Congress Stock Radar" />
+  <meta property="og:description" content="U.S. House & Senate stock trade disclosures (STOCK Act) — filter by size, party and sector. Not investment advice." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg-a" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#34d399"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="24" fill="#0b1425" stroke="url(#lg-a)" stroke-width="3"/>
+          <circle cx="32" cy="32" r="16" fill="none" stroke="#34d399" stroke-width="1.6" opacity=".45"/>
+          <circle cx="32" cy="32" r="8" fill="none" stroke="#22d3ee" stroke-width="1.4" opacity=".4"/>
+          <g class="sweep">
+            <path d="M32 32 L32 8 A24 24 0 0 1 52.8 20 Z" fill="url(#lg-a)" opacity=".5"/>
+          </g>
+          <circle cx="32" cy="32" r="3.4" fill="#e8eef8"/>
+          <circle cx="44" cy="22" r="2.8" fill="#34d399"/>
+          <circle cx="21" cy="41" r="2.3" fill="#22d3ee"/>
+          <circle cx="41" cy="44" r="2" fill="#fbbf24"/>
+        </svg>
+        <span class="brand-text">
+          <strong data-i18n="brand">의회 주식 레이더</strong>
+          <span data-i18n="brandSub">미 상·하원 의원 주식 공시 트래커</span>
+        </span>
+      </a>
+      <div class="lang-toggle" role="group" data-i18n-aria="langAria" aria-label="Language">
+        <button type="button" data-lang="kr" aria-pressed="true">한국어</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- above-the-fold data source attribution (required by CC BY 4.0) -->
+    <div class="source-bar" id="sourceBar"></div>
+
+    <section class="hero">
+      <h1 data-i18n-html="heroTitle">미 의회 의원들의 주식 매매를 <span class="grad">한눈에</span></h1>
+      <p data-i18n="heroDesc"></p>
+      <div class="pills">
+        <span class="pill warn" data-i18n="pillNotAdvice"></span>
+        <span class="pill" data-i18n="pillLag"></span>
+      </div>
+    </section>
+
+    <section class="stats" id="stats" aria-live="polite"></section>
+
+    <section id="promo" class="promo-wrap"></section>
+
+    <div class="layout">
+      <div class="col-main">
+        <section class="filters panel" id="filters" data-i18n-aria="filtersAria">
+          <div class="filter-row">
+            <span class="f-label" data-i18n="fType"></span>
+            <div class="chips" role="group" data-group="type">
+              <button type="button" class="chip" data-value="all" aria-pressed="true" data-i18n="all"></button>
+              <button type="button" class="chip" data-value="buy" aria-pressed="false" data-i18n="typeBuy"></button>
+              <button type="button" class="chip" data-value="sell" aria-pressed="false" data-i18n="typeSell"></button>
+            </div>
+          </div>
+          <div class="filter-row">
+            <span class="f-label" data-i18n="fAmount"></span>
+            <div class="chips" role="group" data-group="amount">
+              <button type="button" class="chip" data-value="all" aria-pressed="true" data-i18n="all"></button>
+              <button type="button" class="chip" data-value="100k" aria-pressed="false" data-i18n="amount100k"></button>
+              <button type="button" class="chip" data-value="50k" aria-pressed="false" data-i18n="amount50k"></button>
+            </div>
+          </div>
+          <div class="filter-row">
+            <span class="f-label" data-i18n="fParty"></span>
+            <div class="chips" role="group" data-group="party">
+              <button type="button" class="chip" data-value="all" aria-pressed="true" data-i18n="all"></button>
+              <button type="button" class="chip" data-value="D" aria-pressed="false" data-i18n="partyD"></button>
+              <button type="button" class="chip" data-value="R" aria-pressed="false" data-i18n="partyR"></button>
+            </div>
+          </div>
+          <div class="filter-row">
+            <span class="f-label" data-i18n="fSector"></span>
+            <div class="chips" role="group" data-group="sector">
+              <button type="button" class="chip" data-value="all" aria-pressed="true" data-i18n="all"></button>
+              <button type="button" class="chip" data-value="ai_semi" aria-pressed="false" data-i18n="sector_ai_semi"></button>
+              <button type="button" class="chip" data-value="defense" aria-pressed="false" data-i18n="sector_defense"></button>
+              <button type="button" class="chip" data-value="health" aria-pressed="false" data-i18n="sector_health"></button>
+              <button type="button" class="chip" data-value="bigtech" aria-pressed="false" data-i18n="sector_bigtech"></button>
+            </div>
+          </div>
+          <div class="filter-row search-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>
+              </svg>
+              <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
+                     data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchAria" />
+            </div>
+          </div>
+        </section>
+
+        <div class="toolbar">
+          <span id="resultCount" aria-live="polite"></span>
+          <div class="toolbar-right">
+            <label class="select-wrap">
+              <span class="sr-only" data-i18n="sortLabel"></span>
+              <select id="sort">
+                <option value="filed" data-i18n="sortFiled"></option>
+                <option value="traded" data-i18n="sortTraded"></option>
+                <option value="amount" data-i18n="sortAmount"></option>
+                <option value="perf" data-i18n="sortPerf"></option>
+              </select>
+            </label>
+            <button type="button" class="btn-ghost" id="resetBtn" data-i18n="reset"></button>
+          </div>
+        </div>
+
+        <div class="list-head" aria-hidden="true">
+          <span data-i18n="colMember"></span>
+          <span data-i18n="colAsset"></span>
+          <span data-i18n="colTrade"></span>
+          <span data-i18n="colDates"></span>
+          <span data-i18n="colPerf"></span>
+        </div>
+
+        <div id="list" class="list"></div>
+        <div id="empty" class="empty" hidden>
+          <strong data-i18n="emptyTitle"></strong>
+          <span data-i18n="emptySub"></span>
+        </div>
+        <button type="button" id="loadMore" class="load-more" hidden></button>
+      </div>
+
+      <aside class="col-side" id="side"></aside>
+    </div>
+
+    <footer class="footer" id="footer"></footer>
+  </main>
+
+  <noscript>
+    <p style="max-width:720px;margin:16px auto;padding:0 16px;color:#93a3bc">이 페이지는 JavaScript가 필요합니다. / This page requires JavaScript.</p>
+  </noscript>
+  <script src="./assets/app.js" defer></script>
+</body>
+</html>
