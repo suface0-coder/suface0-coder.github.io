@@ -33,7 +33,7 @@ const I18N = {
     pillLag: "STOCK Act 최대 45일 공시 지연",
 
     srcCredit:
-      '<strong>데이터 출처</strong> <a href="https://greederboard.com/data/" target="_blank" rel="noopener">Greederboard 공개 데이터 (CC BY 4.0)</a> <span class="sep">·</span> 원본 공시 <a href="https://disclosures-clerk.house.gov/FinancialDisclosure" target="_blank" rel="noopener">U.S. House Clerk</a> <a href="https://efdsearch.senate.gov/search/" target="_blank" rel="noopener">Senate eFD</a> <span class="sep">·</span> 주가 Yahoo Finance',
+      '<strong>데이터 출처</strong> <a href="https://greederboard.com/data/" target="_blank" rel="noopener">Greederboard 공개 데이터 (CC BY 4.0)</a> <span class="sep">·</span> 원본 공시 <a href="https://disclosures-clerk.house.gov/FinancialDisclosure" target="_blank" rel="noopener">U.S. House Clerk</a> <span class="sep">·</span> <a href="https://efdsearch.senate.gov/search/" target="_blank" rel="noopener">Senate eFD</a> <span class="sep">·</span> 주가 Yahoo Finance',
     srcLatest: "최근 공시 {date}",
     srcSnapshot: "스냅샷 {date}",
 
@@ -93,7 +93,7 @@ const I18N = {
     owner_sp: "배우자",
     owner_dc: "자녀",
     owner_jt: "공동",
-    assetGovt: "국채·정부증권",
+    assetGovt: "국채",
     assetMuni: "지방채",
     assetOther: "기타",
 
@@ -163,7 +163,7 @@ const I18N = {
     pillLag: "Up to 45-day disclosure lag (STOCK Act)",
 
     srcCredit:
-      '<strong>Data source</strong> <a href="https://greederboard.com/data/" target="_blank" rel="noopener">Greederboard open data (CC BY 4.0)</a> <span class="sep">·</span> original filings <a href="https://disclosures-clerk.house.gov/FinancialDisclosure" target="_blank" rel="noopener">U.S. House Clerk</a> <a href="https://efdsearch.senate.gov/search/" target="_blank" rel="noopener">Senate eFD</a> <span class="sep">·</span> prices Yahoo Finance',
+      '<strong>Data source</strong> <a href="https://greederboard.com/data/" target="_blank" rel="noopener">Greederboard open data (CC BY 4.0)</a> <span class="sep">·</span> original filings <a href="https://disclosures-clerk.house.gov/FinancialDisclosure" target="_blank" rel="noopener">U.S. House Clerk</a> <span class="sep">·</span> <a href="https://efdsearch.senate.gov/search/" target="_blank" rel="noopener">Senate eFD</a> <span class="sep">·</span> prices Yahoo Finance',
     srcLatest: "Latest filing {date}",
     srcSnapshot: "snapshot {date}",
 
@@ -208,7 +208,8 @@ const I18N = {
     colAsset: "Stock",
     colTrade: "Trade",
     colDates: "Traded → Filed",
-    colPerf: "Since trade · filing",
+    colPerf: "Since trade",
+    colFiling: "Filing",
 
     chamber_house: "House",
     chamber_senate: "Senate",
@@ -223,7 +224,7 @@ const I18N = {
     owner_sp: "Spouse",
     owner_dc: "Child",
     owner_jt: "Joint",
-    assetGovt: "Govt sec",
+    assetGovt: "Govt",
     assetMuni: "Muni",
     assetOther: "Other",
 
@@ -479,7 +480,7 @@ function renderSide() {
       )} <span>PDF ↗</span></a>
       <a class="side-link" href="https://efdsearch.senate.gov/search/" target="_blank" rel="noopener">${esc(
         t("sideSrcSenate")
-      )} <span>eFD ↗</span></a>
+      )} <span>↗</span></a>
       <a class="side-link" href="https://greederboard.com/data/" target="_blank" rel="noopener">${esc(
         t("sideSrcGreeder")
       )} <span>CC BY 4.0 ↗</span></a>
@@ -564,10 +565,14 @@ function cardHTML(tr) {
   const lateHtml = tr.lateDays > 0
     ? `<span class="late" title="${esc(t("lateTitle"))}">${esc(t("lateBadge"))}</span>`
     : "";
-  const perfHtml =
-    tr.perfPct == null
-      ? `<span class="perf none" title="${esc(t("noPerfTitle"))}">—</span>`
-      : `<span class="perf ${tr.perfPct >= 0 ? "up" : "down"}">${tr.perfPct >= 0 ? "+" : ""}${Number(tr.perfPct).toFixed(1)}%</span>`;
+  let perfHtml;
+  if (tr.perfPct == null) {
+    perfHtml = `<span class="perf none" title="${esc(t("noPerfTitle"))}">—</span>`;
+  } else {
+    const v = Math.abs(tr.perfPct) < 0.05 ? 0 : tr.perfPct;
+    const pcls = v > 0 ? "up" : v < 0 ? "down" : "none";
+    perfHtml = `<span class="perf ${pcls}">${v > 0 ? "+" : ""}${Number(v).toFixed(1)}%</span>`;
+  }
   const srcHref = tr.url ? esc(tr.url) : "#";
 
   return `
@@ -575,8 +580,8 @@ function cardHTML(tr) {
     <div class="c-member">
       <span class="avatar p-${partyKey}" aria-hidden="true">${esc(initials)}</span>
       <div class="m-text">
-        <div class="m-name">${esc(tr.member)} <span class="party p-${partyKey}">${esc(partyShort)}</span></div>
-        <div class="m-meta">${esc(loc)}</div>
+        <div class="m-name">${esc(tr.member)}</div>
+        <div class="m-meta"><span class="party p-${partyKey}">${esc(partyShort)}</span><span>${esc(loc)}</span></div>
       </div>
     </div>
     <div class="c-asset">
@@ -585,7 +590,7 @@ function cardHTML(tr) {
     </div>
     <div class="c-trade">
       <span class="badge ${badgeClass(tr.type)}">${esc(typeLabel)}</span>
-      <div class="amount">${amount}</div>
+      <div class="amount${String(tr.amount || "").length <= 20 ? " nowrap" : ""}">${amount}</div>
       ${ownerLabel ? `<div class="owner">${esc(ownerLabel)}</div>` : ""}
     </div>
     <div class="c-dates">
