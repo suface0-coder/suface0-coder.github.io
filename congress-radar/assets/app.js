@@ -590,7 +590,7 @@ function cardHTML(tr) {
     </div>
     <div class="c-trade">
       <span class="badge ${badgeClass(tr.type)}">${esc(typeLabel)}</span>
-      <div class="amount${String(tr.amount || "").length <= 20 ? " nowrap" : ""}">${amount}</div>
+      <div class="amount${String(tr.amount || "").length <= 21 ? " nowrap" : ""}">${amount}</div>
       ${ownerLabel ? `<div class="owner">${esc(ownerLabel)}</div>` : ""}
     </div>
     <div class="c-dates">
