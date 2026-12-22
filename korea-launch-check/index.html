@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korea Launch Check — Does your app sound Korean?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#111827;background:#f8fafc}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 64px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:8px 0 28px}.logo{font-weight:800;font-size:20px}.logo span{color:#2563eb}
+.btn{display:inline-block;background:#2563eb;color:#fff;border:0;border-radius:12px;padding:13px 20px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{background:#1d4ed8}.ghost{background:#fff;color:#111827;border:1px solid #d1d5db}
+.hero{text-align:center;padding:34px 0 26px}h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 16px;letter-spacing:-.03em}
+.hero p{font-size:19px;color:#4b5563;max-width:680px;margin:0 auto 22px;line-height:1.55}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:26px;box-shadow:0 10px 30px rgba(15,23,42,.06);margin:22px 0}
+label{font-weight:700;display:block;margin-bottom:8px}textarea{width:100%;min-height:150px;border:1px solid #d1d5db;border-radius:14px;padding:14px;font-size:16px;line-height:1.5;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.small{color:#6b7280;font-size:14px}
+#result{display:none}.score{font-size:52px;font-weight:900}.score span{font-size:20px;color:#6b7280}
+.issue{border-left:4px solid #f59e0b;background:#fffbeb;border-radius:10px;padding:14px 16px;margin:12px 0;line-height:1.55}
+.good{border-left-color:#10b981;background:#ecfdf5}.rewrite{background:#eff6ff;border-radius:12px;padding:16px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.price{font-size:38px;font-weight:900;margin:8px 0}
+ul{line-height:1.8;color:#374151;padding-left:20px}.tag{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
+footer{text-align:center;color:#9ca3af;padding:30px 0 0;font-size:14px}
+@media(max-width:640px){.card{padding:20px}.hero{padding-top:16px}}
+</style></head><body><div class="wrap">
+<nav><div class="logo">Korea<span>Launch</span> Check</div><a class="btn ghost" href="#pricing">Pricing</a></nav>
+<section class="hero"><span class="tag">Free tool · No signup</span>
+<h1>Does your app<br>sound Korean?</h1>
+<p>Korean users rarely tell you the translation feels strange. They just close the app. Paste your Korean store listing and see what a native reader notices first.</p></section>
+
+<section class="card"><label for="text">Paste your Korean app store text</label>
+<textarea id="text" placeholder="당신의 생산성을 극대화하십시오. 이 놀라운 앱은 당신을 도와줍니다. 지금 다운로드하고 당신의 삶을 변화시키십시오!"></textarea>
+<div class="row"><button class="btn" onclick="check()">Check my Korean — free</button>
+<button class="btn ghost" onclick="sample()">Try a sample</button></div>
+<p class="small">Runs in your browser. Your text is not uploaded.</p>
+<div id="result"></div></section>
+
+<section class="card"><h2>What the free check looks for</h2>
+<div class="grid">
+<div><h3>Translation smell</h3><p class="small">Repeated 당신, stiff ~하십시오 endings, and literal phrases Korean apps do not use.</p></div>
+<div><h3>Empty hype</h3><p class="small">놀라운, 최고의, 혁신적인 — claims with no concrete benefit.</p></div>
+<div><h3>Missing proof</h3><p class="small">No numbers, no time saved, no clear reason to download now.</p></div>
+</div></section>
+
+<section id="pricing"><h2 style="text-align:center;font-size:34px">Want a native Korean to fix it?</h2>
+<div class="grid">
+<div class="card"><span class="tag">Most popular</span><h3>Store Listing Review</h3><div class="price">$99</div>
+<ul><li>App Store or Google Play listing</li><li>Every awkward line marked</li><li>Rewritten Korean, ready to paste</li><li>Screenshot copy included</li><li>Delivered in 3 business days</li></ul>
+<a class="btn" href="#order">Order review</a></div>
+<div class="card"><h3>Launch Package</h3><div class="price">$499</div>
+<ul><li>Both stores, full listing</li><li>Onboarding &amp; paywall text</li><li>Kakao / Naver login: optional, not required — we flag if it would help your app type</li><li>Privacy policy gaps flagged (not legal advice)</li><li>Delivered in 5 business days</li></ul>
+<a class="btn ghost" href="#order">Order package</a></div>
+</div></section>
+
+<section class="card" id="order"><h2>How it works</h2>
+<ul><li>Send your store link and English source text.</li><li>A native Korean reviewer marks every line that feels translated.</li><li>You get the report in English, with rewritten Korean you can paste in.</li></ul>
+<p class="small">Checkout opens after a free scope check. No payment until we confirm we can help.</p>
+<p class="small"><strong>Not included:</strong> Korean identity verification (본인인증), payment-gateway contracts, company registration, or legal advice. Kakao/Naver login is optional for most apps — Apple, Google, or email login is enough to launch.</p></section>
+<section class="card"><h2>Sample report</h2>
+<p class="small">Original</p><p>당신의 생산성을 극대화하십시오. 이 놀라운 앱은 당신을 도와줍니다.</p>
+<p class="small">Problem</p><p>Repeated 당신, corporate verb 극대화, and empty hype 놀라운. Korean readers feel machine translation immediately.</p>
+<p class="small">Rewritten</p><p><strong>할 일을 한눈에 정리하세요. 복잡한 일정도 3초면 등록 끝.</strong></p></section>
+<section class="card"><h2>FAQ</h2>
+<p><strong>Is Kakao or Naver login required?</strong><br>No. Apple, Google, or email login is enough for most apps. We only flag it when your app type would benefit.</p>
+<p><strong>Can you do Korean identity verification for us?</strong><br>No. 본인인증 requires a Korean phone and identity. We tell you early if your feature needs it, so you do not waste money.</p>
+<p><strong>How fast?</strong><br>Store review in 3 business days. Launch package in 5 business days.</p></section>
+<footer>KoreaLaunch Check · Native Korean review for global apps</footer></div>
+<script>
+const rules=[
+{re:/당신/g,pen:12,title:'Repeated “당신” (you)',why:'Korean apps usually drop the pronoun. Repeating 당신 is the fastest translation tell.'},
+{re:/하십시오|하십시오\.|하세요\.|하십시오!/g,pen:8,title:'Stiff command endings',why:'~하십시오 sounds like a government notice, not an app people want to open.'},
+{re:/극대화|최적화하십시오|활용하십시오/g,pen:10,title:'Corporate literal phrasing',why:'극대화 is translated marketing Korean. Native copy says what gets easier, in plain words.'},
+{re:/놀라운|혁신적인|최고의|완벽한/g,pen:8,title:'Empty hype words',why:'놀라운 / 혁신적인 claim quality without proof. Korean readers skip past them.'},
+{re:/삶을 변화|인생을 바꾸/g,pen:10,title:'“Change your life” promise',why:'Big life-change promises read as foreign ad copy and lower trust.'},
+{re:/다운로드하십시오|지금 다운로드/g,pen:6,title:'Weak call to action',why:'“Download now” with no benefit gives no reason to tap today.'}
+];
+function sample(){document.getElementById('text').value='당신의 생산성을 극대화하십시오. 이 놀라운 앱은 당신을 도와줍니다. 지금 다운로드하고 당신의 삶을 변화시키십시오!';check();}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function check(){
+ const t=document.getElementById('text').value.trim();const box=document.getElementById('result');box.style.display='block';
+ if(t.length<10){box.innerHTML='<div class="issue">Paste a little more Korean text first — at least one full sentence.</div>';return;}
+ let score=100;const found=[];
+ rules.forEach(r=>{const m=t.match(r.re);if(m){score-=r.pen*Math.min(m.length,3);found.push({...r,count:m.length});}});
+ if(!/[0-9]/.test(t)){score-=8;found.push({title:'No numbers or proof',why:'No time, count, or result. One concrete number (“3초면 등록”) beats three adjectives.',count:1});}
+ if(!/[가-힣]/.test(t)){score=0;found.length=0;found.push({title:'No Korean text found',why:'Paste the Korean version of your listing to check how it reads.',count:1});}
+ score=Math.max(35,Math.min(98,score));
+ const verdict=score>=85?'Reads fairly natural. A native pass would polish tone.':score>=65?'Usable, but Korean readers will feel the translation.':'This will read as machine-translated to Korean users.';
+ let html='<hr style="border:0;border-top:1px solid #e5e7eb;margin:24px 0"><div class="score">'+score+'<span> / 100</span></div><p><strong>'+verdict+'</strong></p>';
+ if(found.length===0){html+='<div class="issue good"><strong>No common translation tells found.</strong><br>That is a good sign. A native review can still catch tone and word choice.</div>';}
+ found.slice(0,3).forEach(f=>{html+='<div class="issue"><strong>'+esc(f.title)+'</strong>'+(f.count>1?' · '+f.count+' times':'')+'<br>'+esc(f.why)+'</div>';});
+ if(found.length>3)html+='<p class="small">+ '+(found.length-3)+' more issues in the full native review.</p>';
+ html+='<div class="rewrite"><strong>One line, rewritten the native way</strong><br><span style="color:#6b7280;text-decoration:line-through">당신의 생산성을 극대화하십시오.</span><br><strong>할 일을 한눈에 정리하세요.</strong><br><span class="small">Same promise. No pronoun, no corporate verb, a benefit you can picture.</span></div>';
+ html+='<div class="row"><a class="btn" href="#pricing">Get every line fixed — $99</a></div>';
+ box.innerHTML=html;box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+</script></body></html>
