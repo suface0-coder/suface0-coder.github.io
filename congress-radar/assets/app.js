@@ -669,8 +669,27 @@ function setLanguage(lang) {
 
 function bindEvents() {
   $$(".lang-toggle [data-lang]").forEach((b) => {
-    b.addEventListener("click", () => setLanguage(b.getAttribute("data-lang")));
+    b.addEventListener("click", () => {
+      const lang = b.getAttribute("data-lang");
+      setLanguage(lang);
+      if (window.gtag) window.gtag("event", "lang_switch", { language: lang });
+    });
   });
+
+  /* GA4: TradingView 제휴 링크 클릭 기록 (화면에는 영향 없음) */
+  document.addEventListener(
+    "click",
+    (e) => {
+      const el = e.target && e.target.closest ? e.target.closest('a[href*="tradingview.com"]') : null;
+      if (!el || !window.gtag) return;
+      window.gtag("event", "tradingview_click", {
+        link_url: el.href,
+        link_text: (el.textContent || "").trim().slice(0, 60),
+        page_location: location.href,
+      });
+    },
+    true
+  );
 
   $("#filters").addEventListener("click", (e) => {
     const chip = e.target.closest(".chip");
