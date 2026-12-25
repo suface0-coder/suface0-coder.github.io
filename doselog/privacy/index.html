@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoseLog Privacy Policy · 개인정보처리방침</title>
+<meta name="description" content="DoseLog (com.nexbridge.doselog) privacy policy — all health data stays on your device.">
+<style>
+  :root{
+    --bg:#0B1020; --card:#151B33; --border:#273056; --text:#E6E9F5; --muted:#9AA3C7;
+    --accent:#22D3EE; --accent2:#818CF8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#0B1020 0%,#111735 55%,#0E2A3A 100%);color:var(--text);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+       line-height:1.7;min-height:100vh}
+  .wrap{max-width:780px;margin:0 auto;padding:48px 20px 72px}
+  .head{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+  .logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(145deg,#312E81,#164E63);
+        display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;
+        box-shadow:0 8px 24px rgba(34,211,238,.18)}
+  h1{font-size:28px;line-height:1.25;margin:0;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:14px;margin:6px 0 0}
+  .toggle{display:inline-flex;margin:24px 0 8px;background:var(--card);border:1px solid var(--border);
+          border-radius:999px;padding:4px;gap:4px}
+  .toggle button{border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:600;
+                 padding:7px 18px;border-radius:999px;cursor:pointer}
+  .toggle button.active{background:linear-gradient(135deg,#22D3EE,#818CF8);color:#0B1020}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 24px;margin-top:16px}
+  .meta{display:grid;grid-template-columns:1fr;gap:4px;font-size:14px}
+  .meta b{color:var(--muted);font-weight:600;margin-right:6px}
+  h2{font-size:17px;margin:26px 0 6px;letter-spacing:-.01em}
+  h2:first-child{margin-top:0}
+  p,li{font-size:15px;color:#D3D8EE}
+  ul{padding-left:20px;margin:6px 0}
+  .callout{border-left:3px solid var(--accent);background:rgba(34,211,238,.08);border-radius:10px;
+           padding:12px 16px;margin:14px 0;font-size:14.5px;color:#D9F6FD}
+  .warn{border-left:3px solid #F59E0B;background:rgba(245,158,11,.08);border-radius:10px;
+        padding:12px 16px;margin:14px 0;font-size:14.5px;color:#FDE9C8}
+  a{color:var(--accent)}
+  footer{color:var(--muted);font-size:13px;margin-top:28px;text-align:center}
+  [hidden]{display:none !important}
+  @media (max-width:520px){.wrap{padding:32px 16px 56px}h1{font-size:23px}.card{padding:18px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="logo" aria-hidden="true">💧</div>
+    <div>
+      <h1>DoseLog — Privacy Policy</h1>
+      <p class="sub">Effective date: December 25, 2026 · 시행일: 2026년 12월 25일</p>
+    </div>
+  </div>
+
+  <div class="toggle" role="tablist" aria-label="Language">
+    <button id="btn-en" class="active" role="tab" aria-selected="true" onclick="setLang('en')">English</button>
+    <button id="btn-ko" role="tab" aria-selected="false" onclick="setLang('ko')">한국어</button>
+  </div>
+
+  <!-- ENGLISH -->
+  <div id="lang-en">
+    <div class="card meta">
+      <div><b>App</b> DoseLog (com.nexbridge.doselog)</div>
+      <div><b>Developer</b> NexBridge (Yoon Taekyeong)</div>
+      <div><b>Contact</b> <a href="mailto:suface0@gmail.com">suface0@gmail.com</a></div>
+      <div><b>Effective date</b> December 25, 2026</div>
+    </div>
+
+    <div class="card">
+      <h2>1. Summary</h2>
+      <p>DoseLog is a local-first GLP-1 medication tracker. Your health information is stored only on your own device. We do not operate any server that receives your data, and we do not collect, transmit, or sell it.</p>
+      <div class="callout">All health, dose, weight, stock, and side-effect data is stored <b>100% on your device</b>. Zero external server transmission or collection, zero sale of data, zero advertising or analytics SDKs.</div>
+
+      <h2>2. Information we collect</h2>
+      <p><b>We do not collect any personal information.</b> DoseLog does not require an account, sign-in, email, name, or phone number. We have no access to the records you enter.</p>
+
+      <h2>3. Data stored on your device</h2>
+      <p>The following information that you enter is stored locally in the app's private storage on your device and is never sent off the device:</p>
+      <ul>
+        <li>Injection log (medication, dose, date/time, injection site, notes)</li>
+        <li>Daily log (weight, protein, water intake, side-effect scores, notes)</li>
+        <li>Stock / inventory (medication, pen or vial, lot number, expiry date, remaining amount)</li>
+        <li>App settings (units, language, reminder day/time)</li>
+      </ul>
+      <p>Device backup (Android Auto Backup) is disabled for DoseLog. Backups you create yourself via “Export JSON / CSV” go only to the location you choose.</p>
+
+      <h2>4. Network access</h2>
+      <p>DoseLog uses the network <b>only for Google Play Billing</b> — to process the optional one-time Pro purchase and to check/restore previous purchases. The Play Billing library requires the Internet and network-state permissions for this purpose only. No health data is included in these requests. There are no ads, no analytics, no tracking SDKs, and no other network calls in the app.</p>
+
+      <h2>5. Data sharing and sale</h2>
+      <p>We do not share, transfer, or sell your data to third parties. Payment for the optional Pro purchase is processed entirely by Google Play; we do not receive or store your payment card details.</p>
+
+      <h2>6. Data deletion</h2>
+      <p>You can delete all data at any time from within the app: <b>Settings → Delete all data</b>. Uninstalling the app also removes all app data from your device. Because no data is stored on any server, deletion is immediate and complete.</p>
+
+      <h2>7. Children’s privacy</h2>
+      <p>DoseLog is not directed at children and does not knowingly collect any information from children.</p>
+
+      <h2>8. Medical disclaimer</h2>
+      <div class="warn">DoseLog is <b>not a medical device</b>. Estimated concentration levels are educational approximations based on publicly published half-lives, and are not intended for diagnosis, treatment, or dosing decisions. Do not adjust your dosage without consulting your healthcare provider.</div>
+
+      <h2>9. Changes to this policy</h2>
+      <p>If this policy changes, the updated version will be posted on this page with a new effective date.</p>
+
+      <h2>10. Contact</h2>
+      <p>Questions about this policy or privacy: <a href="mailto:suface0@gmail.com">suface0@gmail.com</a></p>
+    </div>
+  </div>
+
+  <!-- 한국어 -->
+  <div id="lang-ko" hidden>
+    <div class="card meta">
+      <div><b>앱</b> DoseLog (com.nexbridge.doselog)</div>
+      <div><b>개발자</b> NexBridge (Yoon Taekyeong · 윤태경)</div>
+      <div><b>문의</b> <a href="mailto:suface0@gmail.com">suface0@gmail.com</a></div>
+      <div><b>시행일</b> 2026년 12월 25일</div>
+    </div>
+
+    <div class="card">
+      <h2>1. 요약</h2>
+      <p>DoseLog는 기기 내 저장 우선(local-first) 방식의 GLP-1 투약 기록 앱입니다. 건강 정보는 사용자의 기기 안에만 저장되며, 운영자는 데이터를 수신하는 서버를 운영하지 않고 어떠한 정보도 수집·전송·판매하지 않습니다.</p>
+      <div class="callout">건강·투약·체중·재고·부작용 데이터는 <b>100% 사용자 기기 내부에만</b> 저장됩니다. 외부 서버 전송·수집 0건, 데이터 판매 0건, 광고·분석 SDK 0건입니다.</div>
+
+      <h2>2. 수집하는 정보</h2>
+      <p><b>운영자는 개인정보를 일절 수집하지 않습니다.</b> DoseLog는 회원가입, 로그인, 이메일, 이름, 전화번호를 요구하지 않으며, 사용자가 입력한 기록에 접근할 수 없습니다.</p>
+
+      <h2>3. 기기에 저장되는 데이터</h2>
+      <p>사용자가 입력한 아래 정보는 기기의 앱 전용 저장공간에만 저장되며 기기 밖으로 전송되지 않습니다.</p>
+      <ul>
+        <li>투약 기록(약물, 용량, 날짜·시간, 주사 부위, 메모)</li>
+        <li>일일 기록(체중, 단백질, 수분 섭취량, 부작용 점수, 메모)</li>
+        <li>재고(약물, 펜·바이알, 로트 번호, 유효기한, 잔량)</li>
+        <li>앱 설정(단위, 언어, 알림 요일·시간)</li>
+      </ul>
+      <p>DoseLog는 안드로이드 자동 백업(Android Auto Backup)이 비활성화되어 있습니다. 사용자가 직접 실행하는 ‘JSON / CSV 내보내기’ 백업은 사용자가 선택한 위치에만 저장됩니다.</p>
+
+      <h2>4. 네트워크 권한 사용처</h2>
+      <p>DoseLog의 네트워크 사용은 <b>Google Play Billing</b>으로 선택적 1회 Pro 구매를 처리하고 기존 구매를 확인·복원하기 위해서만 발생합니다. Play Billing 라이브러리가 요구하는 인터넷·네트워크 상태 권한도 이 목적으로만 사용됩니다. 이 요청에 건강 데이터는 포함되지 않습니다. 앱에는 광고·분석·추적 SDK가 없으며 다른 네트워크 통신이 없습니다.</p>
+
+      <h2>5. 정보의 공유와 판매</h2>
+      <p>운영자는 사용자의 데이터를 제3자에게 공유·이전·판매하지 않습니다. 선택적 Pro 구매의 결제는 전적으로 Google Play에서 처리하며, 운영자는 결제 카드 정보를 받거나 보관하지 않습니다.</p>
+
+      <h2>6. 데이터 삭제 방법</h2>
+      <p>앱 내 <b>Settings → Delete all data</b>(설정 → 모든 데이터 삭제)로 언제든지 모든 데이터를 삭제할 수 있습니다. 앱을 제거해도 기기의 모든 앱 데이터가 즉시 삭제됩니다. 서버에 보관되는 데이터가 없으므로 삭제는 즉시 완전하게 이루어집니다.</p>
+
+      <h2>7. 아동의 개인정보</h2>
+      <p>DoseLog는 아동을 대상으로 하지 않으며, 아동으로부터 어떠한 정보도 수집하지 않습니다.</p>
+
+      <h2>8. 의료 면책</h2>
+      <div class="warn">DoseLog는 <b>의료기기가 아닙니다</b>. 추정 농도는 공개된 반감기를 기반으로 한 참고용 근사치이며, 진단·치료 또는 용량 결정을 위한 목적이 아닙니다. 의료진과 상담 없이 용량을 변경하지 마세요.</div>
+
+      <h2>9. 방침의 변경</h2>
+      <p>이 방침이 변경되는 경우 이 페이지에 새 시행일과 함께 게시합니다.</p>
+
+      <h2>10. 문의</h2>
+      <p>이 방침 및 개인정보 관련 문의: <a href="mailto:suface0@gmail.com">suface0@gmail.com</a></p>
+    </div>
+  </div>
+
+  <footer>© 2026 NexBridge · DoseLog</footer>
+</div>
+
+<script>
+  function setLang(l){
+    var en = l === 'en';
+    document.getElementById('lang-en').hidden = !en;
+    document.getElementById('lang-ko').hidden = en;
+    document.getElementById('btn-en').classList.toggle('active', en);
+    document.getElementById('btn-ko').classList.toggle('active', !en);
+    document.getElementById('btn-en').setAttribute('aria-selected', en);
+    document.getElementById('btn-ko').setAttribute('aria-selected', !en);
+    document.documentElement.lang = en ? 'en' : 'ko';
+  }
+  if ((navigator.language || '').toLowerCase().indexOf('ko') === 0) setLang('ko');
+</script>
+</body>
+</html>
