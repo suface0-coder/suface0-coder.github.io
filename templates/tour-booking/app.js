@@ -65,6 +65,7 @@
       request: "요청사항",
       requestPh: "예: PR102 항공편 14:20 도착 · 아기 카시트 1개 필요",
       included: "포함",
+      inclShort: "포함",
       excluded: "불포함",
       base: "기본 요금",
       zoneOnRequest: "별도 안내",
@@ -119,7 +120,8 @@
       contactPh: "e.g. KakaoTalk @minji or +63 917 000 0000",
       request: "Requests",
       requestPh: "e.g. Flight PR102 arriving 14:20 · 1 child seat needed",
-      included: "incl.",
+      included: "Included",
+      inclShort: "incl.",
       excluded: "Not included",
       base: "Base fare",
       zoneOnRequest: "on request",
@@ -389,7 +391,7 @@
     var L = I18N[lang === "en" ? "en" : "ko"];
     if (l.amount > 0) return (l.plus ? "+" : "") + fmtMoney(l.amount);
     if (l.amount < 0) return fmtMoney(l.amount);
-    return l.note || L.included;
+    return l.note || L.inclShort;
   }
 
   /* ── 예약서 텍스트 (복사 / 메신저 전송용) ───────────────────────────── */
