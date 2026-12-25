@@ -74,6 +74,14 @@ const I18N = {
     reset: "필터 초기화",
     loadMore: "더 보기 · {n}건 남음",
 
+    groupCount: "1건 공시 · {n}거래",
+    groupTopTickers: "대표 티커",
+    groupBuys: "매수",
+    groupSells: "매도",
+    groupExchanges: "교환",
+    groupExpand: "펼치기",
+    groupCollapse: "접기",
+
     colMember: "의원",
     colAsset: "종목",
     colTrade: "거래",
@@ -207,6 +215,14 @@ const I18N = {
     reset: "Reset filters",
     loadMore: "Show more · {n} left",
 
+    groupCount: "{n} trades in 1 filing",
+    groupTopTickers: "Top tickers",
+    groupBuys: "Buys",
+    groupSells: "Sells",
+    groupExchanges: "Exchanges",
+    groupExpand: "Expand",
+    groupCollapse: "Collapse",
+
     colMember: "Member",
     colAsset: "Stock",
     colTrade: "Trade",
@@ -292,6 +308,9 @@ const I18N = {
    State + helpers
    -------------------------------------------------------------------------- */
 const PAGE_SIZE = 30;
+const GROUP_MIN = 3; /* 같은 의원 + 같은 공시(신고서 URL, 없으면 공시일)로 이만큼 이상이면 1개로 접는다 */
+const GROUP_CHUNK = 50; /* 펼친 묶음 안에서 한 번에 보여 주는 거래 수 ("더 보기" 단위) */
+const GROUP_TOP = 5; /* 요약 카드에 보여 주는 대표 티커 수 */
 const state = {
   lang: "kr",
   type: "all",
@@ -301,8 +320,11 @@ const state = {
   query: "",
   sort: "filed",
   visible: PAGE_SIZE,
+  expanded: new Set(), /* 펼쳐 둔 공시 묶음 key */
+  groupLimits: new Map(), /* key -> 지금까지 펼쳐서 DOM에 올린 거래 수 */
 };
 let DATA = null;
+let VIEW = { rows: [], units: [] };
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -612,17 +634,235 @@ function cardHTML(tr) {
   </article>`;
 }
 
+/* --------------------------------------------------------------------------
+   다량 공시 묶기 (같은 의원 + 같은 신고서 = 1개 요약 카드, 기본 접힘)
+   -------------------------------------------------------------------------- */
+function fmtNum(n) {
+  return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+/* 같은 의원 + 같은 신고서(sourceUrl). 신고서 URL이 없으면 같은 공시일(filed)로 묶는다. */
+function filingKey(tr) {
+  const doc = String(tr.url || "").trim() || `filed:${tr.filed || ""}`;
+  return `${tr.bioguide || tr.member || ""}||${doc}`;
+}
+
+/* 필터·정렬된 거래 rows를 화면 단위(units)로 묶는다.
+   - 같은 공시로 GROUP_MIN건 이상이면 group 1개(접힘), 아니면 개별 trade
+   - 단위 순서는 각 단위 첫 거래의 정렬 순서를 그대로 따른다. */
+function buildUnits(rows) {
+  const counts = new Map();
+  for (const tr of rows) {
+    const k = filingKey(tr);
+    counts.set(k, (counts.get(k) || 0) + 1);
+  }
+  const grouped = new Map();
+  for (const tr of rows) {
+    const k = filingKey(tr);
+    if ((counts.get(k) || 0) < GROUP_MIN) continue;
+    if (!grouped.has(k)) grouped.set(k, []);
+    grouped.get(k).push(tr);
+  }
+  const units = [];
+  const emitted = new Set();
+  for (const tr of rows) {
+    const k = filingKey(tr);
+    if (grouped.has(k)) {
+      if (emitted.has(k)) continue;
+      emitted.add(k);
+      units.push({ group: true, key: k, trades: grouped.get(k) });
+    } else {
+      units.push({ group: false, key: k, trade: tr });
+    }
+  }
+  units.forEach((u, i) => {
+    u.idx = i;
+  });
+  return units;
+}
+
+function summarizeGroup(rows) {
+  let buys = 0;
+  let sells = 0;
+  let exchanges = 0;
+  const tickers = new Map();
+  let tradedMin = "";
+  let tradedMax = "";
+  let filed = "";
+  let url = "";
+  for (const tr of rows) {
+    if (tr.type === "purchase") buys++;
+    else if (tr.type === "sale" || tr.type === "sale_partial") sells++;
+    else exchanges++;
+    if (tr.ticker) tickers.set(tr.ticker, (tickers.get(tr.ticker) || 0) + 1);
+    if (tr.traded) {
+      if (!tradedMin || tr.traded < tradedMin) tradedMin = tr.traded;
+      if (!tradedMax || tr.traded > tradedMax) tradedMax = tr.traded;
+    }
+    if (tr.filed && tr.filed > filed) filed = tr.filed;
+    if (!url && tr.url && tr.url.trim()) url = tr.url.trim();
+  }
+  const top = Array.from(tickers.entries())
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, GROUP_TOP);
+  return { count: rows.length, buys, sells, exchanges, top, tradedMin, tradedMax, filed, url };
+}
+
+function groupToggleInner(expanded) {
+  return (
+    `<span class="gt-label">${esc(t(expanded ? "groupCollapse" : "groupExpand"))}</span>` +
+    `<span class="gt-chev" aria-hidden="true">▾</span>`
+  );
+}
+
+function groupCardHTML(u) {
+  const s = summarizeGroup(u.trades);
+  const first = u.trades[0];
+  const partyKey = first.party === "D" || first.party === "R" ? first.party : "X";
+  const partyShort = first.party === "D" ? t("badgeParty_D") : first.party === "R" ? t("badgeParty_R") : t("badgeParty_other");
+  const chamber = t("chamber_" + first.chamber) || first.chamber;
+  const loc = [chamber, stateLabel(first)].filter(Boolean).join(" · ");
+  const initials = initialsOf(first.member);
+  const expanded = state.expanded.has(u.key);
+  const sideClass = s.buys >= s.sells ? "is-buy" : "is-sell";
+  const tradedText =
+    s.tradedMin && s.tradedMax
+      ? s.tradedMin === s.tradedMax
+        ? s.tradedMin
+        : `${s.tradedMin} → ${s.tradedMax}`
+      : "—";
+  const topHtml = s.top.length
+    ? `<div class="group-tickers"><span class="gt-cap">${esc(t("groupTopTickers"))}</span>${s.top
+        .map(([tk, n]) => `<span class="ticker g-tk">${esc(tk)}<small>×${fmtNum(n)}</small></span>`)
+        .join("")}</div>`
+    : "";
+  const bsHtml =
+    `<span class="bs buy">${esc(t("groupBuys"))} <b>${fmtNum(s.buys)}</b></span>` +
+    `<span class="bs sell">${esc(t("groupSells"))} <b>${fmtNum(s.sells)}</b></span>` +
+    (s.exchanges ? `<span class="bs exch">${esc(t("groupExchanges"))} <b>${fmtNum(s.exchanges)}</b></span>` : "");
+  const toggleAttrs = expanded ? ` aria-expanded="true" aria-controls="gbody-${u.idx}"` : ` aria-expanded="false"`;
+  const srcHtml = s.url
+    ? `<a class="src-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(t("srcLink"))}</a>`
+    : "";
+
+  return `
+  <article class="trade group-card ${sideClass}${expanded ? " is-open" : ""}" data-group-key="${esc(u.key)}">
+    <div class="c-member">
+      <span class="avatar p-${partyKey}" aria-hidden="true">${esc(initials)}</span>
+      <div class="m-text">
+        <div class="m-name">${esc(first.member)}</div>
+        <div class="m-meta"><span class="party p-${partyKey}">${esc(partyShort)}</span><span>${esc(loc)}</span></div>
+      </div>
+    </div>
+    <div class="c-asset">
+      <div class="a-top"><span class="group-count">${esc(t("groupCount", { n: fmtNum(s.count) }))}</span></div>
+      ${topHtml}
+    </div>
+    <div class="c-trade">
+      <div class="group-bs">${bsHtml}</div>
+    </div>
+    <div class="c-dates">
+      <div class="d-line"><span class="d-k">${esc(t("labelTraded"))}</span><span class="d-v">${esc(tradedText)}</span></div>
+      <div class="d-line"><span class="d-k">${esc(t("labelFiled"))}</span><span class="d-v">${esc(s.filed || "—")}</span></div>
+    </div>
+    <div class="c-perf">
+      <button type="button" class="group-toggle" data-group-toggle${toggleAttrs}>${groupToggleInner(expanded)}</button>
+      ${srcHtml}
+    </div>
+  </article>`;
+}
+
+function groupBodyHTML(u, limit) {
+  const rows = u.trades;
+  const shown = Math.min(limit || GROUP_CHUNK, rows.length);
+  const left = rows.length - shown;
+  return (
+    `<div class="group-body" id="gbody-${u.idx}">` +
+    rows.slice(0, shown).map(cardHTML).join("") +
+    (left > 0
+      ? `<button type="button" class="load-more group-more" data-group-more="${esc(u.key)}">${esc(
+          t("loadMore", { n: fmtNum(left) })
+        )}</button>`
+      : "") +
+    `</div>`
+  );
+}
+
+function groupWrapHTML(u) {
+  const expanded = state.expanded.has(u.key);
+  const limit = state.groupLimits.get(u.key) || GROUP_CHUNK;
+  return (
+    `<div class="group-wrap" data-key="${esc(u.key)}" data-idx="${u.idx}">` +
+    groupCardHTML(u) +
+    (expanded ? groupBodyHTML(u, limit) : "") +
+    `</div>`
+  );
+}
+
+function resetGroupState() {
+  state.expanded.clear();
+  state.groupLimits.clear();
+}
+
+function updateGroupToggle(wrap, expanded) {
+  const btn = wrap.querySelector("[data-group-toggle]");
+  if (btn) {
+    btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+    btn.innerHTML = groupToggleInner(expanded);
+    if (expanded) btn.setAttribute("aria-controls", "gbody-" + wrap.getAttribute("data-idx"));
+    else btn.removeAttribute("aria-controls");
+  }
+  const card = wrap.querySelector(".group-card");
+  if (card) card.classList.toggle("is-open", expanded);
+}
+
+function toggleGroup(wrap) {
+  const key = wrap.getAttribute("data-key");
+  const unit = VIEW.units.find((u) => u.group && u.key === key);
+  if (!unit) return;
+  const body = wrap.querySelector(".group-body");
+  if (body) {
+    state.expanded.delete(key);
+    body.remove();
+    updateGroupToggle(wrap, false);
+    return;
+  }
+  state.expanded.add(key);
+  if (!state.groupLimits.has(key)) state.groupLimits.set(key, GROUP_CHUNK);
+  wrap.insertAdjacentHTML("beforeend", groupBodyHTML(unit, state.groupLimits.get(key)));
+  updateGroupToggle(wrap, true);
+}
+
+function loadMoreGroup(btn) {
+  const key = btn.getAttribute("data-group-more");
+  const unit = VIEW.units.find((u) => u.group && u.key === key);
+  const body = btn.closest(".group-body");
+  if (!unit || !body) return;
+  const prev = Math.min(state.groupLimits.get(key) || GROUP_CHUNK, unit.trades.length);
+  const next = Math.min(prev + GROUP_CHUNK, unit.trades.length);
+  btn.insertAdjacentHTML("beforebegin", unit.trades.slice(prev, next).map(cardHTML).join(""));
+  state.groupLimits.set(key, next);
+  const left = unit.trades.length - next;
+  if (left > 0) btn.textContent = t("loadMore", { n: fmtNum(left) });
+  else btn.remove();
+}
+
 function renderList() {
   if (!DATA) return;
   const rows = getRows();
-  const shown = Math.min(state.visible, rows.length);
-  $("#resultCount").innerHTML = t("resultCount", { total: rows.length, shown });
-  $("#list").innerHTML = rows.slice(0, shown).map(cardHTML).join("");
+  const units = buildUnits(rows);
+  VIEW = { rows, units };
+  const shownUnits = units.slice(0, state.visible);
+  /* shown = 지금 목록에 올라온 단위들이 담고 있는 거래 수(접힌 공시 묶음은 묶음 전체 건수) */
+  const shown = shownUnits.reduce((n, u) => n + (u.group ? u.trades.length : 1), 0);
+  $("#resultCount").innerHTML = t("resultCount", { total: fmtNum(rows.length), shown: fmtNum(shown) });
+  $("#list").innerHTML = shownUnits.map((u) => (u.group ? groupWrapHTML(u) : cardHTML(u.trade))).join("");
   $("#empty").hidden = rows.length !== 0;
   const btn = $("#loadMore");
-  if (rows.length > shown) {
+  const left = rows.length - shown;
+  if (left > 0) {
     btn.hidden = false;
-    btn.textContent = t("loadMore", { n: rows.length - shown });
+    btn.textContent = t("loadMore", { n: fmtNum(left) });
   } else {
     btn.hidden = true;
     btn.textContent = "";
@@ -697,6 +937,7 @@ function bindEvents() {
     const group = chip.closest(".chips").getAttribute("data-group");
     state[group] = chip.getAttribute("data-value");
     state.visible = PAGE_SIZE;
+    resetGroupState();
     syncChipUI();
     renderList();
   });
@@ -708,6 +949,7 @@ function bindEvents() {
     searchTimer = setTimeout(() => {
       state.query = v;
       state.visible = PAGE_SIZE;
+      resetGroupState();
       renderList();
     }, 90);
   });
@@ -715,6 +957,7 @@ function bindEvents() {
   $("#sort").addEventListener("change", (e) => {
     state.sort = e.target.value;
     state.visible = PAGE_SIZE;
+    resetGroupState();
     renderList();
   });
 
@@ -725,6 +968,7 @@ function bindEvents() {
     state.sector = "all";
     state.query = "";
     state.visible = PAGE_SIZE;
+    resetGroupState();
     $("#searchInput").value = "";
     syncChipUI();
     renderList();
@@ -735,6 +979,20 @@ function bindEvents() {
     renderList();
   });
 
+  /* 공시 묶음 카드: 펼치기/접기 · 펼친 안에서 "더 보기" */
+  $("#list").addEventListener("click", (e) => {
+    const more = e.target.closest("[data-group-more]");
+    if (more) {
+      loadMoreGroup(more);
+      return;
+    }
+    const wrap = e.target.closest(".group-wrap");
+    if (!wrap) return;
+    if (e.target.closest("a")) return; /* 공시 원본 링크는 그대로 열기 */
+    if (e.target.closest(".group-body")) return; /* 펼친 개별 거래 카드는 클릭해도 그대로 */
+    toggleGroup(wrap);
+  });
+
   $("#stats").addEventListener("click", (e) => {
     const btn = e.target.closest(".top-ticker");
     if (!btn) return;
@@ -742,6 +1000,7 @@ function bindEvents() {
     state.query = ticker;
     $("#searchInput").value = ticker;
     state.visible = PAGE_SIZE;
+    resetGroupState();
     renderList();
     scrollToList();
   });
