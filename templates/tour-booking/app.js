@@ -518,6 +518,7 @@
 
   function renderItems() {
     var cat = currentCat(), lang = state.lang, cur = CFG.currency;
+    el.itemGrid.dataset.count = String((cat.items || []).length);
     el.itemGrid.innerHTML = (cat.items || []).map(function (item) {
       var active = item.id === state.itemId;
       var P = item.price || {};
