@@ -408,7 +408,9 @@
     out.push("━━━━━━━━━━━━━━━━━━━━");
 
     var dur = ko ? item.durationKo : item.durationEn;
-    out.push("▸ " + (ko ? "상품" : "Service") + ": " + item[lang] + (other ? " (" + other + ")" : "") + (dur ? " · " + dur : ""));
+    var nameTxt = item[lang] + (other ? " (" + other + ")" : "");
+    if (dur && nameTxt.indexOf(dur) === -1) nameTxt += " · " + dur;
+    out.push("▸ " + (ko ? "상품" : "Service") + ": " + nameTxt);
 
     var dateTxt = st.date ? (formatDateLabel(st.date, lang) + " " + (st.time || "")).trim() : "";
     out.push("▸ " + (ko ? "날짜" : "Date") + ": " + dateTxt);
