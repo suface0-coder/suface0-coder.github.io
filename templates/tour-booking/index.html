@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>마닐라 원데이 · 공항 픽드랍 · 단독 투어 · 마사지 예약 | Manila OneDay</title>
+  <meta name="description" content="필리핀 마닐라 공항 픽드랍, 단독 투어, 마사지·스파를 실시간 견적으로 예약하세요. 한국어·English 예약서 자동 생성." />
+  <link rel="canonical" href="https://suface0-coder.github.io/templates/tour-booking/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="마닐라 원데이 · Manila OneDay — 투어·픽드랍·마사지 예약" />
+  <meta property="og:description" content="공항 픽드랍부터 단독 투어, 스파까지 — 실시간 견적과 예약서 자동 생성." />
+  <meta property="og:url" content="https://suface0-coder.github.io/templates/tour-booking/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D9488'/%3E%3Cpath d='M17 36 47 19 36 47l-6-11z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 상단 데모 배지 -->
+  <div class="demo-strip" id="demoStrip" hidden>
+    <span class="demo-dot" aria-hidden="true"></span>
+    <span id="demoBadge"></span>
+  </div>
+
+  <!-- 헤더 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" id="brandMark" aria-hidden="true">M1</span>
+        <span class="brand-text">
+          <span class="brand-name" id="brandName"></span>
+          <span class="brand-sub" id="brandSub"></span>
+        </span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language / 언어">
+        <button type="button" class="lang-btn" data-lang="ko" id="langKoBtn">KO</button>
+        <button type="button" class="lang-btn" data-lang="en" id="langEnBtn">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- 히어로 -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <svg class="hero-art" viewBox="0 0 440 300" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="hg" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#2DD4BF" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="320" cy="90" r="150" fill="url(#hg)"/>
+        <circle cx="320" cy="90" r="64" stroke="rgba(255,255,255,.20)" stroke-width="1.5" stroke-dasharray="3 7"/>
+        <circle cx="320" cy="90" r="112" stroke="rgba(255,255,255,.11)" stroke-width="1.5"/>
+        <circle cx="320" cy="90" r="158" stroke="rgba(255,255,255,.07)" stroke-width="1.5"/>
+        <path d="M6 268 C 96 240 152 200 216 172 C 268 150 318 142 356 104 C 382 78 398 48 418 22" stroke="rgba(153,246,228,.6)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.5 10"/>
+        <g transform="translate(388 34) rotate(18) scale(1.05)">
+          <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" fill="rgba(94,234,212,.22)" stroke="#99F6E4" stroke-width="1.5" stroke-linejoin="round"/>
+        </g>
+        <circle cx="320" cy="90" r="5" fill="#99F6E4"/>
+        <circle cx="320" cy="90" r="15" stroke="rgba(153,246,228,.5)" stroke-width="1.5"/>
+        <path d="M236 258 C 280 242 320 242 360 258 C 396 272 424 272 452 258" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+        <path d="M236 276 C 280 260 320 260 360 276 C 396 290 424 290 452 276" stroke="rgba(255,255,255,.08)" stroke-width="1.5"/>
+      </svg>
+      <div class="hero-content">
+        <p class="hero-kicker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="heroArea"></span>
+        </p>
+        <h1 id="heroTitle"></h1>
+        <ul class="hero-chips" id="heroChips"></ul>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div class="col-main">
+
+        <!-- STEP 1. 카테고리 · 상품 -->
+        <section class="block" id="sec1" aria-labelledby="sec1Title">
+          <div class="block-head">
+            <span class="step" aria-hidden="true">1</span>
+            <div>
+              <h2 id="sec1Title"></h2>
+              <p class="block-sub" id="sec1Sub"></p>
+            </div>
+          </div>
+          <div class="tabs" id="categoryTabs" role="tablist"></div>
+          <div class="item-grid" id="itemGrid" role="tabpanel"></div>
+          <div class="detail-card" id="itemDetail"></div>
+        </section>
+
+        <!-- STEP 2. 예약 정보 -->
+        <section class="block" id="sec2" aria-labelledby="sec2Title">
+          <div class="block-head">
+            <span class="step" aria-hidden="true">2</span>
+            <div>
+              <h2 id="sec2Title"></h2>
+              <p class="block-sub" id="sec2Sub"></p>
+            </div>
+          </div>
+          <div class="card form-card">
+            <div class="field-grid">
+              <div class="field">
+                <label for="dateInput" id="lblDate"></label>
+                <input type="date" id="dateInput" autocomplete="off" />
+                <p class="field-err" id="errDateInput" hidden></p>
+              </div>
+              <div class="field">
+                <label for="timeInput" id="lblTime"></label>
+                <input type="time" id="timeInput" step="1800" />
+                <p class="field-err" id="errTimeInput" hidden></p>
+              </div>
+            </div>
+
+            <div class="pax-block" id="paxBlock">
+              <div class="pax-head">
+                <span class="pax-title" id="lblPax"></span>
+                <span class="pax-note" id="lblPaxNote"></span>
+              </div>
+
+              <div class="pax-grid" id="paxAdultChild">
+                <div class="field">
+                  <label id="lblAdults"></label>
+                  <div class="stepper">
+                    <button type="button" class="step-btn" data-step="adults" data-dir="-1" aria-label="minus">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+                    </button>
+                    <output class="step-val" id="adultsVal">2</output>
+                    <button type="button" class="step-btn" data-step="adults" data-dir="1" aria-label="plus">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label id="lblChildren"></label>
+                  <div class="stepper">
+                    <button type="button" class="step-btn" data-step="children" data-dir="-1" aria-label="minus">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+                    </button>
+                    <output class="step-val" id="childrenVal">0</output>
+                    <button type="button" class="step-btn" data-step="children" data-dir="1" aria-label="plus">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pax-grid" id="paxGuests" hidden>
+                <div class="field field-wide">
+                  <div class="guest-toggle" id="guestToggle" role="radiogroup"></div>
+                  <p class="guest-hint" id="guestHint"></p>
+                </div>
+              </div>
+
+              <p class="cap-warn" id="capWarn" hidden></p>
+            </div>
+
+            <div id="optionsWrap" class="options-wrap"></div>
+
+            <div class="field-grid" id="pickupFields">
+              <div class="field">
+                <label for="hotelInput" id="lblHotel"></label>
+                <input type="text" id="hotelInput" maxlength="80" autocomplete="off" />
+                <p class="field-err" id="errHotelInput" hidden></p>
+              </div>
+              <div class="field">
+                <label for="zoneSelect" id="lblZone"></label>
+                <select id="zoneSelect"></select>
+              </div>
+            </div>
+            <p class="store-note" id="storeNote" hidden></p>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="nameInput" id="lblName"></label>
+                <input type="text" id="nameInput" maxlength="40" autocomplete="name" />
+                <p class="field-err" id="errNameInput" hidden></p>
+              </div>
+              <div class="field">
+                <label for="contactInput" id="lblContact"></label>
+                <input type="text" id="contactInput" maxlength="60" autocomplete="tel" />
+                <p class="field-err" id="errContactInput" hidden></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="requestInput" id="lblRequest"></label>
+              <textarea id="requestInput" rows="3" maxlength="400"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- 예약 안내 -->
+        <section class="block" id="sec4" aria-labelledby="sec4Title">
+          <div class="block-head">
+            <span class="step is-info" aria-hidden="true">i</span>
+            <div>
+              <h2 id="sec4Title"></h2>
+            </div>
+          </div>
+          <div class="card notice-card">
+            <ul id="noticeList"></ul>
+          </div>
+        </section>
+      </div>
+
+      <aside class="col-side">
+        <!-- STEP 3. 예상 견적 -->
+        <section class="block" id="sec3" aria-labelledby="sec3Title">
+          <div class="block-head">
+            <span class="step" aria-hidden="true">3</span>
+            <div>
+              <h2 id="sec3Title"></h2>
+              <p class="block-sub" id="sec3Sub"></p>
+            </div>
+          </div>
+          <div class="card quote-card">
+            <div class="quote-lines" id="quoteLines" aria-live="polite"></div>
+            <div class="quote-total">
+              <span class="qt-label" id="lblTotal"></span>
+              <span class="qt-right">
+                <strong class="qt-amount" id="qtAmount">₱0</strong>
+                <small class="qt-krw" id="qtKrw"></small>
+              </span>
+            </div>
+            <p class="quote-note" id="quoteNote"></p>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p id="footerBrand"></p>
+    <p id="footerNote"></p>
+  </footer>
+
+  <!-- 하단 고정 견적 바 -->
+  <div class="sticky-bar" id="stickyBar">
+    <div class="sticky-inner">
+      <div class="sticky-total">
+        <span class="sticky-label" id="stickyLabel"></span>
+        <div class="sticky-amounts">
+          <strong id="stickyTotal">₱0</strong>
+          <span class="sticky-krw" id="stickyKrw"></span>
+        </div>
+      </div>
+      <div class="sticky-actions">
+        <button type="button" class="btn btn-copy" id="copyBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span class="lbl-long" id="copyLblLong"></span>
+          <span class="lbl-short" id="copyLblShort"></span>
+        </button>
+        <button type="button" class="btn btn-send" id="sendBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          <span class="lbl-long" id="sendLblLong"></span>
+          <span class="lbl-short" id="sendLblShort"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 메신저 선택 시트 -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <h2 class="sheet-title" id="sheetTitle"></h2>
+      <p class="sheet-sub" id="sheetSub"></p>
+      <div class="sheet-demo" id="sheetDemo" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <span id="sheetDemoText"></span>
+      </div>
+      <div class="sheet-channels" id="sheetChannels"></div>
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-soft" id="sheetCopyAgain"></button>
+        <button type="button" class="btn btn-ghost2" id="sheetClose"></button>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <p style="max-width:680px;margin:24px auto;padding:0 20px;text-align:center;color:#334155">
+      이 예약 페이지는 자바스크립트가 필요합니다. 브라우저에서 JavaScript를 켜 주세요.
+    </p>
+  </noscript>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
