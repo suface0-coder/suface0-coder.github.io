@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>InspectCrate — Offline Home Inspection Report Builder (PDF)</title>
+  <meta name="description" content="Turn site notes into a client-ready home inspection PDF report. Works on iPhone, Android and desktop — no account, no cloud, photos never leave your device. Free during early access." />
+  <meta name="theme-color" content="#0F172A" />
+  <meta property="og:title" content="InspectCrate — Offline Home Inspection Report Builder" />
+  <meta property="og:description" content="Site notes in, client-ready PDF out. A fast, offline-first report builder for solo home inspectors. No account, no cloud — photos never leave your device." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://suface0-coder.github.io/inspectcrate/" />
+  <meta property="og:site_name" content="InspectCrate" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./assets/app.css" />
+</head>
+<body>
+
+<!-- Inline icon sprite (no CDN, works offline) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-mark" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="14" fill="#0F172A"/>
+    <path d="M8 30 32 11l24 19" fill="none" stroke="#D97706" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="32" cy="10.5" r="3" fill="#F59E0B"/>
+    <rect x="14" y="30" width="36" height="22" rx="4" fill="#F8FAFC"/>
+    <path d="M22 42l6 6 12-13" fill="none" stroke="#D97706" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-roof" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5V14h4v5.5"/></symbol>
+  <symbol id="i-exterior" viewBox="0 0 24 24"><path d="M4 20V9.5L12 4l8 5.5V20"/><path d="M9.5 20v-5.5h5V20"/><path d="M2 20h20"/></symbol>
+  <symbol id="i-electrical" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h5.5L10 21.5l8-11h-5.5l.5-8Z"/></symbol>
+  <symbol id="i-plumbing" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="i-hvac" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8V3.5"/><path d="M14.1 13.2l5.4 3.2"/><path d="M9.9 13.2 4.5 16.4"/></symbol>
+  <symbol id="i-interior" viewBox="0 0 24 24"><path d="M5 11.5V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3.5"/><path d="M2.5 11.5a2 2 0 0 1 2 2V16h15v-2.5a2 2 0 0 1 4 0V19H.5v-5.5a2 2 0 0 1 2-2Z"/><path d="M4.5 19v1.5M19.5 19v1.5"/></symbol>
+  <symbol id="i-section" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8h3.2l1.5-2.2h7.6L17.3 8h3.2v11.5h-17Z"/><circle cx="12" cy="13.3" r="3.4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4.2h6V7"/><path d="m6.2 7 .9 13h9.8l.9-13"/><path d="M10 11v5.5M14 11v5.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8V3.5h10V8"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 13.5h10V21H7z"/><path d="M17 10.8h.01"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11.5"/><path d="m7 10.5 5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.5V4"/><path d="m7 8.5 5-5 5 5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.4L19.5 10l-5.6 1.6L12 17l-1.9-5.4L4.5 10l5.6-1.6L12 3Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.8v5.4c0 4.4 2.9 7.6 7 9.3 4.1-1.7 7-4.9 7-9.3V5.8L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.5"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M8.5 13.5a5 5 0 0 1 4-1.4"/><path d="M5.5 10.5a9.5 9.5 0 0 1 3.2-1.9"/><path d="M2.5 7.5a14 14 0 0 1 4-2.4"/><path d="M14 9.7a9.5 9.5 0 0 1 4.5 2.3"/><path d="M17.5 6.8a14 14 0 0 1 4 2.2"/><circle cx="12" cy="17.5" r="1"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></symbol>
+</svg>
+
+<div id="app">
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="InspectCrate home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-mark"/></svg>
+        <span class="brand-text">
+          <span class="brand-name">InspectCrate</span>
+          <span class="brand-tag">v0.1 Beta</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <button id="btnSampleTop" class="btn btn-ghost" type="button">
+          <svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>
+          <span class="btn-label-lg">Load Sample</span><span class="btn-label-sm">Sample</span>
+        </button>
+        <button id="btnPrintTop" class="btn btn-primary" type="button">
+          <svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>
+          <span class="btn-label-lg">Print / Save PDF</span><span class="btn-label-sm">PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- ============ EMPTY STATE / LANDING ============ -->
+    <section id="emptyState" class="empty-state">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">FOR SOLO HOME INSPECTORS · FREE DURING EARLY ACCESS</div>
+          <h1>Site notes in.<br/><span>Client-ready PDF out.</span></h1>
+          <p class="hero-sub">InspectCrate is a fast, offline-first report builder for solo home inspectors.
+            Works on iPhone, Android and desktop — no account, no install. Your photos never leave this device.</p>
+          <div class="hero-ctas">
+            <button id="btnSampleHero" class="btn btn-primary btn-lg" type="button">
+              <svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>
+              Load Sample Inspection
+            </button>
+            <button id="btnBlankHero" class="btn btn-outline-light btn-lg" type="button">
+              Start Blank Report
+            </button>
+          </div>
+          <ul class="trust-row">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-wifi-off"/></svg>Works offline</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>No sign-up</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>Photos stay on device</li>
+          </ul>
+        </div>
+        <div class="hero-mock" aria-hidden="true">
+          <div class="mock-page">
+            <div class="mock-band">
+              <span class="mock-brand"><svg viewBox="0 0 64 64"><use href="#i-mark"/></svg>InspectCrate</span>
+              <span class="mock-band-r">INSPECTION REPORT</span>
+            </div>
+            <div class="mock-body">
+              <div class="mock-kicker">HOME INSPECTION REPORT</div>
+              <div class="mock-h">4218 Cedar Ridge Dr,<br/>Round Rock, TX 78681</div>
+              <div class="mock-badges">
+                <span class="mb mb-safety"><b>2</b>Safety</span>
+                <span class="mb mb-repair"><b>4</b>Repair</span>
+                <span class="mb mb-monitor"><b>4</b>Monitor</span>
+                <span class="mb mb-good"><b>5</b>Good</span>
+              </div>
+              <div class="mock-photo"><img id="heroPhoto" alt="" /></div>
+              <div class="mock-line w90"></div>
+              <div class="mock-line w75"></div>
+              <div class="mock-line w60"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">01</span>
+          <h3>Load the sample or start blank</h3>
+          <p>Tap once and a realistic inspection report appears — six standard sections, findings, comments and photos.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <h3>Tap status chips, add notes &amp; photos</h3>
+          <p>Good, Monitor, Repair, Safety or N/A. Attach photos straight from your camera roll — they are resized and stored only on this device.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <h3>Print / Save a polished PDF report</h3>
+          <p>Cover page, summary badges, section cards, photo grid and page numbers — ready to email to your client.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDITOR ============ -->
+    <section id="editor" class="editor" hidden>
+      <div class="col-left">
+        <!-- Report details -->
+        <details class="card details-card" id="detailsCard" open>
+          <summary class="card-head">
+            <span class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Report details</span>
+            <span class="card-chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="details-body">
+            <div class="field-grid">
+              <label class="field">
+                <span>Company</span>
+                <input id="fCompany" type="text" autocomplete="organization" placeholder="e.g. Northgate Home Inspections" maxlength="80" />
+              </label>
+              <label class="field">
+                <span>Inspector</span>
+                <input id="fInspector" type="text" autocomplete="name" placeholder="Your name" maxlength="60" />
+              </label>
+              <label class="field">
+                <span>Client</span>
+                <input id="fClient" type="text" placeholder="Client name(s)" maxlength="80" />
+              </label>
+              <label class="field">
+                <span>Inspection date</span>
+                <input id="fDate" type="date" />
+              </label>
+              <label class="field field-full">
+                <span>Property address</span>
+                <input id="fAddress" type="text" autocomplete="street-address" placeholder="Street, city, state, ZIP" maxlength="120" />
+              </label>
+              <label class="field field-full">
+                <span>Summary / overall assessment</span>
+                <textarea id="fSummary" rows="4" placeholder="Overall condition, key recommendations…" maxlength="2000"></textarea>
+              </label>
+              <div class="field field-full logo-field">
+                <span>Company logo <em>(optional)</em></span>
+                <div class="logo-row">
+                  <div class="logo-preview" id="logoPreview"><span>No logo</span></div>
+                  <div class="logo-actions">
+                    <button id="btnLogoPick" class="btn btn-ghost btn-sm" type="button"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Upload logo</button>
+                    <button id="btnLogoRemove" class="btn btn-ghost btn-sm" type="button" hidden>Remove</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="data-row">
+              <button id="btnBackup" class="btn btn-ghost btn-sm" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>JSON backup</button>
+              <button id="btnRestore" class="btn btn-ghost btn-sm" type="button"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Restore</button>
+              <button id="btnNew" class="btn btn-ghost btn-sm btn-danger-ghost" type="button"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>New blank</button>
+            </div>
+            <p class="data-hint">Saved automatically in this browser. The backup file includes your photos — keep it somewhere safe.</p>
+          </div>
+        </details>
+
+        <!-- Live summary counts -->
+        <div class="card summary-card">
+          <div class="card-head static">
+            <span class="card-title">Findings summary</span>
+            <span id="saveStatus" class="save-status" aria-live="polite">Saved</span>
+          </div>
+          <div class="stats" id="statsGrid">
+            <div class="stat st-safety" data-stat="safety"><b>0</b><span>Safety</span></div>
+            <div class="stat st-repair" data-stat="repair"><b>0</b><span>Repair</span></div>
+            <div class="stat st-monitor" data-stat="monitor"><b>0</b><span>Monitor</span></div>
+            <div class="stat st-good" data-stat="good"><b>0</b><span>Good</span></div>
+            <div class="stat st-na" data-stat="na"><b>0</b><span>N/A</span></div>
+            <div class="stat st-total" data-stat="total"><b>0</b><span>Total</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-right">
+        <div id="tipBanner" class="tip-banner" hidden>
+          <svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>
+          <span><strong>Sample inspection loaded.</strong> Tap a status chip, edit any field, add a photo — then hit <em>Print / Save PDF</em>. Nothing leaves this device.</span>
+          <button id="btnTipClose" class="icon-btn" type="button" aria-label="Dismiss tip"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+        <div id="sections" class="sections"></div>
+        <button id="btnAddSection" class="btn btn-ghost btn-block add-section-btn" type="button">
+          <svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Add custom section
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-beta">InspectCrate v0.1 Beta — Free during early access. No account, no cloud, photos never leave your device.</p>
+      <p class="footer-links">
+        <a href="mailto:suface0@gmail.com?subject=InspectCrate%20Feedback">Send feedback / request early access →</a>
+      </p>
+      <p class="footer-legal">Field-note &amp; PDF formatting tool only. Not affiliated with any licensing board or inspection standard; user is responsible for report content.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ PRINT PREVIEW OVERLAY ============ -->
+<div id="previewOverlay" class="preview-overlay" hidden role="dialog" aria-modal="true" aria-label="Report preview">
+  <div class="preview-toolbar">
+    <button id="btnPreviewClose" class="btn btn-dark-ghost" type="button">
+      <span aria-hidden="true">←</span> Back to editor
+    </button>
+    <div class="preview-title">
+      <strong>Report preview</strong>
+      <span id="previewMeta" class="preview-sub"></span>
+    </div>
+    <div class="preview-spacer"></div>
+    <label class="paper-pick">
+      <span>Paper</span>
+      <select id="paperSelect" aria-label="Paper size">
+        <option value="letter">US Letter</option>
+        <option value="a4">A4</option>
+      </select>
+    </label>
+    <button id="btnPrintNow" class="btn btn-primary" type="button">
+      <svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>Print / Save as PDF
+    </button>
+  </div>
+  <div class="preview-tip">In the print dialog choose <b>Save as PDF</b> · Margins: <b>None</b> · Background graphics: <b>On</b>.</div>
+  <div id="previewScroll" class="preview-scroll">
+    <div id="sheets" class="sheets"></div>
+  </div>
+</div>
+
+<!-- ============ PHOTO LIGHTBOX ============ -->
+<div id="photoViewer" class="photo-viewer" hidden>
+  <img id="photoViewerImg" alt="Inspection photo" />
+  <button id="photoViewerClose" class="photo-viewer-x" type="button" aria-label="Close photo">×</button>
+</div>
+
+<!-- Hidden inputs -->
+<input type="file" id="photoInput" accept="image/*" multiple hidden />
+<input type="file" id="logoInput" accept="image/*" hidden />
+<input type="file" id="restoreInput" accept="application/json,.json" hidden />
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div style="padding:24px;text-align:center">InspectCrate needs JavaScript to run. Please enable JavaScript and reload.</div>
+</noscript>
+
+<script src="./assets/app.js" defer></script>
+</body>
+</html>
