@@ -8,6 +8,16 @@
   var state = { conc: '', mode: 'mg', value: '', pairMl: '', pairUnits: '' };
 
   function $(id) { return document.getElementById(id); }
+  var trackTimer = null;
+  function track(action) { if (window.DoseTrack) window.DoseTrack.calc('unit_converter', action); }
+  function scheduleCalc() {
+    clearTimeout(trackTimer);
+    trackTimer = setTimeout(function () {
+      var c = state.conc.trim() === '' ? NaN : Number(state.conc);
+      var v = state.value.trim() === '' ? NaN : Number(state.value);
+      if (isFinite(c) && c > 0 && isFinite(v) && v >= 0) track('calculate');
+    }, 1200);
+  }
 
   function fmtNum(v, maxDec) {
     if (typeof v !== 'number' || !isFinite(v)) return '—';
@@ -131,23 +141,29 @@
       this.setAttribute('aria-invalid', (this.value !== '' && !(Number(this.value) > 0)) ? 'true' : 'false');
       saveState();
       render();
+      scheduleCalc();
     });
     $('valueInput').addEventListener('input', function () {
       state.value = this.value;
       this.setAttribute('aria-invalid', (this.value !== '' && !(Number(this.value) >= 0)) ? 'true' : 'false');
       saveState();
       render();
+      scheduleCalc();
     });
 
     $('modeMg').addEventListener('click', function () {
+      var changed = state.mode !== 'mg';
       state.mode = 'mg';
       saveState();
       render();
+      if (changed) track('mode_switch');
     });
     $('modeMl').addEventListener('click', function () {
+      var changed = state.mode !== 'ml';
       state.mode = 'ml';
       saveState();
       render();
+      if (changed) track('mode_switch');
     });
 
     $('pairMl').addEventListener('input', function () {
@@ -162,8 +178,10 @@
     });
 
     $('saveBtn').addEventListener('click', function () {
-      if (saveState()) setStatus('Saved in this browser at ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '.', false);
-      else setStatus('This browser blocked local storage — values will be lost on reload.', true);
+      if (saveState()) {
+        track('save');
+        setStatus('Saved in this browser at ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '.', false);
+      } else setStatus('This browser blocked local storage — values will be lost on reload.', true);
     });
 
     $('resetBtn').addEventListener('click', function () {

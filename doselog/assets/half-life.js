@@ -17,6 +17,8 @@
   var lastDomain = null;
 
   function $(id) { return document.getElementById(id); }
+  var trackTimer = null;
+  function track(action) { if (window.DoseTrack) window.DoseTrack.calc('half_life', action); }
 
   function fmt(v, maxDec) {
     if (typeof v !== 'number' || !isFinite(v)) return '—';
@@ -373,6 +375,7 @@
         saveState();
         renderAll();
         setStatus('Half-life set to ' + p.label + '.', false);
+        track('calculate');
       }
     });
 
@@ -383,6 +386,8 @@
         syncPresetSelect();
         saveState();
         renderAll();
+        clearTimeout(trackTimer);
+        trackTimer = setTimeout(function () { track('calculate'); }, 900);
       }
       this.setAttribute('aria-invalid', (!isFinite(v) || v <= 0) ? 'true' : 'false');
     });
@@ -411,6 +416,7 @@
         return;
       }
       addEntry(timeMs, amount);
+      track('add_entry');
       if (!saveState()) setStatus('Entry added, but this browser blocked local storage — it will be lost on reload.', true);
       else setStatus('Added ' + fmt(amount, 4) + ' on ' + fmtDateTime(timeMs) + ' — saved in this browser.', false);
       $('entryAmount').value = '';
@@ -440,11 +446,13 @@
       state.windowDays = 14;
       saveState();
       renderAll();
+      track('load_example');
       setStatus('Example entries loaded (arbitrary units — not a dosing suggestion).', false);
     });
 
     $('saveBtn').addEventListener('click', function () {
       if (saveState()) {
+        track('save');
         setStatus('Saved in this browser at ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '.', false);
       } else {
         setStatus('This browser blocked local storage. Use “Export CSV” to keep a copy.', true);
@@ -471,6 +479,7 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      if (window.DoseTrack) window.DoseTrack.csv('half_life');
       setStatus('CSV exported (' + state.entries.length + ' entries).', false);
     });
 

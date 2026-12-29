@@ -19,6 +19,12 @@
   var state = { currency: 'USD', packCost: '', unitsPerPack: '1', mgPerUnit: '', weeklyMg: '', startDate: '' };
 
   function $(id) { return document.getElementById(id); }
+  var trackTimer = null;
+  function track(action) { if (window.DoseTrack) window.DoseTrack.calc('cost_supply', action); }
+  function scheduleCalc() {
+    clearTimeout(trackTimer);
+    trackTimer = setTimeout(function () { if (compute()) track('calculate'); }, 1200);
+  }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function todayInput() {
     var d = new Date();
@@ -201,17 +207,21 @@
         state[f] = v;
         saveState();
         render();
+        scheduleCalc();
       });
       el.addEventListener('change', function () {
         state[f] = el.value;
         saveState();
         render();
+        scheduleCalc();
       });
     });
 
     $('saveBtn').addEventListener('click', function () {
-      if (saveState()) setStatus('Saved in this browser at ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '.', false);
-      else setStatus('This browser blocked local storage — values will be lost on reload.', true);
+      if (saveState()) {
+        track('save');
+        setStatus('Saved in this browser at ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '.', false);
+      } else setStatus('This browser blocked local storage — values will be lost on reload.', true);
     });
 
     $('resetBtn').addEventListener('click', function () {

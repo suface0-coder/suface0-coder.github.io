@@ -63,6 +63,18 @@
   ]
 }
 </script>
+<!-- Google Analytics 4 (DoseLog Web) — anonymous visit/button counts only; entered numbers are never sent. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DC8P44GJFX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DC8P44GJFX', {
+    send_page_view: true,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -207,6 +219,7 @@ U-100 units = 0.4 mL × 100     = 40 units</div>
 <footer class="site-footer">
   <div class="footer-inner">
     <p>DoseLog Guides by Nexbridge. Free educational reference material — inputs in the mini calculators stay in your browser.</p>
+    <p class="footer-note">Anonymous usage counts via GA4 — your entered numbers stay solely in your browser.</p>
     <div class="footer-links">
       <a href="../index.html">Home</a>
       <a href="../half-life-calculator/">Half-life curve</a>
@@ -218,6 +231,7 @@ U-100 units = 0.4 mL × 100     = 40 units</div>
 </footer>
 
 <script src="../assets/core.js"></script>
+<script src="../assets/analytics.js"></script>
 <script>
 (function () {
   var C = window.DoseCore;
@@ -225,6 +239,8 @@ U-100 units = 0.4 mL × 100     = 40 units</div>
   var concEl = document.getElementById('g3Conc');
   var out = document.getElementById('g3Result');
   var steps = document.getElementById('g3Steps');
+  var __guideTracked = false;
+  function trackUsed() { if (__guideTracked) return; __guideTracked = true; if (window.DoseTrack) window.DoseTrack.guide('mg-ml-units-conversion-math'); }
   function fmt(v, d) { return Number(v.toFixed(d)).toLocaleString('en-US', { maximumFractionDigits: d }); }
   function update() {
     var mg = mgEl.value === '' ? NaN : Number(mgEl.value);
@@ -235,6 +251,7 @@ U-100 units = 0.4 mL × 100     = 40 units</div>
       return;
     }
     var ml = C.mgToMl(mg, conc);
+    trackUsed();
     var units = C.mlToUnits(ml);
     out.textContent = 'Volume: ' + fmt(ml, 4) + ' mL  ·  U-100 syringe units: ' + fmt(units, 3);
     steps.textContent =

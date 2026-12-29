@@ -58,6 +58,18 @@
   ]
 }
 </script>
+<!-- Google Analytics 4 (DoseLog Web) — anonymous visit/button counts only; entered numbers are never sent. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DC8P44GJFX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DC8P44GJFX', {
+    send_page_view: true,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -196,6 +208,7 @@ Prepared for: ____________________    Visit date: ____________________</pre>
 <footer class="site-footer">
   <div class="footer-inner">
     <p>DoseLog Guides by Nexbridge. Free educational reference material — inputs in the mini calculators stay in your browser.</p>
+    <p class="footer-note">Anonymous usage counts via GA4 — your entered numbers stay solely in your browser.</p>
     <div class="footer-links">
       <a href="../index.html">Home</a>
       <a href="../half-life-calculator/">Half-life curve</a>
@@ -213,6 +226,8 @@ Prepared for: ____________________    Visit date: ____________________</pre>
   var jumpBtn = document.getElementById('scrollTemplateBtn');
   var status = document.getElementById('copyStatus');
   var tpl = document.getElementById('logTemplate');
+  var __guideTracked = false;
+  function trackUsed() { if (__guideTracked) return; __guideTracked = true; if (window.DoseTrack) window.DoseTrack.guide('glp1-shot-day-log-template'); }
 
   function plainText() {
     /* textContent decodes the HTML entities in the template back to plain text */
@@ -238,6 +253,7 @@ Prepared for: ____________________    Visit date: ____________________</pre>
       : 'Clipboard is blocked in this browser. Select the template text below and copy it manually.';
   }
   copyBtn.addEventListener('click', function () {
+    trackUsed();
     var text = plainText();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { report(true); }, function () { report(fallbackCopy(text)); });
@@ -245,9 +261,10 @@ Prepared for: ____________________    Visit date: ____________________</pre>
       report(fallbackCopy(text));
     }
   });
-  printBtn.addEventListener('click', function () { window.print(); });
+  printBtn.addEventListener('click', function () { trackUsed(); window.print(); });
   jumpBtn.addEventListener('click', function () { tpl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 })();
 </script>
+<script src="../assets/analytics.js"></script>
 </body>
 </html>

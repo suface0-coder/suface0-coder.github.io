@@ -58,6 +58,18 @@
   ]
 }
 </script>
+<!-- Google Analytics 4 (DoseLog Web) — anonymous visit/button counts only; entered numbers are never sent. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DC8P44GJFX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DC8P44GJFX', {
+    send_page_view: true,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -213,6 +225,7 @@ per year     ≈ 1,565.36</div>
 <footer class="site-footer">
   <div class="footer-inner">
     <p>DoseLog Guides by Nexbridge. Free educational reference material — inputs in the mini calculators stay in your browser.</p>
+    <p class="footer-note">Anonymous usage counts via GA4 — your entered numbers stay solely in your browser.</p>
     <div class="footer-links">
       <a href="../index.html">Home</a>
       <a href="../half-life-calculator/">Half-life curve</a>
@@ -224,12 +237,15 @@ per year     ≈ 1,565.36</div>
 </footer>
 
 <script src="../assets/core.js"></script>
+<script src="../assets/analytics.js"></script>
 <script>
 (function () {
   var costEl = document.getElementById('g4Cost');
   var daysEl = document.getElementById('g4Days');
   var out = document.getElementById('g4Result');
   var steps = document.getElementById('g4Steps');
+  var __guideTracked = false;
+  function trackUsed() { if (__guideTracked) return; __guideTracked = true; if (window.DoseTrack) window.DoseTrack.guide('how-to-budget-monthly-glp1-cost'); }
   function money(v) { return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function update() {
     var cost = costEl.value === '' ? NaN : Number(costEl.value);
@@ -240,6 +256,7 @@ per year     ≈ 1,565.36</div>
       return;
     }
     var perDay = cost / days;
+    trackUsed();
     out.textContent = 'Per day: ' + money(perDay) + '  ·  Per week: ' + money(perDay * 7) + '  ·  Per month: ' + money(perDay * 30.4375);
     steps.textContent =
       'per day   = ' + money(cost) + ' ÷ ' + Number(days.toFixed(2)) + ' = ' + money(perDay) + '\n' +

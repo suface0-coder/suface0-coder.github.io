@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DoseLog — Free GLP-1 Calculators &amp; Tracking Guides (Private, No Account)</title>
-<meta name="description" content="Free GLP-1 calculators and plain-English tracking guides: estimated level (half-life) curve, pen and vial supply cost, and mg / mL / U-100 unit math. No account, no tracking, all inputs stay in your browser.">
+<meta name="description" content="Free GLP-1 calculators and plain-English tracking guides: estimated level (half-life) curve, pen and vial supply cost, and mg / mL / U-100 unit math. No account, no ads; anonymous visit counts only, all inputs stay in your browser.">
 <meta name="theme-color" content="#0B1020">
 <link rel="canonical" href="https://suface0-coder.github.io/doselog/">
 <meta property="og:title" content="DoseLog — Free GLP-1 Calculators &amp; Tracking Guides">
@@ -26,6 +26,18 @@
   "publisher": {"@type": "Organization", "name": "Nexbridge"}
 }
 </script>
+<!-- Google Analytics 4 (DoseLog Web) — anonymous visit/button counts only; entered numbers are never sent. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DC8P44GJFX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DC8P44GJFX', {
+    send_page_view: true,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -46,7 +58,7 @@
   <section class="hero">
     <span class="eyebrow">Free · Private · No account</span>
     <h1>Free GLP-1 Calculators &amp; Tracking Guides</h1>
-    <p class="lead">Simple, transparent arithmetic for your own GLP-1 tracking notes: an estimated-level (half-life) curve, supply and monthly cost planning, and mg / mL / U-100 unit math. Everything runs in your browser — no sign-up, no server, no tracking.</p>
+    <p class="lead">Simple, transparent arithmetic for your own GLP-1 tracking notes: an estimated-level (half-life) curve, supply and monthly cost planning, and mg / mL / U-100 unit math. Everything runs in your browser — no sign-up, no server; only anonymous visit and button counts are collected, never your numbers.</p>
   </section>
 
   <div class="disclaimer" role="note">
@@ -136,7 +148,8 @@
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <p>DoseLog Calculators &amp; Guides by Nexbridge. Free, offline-friendly reference tools. All inputs you type stay in your browser’s local storage on this device — nothing is sent anywhere, and nothing here is a substitute for your prescriber or pharmacist.</p>
+    <p>DoseLog Calculators &amp; Guides by Nexbridge. Free, offline-friendly reference tools. Your inputs stay in your browser’s local storage on this device — entered numbers are never sent. Only anonymous page and button counts go to Google Analytics (GA4), and nothing here is a substitute for your prescriber or pharmacist.</p>
+    <p class="footer-note">Anonymous usage counts via GA4 — your entered numbers stay solely in your browser.</p>
     <div class="footer-links">
       <a href="half-life-calculator/">Half-life curve</a>
       <a href="cost-supply-calculator/">Supply &amp; cost</a>
@@ -146,5 +159,6 @@
     </div>
   </div>
 </footer>
+<script src="assets/analytics.js"></script>
 </body>
 </html>

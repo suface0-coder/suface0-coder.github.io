@@ -63,6 +63,18 @@
   ]
 }
 </script>
+<!-- Google Analytics 4 (DoseLog Web) — anonymous visit/button counts only; entered numbers are never sent. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DC8P44GJFX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DC8P44GJFX', {
+    send_page_view: true,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -208,6 +220,7 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <p>DoseLog Guides by Nexbridge. Free educational reference material — inputs in the mini calculators stay in your browser.</p>
+    <p class="footer-note">Anonymous usage counts via GA4 — your entered numbers stay solely in your browser.</p>
     <div class="footer-links">
       <a href="../index.html">Home</a>
       <a href="../half-life-calculator/">Half-life curve</a>
@@ -219,6 +232,7 @@
 </footer>
 
 <script src="../assets/core.js"></script>
+<script src="../assets/analytics.js"></script>
 <script>
 (function () {
   var C = window.DoseCore;
@@ -227,6 +241,8 @@
   var hl = document.getElementById('g1Half');
   var out = document.getElementById('g1Result');
   var steps = document.getElementById('g1Steps');
+  var __guideTracked = false;
+  function trackUsed() { if (__guideTracked) return; __guideTracked = true; if (window.DoseTrack) window.DoseTrack.guide('glp1-half-life-how-it-works'); }
   function fmt(v, d) { return Number(v.toFixed(d)).toLocaleString('en-US', { maximumFractionDigits: d }); }
   function update() {
     var amount = a.value === '' ? NaN : Number(a.value);
@@ -238,6 +254,7 @@
       return;
     }
     var rem = C.decayAmount(amount, hours, half);
+    trackUsed();
     var frac = Math.pow(0.5, hours / half);
     out.textContent = 'Estimated remaining: ' + fmt(rem, 3) + ' (about ' + fmt(frac * 100, 1) + '% of the starting amount)';
     steps.textContent =
