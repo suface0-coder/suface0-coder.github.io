@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLP-1 Supply &amp; Monthly Cost Calculator — DoseLog</title>
+<meta name="description" content="Free supply and monthly cost calculator: enter pack cost, quantity, total mg per pen or vial, and your own weekly amount to estimate weeks of supply, projected refill date, and cost per week, month, and year. Private, no account.">
+<meta name="theme-color" content="#0B1020">
+<link rel="canonical" href="https://suface0-coder.github.io/doselog/cost-supply-calculator/">
+<meta property="og:title" content="GLP-1 Supply &amp; Monthly Cost Calculator — DoseLog">
+<meta property="og:description" content="Estimate weeks of supply, a projected refill date, and cost per week, month, and year from the numbers you enter. Data stays in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://suface0-coder.github.io/doselog/cost-supply-calculator/">
+<meta property="og:site_name" content="DoseLog">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GLP-1 Supply & Monthly Cost Calculator",
+  "url": "https://suface0-coder.github.io/doselog/cost-supply-calculator/",
+  "description": "A free educational calculator that turns a package cost, quantity, total mg per pen or vial, and a user-entered weekly amount into estimated weeks of supply, a projected refill date, and cost per week, month, and year. Arithmetic only; not medical advice.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "publisher": {"@type": "Organization", "name": "Nexbridge"}
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="DoseLog calculators home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3C12 3 6 9.4 6 14a6 6 0 0 0 12 0c0-4.6-6-11-6-11z" fill="#22D3EE"/><path d="M9.5 14.5c0 1.7 1.2 3 2.7 3.2" stroke="#0B1020" stroke-width="1.4" stroke-linecap="round" opacity=".6"/></svg></span>
+      <span>DoseLog</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#calculators" aria-current="page">Calculators</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../privacy/">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <p class="crumbs"><a href="../index.html">DoseLog Calculators</a> / Supply &amp; cost</p>
+  <h1>Supply &amp; Monthly Cost Calculator</h1>
+  <p class="lead">Turn a package price into a practical budget: weeks and days of supply, a projected refill date, and cost per week, month, and year — all from the numbers you type in. The weekly amount you enter is used only as an arithmetic input.</p>
+
+  <div class="disclaimer" role="note">
+    <span class="di" aria-hidden="true">!</span>
+    <span>Educational reference &amp; personal tracking calculator only. Not medical advice. Always follow your licensed prescriber and pharmacist instructions.</span>
+  </div>
+
+  <section class="card" aria-labelledby="inputs-h">
+    <div class="card-head">
+      <h2 id="inputs-h">Your purchase &amp; usage</h2>
+      <span class="small muted">Saved only in this browser</span>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="currency">Currency</label>
+        <select id="currency"></select>
+      </div>
+      <div class="field">
+        <label for="packCost">Package / pen / vial cost</label>
+        <input type="number" id="packCost" min="0" step="0.01" inputmode="decimal" placeholder="e.g., 100" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="unitsPerPack">Quantity in this purchase</label>
+        <input type="number" id="unitsPerPack" min="1" step="1" inputmode="decimal" value="1" autocomplete="off">
+        <div class="hint">How many pens or vials you are buying</div>
+      </div>
+      <div class="field">
+        <label for="mgPerUnit">Total mg per pen / vial</label>
+        <input type="number" id="mgPerUnit" min="0" step="any" inputmode="decimal" placeholder="as printed on the label" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="weeklyMg">Your entered weekly amount (mg)</label>
+        <input type="number" id="weeklyMg" min="0" step="any" inputmode="decimal" placeholder="e.g., 2.5" autocomplete="off">
+        <div class="hint">For arithmetic only — not a dosing recommendation</div>
+      </div>
+      <div class="field">
+        <label for="startDate">Supply start date</label>
+        <input type="date" id="startDate" autocomplete="off">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-sm" id="saveBtn">Save</button>
+      <button type="button" class="btn btn-sm btn-danger" id="resetBtn">Reset</button>
+    </div>
+    <p class="status" id="costStatus" role="status" aria-live="polite"></p>
+    <p class="small muted" id="costHint" role="status" aria-live="polite"></p>
+  </section>
+
+  <div class="stats" id="costStats" aria-live="polite"></div>
+
+  <section class="card" aria-labelledby="bars-h" style="margin-top:14px">
+    <h2 id="bars-h">Cost summary</h2>
+    <div class="bars" id="costBars">
+      <div class="bar-row"><span class="bar-label">Per week</span><div class="bar-track"><div class="bar-fill" id="barWeek"></div></div><span class="bar-val" id="valWeek">—</span></div>
+      <div class="bar-row"><span class="bar-label">Per month</span><div class="bar-track"><div class="bar-fill" id="barMonth"></div></div><span class="bar-val" id="valMonth">—</span></div>
+      <div class="bar-row"><span class="bar-label">Per year</span><div class="bar-track"><div class="bar-fill" id="barYear"></div></div><span class="bar-val" id="valYear">—</span></div>
+    </div>
+    <p class="small muted" style="margin-top:12px">Bars are scaled to the yearly cost. Month = 30.4375 days (365.25 ÷ 12), year = 365.25 days.</p>
+  </section>
+
+  <section class="card" style="margin-top:14px">
+    <h2>How these numbers are calculated</h2>
+    <div class="steps" id="costSteps">Enter your purchase and usage details above to see the arithmetic step by step.</div>
+    <ul class="kv-list small muted" style="margin-top:12px">
+      <li><strong>Total mg in supply</strong> = quantity × total mg per pen or vial.</li>
+      <li><strong>Weeks of supply</strong> = total mg ÷ your entered weekly amount; <strong>days</strong> = weeks × 7.</li>
+      <li><strong>Projected refill date</strong> = supply start date + days of supply.</li>
+      <li><strong>Cost per day</strong> = package cost ÷ days; per week = per day × 7; per month = per day × 30.4375; per year = per day × 365.25.</li>
+      <li>Assumes every mg in the purchase is used with no waste, priming loss, or changes in the amount you enter. Does not include shipping, taxes, or fees.</li>
+    </ul>
+  </section>
+
+  <div class="disclaimer" role="note" style="margin-top:22px">
+    <span class="di" aria-hidden="true">!</span>
+    <span>Educational reference &amp; personal tracking calculator only. Not medical advice. Always follow your licensed prescriber and pharmacist instructions.</span>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>DoseLog Calculators &amp; Guides by Nexbridge. Free reference tools — all inputs stay in your browser, and nothing here replaces your prescriber or pharmacist.</p>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../half-life-calculator/">Half-life curve</a>
+      <a href="../unit-converter/">Unit converter</a>
+      <a href="../guides/how-to-budget-monthly-glp1-cost.html">Budget guide</a>
+      <a href="../privacy/">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/core.js"></script>
+<script src="../assets/cost-supply.js"></script>
+</body>
+</html>

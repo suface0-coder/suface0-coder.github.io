@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mg, mL &amp; U-100 Units Converter — DoseLog</title>
+<meta name="description" content="Free pure-arithmetic unit converter for concentration (mg/mL): convert mg to mL, mL to mg, and mL to U-100 syringe units (mL × 100), with every formula step shown so you can double-check by hand.">
+<meta name="theme-color" content="#0B1020">
+<link rel="canonical" href="https://suface0-coder.github.io/doselog/unit-converter/">
+<meta property="og:title" content="mg, mL &amp; U-100 Units Converter — DoseLog">
+<meta property="og:description" content="mg ÷ (mg/mL) = mL and mL × 100 = U-100 units, with step-by-step arithmetic. Free, private, no account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://suface0-coder.github.io/doselog/unit-converter/">
+<meta property="og:site_name" content="DoseLog">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "mg, mL & U-100 Units Converter",
+  "url": "https://suface0-coder.github.io/doselog/unit-converter/",
+  "description": "A free pure-arithmetic unit converter: mg ÷ (mg/mL) = mL, mg = mL × (mg/mL), and U-100 syringe units = mL × 100, with each formula step shown for manual double-checking. Educational arithmetic only; not medical advice.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "publisher": {"@type": "Organization", "name": "Nexbridge"}
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="DoseLog calculators home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3C12 3 6 9.4 6 14a6 6 0 0 0 12 0c0-4.6-6-11-6-11z" fill="#22D3EE"/><path d="M9.5 14.5c0 1.7 1.2 3 2.7 3.2" stroke="#0B1020" stroke-width="1.4" stroke-linecap="round" opacity=".6"/></svg></span>
+      <span>DoseLog</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#calculators" aria-current="page">Calculators</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../privacy/">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <p class="crumbs"><a href="../index.html">DoseLog Calculators</a> / Unit math</p>
+  <h1>mg, mL &amp; U-100 Units Converter</h1>
+  <p class="lead">A pure arithmetic helper for concentration (mg/mL). Enter the concentration printed on your product label and a value you already know — this page shows the exact formula and each step so you can check it by hand.</p>
+
+  <div class="double-check" role="note">
+    <strong>Double-check before you rely on any number:</strong> re-check your own inputs against the label on your pen, vial, or syringe, and confirm with your licensed prescriber or pharmacist. This page only performs the arithmetic you type in.
+  </div>
+
+  <div class="disclaimer" role="note">
+    <span class="di" aria-hidden="true">!</span>
+    <span>Educational reference &amp; personal tracking calculator only. Not medical advice. Always follow your licensed prescriber and pharmacist instructions.</span>
+  </div>
+
+  <section class="card" aria-labelledby="conv-h">
+    <div class="card-head">
+      <h2 id="conv-h">Concentration &amp; conversion</h2>
+      <span class="small muted">Saved only in this browser</span>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="conc">Concentration (mg per 1 mL)</label>
+        <input type="number" id="conc" min="0" step="any" inputmode="decimal" placeholder="e.g., 2" autocomplete="off">
+        <div class="hint">Copy the mg/mL figure exactly as printed on the label.</div>
+      </div>
+      <div class="field" style="grid-column:1 / -1">
+        <label id="modeLabel">What do you already know?</label>
+        <div class="segmented" role="group" aria-labelledby="modeLabel">
+          <button type="button" id="modeMg" aria-pressed="true">Amount (mg) → mL</button>
+          <button type="button" id="modeMl" aria-pressed="false">Volume (mL) → mg</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="valueInput" id="valueLabel">Amount (mg)</label>
+        <input type="number" id="valueInput" min="0" step="any" inputmode="decimal" placeholder="e.g., 5" autocomplete="off">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-sm" id="saveBtn">Save</button>
+      <button type="button" class="btn btn-sm btn-danger" id="resetBtn">Reset</button>
+    </div>
+    <p class="status" id="unitStatus" role="status" aria-live="polite"></p>
+  </section>
+
+  <div class="stats" id="unitStats" aria-live="polite"></div>
+
+  <section class="card" aria-labelledby="steps-h" style="margin-top:14px">
+    <h2 id="steps-h">Step-by-step arithmetic</h2>
+    <div class="steps" id="unitSteps">Enter a concentration and a value above to see each formula step.</div>
+    <p class="small muted" style="margin-top:10px">Numbers are rounded to at most 4 decimals for display. U-100 means 100 units per 1 mL: U-100 units = mL × 100.</p>
+  </section>
+
+  <section class="card" aria-labelledby="pair-h" style="margin-top:14px">
+    <div class="card-head">
+      <h2 id="pair-h">U-100 units ↔ mL quick pair</h2>
+      <span class="small muted">Two-way, arithmetic only</span>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="pairMl">Volume (mL)</label>
+        <input type="number" id="pairMl" min="0" step="any" inputmode="decimal" placeholder="mL" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="pairUnits">U-100 syringe units</label>
+        <input type="number" id="pairUnits" min="0" step="any" inputmode="decimal" placeholder="units" autocomplete="off">
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:10px">Type in either box: units = mL × 100, and mL = units ÷ 100. Unit markings differ between syringe scales (for example U-100 versus other scales) — always read the scale printed on your own syringe and ask your pharmacist if anything is unclear.</p>
+  </section>
+
+  <section class="card" style="margin-top:14px">
+    <h2>Formula reference</h2>
+    <div class="formula">mL          = mg ÷ (mg/mL)
+mg          = mL × (mg/mL)
+U-100 units = mL × 100
+mL          = U-100 units ÷ 100</div>
+    <p class="small muted" style="margin-bottom:0">These are unit-arithmetic identities only. They do not say how much of anything to use — that is between you, your licensed prescriber, and your pharmacist. See also the <a href="../guides/mg-ml-units-conversion-math.html">plain-English guide to mg, mL, and U-100 units</a>.</p>
+  </section>
+
+  <div class="disclaimer" role="note" style="margin-top:22px">
+    <span class="di" aria-hidden="true">!</span>
+    <span>Educational reference &amp; personal tracking calculator only. Not medical advice. Always follow your licensed prescriber and pharmacist instructions.</span>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>DoseLog Calculators &amp; Guides by Nexbridge. Free reference tools — all inputs stay in your browser, and nothing here replaces your prescriber or pharmacist.</p>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../half-life-calculator/">Half-life curve</a>
+      <a href="../cost-supply-calculator/">Supply &amp; cost</a>
+      <a href="../guides/mg-ml-units-conversion-math.html">Unit math guide</a>
+      <a href="../privacy/">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/core.js"></script>
+<script src="../assets/unit-converter.js"></script>
+</body>
+</html>

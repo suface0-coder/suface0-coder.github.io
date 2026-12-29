@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://suface0-coder.github.io/doselog/sitemap.xml

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding mg, mL, and U-100 Units: A Pure Arithmetic Guide — DoseLog</title>
+<meta name="description" content="A plain arithmetic guide to the units on GLP-1 pen and vial labels: mg (mass), mL (volume), mg/mL (concentration), and U-100 syringe units (mL × 100), with worked examples and a manual double-check checklist.">
+<meta name="theme-color" content="#0B1020">
+<link rel="canonical" href="https://suface0-coder.github.io/doselog/guides/mg-ml-units-conversion-math.html">
+<meta property="og:title" content="Understanding mg, mL, and U-100 Units: A Pure Arithmetic Guide">
+<meta property="og:description" content="mL = mg ÷ (mg/mL), mg = mL × (mg/mL), U-100 units = mL × 100 — worked examples and a double-check checklist. Educational arithmetic only.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://suface0-coder.github.io/doselog/guides/mg-ml-units-conversion-math.html">
+<meta property="og:site_name" content="DoseLog">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Understanding mg, mL, and U-100 Units: A Pure Arithmetic Guide",
+      "description": "A plain arithmetic guide to the units on GLP-1 pen and vial labels: mg (mass), mL (volume), mg/mL (concentration), and U-100 syringe units (mL × 100), with worked examples and a manual double-check checklist.",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "en",
+      "author": {"@type": "Organization", "name": "Nexbridge"},
+      "publisher": {"@type": "Organization", "name": "Nexbridge"},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://suface0-coder.github.io/doselog/guides/mg-ml-units-conversion-math.html"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between mg and mL?",
+          "acceptedAnswer": {"@type": "Answer", "text": "mg (milligrams) measures mass — how much of a substance is in a product. mL (milliliters) measures volume — how much liquid that takes up in the container or syringe. The link between them is concentration, written mg/mL."}
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert mg to mL?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Divide the amount in mg by the concentration in mg/mL. For example, 1.5 mg at a concentration of 2 mg/mL is 1.5 ÷ 2 = 0.75 mL. Always confirm the concentration you divide by is the one printed on your own product label."}
+        },
+        {
+          "@type": "Question",
+          "name": "What does U-100 mean on a syringe?",
+          "acceptedAnswer": {"@type": "Answer", "text": "U-100 means 100 units per 1 mL. So U-100 units = mL × 100, and mL = units ÷ 100. A syringe marked U-100 is calibrated to that scale; other scales exist, so read the scale printed on your own syringe and ask your pharmacist if it differs."}
+        },
+        {
+          "@type": "Question",
+          "name": "My label shows total mg per pen, not mg/mL. How do I get mg/mL?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Divide the total mg printed for the pen or vial by the total volume in mL printed on the same label. For example, 6 mg in 3 mL is 6 ÷ 3 = 2 mg/mL. If the label does not give both numbers clearly, ask your pharmacist rather than assuming."}
+        },
+        {
+          "@type": "Question",
+          "name": "Does this guide tell me how much to use?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. It is arithmetic only. The examples use hypothetical numbers chosen for easy division. What to use, how often, and how to measure it are decisions for you and your licensed prescriber and pharmacist, following their instructions and the product label."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="DoseLog calculators home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3C12 3 6 9.4 6 14a6 6 0 0 0 12 0c0-4.6-6-11-6-11z" fill="#22D3EE"/><path d="M9.5 14.5c0 1.7 1.2 3 2.7 3.2" stroke="#0B1020" stroke-width="1.4" stroke-linecap="round" opacity=".6"/></svg></span>
+      <span>DoseLog</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#calculators">Calculators</a>
+      <a href="../index.html#guides" aria-current="page">Guides</a>
+      <a href="../privacy/">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="article">
+    <p class="crumbs"><a href="../index.html">DoseLog Calculators</a> / <a href="../index.html#guides">Guides</a> / Unit math</p>
+    <h1>Understanding mg, mL, and U-100 Units: A Pure Arithmetic Guide</h1>
+    <p class="meta-line">DoseLog Guides · Updated December 29, 2026 · About 6 minutes · Educational arithmetic only</p>
+
+    <div class="double-check" role="note">
+      <strong>Double-check reminder:</strong> verify every number you type against the label on your pen, vial, or syringe, and confirm with your licensed prescriber or pharmacist before relying on any calculation.
+    </div>
+    <div class="disclaimer" role="note">
+      <span class="di" aria-hidden="true">!</span>
+      <span>Educational reference &amp; personal tracking calculator only. Not medical advice. Always follow your licensed prescriber and pharmacist instructions.</span>
+    </div>
+
+    <p>GLP-1 pen and vial labels mix three kinds of units, and it is easy to blur them together: <strong>mg</strong>, <strong>mL</strong>, and <strong>units</strong>. They answer different questions. This guide separates them and shows the arithmetic that links them, with hypothetical examples chosen for easy division. Nothing here says how much of any product to use.</p>
+
+    <section class="card elevated" aria-labelledby="mini-h" style="margin:20px 0">
+      <span class="tag">Quick mini calculator</span>
+      <h2 id="mini-h" style="margin-top:4px;font-size:20px">Quick mg → mL and U-100 check</h2>
+      <p class="small muted">mL = mg ÷ (mg/mL) · U-100 units = mL × 100</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="g3Mg">Amount (mg)</label>
+          <input type="number" id="g3Mg" min="0" step="any" inputmode="decimal" placeholder="e.g., 1.5" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="g3Conc">Concentration (mg/mL)</label>
+          <input type="number" id="g3Conc" min="0" step="any" inputmode="decimal" placeholder="e.g., 2" autocomplete="off">
+        </div>
+      </div>
+      <p class="status" id="g3Result" role="status" aria-live="polite"></p>
+      <div class="steps" id="g3Steps">Enter an amount and a concentration to see the arithmetic.</div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="../unit-converter/">Open the full unit converter →</a>
+      </div>
+    </section>
+
+    <h2>The three units, separated</h2>
+    <ul>
+      <li><strong>mg (milligrams) = mass.</strong> How much of the active substance is in a product or a given volume. On a label you may see “total mg per pen” or “mg per mL”.</li>
+      <li><strong>mL (milliliters) = volume.</strong> How much liquid a pen, vial, or syringe holds or delivers.</li>
+      <li><strong>mg/mL = concentration.</strong> The bridge between mass and volume: how many mg are in each 1 mL of liquid.</li>
+      <li><strong>U-100 syringe units = a syringe scale.</strong> “U-100” means 100 units per 1 mL. It is a marking on a syringe, not a measure of mass — 100 U-100 units equals 1 mL of whatever liquid is in the syringe.</li>
+    </ul>
+
+    <h2>The four formulas</h2>
+    <div class="formula">mL          = mg ÷ (mg/mL)
+mg          = mL × (mg/mL)
+U-100 units = mL × 100
+mL          = U-100 units ÷ 100</div>
+    <p>If your label gives only total mg and total volume, get the concentration first:</p>
+    <div class="formula">mg/mL = total mg ÷ total mL</div>
+    <p>For example, a hypothetical label reading “6 mg in 3 mL” gives 6 ÷ 3 = <strong>2 mg/mL</strong>. If both numbers are not clearly printed, ask your pharmacist — do not assume a standard concentration, because products and strengths differ.</p>
+
+    <h2>Worked example 1: mg → mL → U-100 units</h2>
+    <p>Hypothetical numbers, not a dose: an amount of <strong>1.5 mg</strong> and a concentration of <strong>2 mg/mL</strong>.</p>
+    <div class="formula">mL          = 1.5 mg ÷ 2 mg/mL = 0.75 mL
+U-100 units = 0.75 mL × 100  = 75 units</div>
+    <p>Check it the other way: 0.75 mL × 2 mg/mL = 1.5 mg. The round trip agrees.</p>
+
+    <h2>Worked example 2: volume → mg → U-100 units</h2>
+    <p>Hypothetical numbers: a volume of <strong>0.4 mL</strong> at a concentration of <strong>5 mg/mL</strong>.</p>
+    <div class="formula">mg          = 0.4 mL × 5 mg/mL = 2 mg
+U-100 units = 0.4 mL × 100     = 40 units</div>
+
+    <h2>Worked example 3: U-100 units → mL</h2>
+    <p>Hypothetical numbers: a U-100 syringe reading of <strong>35 units</strong>.</p>
+    <div class="formula">mL = 35 units ÷ 100 = 0.35 mL</div>
+    <p>To turn that into mg you would also need the concentration: 0.35 mL × (mg/mL) from your label.</p>
+
+    <h2>Common mix-ups to watch for</h2>
+    <ul>
+      <li><strong>Treating mg as mL.</strong> “2 mg” is not “2 mL” unless the concentration happens to be 1 mg/mL. Always divide by the concentration printed on your own label.</li>
+      <li><strong>Reading “total mg per pen” as “mg per mL”.</strong> A pen can contain several mg in several mL. Write both numbers down and compute mg/mL only when both are clear.</li>
+      <li><strong>Assuming every product has the same concentration.</strong> Two products with the same name can differ in strength or volume, so the mg/mL figure must come from the label in front of you.</li>
+      <li><strong>Confusing syringe scales.</strong> U-100 means 100 units per mL, but other scales exist (for example U-40, which is 40 units per mL). Read the scale printed on your own syringe; if it is not U-100, the “× 100” formula does not apply.</li>
+      <li><strong>Rounding mid-calculation.</strong> Keep the full decimal through each step and round only the final reading — and remember that real syringes are marked in fixed steps, so small values may not be measurable exactly.</li>
+    </ul>
+
+    <h2>A manual double-check checklist</h2>
+    <ol>
+      <li>Read the concentration straight from the product label — write it down before typing it.</li>
+      <li>Do the division or multiplication once on paper: mg ÷ (mg/mL) = mL.</li>
+      <li>Reverse it: mL × (mg/mL) should return your original mg.</li>
+      <li>Check the syringe scale printed on your own syringe matches the units you computed.</li>
+      <li>If the label, syringe scale, or your arithmetic do not match, stop and ask your pharmacist or prescriber. Never “split the difference”.</li>
+    </ol>
+
+    <h2>Frequently asked questions</h2>
+    <details class="faq">
+      <summary>What is the difference between mg and mL?</summary>
+      <p>mg (milligrams) measures mass — how much of a substance is in a product. mL (milliliters) measures volume — how much liquid that takes up in the container or syringe. The link between them is concentration, written mg/mL.</p>
+    </details>
+    <details class="faq">
+      <summary>How do I convert mg to mL?</summary>
+      <p>Divide the amount in mg by the concentration in mg/mL. For example, 1.5 mg at a concentration of 2 mg/mL is 1.5 ÷ 2 = 0.75 mL. Always confirm the concentration you divide by is the one printed on your own product label.</p>
+    </details>
+    <details class="faq">
+      <summary>What does U-100 mean on a syringe?</summary>
+      <p>U-100 means 100 units per 1 mL. So U-100 units = mL × 100, and mL = units ÷ 100. A syringe marked U-100 is calibrated to that scale; other scales exist, so read the scale printed on your own syringe and ask your pharmacist if it differs.</p>
+    </details>
+    <details class="faq">
+      <summary>My label shows total mg per pen, not mg/mL. How do I get mg/mL?</summary>
+      <p>Divide the total mg printed for the pen or vial by the total volume in mL printed on the same label. For example, 6 mg in 3 mL is 6 ÷ 3 = 2 mg/mL. If the label does not give both numbers clearly, ask your pharmacist rather than assuming.</p>
+    </details>
+    <details class="faq">
+      <summary>Does this guide tell me how much to use?</summary>
+      <p>No. It is arithmetic only. The examples use hypothetical numbers chosen for easy division. What to use, how often, and how to measure it are decisions for you and your licensed prescriber and pharmacist, following their instructions and the product label.</p>
+    </details>
+
+    <h2>Related tools and guides</h2>
+    <div class="related">
+      <a href="../unit-converter/">mg, mL &amp; U-100 Units Converter</a>
+      <a href="../half-life-calculator/">Half-Life Curve Calculator</a>
+      <a href="how-to-track-pen-supply-expiration.html">Track Pen &amp; Vial Supply</a>
+      <a href="glp1-shot-day-log-template.html">Shot-Day Log Template</a>
+    </div>
+
+    <div class="disclaimer" role="note" style="margin-top:24px">
+      <span class="di" aria-hidden="true">!</span>
+      <span>Educational reference &amp; personal tracking calculator only. Not medical advice. Always follow your licensed prescriber and pharmacist instructions.</span>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>DoseLog Guides by Nexbridge. Free educational reference material — inputs in the mini calculators stay in your browser.</p>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../half-life-calculator/">Half-life curve</a>
+      <a href="../cost-supply-calculator/">Supply &amp; cost</a>
+      <a href="../unit-converter/">Unit converter</a>
+      <a href="../privacy/">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/core.js"></script>
+<script>
+(function () {
+  var C = window.DoseCore;
+  var mgEl = document.getElementById('g3Mg');
+  var concEl = document.getElementById('g3Conc');
+  var out = document.getElementById('g3Result');
+  var steps = document.getElementById('g3Steps');
+  function fmt(v, d) { return Number(v.toFixed(d)).toLocaleString('en-US', { maximumFractionDigits: d }); }
+  function update() {
+    var mg = mgEl.value === '' ? NaN : Number(mgEl.value);
+    var conc = concEl.value === '' ? NaN : Number(concEl.value);
+    if (!(mg >= 0) || !(conc > 0)) {
+      out.textContent = 'Enter an amount in mg and a concentration in mg/mL to see the arithmetic.';
+      steps.textContent = 'mL = mg ÷ (mg/mL)   ·   U-100 units = mL × 100';
+      return;
+    }
+    var ml = C.mgToMl(mg, conc);
+    var units = C.mlToUnits(ml);
+    out.textContent = 'Volume: ' + fmt(ml, 4) + ' mL  ·  U-100 syringe units: ' + fmt(units, 3);
+    steps.textContent =
+      'mL          = ' + fmt(mg, 4) + ' mg ÷ ' + fmt(conc, 4) + ' mg/mL = ' + fmt(ml, 4) + ' mL\n' +
+      'U-100 units = ' + fmt(ml, 4) + ' mL × 100 = ' + fmt(units, 3) + ' units\n' +
+      'Check       = ' + fmt(ml, 4) + ' mL × ' + fmt(conc, 4) + ' mg/mL = ' + fmt(ml * conc, 4) + ' mg';
+  }
+  [mgEl, concEl].forEach(function (el) { el.addEventListener('input', update); });
+  update();
+})();
+</script>
+</body>
+</html>

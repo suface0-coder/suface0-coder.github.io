@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLP-1 Estimated Level (Half-Life) Curve Calculator — DoseLog</title>
+<meta name="description" content="Free estimated level (half-life) curve calculator: enter dates and numeric amounts, pick a published reference half-life approximation or a custom value, and see a simple exponential-decay SVG chart. Private, no account — entries stay in your browser.">
+<meta name="theme-color" content="#0B1020">
+<link rel="canonical" href="https://suface0-coder.github.io/doselog/half-life-calculator/">
+<meta property="og:title" content="GLP-1 Estimated Level (Half-Life) Curve Calculator — DoseLog">
+<meta property="og:description" content="Plot a simple 1-compartment exponential decay estimate from the entries you type in. Reference half-life presets, inline SVG chart, CSV export. No account, data stays in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://suface0-coder.github.io/doselog/half-life-calculator/">
+<meta property="og:site_name" content="DoseLog">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GLP-1 Estimated Level (Half-Life) Curve Calculator",
+  "url": "https://suface0-coder.github.io/doselog/half-life-calculator/",
+  "description": "A free educational calculator that plots a simple one-compartment exponential-decay estimate from user-entered dates and amounts using a published reference half-life approximation or a custom half-life. Not medical advice and not a clinical blood level.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "publisher": {"@type": "Organization", "name": "Nexbridge"}
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="DoseLog calculators home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3C12 3 6 9.4 6 14a6 6 0 0 0 12 0c0-4.6-6-11-6-11z" fill="#22D3EE"/><path d="M9.5 14.5c0 1.7 1.2 3 2.7 3.2" stroke="#0B1020" stroke-width="1.4" stroke-linecap="round" opacity=".6"/></svg></span>
+      <span>DoseLog</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#calculators" aria-current="page">Calculators</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../privacy/">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <p class="crumbs"><a href="../index.html">DoseLog Calculators</a> / Half-life curve</p>
+  <h1>Estimated Level (Half-Life) Curve Calculator</h1>
+  <p class="lead">Add the dates and amounts you want to track, choose a reference half-life or your own, and this page draws a simple one-compartment exponential-decay estimate as an inline chart. It is arithmetic on the numbers you type — not a measured blood level.</p>
+
+  <div class="disclaimer" role="note">
+    <span class="di" aria-hidden="true">!</span>
+    <span>Educational reference &amp; personal tracking calculator only. Not medical advice. Always follow your licensed prescriber and pharmacist instructions.</span>
+  </div>
+
+  <section class="card" aria-labelledby="ref-h">
+    <div class="card-head"><h2 id="ref-h">1. Reference half-life</h2></div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="presetSelect">Reference preset</label>
+        <select id="presetSelect"></select>
+        <div class="hint">Published reference half-life approximation, not clinical blood level. Individual values vary.</div>
+      </div>
+      <div class="field">
+        <label for="halfLifeHours">Half-life used (hours)</label>
+        <input type="number" id="halfLifeHours" min="0.1" step="0.1" value="168" inputmode="decimal" autocomplete="off">
+        <div class="hint">Type here to use a custom half-life — the preset switches to “Custom”.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="entries-h" style="margin-top:14px">
+    <div class="card-head">
+      <h2 id="entries-h">2. Your entries</h2>
+      <span class="small muted">Amount is any numeric unit you choose (e.g., mg)</span>
+    </div>
+    <form id="entryForm" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="entryDate">Date &amp; time</label>
+          <input type="datetime-local" id="entryDate" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="entryAmount">Amount (numeric)</label>
+          <input type="number" id="entryAmount" min="0" step="any" inputmode="decimal" placeholder="e.g., 10" autocomplete="off">
+        </div>
+        <div class="field" style="display:flex;align-items:flex-end">
+          <button type="submit" class="btn btn-primary" id="addBtn" style="width:100%">Add entry</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sm" id="exampleBtn">Load example</button>
+        <button type="button" class="btn btn-sm" id="saveBtn">Save entries</button>
+        <button type="button" class="btn btn-sm" id="csvBtn">Export CSV</button>
+        <button type="button" class="btn btn-sm btn-danger" id="clearBtn">Clear all</button>
+      </div>
+      <p class="status" id="entryStatus" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Date &amp; time</th><th scope="col" class="num">Amount</th><th scope="col"><span class="sr-only">Remove</span></th></tr>
+        </thead>
+        <tbody id="entryTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="chart-h" style="margin-top:14px">
+    <div class="card-head">
+      <h2 id="chart-h">Estimated level curve</h2>
+      <div class="field" style="margin:0">
+        <label for="windowSelect">View window after last entry</label>
+        <select id="windowSelect">
+          <option value="7">7 days</option>
+          <option value="14" selected>14 days</option>
+          <option value="30">30 days</option>
+          <option value="60">60 days</option>
+        </select>
+      </div>
+    </div>
+    <div class="chart-box" id="chartBox" role="img" aria-label="Estimated level curve chart"></div>
+    <div class="chart-readout" id="chartReadout">Move your pointer over the chart to estimate a level at any point in time.</div>
+    <div class="legend">
+      <span><i aria-hidden="true"></i> Estimated level (arithmetic)</span>
+      <span><i class="dot" aria-hidden="true"></i> Your entered dates</span>
+    </div>
+  </section>
+
+  <div class="stats" id="stats" aria-live="polite"></div>
+
+  <section class="card" style="margin-top:14px">
+    <h2>How this estimate is calculated</h2>
+    <div class="formula">level(t) = Σ  amount_i × 0.5 ^ ((t − t_i) / halfLifeHours)   for entries at or before t</div>
+    <ul class="kv-list small muted">
+      <li><strong>One-compartment model:</strong> each entered amount is assumed to appear instantly at its timestamp and then decay exponentially by 50% every half-life. Real absorption, distribution, and elimination are more complex.</li>
+      <li><strong>Amounts are whatever unit you type</strong> (e.g., mg). The chart’s “entered units” are not a lab measurement, and y-values are not interchangeable with any blood test result.</li>
+      <li><strong>Reference presets</strong> are published half-life approximations for arithmetic reference only; they are not dosing guidance, and half-life differs by person and clinical situation.</li>
+      <li><strong>Storage:</strong> entries are saved only in this browser’s <code>localStorage</code> on this device. Nothing is uploaded.</li>
+    </ul>
+  </section>
+
+  <div class="disclaimer" role="note" style="margin-top:22px">
+    <span class="di" aria-hidden="true">!</span>
+    <span>Educational reference &amp; personal tracking calculator only. Not medical advice. Always follow your licensed prescriber and pharmacist instructions.</span>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>DoseLog Calculators &amp; Guides by Nexbridge. Free reference tools — all inputs stay in your browser, and nothing here replaces your prescriber or pharmacist.</p>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../cost-supply-calculator/">Supply &amp; cost</a>
+      <a href="../unit-converter/">Unit converter</a>
+      <a href="../guides/glp1-half-life-how-it-works.html">Half-life guide</a>
+      <a href="../privacy/">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/core.js"></script>
+<script src="../assets/half-life.js"></script>
+</body>
+</html>

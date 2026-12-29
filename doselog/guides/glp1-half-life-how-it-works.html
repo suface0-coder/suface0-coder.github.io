@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How GLP-1 Half-Life Works (And Why Estimated Levels Rise and Decay) — DoseLog</title>
+<meta name="description" content="A plain-English explanation of half-life arithmetic for GLP-1 tracking notes: the exponential decay formula, why a simple model’s estimated level rises with repeated entries and falls between them, and what the model leaves out.">
+<meta name="theme-color" content="#0B1020">
+<link rel="canonical" href="https://suface0-coder.github.io/doselog/guides/glp1-half-life-how-it-works.html">
+<meta property="og:title" content="How GLP-1 Half-Life Works (And Why Estimated Levels Rise and Decay)">
+<meta property="og:description" content="Half-life arithmetic in plain words, with a quick decay estimate and answers to common questions. Educational reference only.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://suface0-coder.github.io/doselog/guides/glp1-half-life-how-it-works.html">
+<meta property="og:site_name" content="DoseLog">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How GLP-1 Half-Life Works (And Why Estimated Levels Rise and Decay)",
+      "description": "A plain-English explanation of half-life arithmetic for GLP-1 tracking notes: the exponential decay formula, why a simple model’s estimated level rises with repeated entries and falls between them, and what the model leaves out.",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "en",
+      "author": {"@type": "Organization", "name": "Nexbridge"},
+      "publisher": {"@type": "Organization", "name": "Nexbridge"},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://suface0-coder.github.io/doselog/guides/glp1-half-life-how-it-works.html"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a half-life in simple terms?",
+          "acceptedAnswer": {"@type": "Answer", "text": "A half-life is the time it takes for an amount to fall by half through exponential decay. In a simple one-compartment model, every equal stretch of time cuts the remaining amount by the same fraction: half after one half-life, a quarter after two, and so on."}
+        },
+        {
+          "@type": "Question",
+          "name": "Does the half-life calculator show my actual blood level?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. It is a mathematical estimate built only from the dates, amounts, and half-life you enter. It is not a measured blood level and cannot replace lab work or your prescriber’s assessment."}
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the curve rise when I add repeated entries?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The model adds each entry’s own decaying contribution to the total. When a new entry arrives before earlier ones have decayed away, the sum is higher than before; between entries, every contribution shrinks, so the curve falls."}
+        },
+        {
+          "@type": "Question",
+          "name": "Are the half-life presets the same for everyone?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The presets are published reference approximations for arithmetic practice only. Real half-life can differ by person, formulation, kidney or liver function, and clinical situation, so the presets are not a prediction for any individual."}
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use the estimate to decide my next amount or timing?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The estimate is for personal record-keeping and conversation with your clinician only. Any question about timing, a missed entry, or changing an amount should go to your licensed prescriber or pharmacist, following their instructions."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="DoseLog calculators home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3C12 3 6 9.4 6 14a6 6 0 0 0 12 0c0-4.6-6-11-6-11z" fill="#22D3EE"/><path d="M9.5 14.5c0 1.7 1.2 3 2.7 3.2" stroke="#0B1020" stroke-width="1.4" stroke-linecap="round" opacity=".6"/></svg></span>
+      <span>DoseLog</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#calculators">Calculators</a>
+      <a href="../index.html#guides" aria-current="page">Guides</a>
+      <a href="../privacy/">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="article">
+    <p class="crumbs"><a href="../index.html">DoseLog Calculators</a> / <a href="../index.html#guides">Guides</a> / Half-life</p>
+    <h1>How GLP-1 Half-Life Works (And Why Estimated Levels Rise and Decay)</h1>
+    <p class="meta-line">DoseLog Guides · Updated December 29, 2026 · About 6 minutes · Educational reference only</p>
+
+    <div class="disclaimer" role="note">
+      <span class="di" aria-hidden="true">!</span>
+      <span>Educational reference &amp; personal tracking calculator only. Not medical advice. Always follow your licensed prescriber and pharmacist instructions.</span>
+    </div>
+
+    <p>If you keep notes about your GLP-1 medication, you may have seen apps or spreadsheets draw a smooth curve that rises with each entry and slopes down in between. That curve is usually a <strong>half-life estimate</strong>: simple arithmetic that treats each entry as an amount decaying at a steady halving rate. This guide explains exactly what that math does, why repeated entries make the curve climb, and where the model stops being realistic.</p>
+    <p>It is written for people who want to understand the number on their own tracking screen — not as a guide to what to take or when to take it.</p>
+
+    <section class="card elevated" aria-labelledby="mini-h" style="margin:20px 0">
+      <span class="tag">Quick mini calculator</span>
+      <h2 id="mini-h" style="margin-top:4px;font-size:20px">Quick decay estimate</h2>
+      <p class="small muted">Remaining amount = starting amount × 0.5 <sup>(hours ÷ half-life)</sup></p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="g1Amount">Starting amount (any unit)</label>
+          <input type="number" id="g1Amount" min="0" step="any" inputmode="decimal" placeholder="e.g., 10" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="g1Hours">Hours elapsed</label>
+          <input type="number" id="g1Hours" min="0" step="any" inputmode="decimal" placeholder="e.g., 72" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="g1Half">Half-life (hours)</label>
+          <input type="number" id="g1Half" min="0.1" step="0.1" inputmode="decimal" value="168" autocomplete="off">
+          <div class="hint">Reference approximation only — not clinical blood level</div>
+        </div>
+      </div>
+      <p class="status" id="g1Result" role="status" aria-live="polite"></p>
+      <div class="steps" id="g1Steps">Enter a starting amount and hours elapsed to see the arithmetic.</div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="../half-life-calculator/">Open the full curve calculator →</a>
+      </div>
+    </section>
+
+    <h2>What a half-life means in plain numbers</h2>
+    <p>A <strong>half-life</strong> is the time it takes for a quantity to fall to half its value when it decays exponentially. One half-life later you have 50% left; two half-lives later, 25%; three, 12.5%. The percentage drop per hour gets smaller as the amount gets smaller, but the <em>time to halve</em> stays the same.</p>
+    <p>Here is a hypothetical arithmetic example, with no medication implied: start with <strong>10 units</strong> and use a <strong>100-hour half-life</strong>.</p>
+    <div class="formula">0 hours    → 10 units
+100 hours  → 10 × 0.5 = 5 units
+200 hours  → 10 × 0.25 = 2.5 units
+300 hours  → 10 × 0.125 = 1.25 units</div>
+    <p>That pattern is what “exponential decay” means: multiply by one-half for every half-life that passes. Notice that the amount never reaches exactly zero in this model — it only gets very small.</p>
+
+    <h2>The exponential decay formula step by step</h2>
+    <p>The whole model fits in one line:</p>
+    <div class="formula">remaining = starting amount × 0.5 ^ (hours elapsed ÷ half-life hours)</div>
+    <ol>
+      <li><strong>Divide</strong> the hours since the entry by the half-life in hours. That gives “how many half-lives have passed.” For 72 hours and a 168-hour half-life: <code>72 ÷ 168 ≈ 0.43</code>.</li>
+      <li><strong>Raise 0.5</strong> to that number: <code>0.5 ^ 0.43 ≈ 0.74</code>. So about 74% of that entry remains.</li>
+      <li><strong>Multiply</strong> by the amount you started with: <code>10 × 0.74 ≈ 7.4</code> units remaining.</li>
+    </ol>
+    <p>When you have several entries, the model simply repeats this for every entry and adds the results together:</p>
+    <div class="formula">estimated level(t) = Σ  amount_i × 0.5 ^ ((t − t_i) ÷ half-life)</div>
+    <p>Only entries at or before the moment <code>t</code> count. That is the entire engine behind the <a href="../half-life-calculator/">Estimated Level (Half-Life) Curve Calculator</a>.</p>
+
+    <h2>Why estimated levels rise with repeated entries and decay between them</h2>
+    <p>The word “level” in the chart is just a <strong>sum</strong>. Each entry you add contributes its own decaying tail:</p>
+    <ul>
+      <li><strong>Between entries:</strong> every tail shrinks, so the total slopes downward.</li>
+      <li><strong>At a new entry:</strong> a fresh tail starts at its full amount and is added on top of whatever remains from earlier entries, so the curve steps upward.</li>
+      <li><strong>With repeated entries closer together than the half-life:</strong> each new addition lands before the previous ones have decayed much, so the total can climb across several entries before leveling off and falling again.</li>
+    </ul>
+    <p>That rise-and-fall shape is a property of the arithmetic, not a clinical measurement. Whether levels build up in a particular person, and by how much, depends on the product, the schedule your clinician set, and how that person’s body handles it — questions for a prescriber, not a web page.</p>
+
+    <h2>What the model leaves out</h2>
+    <p>A one-compartment exponential decay is a deliberately simple teaching tool. Real concentration–time behavior differs in several ways:</p>
+    <ul>
+      <li><strong>Absorption time:</strong> the model assumes each amount appears instantly at its timestamp. Real absorption can take hours, rounding the curve’s peaks.</li>
+      <li><strong>Multiple compartments:</strong> a substance can move between blood and tissues, so the decline is not a single clean exponential.</li>
+      <li><strong>Individual variation:</strong> half-life differs with body composition, kidney and liver function, formulation, and other factors.</li>
+      <li><strong>Formulation differences:</strong> the same named compound can come in different products with different release behavior.</li>
+      <li><strong>Reference values are approximations:</strong> published half-life figures (for example, reference values around 168 hours for semaglutide, 120 hours for tirzepatide, 112 hours for dulaglutide, and 13 hours for liraglutide) are rounded reference numbers used here for arithmetic only. They are not a prediction for any individual.</li>
+    </ul>
+    <p>Because of all this, an “estimated level” curve is <strong>not a lab test</strong> and should never be read as one.</p>
+
+    <h2>How to use an estimated-level curve responsibly</h2>
+    <ul>
+      <li><strong>Use it to organize your own notes:</strong> dates, amounts as recorded, and a visual reminder of what you entered.</li>
+      <li><strong>Bring it to appointments as a conversation aid</strong> — your prescriber can see your record at a glance.</li>
+      <li><strong>Do not change anything based on the curve.</strong> Timing, missed entries, side effects, and any change in what you take belong with your licensed prescriber and pharmacist.</li>
+      <li><strong>Keep your source data clean:</strong> if an entry date or amount in your notes is wrong, the estimate is wrong too. Double-check before saving.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <details class="faq">
+      <summary>What is a half-life in simple terms?</summary>
+      <p>A half-life is the time it takes for an amount to fall by half through exponential decay. In a simple one-compartment model, every equal stretch of time cuts the remaining amount by the same fraction: half after one half-life, a quarter after two, and so on.</p>
+    </details>
+    <details class="faq">
+      <summary>Does the half-life calculator show my actual blood level?</summary>
+      <p>No. It is a mathematical estimate built only from the dates, amounts, and half-life you enter. It is not a measured blood level and cannot replace lab work or your prescriber’s assessment.</p>
+    </details>
+    <details class="faq">
+      <summary>Why does the curve rise when I add repeated entries?</summary>
+      <p>The model adds each entry’s own decaying contribution to the total. When a new entry arrives before earlier ones have decayed away, the sum is higher than before; between entries, every contribution shrinks, so the curve falls.</p>
+    </details>
+    <details class="faq">
+      <summary>Are the half-life presets the same for everyone?</summary>
+      <p>No. The presets are published reference approximations for arithmetic practice only. Real half-life can differ by person, formulation, kidney or liver function, and clinical situation, so the presets are not a prediction for any individual.</p>
+    </details>
+    <details class="faq">
+      <summary>Can I use the estimate to decide my next amount or timing?</summary>
+      <p>No. The estimate is for personal record-keeping and conversation with your clinician only. Any question about timing, a missed entry, or changing an amount should go to your licensed prescriber or pharmacist, following their instructions.</p>
+    </details>
+
+    <h2>Related tools and guides</h2>
+    <div class="related">
+      <a href="../half-life-calculator/">Estimated Level (Half-Life) Curve Calculator</a>
+      <a href="../cost-supply-calculator/">Supply &amp; Monthly Cost Calculator</a>
+      <a href="glp1-shot-day-log-template.html">Shot-Day Log Template</a>
+      <a href="how-to-track-pen-supply-expiration.html">Track Pen &amp; Vial Supply</a>
+    </div>
+
+    <div class="disclaimer" role="note" style="margin-top:24px">
+      <span class="di" aria-hidden="true">!</span>
+      <span>Educational reference &amp; personal tracking calculator only. Not medical advice. Always follow your licensed prescriber and pharmacist instructions.</span>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>DoseLog Guides by Nexbridge. Free educational reference material — inputs in the mini calculators stay in your browser.</p>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../half-life-calculator/">Half-life curve</a>
+      <a href="../cost-supply-calculator/">Supply &amp; cost</a>
+      <a href="../unit-converter/">Unit converter</a>
+      <a href="../privacy/">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/core.js"></script>
+<script>
+(function () {
+  var C = window.DoseCore;
+  var a = document.getElementById('g1Amount');
+  var h = document.getElementById('g1Hours');
+  var hl = document.getElementById('g1Half');
+  var out = document.getElementById('g1Result');
+  var steps = document.getElementById('g1Steps');
+  function fmt(v, d) { return Number(v.toFixed(d)).toLocaleString('en-US', { maximumFractionDigits: d }); }
+  function update() {
+    var amount = a.value === '' ? NaN : Number(a.value);
+    var hours = h.value === '' ? NaN : Number(h.value);
+    var half = hl.value === '' ? NaN : Number(hl.value);
+    if (!(amount > 0) || !(hours >= 0) || !(half > 0)) {
+      out.textContent = 'Enter a starting amount, hours elapsed, and half-life to see the estimate.';
+      steps.textContent = 'remaining = starting amount × 0.5 ^ (hours ÷ half-life)';
+      return;
+    }
+    var rem = C.decayAmount(amount, hours, half);
+    var frac = Math.pow(0.5, hours / half);
+    out.textContent = 'Estimated remaining: ' + fmt(rem, 3) + ' (about ' + fmt(frac * 100, 1) + '% of the starting amount)';
+    steps.textContent =
+      'half-lives passed = ' + fmt(hours, 2) + ' ÷ ' + fmt(half, 2) + ' = ' + fmt(hours / half, 4) + '\n' +
+      '0.5 ^ ' + fmt(hours / half, 4) + ' = ' + fmt(frac, 4) + '\n' +
+      'remaining = ' + fmt(amount, 3) + ' × ' + fmt(frac, 4) + ' = ' + fmt(rem, 3);
+  }
+  [a, h, hl].forEach(function (el) { el.addEventListener('input', update); });
+  update();
+})();
+</script>
+</body>
+</html>
