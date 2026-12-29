@@ -445,28 +445,47 @@
   </script>
 
   <script>
-    /* GA4: 토스쇼핑 상품 클릭 기록 (화면에는 영향 없음) */
+    /* GA4: 토스쇼핑 상품 클릭 기록 + 안드로이드 토스 앱 열기 */
     document.addEventListener("click", function (e) {
       var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
       if (!a || a.hostname === location.hostname) return;
-      if (typeof gtag !== "function") return;
-      if (a.hasAttribute("data-item-name")) {
-        gtag("event", "select_content", {
-          content_type: "toss_hotdeal",
-          link_url: a.href,
-          item_name: a.getAttribute("data-item-name"),
-          item_id: a.getAttribute("data-item-id") || undefined,
-          item_category: a.getAttribute("data-item-cat") || undefined,
-          outbound: true,
-          transport_type: "beacon"
-        });
-      } else {
-        gtag("event", "select_content", {
-          content_type: a.classList.contains("xlink") ? "x_profile" : "outbound_link",
-          link_url: a.href,
-          outbound: true,
-          transport_type: "beacon"
-        });
+      var isToss = a.hostname === "toss.shopping" || a.hostname === "toss.im";
+      if (typeof gtag === "function") {
+        if (isToss && a.hasAttribute("data-item-name")) {
+          gtag("event", "toss_click", {
+            product_id: a.getAttribute("data-item-id") || "",
+            product_name: a.getAttribute("data-item-name") || "",
+            link_url: a.href,
+            transport_type: "beacon"
+          });
+        }
+        if (a.hasAttribute("data-item-name")) {
+          gtag("event", "select_content", {
+            content_type: "toss_hotdeal",
+            link_url: a.href,
+            item_name: a.getAttribute("data-item-name"),
+            item_id: a.getAttribute("data-item-id") || undefined,
+            item_category: a.getAttribute("data-item-cat") || undefined,
+            outbound: true,
+            transport_type: "beacon"
+          });
+        } else {
+          gtag("event", "select_content", {
+            content_type: a.classList.contains("xlink") ? "x_profile" : "outbound_link",
+            link_url: a.href,
+            outbound: true,
+            transport_type: "beacon"
+          });
+        }
+      }
+      /* 안드로이드: 토스 앱으로 바로 열기 시도 (실패하면 원래 쉐어링크로) */
+      if (isToss && /Android/i.test(navigator.userAgent)) {
+        e.preventDefault();
+        var original = a.href;
+        var intent = "intent://" + original.replace(/^https?:\/\//, "") +
+          "#Intent;scheme=https;package=viva.republica.toss" +
+          ";S.browser_fallback_url=" + encodeURIComponent(original) + ";end";
+        location.href = intent;
       }
     }, true);
   </script>
