@@ -130,6 +130,12 @@ input:focus{outline:2px solid var(--gold2);border-color:transparent}
   display:block;background:#fff;color:var(--purple);font-weight:800;font-size:16px;
   border-radius:14px;padding:14px;text-decoration:none;
 }
+/* keep our button design even after gumroad.js loads its own styles */
+.pay a.gumroad-button{
+  display:block;background:#fff;color:var(--purple);font-weight:800;font-size:16px;
+  border:0;border-radius:14px;padding:14px;text-decoration:none;text-align:center;
+  box-shadow:none;height:auto;line-height:1.55;
+}
 .pay .small{font-size:11.5px;opacity:.8;margin-top:8px}
 .score{text-align:center;padding:8px 0 2px}
 .score .big{font-size:56px;font-weight:900;line-height:1;background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -249,7 +255,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;line-
         <div class="pay">
           <h3 data-i="payTitle">2027 월별 심층 풀이</h3>
           <p data-i="payDesc">12개월 흐름, 돈·연애·직장 운까지 자세히 풀어드려요.</p>
-          <a href="https://surfacetide.gumroad.com/l/rzewku" data-i="payBtn">₩3,900에 심층 풀이 받기</a>
+          <a class="gumroad-button" href="https://surfacetide.gumroad.com/l/rzewku" data-i="payBtn">₩3,900에 심층 풀이 받기</a>
           <div class="small" data-i="paySmall">결제 후 바로 확인할 수 있어요</div>
         </div>
         <div class="shareRow"><button class="btn ghost" onclick="resetNewYear()" data-i="again">다시 뽑기</button></div>
@@ -286,7 +292,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;line-
         <div class="pay">
           <h3 data-i="payTitle2">2027 월별 심층 풀이</h3>
           <p data-i="payDesc2">12개월 흐름, 돈·연애·직장 운까지 자세히 풀어드려요.</p>
-          <a href="https://surfacetide.gumroad.com/l/rzewku" data-i="payBtn">₩3,900에 심층 풀이 받기</a>
+          <a class="gumroad-button" href="https://surfacetide.gumroad.com/l/rzewku" data-i="payBtn">₩3,900에 심층 풀이 받기</a>
           <div class="small" data-i="paySmall">결제 후 바로 확인할 수 있어요</div>
         </div>
       </div>
@@ -313,7 +319,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;line-
         <div class="pay">
           <h3 data-i="payTitle3">두 사람 심층 궁합 풀이</h3>
           <p data-i="payDesc3">갈등 포인트와 오래가는 비결까지 자세히 풀어드려요.</p>
-          <a href="https://surfacetide.gumroad.com/l/rzewku" data-i="payBtn">₩3,900에 심층 풀이 받기</a>
+          <a class="gumroad-button" href="https://surfacetide.gumroad.com/l/rzewku" data-i="payBtn">₩3,900에 심층 풀이 받기</a>
           <div class="small" data-i="paySmall">결제 후 바로 확인할 수 있어요</div>
         </div>
       </div>
@@ -673,5 +679,6 @@ function calcSaju(){
 
 setLang('ko');
 </script>
+<script src="https://gumroad.com/js/gumroad.js"></script>
 </body>
 </html>
