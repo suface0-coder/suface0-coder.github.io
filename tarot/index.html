@@ -2,31 +2,36 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>2027 신년운세·사주풀이 | Daily Horoscope & Year Ahead Tarot</title>
 <meta name="description" content="2027 신년 타로 3장 뽑기, 오늘의 타로, 궁합 테스트. 무료로 바로 확인하세요.">
 <style>
 :root{
-  color-scheme:only light;
+  color-scheme:light dark;
   --bg:#fdf6ec; --bg2:#f7ead9; --card:#fffdf8; --ink:#3d2c4e; --muted:#8a7a99;
   --gold:#c9973f; --gold2:#e8c476; --purple:#6d4a9e; --purple2:#8b6cc4;
   --pink:#e88bb0; --line:#ecdcc4; --radius:20px;
   --shadow:0 10px 30px rgba(109,74,158,.14);
+  --surface:#ffffff; --surface2:#fff8ec; --track:#f1e4cf;
+  --soft:#f6ecff; --soft2:#ffeef5; --softline:#e6d4f5;
+  --glow1:#ffe9c9; --glow2:#f3dff5; --label:#6d4a9e;
+  --input-bg:#ffffff; --input-ink:#3d2c4e; --input-line:#d9c39a; --placeholder:#a08bb5;
+  --rcard-ink:#55456b; --front1:#fffdf6; --front2:#fdf1dc; --frontline:#ecd9ae;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;background:#fdf6ec;color-scheme:only light}
+html{scroll-behavior:smooth;background:var(--bg);color-scheme:light dark}
 body{
   font-family:"Apple SD Gothic Neo","Malgun Gothic",-apple-system,"Segoe UI",Roboto,sans-serif;
   background:
-    radial-gradient(600px 300px at 15% -5%, #ffe9c9 0%, transparent 60%),
-    radial-gradient(700px 380px at 95% 0%, #f3dff5 0%, transparent 55%),
+    radial-gradient(600px 300px at 15% -5%, var(--glow1) 0%, transparent 60%),
+    radial-gradient(700px 380px at 95% 0%, var(--glow2) 0%, transparent 55%),
     linear-gradient(180deg,var(--bg),var(--bg2));
-  background-color:#fdf6ec; color:#3d2c4e; min-height:100vh; line-height:1.55; forced-color-adjust:none;
+  background-color:var(--bg); color:var(--ink); min-height:100vh; line-height:1.55;
 }
 .wrap{max-width:520px;margin:0 auto;padding:18px 16px 48px}
 header{text-align:center;padding:14px 0 6px;position:relative}
-.lang{position:absolute;right:0;top:10px;display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang{position:absolute;right:0;top:10px;display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{border:0;background:transparent;padding:7px 12px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
 .lang button.on{background:var(--purple);color:#fff}
 .moon{font-size:34px;color:var(--gold);letter-spacing:8px}
@@ -36,7 +41,7 @@ h1 .yr{background:linear-gradient(90deg,var(--gold),var(--pink),var(--purple2));
 .stars{color:var(--gold2);letter-spacing:6px;font-size:13px;margin-top:8px}
 .tabs{display:flex;gap:8px;margin:20px 0 14px}
 .tabs button{
-  flex:1;border:1.5px solid var(--line);background:rgba(255,255,255,.75);color:var(--muted);
+  flex:1;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);
   border-radius:14px;padding:12px 4px;font-size:14.5px;font-weight:700;cursor:pointer;transition:.2s;
 }
 .tabs button.on{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;border-color:transparent;box-shadow:var(--shadow)}
@@ -47,29 +52,29 @@ h1 .yr{background:linear-gradient(90deg,var(--gold),var(--pink),var(--purple2));
 .box h2{font-size:19px;margin-bottom:6px}
 .box p.desc{color:var(--muted);font-size:14px;margin-bottom:14px}
 /* quiz flow */
-.progress{height:8px;background:#f1e4cf;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.progress{height:8px;background:var(--track);border-radius:99px;overflow:hidden;margin-bottom:16px}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--pink));border-radius:99px;transition:width .4s ease}
 .qstep{display:none;animation:fade .3s ease}
 .qstep.on{display:block}
 .qtitle{font-size:18px;font-weight:800;text-align:center;margin:6px 0 16px}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .choices button{
-  border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:16px 8px;
+  border:1.5px solid var(--line);background:var(--surface);border-radius:16px;padding:16px 8px;
   font-size:15.5px;font-weight:700;color:var(--ink);cursor:pointer;transition:.15s;
 }
 .choices button:active{transform:scale(.97)}
-.choices button:hover{border-color:var(--gold2);background:#fff8ec}
+.choices button:hover{border-color:var(--gold2);background:var(--surface2)}
 .choices .em{display:block;font-size:24px;margin-bottom:5px}
 input[type=text],input[type=date],input[type=time]{
-  width:100%;border:1.5px solid #d9c39a;border-radius:14px;padding:14px;font-size:16px;font-weight:700;
-  background:#ffffff !important;background-color:#ffffff !important;color:#3d2c4e !important;
-  margin-bottom:10px;font-family:inherit;color-scheme:only light;min-height:54px;
+  width:100%;border:1.5px solid var(--input-line);border-radius:14px;padding:14px;font-size:16px;font-weight:700;
+  background:var(--input-bg) !important;background-color:var(--input-bg) !important;color:var(--input-ink) !important;
+  margin-bottom:10px;font-family:inherit;color-scheme:light dark;min-height:54px;
   -webkit-appearance:none;appearance:none;
 }
-input::placeholder{color:#a08bb5;font-weight:600;opacity:1}
-input[type=date]::-webkit-datetime-edit,input[type=time]::-webkit-datetime-edit{color:#3d2c4e}
+input::placeholder{color:var(--placeholder);font-weight:600;opacity:1}
+input[type=date]::-webkit-datetime-edit,input[type=time]::-webkit-datetime-edit{color:var(--input-ink)}
 input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{opacity:.75;cursor:pointer}
-.fieldLabel{display:block;font-size:13.5px;font-weight:800;color:#6d4a9e;margin:2px 0 6px;text-align:left}
+.fieldLabel{display:block;font-size:13.5px;font-weight:800;color:var(--label);margin:2px 0 6px;text-align:left}
 input:focus{outline:2px solid var(--gold2);border-color:transparent}
 .btn{
   display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:16.5px;font-weight:800;
@@ -78,7 +83,7 @@ input:focus{outline:2px solid var(--gold2);border-color:transparent}
 }
 .btn:active{transform:scale(.98)}
 .btn.purple{background:linear-gradient(135deg,var(--purple),var(--purple2));box-shadow:0 8px 20px rgba(109,74,158,.35)}
-.btn.ghost{background:#fff;color:var(--purple);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost{background:var(--surface);color:var(--purple);border:1.5px solid var(--line);box-shadow:none}
 /* cards */
 .spread{display:flex;gap:10px;justify-content:center;margin:16px 0 6px}
 .slot{text-align:center;flex:1;max-width:140px}
@@ -101,10 +106,10 @@ input:focus{outline:2px solid var(--gold2);border-color:transparent}
 .back .sym{font-size:40px;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,.35)}
 .back .bt{font-size:11px;letter-spacing:3px;margin-top:8px;font-weight:700}
 .front{
-  background:linear-gradient(180deg,#fffdf6,#fdf1dc);border:2px solid var(--gold2);
+  background:linear-gradient(180deg,var(--front1),var(--front2));border:2px solid var(--gold2);color:var(--ink);
   transform:rotateY(180deg);box-shadow:var(--shadow);
 }
-.front::before{content:"";position:absolute;inset:6px;border:1px solid #ecd9ae;border-radius:10px}
+.front::before{content:"";position:absolute;inset:6px;border:1px solid var(--frontline);border-radius:10px}
 .front .num{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:800}
 .front .sym{font-size:46px;line-height:1.15;margin:4px 0}
 .front .nm{font-size:15px;font-weight:800;line-height:1.3}
@@ -114,14 +119,14 @@ input:focus{outline:2px solid var(--gold2);border-color:transparent}
 .reading{margin-top:14px;display:none;animation:fade .4s ease}
 .reading.on{display:block}
 .rcard{
-  background:linear-gradient(180deg,#fff,#fffaf0);border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(180deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:16px;
   padding:14px 16px;margin-bottom:10px;
 }
 .rcard h3{font-size:15.5px;margin-bottom:4px}
 .rcard h3 span{color:var(--gold)}
-.rcard p{font-size:14.5px;color:#55456b}
+.rcard p{font-size:14.5px;color:var(--rcard-ink)}
 .personal{
-  background:linear-gradient(135deg,#f6ecff,#ffeef5);border:1px solid #e6d4f5;border-radius:16px;
+  background:linear-gradient(135deg,var(--soft),var(--soft2));border:1px solid var(--softline);border-radius:16px;
   padding:14px 16px;margin-bottom:10px;font-size:14.5px;
 }
 .personal b{color:var(--purple)}
@@ -147,20 +152,20 @@ input:focus{outline:2px solid var(--gold2);border-color:transparent}
 .pay .small{font-size:11.5px;opacity:.8;margin-top:8px}
 .score{text-align:center;padding:8px 0 2px}
 .score .big{font-size:56px;font-weight:900;line-height:1;background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.score .bar{height:12px;background:#f1e4cf;border-radius:99px;margin:14px 4px 8px;overflow:hidden}
+.score .bar{height:12px;background:var(--track);border-radius:99px;margin:14px 4px 8px;overflow:hidden}
 .score .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--pink),var(--purple2));border-radius:99px;transition:width 1s ease}
 .heart{font-size:30px;color:var(--pink)}
 
 .zgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
-.zgrid button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 2px;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer}
+.zgrid button{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 2px;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer}
 .zgrid button .zs{display:block;font-size:22px;margin-bottom:2px}
 .zgrid button.on{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;border-color:transparent}
 .meter{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;margin:7px 0}
-.meter .bar{flex:1;height:10px;background:#f1e4cf;border-radius:99px;overflow:hidden}
+.meter .bar{flex:1;height:10px;background:var(--track);border-radius:99px;overflow:hidden}
 .meter .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink));border-radius:99px}
 .meter b{width:64px}.meter span{width:34px;text-align:right}
 .sajuTags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.sajuTags span{background:#f6ecff;border:1px solid #e6d4f5;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:800;color:var(--purple)}
+.sajuTags span{background:var(--soft);border:1px solid var(--softline);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:800;color:var(--purple)}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;line-height:1.7}
 .toast{
   position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:#fff;
@@ -187,6 +192,48 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;line-
 .qvisual svg{display:block;width:100%;height:auto}
 .qstep .qvisual{animation:fade .45s ease}
 @media(max-width:360px){h1{font-size:26px}.front .sym{font-size:38px}}
+/* ===== dark mode: purple night-sky theme (proper design, no forced conversion) ===== */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1a1033; --bg2:#120a26; --card:#251845; --ink:#f5eefc; --muted:#c9b8e0;
+    --gold:#e8c476; --gold2:#f3d68f; --purple:#8b6cc4; --purple2:#b79ae0;
+    --pink:#f0a8c4; --line:#4a3570;
+    --shadow:0 12px 32px rgba(0,0,0,.45);
+    --surface:#2e1f52; --surface2:#38265f; --track:#3a2960;
+    --soft:#312058; --soft2:#3d2350; --softline:#553d85;
+    --glow1:#3d2a6e; --glow2:#4a2350; --label:#f3d68f;
+    --input-bg:#1f1440; --input-ink:#ffffff; --input-line:#8b6cc4; --placeholder:#b9a6d6;
+    --rcard-ink:#e6dbf5; --front1:#33215c; --front2:#241845; --frontline:rgba(232,196,118,.55);
+  }
+  body{
+    background:
+      radial-gradient(600px 300px at 15% -5%, var(--glow1) 0%, transparent 60%),
+      radial-gradient(700px 380px at 95% 0%, var(--glow2) 0%, transparent 55%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    background-color:var(--bg); color:var(--ink);
+  }
+  .moon{color:var(--gold2);text-shadow:0 0 18px rgba(243,214,143,.55)}
+  .stars{color:var(--gold2)}
+  .lang button.on{background:linear-gradient(135deg,#6d4a9e,#8b6cc4);color:#fff}
+  .tabs button.on{background:linear-gradient(135deg,#6d4a9e,#9a7bd0);color:#fff}
+  .choices button:active{border-color:var(--gold2)}
+  input[type=date]::-webkit-calendar-picker-indicator,
+  input[type=time]::-webkit-calendar-picker-indicator{filter:invert(85%) sepia(30%) saturate(400%) hue-rotate(5deg);opacity:.95}
+  .btn{color:#2a1a47}
+  .btn.purple{color:#fff}
+  .btn.ghost{color:var(--gold2)}
+  .front .num{color:var(--gold2)}
+  .personal b{color:var(--gold2)}
+  .pay{background:linear-gradient(135deg,#3a2566,#6d4a9e 60%,#a85d8a)}
+  .pay a,.pay a.gumroad-button{background:#fff7e3;color:#4a3570}
+  .zgrid button.on{background:linear-gradient(135deg,#6d4a9e,#9a7bd0);color:#fff}
+  .sajuTags span{color:var(--gold2)}
+  .toast{background:var(--gold2);color:#2a1a47}
+  .hero{box-shadow:0 18px 44px rgba(0,0,0,.55)}
+  .qvisual{border-color:rgba(232,196,118,.6)}
+  .qvisual svg{filter:brightness(.92) saturate(1.08)}
+}
+
 </style>
 </head>
 <body>
