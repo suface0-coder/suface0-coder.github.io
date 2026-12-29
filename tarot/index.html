@@ -75,6 +75,13 @@ input::placeholder{color:var(--placeholder);font-weight:600;opacity:1}
 input[type=date]::-webkit-datetime-edit,input[type=time]::-webkit-datetime-edit{color:var(--input-ink)}
 input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{opacity:.75;cursor:pointer}
 .fieldLabel{display:block;font-size:13.5px;font-weight:800;color:var(--label);margin:2px 0 6px;text-align:left}
+.dateHint{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 7px;line-height:1.45}
+.dateField{position:relative;margin-bottom:10px}
+.dateField input[type=date]{margin-bottom:0;padding-right:54px}
+.datePlaceholder{position:absolute;left:2px;right:50px;top:2px;bottom:2px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;background:var(--input-bg);color:var(--placeholder);font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;pointer-events:none}
+.datePlaceholder .cal{font-size:18px;line-height:1}
+.dateField.has-value .datePlaceholder{display:none}
+.dateField.has-value input[type=date]{color:var(--input-ink) !important;font-size:17px;letter-spacing:.2px}
 input:focus{outline:2px solid var(--gold2);border-color:transparent}
 .btn{
   display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:16.5px;font-weight:800;
@@ -325,10 +332,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;line-
       <p class="desc" data-i="astroDesc">생년월일시를 넣으면 띠와 오행으로 2027년 운세를 풀어드려요.</p>
       <div id="zodiacArea" style="display:none">
         <div class="zgrid" id="zgrid"></div>
-        <input type="date" id="astroBirth" aria-label="Date of birth" onchange="astroFromBirth()">
+        <label class="fieldLabel" for="astroBirth" data-i="birthLabel">생년월일</label>
+        <p class="dateHint" data-i="dateHint">👆 칸을 눌러 생년월일을 선택하세요</p>
+        <div class="dateField"><input type="date" id="astroBirth" aria-label="Date of birth" onchange="astroFromBirth()"><span class="datePlaceholder"><span class="cal">📅</span><span data-i="dateExample">예: 1990년 5월 15일</span></span></div>
       </div>
       <div id="sajuArea">
-        <input type="date" id="sajuBirth" aria-label="생년월일">
+        <label class="fieldLabel" for="sajuBirth" data-i="birthLabel">생년월일</label>
+        <p class="dateHint" data-i="dateHint">👆 칸을 눌러 생년월일을 선택하세요</p>
+        <div class="dateField"><input type="date" id="sajuBirth" aria-label="생년월일"><span class="datePlaceholder"><span class="cal">📅</span><span data-i="dateExample">예: 1990년 5월 15일</span></span></div>
         <input type="time" id="sajuTime" aria-label="태어난 시간">
         <button class="btn" onclick="calcSaju()" data-i="sajuBtn">내 운세 풀이 보기</button>
       </div>
@@ -360,10 +371,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;line-
       <h2 data-i="loveTitle">우리 궁합 몇 점일까?</h2>
       <p class="desc" data-i="loveDesc">두 사람의 이름과 생일을 넣으면 궁합 점수가 나와요.</p>
       <input type="text" id="nameA" data-ph="nameA" placeholder="내 이름">
-      <input type="date" id="birthA" aria-label="내 생년월일">
+      <label class="fieldLabel" for="birthA" data-i="myBirthLabel">내 생년월일</label>
+      <p class="dateHint" data-i="dateHint">👆 칸을 눌러 생년월일을 선택하세요</p>
+      <div class="dateField"><input type="date" id="birthA" aria-label="내 생년월일"><span class="datePlaceholder"><span class="cal">📅</span><span data-i="dateExample">예: 1990년 5월 15일</span></span></div>
       <div style="text-align:center" class="heart">♥</div>
       <input type="text" id="nameB" data-ph="nameB" placeholder="상대 이름">
-      <input type="date" id="birthB" aria-label="상대 생년월일">
+      <label class="fieldLabel" for="birthB" data-i="partnerBirthLabel">상대 생년월일</label>
+      <p class="dateHint" data-i="dateHint">👆 칸을 눌러 생년월일을 선택하세요</p>
+      <div class="dateField"><input type="date" id="birthB" aria-label="상대 생년월일"><span class="datePlaceholder"><span class="cal">📅</span><span data-i="dateExample">예: 1990년 5월 15일</span></span></div>
       <button class="btn" onclick="calcLove()" data-i="loveBtn">궁합 확인하기</button>
       <div class="reading" id="loveResult"></div>
       <div id="loveAfter" style="display:none">
@@ -434,7 +449,7 @@ concern:{money:"재물운이 가장 궁금하다고 하셨죠. ",love:"연애운
 wish:{start:"새로운 시작을 바라는 당신에게, ",stable:"안정을 바라는 당신에게, ",rich:"돈을 벌고 싶은 당신에게, ",love:"사랑을 바라는 당신에게, "},
 personalTail:"2027년 운세 흐름이 그 방향으로 열리고 있어요.",
 loveLines:["천생연분이에요. 서로를 빛나게 하는 조합!","잘 맞는 편이에요. 작은 배려가 오래가게 해요.","노력하면 좋아지는 궁합이에요. 대화가 열쇠!","다름이 매력인 조합이에요. 이해하려는 마음이 중요해요.","밀당이 필요한 궁합이에요. 천천히 알아가 보세요."],
-heroKicker:"✦ 2027 TAROT ✦",heroTitle:"2027년 내 운세,<br>지금 바로 풀어드려요",heroDesc:"재물운·연애운·직장운까지. 질문 4개에 답하면 신년운세를 풀이해드려요.",heroBtn:"내 신년운세 보기 →",heroNote:"무료 · 회원가입 없음 · 카톡 공유 가능",shareNew:"🔮 나의 2027 신년운세",shareDaily:"🔮 오늘의 운세",shareLove:"💞 우리 궁합 몇 점?",astroTitle:"내 사주 신년운세",astroDesc:"생년월일시를 넣으면 띠와 오행으로 2027년 운세를 풀어드려요.",sajuBtn:"내 운세 풀이 보기",needSaju:"생년월일을 넣어주세요"},
+heroKicker:"✦ 2027 TAROT ✦",heroTitle:"2027년 내 운세,<br>지금 바로 풀어드려요",heroDesc:"재물운·연애운·직장운까지. 질문 4개에 답하면 신년운세를 풀이해드려요.",heroBtn:"내 신년운세 보기 →",heroNote:"무료 · 회원가입 없음 · 카톡 공유 가능",shareNew:"🔮 나의 2027 신년운세",shareDaily:"🔮 오늘의 운세",shareLove:"💞 우리 궁합 몇 점?",astroTitle:"내 사주 신년운세",astroDesc:"생년월일시를 넣으면 띠와 오행으로 2027년 운세를 풀어드려요.",sajuBtn:"내 운세 풀이 보기",needSaju:"생년월일을 넣어주세요",birthLabel:"생년월일",myBirthLabel:"내 생년월일",partnerBirthLabel:"상대 생년월일",dateHint:"👆 칸을 눌러 생년월일을 선택하세요",dateExample:"예: 1990년 5월 15일"},
 en:{title:"New Year Tarot",subtitle:"Daily horoscope, love compatibility & your year ahead",tabNew:"Year Ahead",tabDaily:"Daily Horoscope",tabLove:"Love Compatibility",
 drawTitle:"Pause, reflect, then tap each card",drawDesc:"Past · Present · Future — a moment of self-reflection for the decisions ahead.",
 copyResult:"Share to Stories",copyLink:"Copy link",payTitle:"Your 2027 Year Ahead Deep Reading",payTitle2:"Your 2027 Year Ahead Deep Reading",payTitle3:"Deep Love Compatibility Reading",
@@ -455,11 +470,13 @@ concern:{money:"You are reflecting on money decisions. ",love:"You are reflectin
 wish:{start:"For you, hoping for a fresh start — ",stable:"For you, hoping for stability — ",rich:"For you, hoping to earn more — ",love:"For you, hoping for love — "},
 personalTail:"let these cards guide your next decision.",
 loveLines:["A match made in heaven. You make each other shine!","A great match. Small kindnesses keep it strong.","It gets better with effort. Talking is the key!","Opposites attract. Understanding each other matters most.","A slow-burn match. Take your time getting to know each other."],
-heroKicker:"✦ 2027 TAROT ✦",heroTitle:"Your daily horoscope<br>& year ahead",heroDesc:"Check today's horoscope, test your love compatibility, and reflect on 2027 with three cards.",heroBtn:"See my horoscope →",heroNote:"Free · No sign-up · Share to your story",shareNew:"✨ My 2027 Year Ahead reading",shareDaily:"✨ My daily horoscope",shareLove:"💞 Our love compatibility",astroTitle:"Today's Horoscope",astroDesc:"Pick your sign — or enter your birthday and we'll find it for you.",sajuBtn:"See my horoscope",needSaju:"Please enter your date of birth"}
+heroKicker:"✦ 2027 TAROT ✦",heroTitle:"Your daily horoscope<br>& year ahead",heroDesc:"Check today's horoscope, test your love compatibility, and reflect on 2027 with three cards.",heroBtn:"See my horoscope →",heroNote:"Free · No sign-up · Share to your story",shareNew:"✨ My 2027 Year Ahead reading",shareDaily:"✨ My daily horoscope",shareLove:"💞 Our love compatibility",astroTitle:"Today's Horoscope",astroDesc:"Pick your sign — or enter your birthday and we'll find it for you.",sajuBtn:"See my horoscope",needSaju:"Please enter your date of birth",birthLabel:"Date of birth",myBirthLabel:"Your date of birth",partnerBirthLabel:"Partner's date of birth",dateHint:"👆 Tap to select your date of birth",dateExample:"e.g. May 15, 1990"}
 };
 let lang='ko', answers={}, drawn=[], flipped=0, dailyCard=null, loveData=null;
 const $=id=>document.getElementById(id);
 const t=()=>I18N[lang];
+function syncDateField(input){const f=input.closest('.dateField');if(f)f.classList.toggle('has-value',!!input.value)}
+function initDateFields(){document.querySelectorAll('.dateField input[type=date]').forEach(input=>{syncDateField(input);if(!input.dataset.dateBound){input.dataset.dateBound='1';input.addEventListener('input',()=>syncDateField(input));input.addEventListener('change',()=>syncDateField(input))}})}
 function setLang(l,persist=true){lang=l;if(persist){try{localStorage.setItem('tarot-lang',l)}catch(e){}}document.documentElement.lang=l;
   $('langKo').classList.toggle('on',l==='ko');$('langEn').classList.toggle('on',l==='en');
   document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;if(t()[k]){if(k==='heroTitle')e.innerHTML=t()[k];else e.textContent=t()[k]}});
@@ -468,7 +485,7 @@ function setLang(l,persist=true){lang=l;if(persist){try{localStorage.setItem('ta
   $('sajuArea').style.display = l==='ko' ? 'block' : 'none';
   $('astroResult').className='reading'; $('astroResult').innerHTML='';
   buildZodiac();
-  buildQuiz(); renderSpread(); renderDaily(); updateToday();
+  buildQuiz(); renderSpread(); renderDaily(); updateToday(); initDateFields();
   if(flipped===3)showReading();
   if($('dailyReading').classList.contains('on'))showDailyReading();
   if(loveData)showLove();
@@ -505,9 +522,10 @@ function buildQuiz(){
     d.innerHTML=h+'</div>';box.appendChild(d);
   });
   const d=document.createElement('div');d.className='qstep';d.id='qstep3';
-  d.innerHTML='<div class="qvisual">'+QVIS[3]+'</div><div class="qtitle">'+t().q4+'</div><label class="fieldLabel" for="myBirth">'+(lang==='ko'?'생년월일':'Date of birth')+'</label><input type="date" id="myBirth" aria-label="birth date"><button class="btn" onclick="finishQuiz()">'+t().q4btn+'</button>';
+  d.innerHTML='<div class="qvisual">'+QVIS[3]+'</div><div class="qtitle">'+t().q4+'</div><label class="fieldLabel" for="myBirth">'+t().birthLabel+'</label><p class="dateHint">'+t().dateHint+'</p><div class="dateField"><input type="date" id="myBirth" aria-label="birth date"><span class="datePlaceholder"><span class="cal">📅</span><span>'+t().dateExample+'</span></span></div><button class="btn" onclick="finishQuiz()">'+t().q4btn+'</button>';
   box.appendChild(d);
   $('qbar').style.width='12%';
+  initDateFields();
 }
 function answer(qi,key,val){
   answers[key]=val;
