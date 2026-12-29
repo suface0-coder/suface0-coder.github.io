@@ -2,25 +2,27 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>2027 신년운세·사주풀이 | Daily Horoscope & Year Ahead Tarot</title>
 <meta name="description" content="2027 신년 타로 3장 뽑기, 오늘의 타로, 궁합 테스트. 무료로 바로 확인하세요.">
 <style>
 :root{
+  color-scheme:only light;
   --bg:#fdf6ec; --bg2:#f7ead9; --card:#fffdf8; --ink:#3d2c4e; --muted:#8a7a99;
   --gold:#c9973f; --gold2:#e8c476; --purple:#6d4a9e; --purple2:#8b6cc4;
   --pink:#e88bb0; --line:#ecdcc4; --radius:20px;
   --shadow:0 10px 30px rgba(109,74,158,.14);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:#fdf6ec;color-scheme:only light}
 body{
   font-family:"Apple SD Gothic Neo","Malgun Gothic",-apple-system,"Segoe UI",Roboto,sans-serif;
   background:
     radial-gradient(600px 300px at 15% -5%, #ffe9c9 0%, transparent 60%),
     radial-gradient(700px 380px at 95% 0%, #f3dff5 0%, transparent 55%),
     linear-gradient(180deg,var(--bg),var(--bg2));
-  color:var(--ink); min-height:100vh; line-height:1.55;
+  background-color:#fdf6ec; color:#3d2c4e; min-height:100vh; line-height:1.55; forced-color-adjust:none;
 }
 .wrap{max-width:520px;margin:0 auto;padding:18px 16px 48px}
 header{text-align:center;padding:14px 0 6px;position:relative}
@@ -59,9 +61,15 @@ h1 .yr{background:linear-gradient(90deg,var(--gold),var(--pink),var(--purple2));
 .choices button:hover{border-color:var(--gold2);background:#fff8ec}
 .choices .em{display:block;font-size:24px;margin-bottom:5px}
 input[type=text],input[type=date],input[type=time]{
-  width:100%;border:1.5px solid var(--line);border-radius:14px;padding:14px;font-size:16px;
-  background:#fff;color:var(--ink);margin-bottom:10px;font-family:inherit;
+  width:100%;border:1.5px solid #d9c39a;border-radius:14px;padding:14px;font-size:16px;font-weight:700;
+  background:#ffffff !important;background-color:#ffffff !important;color:#3d2c4e !important;
+  margin-bottom:10px;font-family:inherit;color-scheme:only light;min-height:54px;
+  -webkit-appearance:none;appearance:none;
 }
+input::placeholder{color:#a08bb5;font-weight:600;opacity:1}
+input[type=date]::-webkit-datetime-edit,input[type=time]::-webkit-datetime-edit{color:#3d2c4e}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{opacity:.75;cursor:pointer}
+.fieldLabel{display:block;font-size:13.5px;font-weight:800;color:#6d4a9e;margin:2px 0 6px;text-align:left}
 input:focus{outline:2px solid var(--gold2);border-color:transparent}
 .btn{
   display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:16.5px;font-weight:800;
@@ -270,11 +278,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;line-
       <p class="desc" data-i="astroDesc">생년월일시를 넣으면 띠와 오행으로 2027년 운세를 풀어드려요.</p>
       <div id="zodiacArea" style="display:none">
         <div class="zgrid" id="zgrid"></div>
-        <input type="date" id="astroBirth" onchange="astroFromBirth()">
+        <input type="date" id="astroBirth" aria-label="Date of birth" onchange="astroFromBirth()">
       </div>
       <div id="sajuArea">
-        <input type="date" id="sajuBirth">
-        <input type="time" id="sajuTime">
+        <input type="date" id="sajuBirth" aria-label="생년월일">
+        <input type="time" id="sajuTime" aria-label="태어난 시간">
         <button class="btn" onclick="calcSaju()" data-i="sajuBtn">내 운세 풀이 보기</button>
       </div>
       <div class="reading" id="astroResult"></div>
@@ -305,10 +313,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;line-
       <h2 data-i="loveTitle">우리 궁합 몇 점일까?</h2>
       <p class="desc" data-i="loveDesc">두 사람의 이름과 생일을 넣으면 궁합 점수가 나와요.</p>
       <input type="text" id="nameA" data-ph="nameA" placeholder="내 이름">
-      <input type="date" id="birthA">
+      <input type="date" id="birthA" aria-label="내 생년월일">
       <div style="text-align:center" class="heart">♥</div>
       <input type="text" id="nameB" data-ph="nameB" placeholder="상대 이름">
-      <input type="date" id="birthB">
+      <input type="date" id="birthB" aria-label="상대 생년월일">
       <button class="btn" onclick="calcLove()" data-i="loveBtn">궁합 확인하기</button>
       <div class="reading" id="loveResult"></div>
       <div id="loveAfter" style="display:none">
@@ -405,7 +413,7 @@ heroKicker:"✦ 2027 TAROT ✦",heroTitle:"Your daily horoscope<br>& year ahead"
 let lang='ko', answers={}, drawn=[], flipped=0, dailyCard=null, loveData=null;
 const $=id=>document.getElementById(id);
 const t=()=>I18N[lang];
-function setLang(l){lang=l;document.documentElement.lang=l;
+function setLang(l,persist=true){lang=l;if(persist){try{localStorage.setItem('tarot-lang',l)}catch(e){}}document.documentElement.lang=l;
   $('langKo').classList.toggle('on',l==='ko');$('langEn').classList.toggle('on',l==='en');
   document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;if(t()[k]){if(k==='heroTitle')e.innerHTML=t()[k];else e.textContent=t()[k]}});
   document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=t()[e.dataset.ph]||''});
@@ -450,7 +458,7 @@ function buildQuiz(){
     d.innerHTML=h+'</div>';box.appendChild(d);
   });
   const d=document.createElement('div');d.className='qstep';d.id='qstep3';
-  d.innerHTML='<div class="qvisual">'+QVIS[3]+'</div><div class="qtitle">'+t().q4+'</div><input type="date" id="myBirth"><button class="btn" onclick="finishQuiz()">'+t().q4btn+'</button>';
+  d.innerHTML='<div class="qvisual">'+QVIS[3]+'</div><div class="qtitle">'+t().q4+'</div><label class="fieldLabel" for="myBirth">'+(lang==='ko'?'생년월일':'Date of birth')+'</label><input type="date" id="myBirth" aria-label="birth date"><button class="btn" onclick="finishQuiz()">'+t().q4btn+'</button>';
   box.appendChild(d);
   $('qbar').style.width='12%';
 }
@@ -677,7 +685,9 @@ function calcSaju(){
   $('astroResult').classList.add('on');
 }
 
-setLang('ko');
+(function(){let saved=null;try{saved=localStorage.getItem('tarot-lang')}catch(e){}
+const auto=(navigator.languages&&navigator.languages.some(l=>/^ko/i.test(l)))||/^ko/i.test(navigator.language||'')?'ko':'en';
+setLang(saved==='ko'||saved==='en'?saved:auto,false);})();
 </script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
 </body>
