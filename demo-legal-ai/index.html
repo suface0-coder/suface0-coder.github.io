@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>LexDesk — 법률사무소 사내 상담 AI 에이전트 (Demo)</title>
+  <meta name="description" content="Interactive UI prototype of an internal legal consultation AI workspace. Mock RAG data only — no real legal data." />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233730A3'/%3E%3Cpath d='M16 8v16M9 12h14M9 12l-3 7a3.5 3.5 0 0 0 6 0zM23 12l-3 7a3.5 3.5 0 0 0 6 0z' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+<!-- Inline icon sprite (Lucide-style, stroke 1.6) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+</svg>
+
+<!-- Thin demo banner -->
+<div class="demo-banner">
+  <span class="demo-banner-dot" aria-hidden="true"></span>
+  <span>Interactive UI Prototype · Mock RAG Data (No real legal data)</span>
+</div>
+
+<!-- App header -->
+<header class="app-header">
+  <div class="app-brand">
+    <span class="brand-mark"><svg class="ic"><use href="#i-scale"/></svg></span>
+    <span class="brand-name">LexDesk</span>
+    <span class="brand-divider" aria-hidden="true"></span>
+    <span class="brand-firm">한결 법률사무소 <span class="brand-firm-sub">샘플</span></span>
+  </div>
+
+  <div class="header-right">
+    <span class="header-pill"><span class="status-dot"></span>Mock Data</span>
+    <div class="user-chip" title="샘플 계정">
+      <span class="user-avatar">김</span>
+      <span class="user-meta">
+        <span class="user-name">김지원 변호사</span>
+        <span class="user-role">샘플 계정</span>
+      </span>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile pane tabs -->
+<div class="mobile-tabs" role="tablist" aria-label="Workspace panels">
+  <button type="button" class="mtab" data-mtab="docs" role="tab" aria-selected="false">
+    <svg class="ic ic-sm"><use href="#i-folder"/></svg>
+    <span>문서함</span>
+    <span class="mtab-count" id="mtabDocCount">8</span>
+  </button>
+  <button type="button" class="mtab is-active" data-mtab="chat" role="tab" aria-selected="true">
+    <svg class="ic ic-sm"><use href="#i-message"/></svg>
+    <span>상담 Q&amp;A</span>
+  </button>
+  <button type="button" class="mtab" data-mtab="log" role="tab" aria-selected="false">
+    <svg class="ic ic-sm"><use href="#i-clipboard"/></svg>
+    <span>상담일지</span>
+    <span class="mtab-dot" id="mtabLogDot" hidden></span>
+  </button>
+</div>
+
+<!-- 3-pane workspace -->
+<main class="workspace" id="workspace" data-tab="chat">
+
+  <!-- LEFT: Document library -->
+  <aside class="pane pane-docs" aria-label="문서함">
+    <div class="pane-head">
+      <div class="pane-title-row">
+        <h2 class="pane-title">문서함</h2>
+        <span class="pane-count num" id="docCount">8</span>
+      </div>
+      <p class="pane-sub">사내 내부 자료 · 문서별 열람 권한</p>
+
+      <div class="role-switch" role="group" aria-label="열람 역할">
+        <span class="role-label">열람 역할</span>
+        <div class="seg">
+          <button type="button" class="seg-btn is-active" data-role="변호사" aria-pressed="true">변호사</button>
+          <button type="button" class="seg-btn" data-role="실무자" aria-pressed="false">실무자</button>
+        </div>
+      </div>
+
+      <div class="doc-search">
+        <svg class="ic ic-sm"><use href="#i-search"/></svg>
+        <input type="text" id="docSearch" placeholder="문서명 검색" aria-label="문서명 검색" />
+      </div>
+
+      <div class="doc-filters" role="group" aria-label="파일 형식">
+        <button type="button" class="dchip is-active" data-dtype="all">전체</button>
+        <button type="button" class="dchip" data-dtype="PDF">PDF</button>
+        <button type="button" class="dchip" data-dtype="DOCX">DOCX</button>
+        <button type="button" class="dchip" data-dtype="HWP">HWP</button>
+      </div>
+
+      <button type="button" class="upload-btn" id="uploadBtn">
+        <span class="upload-ico"><svg class="ic ic-sm"><use href="#i-upload"/></svg></span>
+        <span class="upload-text">
+          <strong>문서 업로드</strong>
+          <small>PDF · DOCX · HWP (목업)</small>
+        </span>
+        <span class="upload-plus" aria-hidden="true">+</span>
+      </button>
+    </div>
+
+    <div class="doc-list" id="docList" role="list"></div>
+
+    <div class="pane-foot">
+      <div class="index-status">
+        <span class="status-dot"></span>
+        <span>RAG 인덱스 <strong class="num" id="indexCount">8</strong>개 문서 · 색인 완료</span>
+      </div>
+      <p class="pane-note">모든 문서는 데모용 가상 자료입니다.</p>
+    </div>
+  </aside>
+
+  <!-- CENTER: Q&A chat -->
+  <section class="pane pane-chat" aria-label="상담 Q&A">
+    <div class="chat-head">
+      <div class="chat-title-wrap">
+        <div class="chat-title-row">
+          <h2 class="pane-title">상담 Q&amp;A</h2>
+          <span class="live-badge"><span class="status-dot"></span>RAG</span>
+        </div>
+        <p class="pane-sub">사내 문서 기반 답변 · 변호사 최종 확인</p>
+      </div>
+      <button type="button" class="ghost-btn" id="resetChatBtn">
+        <svg class="ic ic-sm"><use href="#i-rotate"/></svg>
+        <span>새 상담</span>
+      </button>
+    </div>
+
+    <div class="chat-scroll" id="chatScroll">
+      <!-- Welcome / preset state -->
+      <div class="chat-welcome" id="chatWelcome">
+        <span class="welcome-icon"><svg class="ic"><use href="#i-scale"/></svg></span>
+        <h3 class="welcome-title">사내 자료를 근거로 답합니다</h3>
+        <p class="welcome-desc">문서함의 자료를 검색해 답변과 <strong>근거 페이지</strong>를 함께 제시합니다. 답변은 상담일지 초안으로 자동 정리됩니다.</p>
+        <div class="disclaimer">
+          <svg class="ic ic-sm"><use href="#i-shield"/></svg>
+          <p>AI 답변은 참고용 초안이며, 법률 판단은 변호사가 최종 확인합니다. · 데모 데이터</p>
+        </div>
+
+        <p class="preset-label">자주 묻는 상담 질문 <span>(예시)</span></p>
+        <div class="preset-list" id="presetList"></div>
+      </div>
+
+      <!-- Conversation -->
+      <div class="chat-messages" id="chatMessages" hidden></div>
+    </div>
+
+    <div class="composer-wrap">
+      <form class="composer" id="composer">
+        <textarea id="composerInput" rows="1" placeholder="질문을 입력하세요 (예: 임대차계약서 특약 검토)" aria-label="질문 입력"></textarea>
+        <button type="submit" class="send-btn" id="sendBtn" aria-label="질문 전송">
+          <svg class="ic ic-sm"><use href="#i-arrow-up"/></svg>
+        </button>
+      </form>
+      <p class="composer-hint">Enter 전송 · Shift+Enter 줄바꿈 · 데모 응답은 목업 데이터로 생성됩니다</p>
+    </div>
+  </section>
+
+  <!-- RIGHT: Consultation log draft -->
+  <aside class="pane pane-log" aria-label="상담일지 초안">
+    <div class="log-head">
+      <div class="log-title-row">
+        <h2 class="pane-title">상담일지 초안</h2>
+        <span class="auto-badge">자동 초안</span>
+      </div>
+      <p class="pane-sub">질문이 끝나면 초안이 자동으로 업데이트됩니다</p>
+    </div>
+
+    <div class="log-body" id="logBody">
+      <div class="log-empty" id="logEmpty">
+        <span class="log-empty-icon"><svg class="ic"><use href="#i-clipboard"/></svg></span>
+        <p class="log-empty-title">아직 작성된 내용이 없습니다</p>
+        <p class="log-empty-desc">상담 Q&amp;A에서 질문을 선택하면<br>상담일지 초안이 이곳에 정리됩니다.</p>
+      </div>
+
+      <div class="log-form" id="logForm" hidden>
+        <div class="log-grid">
+          <label class="log-field">
+            <span>상담일시</span>
+            <input type="text" id="dDateTime" />
+          </label>
+          <label class="log-field">
+            <span>담당 변호사</span>
+            <input type="text" id="dLawyer" value="김지원 변호사" />
+          </label>
+        </div>
+        <label class="log-field">
+          <span>상담 주제</span>
+          <textarea id="dTopic" rows="2"></textarea>
+        </label>
+        <label class="log-field">
+          <span>주요 질문</span>
+          <textarea id="dQuestions" rows="3"></textarea>
+        </label>
+        <label class="log-field">
+          <span>안내 요약</span>
+          <textarea id="dSummary" rows="6"></textarea>
+        </label>
+        <label class="log-field">
+          <span>근거 문서</span>
+          <textarea id="dDocs" rows="3"></textarea>
+        </label>
+        <label class="log-field">
+          <span>후속 확인 사항</span>
+          <textarea id="dFollowups" rows="3"></textarea>
+        </label>
+      </div>
+    </div>
+
+    <div class="log-foot">
+      <div class="log-warn">
+        <svg class="ic ic-sm"><use href="#i-shield"/></svg>
+        <span>AI 초안 · 변호사 최종 검토 필요</span>
+      </div>
+      <div class="log-actions">
+        <button type="button" class="btn btn-primary" id="copyLogBtn" disabled>
+          <svg class="ic ic-sm"><use href="#i-copy"/></svg>
+          <span>복사</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="exportLogBtn" disabled>
+          <svg class="ic ic-sm"><use href="#i-download"/></svg>
+          <span>TXT 저장</span>
+        </button>
+        <button type="button" class="icon-ghost" id="clearLogBtn" aria-label="초안 지우기" title="초안 지우기" disabled>
+          <svg class="ic ic-sm"><use href="#i-trash"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- Document preview sheet -->
+<div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <aside class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <div class="sheet-head-main">
+        <span class="doc-ico" id="sheetType">PDF</span>
+        <div class="sheet-title-wrap">
+          <h2 id="sheetTitle">문서명</h2>
+          <p class="sheet-meta" id="sheetMeta"></p>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="sheetClose" aria-label="문서 미리보기 닫기">
+        <svg class="ic"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </aside>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg class="ic ic-sm toast-ic"><use href="#i-check-circle"/></svg>
+  <span id="toastText"></span>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>

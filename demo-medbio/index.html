@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>NOVEX Bio — 노벡스 바이오 (Demo)</title>
+  <meta name="description" content="Wishket demo concept — bilingual medical/biotech corporate website prototype with sample data only." />
+  <meta name="theme-color" content="#0B1F3A" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1F3A'/%3E%3Cpath d='M10 22V10l12 12V10' fill='none' stroke='%230D9488' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+<!-- Inline icon sprite (Lucide-style, stroke 1.6) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></symbol>
+  <symbol id="i-dna" viewBox="0 0 24 24"><path d="m10 16 1.5 1.5"/><path d="m14 8-1.5-1.5"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m16.5 10.5 1 1"/><path d="m17 6-2.891-2.891"/><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="m20 9 .891.891"/><path d="M3.109 14.109 4 15"/><path d="m6.5 12.5 1 1"/><path d="m7 18 2.891 2.891"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+  <symbol id="i-test-tube" viewBox="0 0 24 24"><path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5h0c-1.4 0-2.5-1.1-2.5-2.5V2"/><path d="M8.5 2h7"/><path d="M14.5 16h-5"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+</svg>
+
+<!-- Thin demo banner -->
+<div class="demo-banner">
+  <span class="demo-banner-dot" aria-hidden="true"></span>
+  <span>Wishket Demo Concept · Sample Data</span>
+</div>
+
+<!-- Header -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="NOVEX Bio home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#0B1F3A"/>
+        <path d="M10 22V10l12 12V10" fill="none" stroke="#14B8A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">NOVEX<span class="brand-sub">BIO</span></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#about" data-i18n="navAbout">회사소개</a>
+      <a href="#products" data-i18n="navProducts">제품·솔루션</a>
+      <a href="#rnd" data-i18n="navRnd">R&amp;D</a>
+      <a href="#quality" data-i18n="navQuality">품질·인증</a>
+      <a href="#contact" data-i18n="navContact">문의</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn is-active" data-lang="ko" aria-pressed="true">KR</button>
+        <span class="lang-sep" aria-hidden="true"></span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm admin-trigger" id="openAdminBtn" aria-label="관리자 페이지 예시">
+        <svg class="ic ic-sm"><use href="#i-grid"/></svg>
+        <span data-i18n="btnAdmin">관리자 예시</span>
+      </button>
+      <a class="btn btn-primary btn-sm header-cta" href="#contact" data-i18n="btnContact">상담 문의</a>
+      <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg class="ic"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile navigation -->
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="#about" data-i18n="navAbout">회사소개</a>
+      <a href="#products" data-i18n="navProducts">제품·솔루션</a>
+      <a href="#rnd" data-i18n="navRnd">R&amp;D</a>
+      <a href="#quality" data-i18n="navQuality">품질·인증</a>
+      <a href="#contact" data-i18n="navContact">문의</a>
+    </nav>
+    <div class="mobile-nav-actions">
+      <button type="button" class="btn btn-ghost admin-trigger" id="openAdminBtnMobile">
+        <svg class="ic ic-sm"><use href="#i-grid"/></svg>
+        <span data-i18n="btnAdmin">관리자 예시</span>
+      </button>
+      <a class="btn btn-primary" href="#contact" data-i18n="btnContact">상담 문의</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Biologics · Diagnostics · CDMO</p>
+        <h1 class="hero-title" data-i18n="heroTitle">정밀 바이오 소재로<br>치료의 기준을 만듭니다</h1>
+        <p class="hero-lead" data-i18n="heroLead">노벡스 바이오는 바이오의약품 원료부터 체외진단 솔루션까지 아우르는 연구·생산 기업입니다. 축적된 공정 데이터와 GMP 생산 역량으로 국내외 파트너의 개발 속도를 높입니다.</p>
+        <div class="hero-cta">
+          <a href="#products" class="btn btn-primary btn-lg">
+            <span data-i18n="heroCta1">제품·솔루션 살펴보기</span>
+            <svg class="ic ic-sm"><use href="#i-arrow-right"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-ghost btn-lg" data-i18n="heroCta2">도입 문의하기</a>
+        </div>
+        <p class="hero-footnote" data-i18n="heroFootnote">샘플 기업·수치로 구성된 데모 페이지입니다.</p>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg class="hero-svg" viewBox="0 0 560 520" role="img">
+          <defs>
+            <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <circle cx="1.5" cy="1.5" r="1" fill="#D5DEE8"/>
+            </pattern>
+            <radialGradient id="halo" cx="54%" cy="49%" r="55%">
+              <stop offset="0%" stop-color="#0D9488" stop-opacity="0.10"/>
+              <stop offset="60%" stop-color="#0D9488" stop-opacity="0.03"/>
+              <stop offset="100%" stop-color="#0D9488" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="0" y="0" width="560" height="520" rx="28" fill="#F8FAFC"/>
+          <rect x="0" y="0" width="560" height="520" rx="28" fill="url(#dotgrid)" opacity="0.55"/>
+          <rect x="0" y="0" width="560" height="520" rx="28" fill="url(#halo)"/>
+          <circle cx="300" cy="255" r="204" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+          <circle cx="300" cy="255" r="158" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 7"/>
+
+          <!-- Honeycomb lattice -->
+          <g fill="#FFFFFF" stroke="#C6D2DE" stroke-width="1.2" stroke-linejoin="round">
+            <polygon points="395.0,287.9 376.0,320.8 338.0,320.8 319.0,287.9 338.0,255.0 376.0,255.0"/>
+            <polygon points="281.0,222.1 262.0,255.0 224.0,255.0 205.0,222.1 224.0,189.2 262.0,189.2"/>
+            <polygon points="338.0,320.8 319.0,353.7 281.0,353.7 262.0,320.8 281.0,287.9 319.0,287.9"/>
+            <polygon points="395.0,222.1 376.0,255.0 338.0,255.0 319.0,222.1 338.0,189.2 376.0,189.2"/>
+            <polygon points="281.0,287.9 262.0,320.8 224.0,320.8 205.0,287.9 224.0,255.0 262.0,255.0"/>
+            <polygon points="395.0,353.7 376.0,386.6 338.0,386.6 319.0,353.7 338.0,320.8 376.0,320.8"/>
+            <polygon points="281.0,156.3 262.0,189.2 224.0,189.2 205.0,156.3 224.0,123.4 262.0,123.4"/>
+            <polygon points="452.0,255.0 433.0,287.9 395.0,287.9 376.0,255.0 395.0,222.1 433.0,222.1"/>
+            <polygon points="224.0,255.0 205.0,287.9 167.0,287.9 148.0,255.0 167.0,222.1 205.0,222.1"/>
+            <polygon points="452.0,320.8 433.0,353.7 395.0,353.7 376.0,320.8 395.0,287.9 433.0,287.9"/>
+            <polygon points="224.0,189.2 205.0,222.1 167.0,222.1 148.0,189.2 167.0,156.3 205.0,156.3"/>
+            <polygon points="338.0,386.6 319.0,419.5 281.0,419.5 262.0,386.6 281.0,353.7 319.0,353.7"/>
+            <polygon points="338.0,123.4 319.0,156.3 281.0,156.3 262.0,123.4 281.0,90.5 319.0,90.5"/>
+            <polygon points="395.0,156.3 376.0,189.2 338.0,189.2 319.0,156.3 338.0,123.4 376.0,123.4"/>
+            <polygon points="281.0,353.7 262.0,386.6 224.0,386.6 205.0,353.7 224.0,320.8 262.0,320.8"/>
+          </g>
+          <!-- Accent hexes -->
+          <polygon points="338.0,255.0 319.0,287.9 281.0,287.9 262.0,255.0 281.0,222.1 319.0,222.1" fill="#0D9488" stroke="#0D9488" stroke-width="1.4"/>
+          <polygon points="338.0,189.2 319.0,222.1 281.0,222.1 262.0,189.2 281.0,156.3 319.0,156.3" fill="#E6F5F3" stroke="#0D9488" stroke-width="1.3"/>
+          <polygon points="281.0,287.9 262.0,320.8 224.0,320.8 205.0,287.9 224.0,255.0 262.0,255.0" fill="#D7EEEB" stroke="#0D9488" stroke-width="1.3"/>
+          <polygon points="338.0,320.8 319.0,353.7 281.0,353.7 262.0,320.8 281.0,287.9 319.0,287.9" fill="#0B1F3A" stroke="#0B1F3A" stroke-width="1.4"/>
+
+          <!-- Bonds & nodes -->
+          <g stroke="#0B1F3A" stroke-width="1.6" stroke-linecap="round">
+            <line x1="300" y1="255" x2="300" y2="190"/>
+            <line x1="300" y1="255" x2="240" y2="288"/>
+            <line x1="300" y1="255" x2="300" y2="322"/>
+            <line x1="300" y1="190" x2="380" y2="145"/>
+            <line x1="300" y1="322" x2="225" y2="400"/>
+            <line x1="240" y1="288" x2="165" y2="288"/>
+          </g>
+          <g fill="#FFFFFF" stroke="#0B1F3A" stroke-width="2">
+            <circle cx="300" cy="255" r="6"/>
+            <circle cx="300" cy="190" r="5"/>
+            <circle cx="240" cy="288" r="5"/>
+            <circle cx="300" cy="322" r="5"/>
+            <circle cx="380" cy="145" r="4.5"/>
+            <circle cx="225" cy="400" r="4.5"/>
+            <circle cx="165" cy="288" r="4.5"/>
+          </g>
+          <g fill="#0D9488">
+            <circle cx="300" cy="255" r="2.6"/>
+            <circle cx="300" cy="190" r="2.2"/>
+            <circle cx="240" cy="288" r="2.2"/>
+            <circle cx="300" cy="322" r="2.2"/>
+            <circle cx="380" cy="145" r="2"/>
+            <circle cx="225" cy="400" r="2"/>
+            <circle cx="165" cy="288" r="2"/>
+          </g>
+
+          <!-- Micro labels -->
+          <g font-family="Inter, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#5A6C82">
+            <text x="88" y="88">NOVEX-01</text>
+            <text x="405" y="470">mAb · GMP</text>
+          </g>
+          <g font-family="Inter, sans-serif" font-size="10" font-weight="500" letter-spacing="0.6" fill="#8296AB">
+            <text x="420" y="140">PIPELINE</text>
+            <text x="70" y="410">PRECISION BIO</text>
+          </g>
+        </svg>
+
+        <div class="hero-tag">
+          <svg class="ic ic-sm"><use href="#i-shield"/></svg>
+          <span data-i18n="heroBadge">GMP-CERTIFIED PRODUCTION</span>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-top">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="heroCardLabel">R&amp;D Pipeline</span>
+          </div>
+          <div class="hero-card-main">
+            <strong class="num">12</strong>
+            <span data-i18n="heroCardSub">개 진행 중 프로그램<br>3개 임상 단계</span>
+          </div>
+          <svg class="hero-spark" viewBox="0 0 180 34" aria-hidden="true">
+            <polyline points="0,26 22,22 44,24 66,14 88,18 110,10 132,13 154,6 180,8" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="154" cy="6" r="3" fill="#0D9488"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI STRIP -->
+  <section class="kpi-section" aria-label="Key figures">
+    <div class="container kpi-grid">
+      <div class="kpi">
+        <div class="kpi-value num">12<span class="kpi-plus">+</span></div>
+        <div class="kpi-label" data-i18n="kpi1Label">진행 중 파이프라인</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-value num">48</div>
+        <div class="kpi-label" data-i18n="kpi2Label">등록·출원 특허</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-value num">3</div>
+        <div class="kpi-label" data-i18n="kpi3Label">GMP 인증 생산 시설</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-value num">27</div>
+        <div class="kpi-label" data-i18n="kpi4Label">개국 수출 파트너</div>
+      </div>
+    </div>
+    <div class="container">
+      <p class="kpi-note" data-i18n="kpiNote">수치는 데모용 샘플 데이터입니다.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-i18n="aboutEyebrow">About NOVEX</p>
+          <h2 class="section-title" data-i18n="aboutTitle">연구실의 정밀함을<br>생산 현장까지</h2>
+        </div>
+        <div class="section-head-side">
+          <p class="lead" data-i18n="aboutLead">2012년 설립된 노벡스 바이오는 재조합 단백질 플랫폼과 체외진단 시약 기술을 기반으로 바이오의약품 밸류체인을 연결해 왔습니다. 자체 개발한 발현 벡터와 정제 공정은 높은 수율과 배치 재현성을 함께 제공합니다.</p>
+        </div>
+      </div>
+
+      <div class="pillars">
+        <article class="pillar">
+          <div class="pillar-top">
+            <span class="icon-tile"><svg class="ic"><use href="#i-dna"/></svg></span>
+            <span class="pillar-num num">01</span>
+          </div>
+          <h3 data-i18n="pillar1Title">플랫폼 기술</h3>
+          <p data-i18n="pillar1Text">재조합 단백질 발현·정제 플랫폼으로 후보물질의 개발 기간과 실패 비용을 줄입니다.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-top">
+            <span class="icon-tile"><svg class="ic"><use href="#i-factory"/></svg></span>
+            <span class="pillar-num num">02</span>
+          </div>
+          <h3 data-i18n="pillar2Title">GMP 생산 역량</h3>
+          <p data-i18n="pillar2Text">원료의약품(DS)부터 완제(DP)까지 일관된 품질 관리 체계를 운영합니다.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-top">
+            <span class="icon-tile"><svg class="ic"><use href="#i-globe"/></svg></span>
+            <span class="pillar-num num">03</span>
+          </div>
+          <h3 data-i18n="pillar3Title">글로벌 파트너십</h3>
+          <p data-i18n="pillar3Text">27개국 파트너와 공동 개발·기술 이전·위탁 생산을 함께 진행합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section products" id="products">
+    <div class="container">
+      <div class="products-head">
+        <div>
+          <p class="eyebrow" data-i18n="productsEyebrow">Products &amp; Solutions</p>
+          <h2 class="section-title" data-i18n="productsTitle">제품·솔루션</h2>
+          <p class="lead lead-sm" data-i18n="productsLead">진단 키트부터 치료 후보물질, 연구용 단백질, 배지까지. 카테고리를 선택해 자세한 사양을 확인하세요.</p>
+        </div>
+        <div class="filter-row" role="tablist" aria-label="Product categories" id="filterRow"></div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="products-note" id="productsNote"></p>
+    </div>
+  </section>
+
+  <!-- R&D -->
+  <section class="section rnd" id="rnd">
+    <div class="container rnd-grid">
+      <div class="rnd-intro">
+        <p class="eyebrow eyebrow-light" data-i18n="rndEyebrow">R&amp;D Pipeline</p>
+        <h2 class="section-title section-title-light" data-i18n="rndTitle">연구개발<br>파이프라인</h2>
+        <p class="lead lead-light" data-i18n="rndLead">표적 발굴부터 상용화까지, 단계별로 검증된 프로그램을 운영합니다. 각 단계는 사내 품질 기준과 규제 요구사항에 따라 관리됩니다.</p>
+        <p class="rnd-note" data-i18n="rndNote">단계·진행률은 데모용 샘플입니다.</p>
+      </div>
+
+      <div class="pipeline">
+        <div class="pipe-row">
+          <div class="pipe-meta">
+            <span class="pipe-code num">NVX-TH 101</span>
+            <span class="pipe-stage" data-i18n="pipe1Stage">전임상</span>
+          </div>
+          <h3 class="pipe-title" data-i18n="pipe1Title">항 IL-6R 항체 · 자가면역질환</h3>
+          <p class="pipe-desc" data-i18n="pipe1Desc">후보물질을 확정하고 GLP 독성시험을 준비하는 단계입니다.</p>
+          <div class="pipe-bar"><span style="width:40%"></span></div>
+          <div class="pipe-pct num">40%</div>
+        </div>
+        <div class="pipe-row">
+          <div class="pipe-meta">
+            <span class="pipe-code num">NVX-TH 202</span>
+            <span class="pipe-stage" data-i18n="pipe2Stage">임상 1상</span>
+          </div>
+          <h3 class="pipe-title" data-i18n="pipe2Title">재조합 백신 면역증강제</h3>
+          <p class="pipe-desc" data-i18n="pipe2Desc">건강한 성인을 대상으로 안전성·내약성을 평가하고 있습니다.</p>
+          <div class="pipe-bar"><span style="width:62%"></span></div>
+          <div class="pipe-pct num">62%</div>
+        </div>
+        <div class="pipe-row">
+          <div class="pipe-meta">
+            <span class="pipe-code num">NVX-DX 03</span>
+            <span class="pipe-stage pipe-stage-done" data-i18n="pipe3Stage">출시 완료</span>
+          </div>
+          <h3 class="pipe-title" data-i18n="pipe3Title">다중 감염병 진단 패널</h3>
+          <p class="pipe-desc" data-i18n="pipe3Desc">호흡기·발열성 질환 5종을 동시에 검출하는 패널입니다.</p>
+          <div class="pipe-bar"><span style="width:100%"></span></div>
+          <div class="pipe-pct num">100%</div>
+        </div>
+        <div class="pipe-row">
+          <div class="pipe-meta">
+            <span class="pipe-code num">NVX-ADC 01</span>
+            <span class="pipe-stage" data-i18n="pipe4Stage">탐색</span>
+          </div>
+          <h3 class="pipe-title" data-i18n="pipe4Title">차세대 ADC 링커 플랫폼</h3>
+          <p class="pipe-desc" data-i18n="pipe4Desc">표적 선택성을 높이는 신규 링커 후보를 평가하고 있습니다.</p>
+          <div class="pipe-bar"><span style="width:18%"></span></div>
+          <div class="pipe-pct num">18%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALITY -->
+  <section class="section quality" id="quality">
+    <div class="container quality-grid">
+      <div>
+        <p class="eyebrow" data-i18n="qualEyebrow">Quality &amp; Compliance</p>
+        <h2 class="section-title" data-i18n="qualTitle">품질·인증</h2>
+        <p class="lead lead-sm" data-i18n="qualLead">원료 입고부터 출하까지 전 공정을 데이터로 추적합니다. 변경 관리와 일탈 조사 절차를 문서화해 파트너의 감사 요구에 대응합니다.</p>
+        <p class="qual-note" data-i18n="qualNote">인증 표기는 샘플이며 실제 인증 현황과 무관합니다.</p>
+      </div>
+      <div class="cert-grid">
+        <article class="cert-card">
+          <span class="icon-tile"><svg class="ic"><use href="#i-award"/></svg></span>
+          <div>
+            <h3 class="num">GMP</h3>
+            <p data-i18n="cert1Text">원료의약품·완제 생산</p>
+          </div>
+        </article>
+        <article class="cert-card">
+          <span class="icon-tile"><svg class="ic"><use href="#i-shield"/></svg></span>
+          <div>
+            <h3 class="num">ISO 13485</h3>
+            <p data-i18n="cert2Text">의료기기 품질경영</p>
+          </div>
+        </article>
+        <article class="cert-card">
+          <span class="icon-tile"><svg class="ic"><use href="#i-check-circle"/></svg></span>
+          <div>
+            <h3 class="num">ISO 9001</h3>
+            <p data-i18n="cert3Text">품질경영시스템</p>
+          </div>
+        </article>
+        <article class="cert-card">
+          <span class="icon-tile"><svg class="ic"><use href="#i-globe"/></svg></span>
+          <div>
+            <h3 class="num">ISO 14001</h3>
+            <p data-i18n="cert4Text">환경경영시스템</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <p class="eyebrow" data-i18n="contactEyebrow">Partner With Us</p>
+        <h2 class="section-title" data-i18n="contactTitle">도입 문의</h2>
+        <p class="lead lead-sm" data-i18n="contactLead">제품 도입, 기술 이전, 위탁 생산에 대해 궁금한 점을 남겨 주세요. 담당자가 검토 후 회신드립니다.</p>
+
+        <ul class="contact-list">
+          <li>
+            <span class="icon-tile icon-tile-sm"><svg class="ic"><use href="#i-mail"/></svg></span>
+            <div>
+              <span class="contact-label" data-i18n="contactEmailLabel">이메일</span>
+              <span class="contact-value">partner@novexbio.example</span>
+            </div>
+          </li>
+          <li>
+            <span class="icon-tile icon-tile-sm"><svg class="ic"><use href="#i-phone"/></svg></span>
+            <div>
+              <span class="contact-label" data-i18n="contactPhoneLabel">전화</span>
+              <span class="contact-value num">+82 (0)2-0000-0000</span>
+            </div>
+          </li>
+          <li>
+            <span class="icon-tile icon-tile-sm"><svg class="ic"><use href="#i-map-pin"/></svg></span>
+            <div>
+              <span class="contact-label" data-i18n="contactAddrLabel">주소</span>
+              <span class="contact-value" data-i18n="contactAddrVal">대전 유성구 연구단지 · 서울 R&amp;D 센터 (샘플)</span>
+            </div>
+          </li>
+        </ul>
+        <p class="contact-note" data-i18n="contactNote">본 페이지는 위시켓 프로젝트 지원용 데모입니다. 입력하신 내용은 서버로 전송되지 않으며 브라우저에서만 처리됩니다.</p>
+      </div>
+
+      <div class="form-card" id="formCard">
+        <form id="inquiryForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fName" data-i18n="formName">이름</label>
+              <input type="text" id="fName" name="name" autocomplete="name" data-i18n-ph="formNamePh" placeholder="홍길동" required />
+              <p class="field-err"></p>
+            </div>
+            <div class="field">
+              <label for="fCompany" data-i18n="formCompany">회사명</label>
+              <input type="text" id="fCompany" name="company" autocomplete="organization" data-i18n-ph="formCompanyPh" placeholder="회사명을 입력하세요" required />
+              <p class="field-err"></p>
+            </div>
+            <div class="field">
+              <label for="fEmail" data-i18n="formEmail">이메일</label>
+              <input type="email" id="fEmail" name="email" autocomplete="email" data-i18n-ph="formEmailPh" placeholder="name@company.com" required />
+              <p class="field-err"></p>
+            </div>
+            <div class="field">
+              <label for="fPhone" data-i18n="formPhone">연락처 (선택)</label>
+              <input type="tel" id="fPhone" name="phone" autocomplete="tel" data-i18n-ph="formPhonePh" placeholder="010-0000-0000" />
+            </div>
+            <div class="field">
+              <label for="fProduct" data-i18n="formProduct">관심 제품</label>
+              <select id="fProduct" name="product">
+                <option value="" data-i18n="formProductPh">제품을 선택하세요</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fType" data-i18n="formType">문의 유형</label>
+              <select id="fType" name="type">
+                <option value="product" data-i18n="typeProduct">제품 도입</option>
+                <option value="tech" data-i18n="typeTech">기술 이전</option>
+                <option value="cdmo" data-i18n="typeCdmo">CDMO 위탁 생산</option>
+                <option value="other" data-i18n="typeOther">기타</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="fMessage" data-i18n="formMessage">문의 내용</label>
+              <textarea id="fMessage" name="message" rows="5" data-i18n-ph="formMessagePh" placeholder="도입 규모, 일정, 요청 사항을 입력해 주세요." required></textarea>
+              <p class="field-err"></p>
+            </div>
+            <div class="field field-full">
+              <label class="check-row">
+                <input type="checkbox" id="fConsent" name="consent" />
+                <span data-i18n="formConsent">개인정보 수집·이용에 동의합니다. (데모: 전송·저장되지 않음)</span>
+              </label>
+              <p class="field-err"></p>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+              <span data-i18n="formSubmit">문의 접수하기</span>
+              <svg class="ic ic-sm"><use href="#i-send"/></svg>
+            </button>
+            <p class="form-hint" data-i18n="formHint">* 필수 항목</p>
+          </div>
+        </form>
+
+        <div class="form-success" id="formSuccess" hidden>
+          <span class="success-icon"><svg class="ic"><use href="#i-check-circle"/></svg></span>
+          <h3 data-i18n="successTitle">문의가 접수되었습니다.</h3>
+          <p data-i18n="successText">데모 페이지이므로 실제 전송은 되지 않았습니다. 접수된 내용은 상단의 ‘관리자 예시’에서 확인할 수 있습니다.</p>
+          <button type="button" class="btn btn-ghost btn-sm" id="newInquiryBtn" data-i18n="successAgain">새 문의 작성</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand-light" href="#home" aria-label="NOVEX Bio home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#16325B"/>
+          <path d="M10 22V10l12 12V10" fill="none" stroke="#14B8A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-word">NOVEX<span class="brand-sub">BIO</span></span>
+      </a>
+      <p data-i18n="footerDesc">정밀 바이오 소재와 진단 솔루션으로 더 나은 치료의 기준을 만듭니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#about" data-i18n="navAbout">회사소개</a>
+      <a href="#products" data-i18n="navProducts">제품·솔루션</a>
+      <a href="#rnd" data-i18n="navRnd">R&amp;D</a>
+      <a href="#quality" data-i18n="navQuality">품질·인증</a>
+      <a href="#contact" data-i18n="navContact">문의</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 NOVEX Bio (Sample). All rights reserved.</p>
+    <p data-i18n="footerNote">본 페이지는 위시켓 프로젝트 지원용 데모이며 모든 회사명·수치·제품 정보는 샘플입니다.</p>
+  </div>
+</footer>
+
+<!-- PRODUCT DETAIL DRAWER -->
+<div class="overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="productDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="drawer-head-tags">
+      <span class="pill pill-teal" id="drawerTag"></span>
+      <span class="drawer-code num" id="drawerCode"></span>
+    </div>
+    <button type="button" class="icon-btn" id="drawerClose" aria-label="Close">
+      <svg class="ic"><use href="#i-x"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <h2 class="drawer-title" id="drawerTitle"></h2>
+    <p class="drawer-desc" id="drawerDesc"></p>
+
+    <div class="drawer-section">
+      <h3 data-i18n="drawerSpecs">제품 사양</h3>
+      <dl class="spec-list" id="drawerSpecs"></dl>
+    </div>
+    <div class="drawer-section">
+      <h3 data-i18n="drawerFeatures">주요 특징</h3>
+      <ul class="feature-list" id="drawerFeatures"></ul>
+    </div>
+    <div class="drawer-section">
+      <h3 data-i18n="drawerApps">적용 분야</h3>
+      <div class="app-chips" id="drawerApps"></div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button type="button" class="btn btn-primary btn-lg drawer-cta" id="drawerInquiryBtn">
+      <span data-i18n="drawerInquiry">이 제품으로 문의하기</span>
+      <svg class="ic ic-sm"><use href="#i-arrow-right"/></svg>
+    </button>
+    <button type="button" class="btn btn-ghost btn-lg" id="drawerCloseBtn" data-i18n="drawerClose">닫기</button>
+  </div>
+</aside>
+
+<!-- ADMIN CMS PREVIEW MODAL -->
+<div class="modal-wrap" id="adminModal" aria-hidden="true">
+  <div class="modal-backdrop" id="adminBackdrop"></div>
+  <div class="modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="admin-head">
+      <div>
+        <div class="admin-title-row">
+          <h2 id="adminTitle" data-i18n="adminTitle">관리자 페이지 예시</h2>
+          <span class="pill pill-navy">Admin CMS Preview</span>
+        </div>
+        <p class="admin-sub" data-i18n="adminSub">실제 데이터가 아닌 데모 화면입니다. 문의 상태 변경과 제품 노출 설정이 바로 반영됩니다.</p>
+      </div>
+      <button type="button" class="icon-btn" id="adminClose" aria-label="Close">
+        <svg class="ic"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <div class="admin-tabs" role="tablist">
+      <button type="button" class="admin-tab is-active" data-tab="inq" role="tab" aria-selected="true">
+        <span data-i18n="adminTabInq">문의 관리</span>
+        <span class="tab-count num" id="inqCount">0</span>
+      </button>
+      <button type="button" class="admin-tab" data-tab="prod" role="tab" aria-selected="false">
+        <span data-i18n="adminTabProd">제품 관리</span>
+        <span class="tab-count num" id="prodCount">0</span>
+      </button>
+    </div>
+
+    <!-- Inquiries panel -->
+    <div class="admin-body" id="adminPanelInq">
+      <div class="admin-toolbar">
+        <div class="search-box">
+          <svg class="ic ic-sm"><use href="#i-search"/></svg>
+          <input type="text" id="inqSearch" data-i18n-ph="adminSearchPh" placeholder="회사명·담당자 검색" aria-label="Search inquiries" />
+        </div>
+        <select id="inqStatusFilter" class="select-sm" aria-label="Filter status">
+          <option value="all" data-i18n="adminFilterAll">전체 상태</option>
+          <option value="new" data-i18n="statusNew">신규</option>
+          <option value="checking" data-i18n="statusChecking">확인중</option>
+          <option value="done" data-i18n="statusDone">답변완료</option>
+        </select>
+        <span class="toolbar-note" data-i18n="adminInqNote">상태·검색·정렬 동작 예시</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="inqTable">
+          <thead>
+            <tr>
+              <th class="sortable" data-sort="date"><button type="button" class="th-btn"><span data-i18n="colDate">접수일</span><svg class="ic ic-xs"><use href="#i-sort"/></svg></button></th>
+              <th class="sortable" data-sort="company"><button type="button" class="th-btn"><span data-i18n="colCompany">회사 / 담당자</span><svg class="ic ic-xs"><use href="#i-sort"/></svg></button></th>
+              <th class="sortable" data-sort="product"><button type="button" class="th-btn"><span data-i18n="colProduct">관심 제품</span><svg class="ic ic-xs"><use href="#i-sort"/></svg></button></th>
+              <th class="sortable" data-sort="type"><button type="button" class="th-btn"><span data-i18n="colType">문의 유형</span><svg class="ic ic-xs"><use href="#i-sort"/></svg></button></th>
+              <th class="sortable" data-sort="status"><button type="button" class="th-btn"><span data-i18n="colStatus">상태</span><svg class="ic ic-xs"><use href="#i-sort"/></svg></button></th>
+            </tr>
+          </thead>
+          <tbody id="inqBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Products panel -->
+    <div class="admin-body" id="adminPanelProd" hidden>
+      <div class="admin-toolbar">
+        <span class="toolbar-note" data-i18n="adminProdNote">노출 상태를 바꾸면 메인 페이지의 제품 카탈로그에 바로 반영됩니다.</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th><span data-i18n="colCode">코드</span></th>
+              <th><span data-i18n="colName">제품명</span></th>
+              <th><span data-i18n="colCategory">카테고리</span></th>
+              <th class="th-right"><span data-i18n="colVisible">노출</span></th>
+            </tr>
+          </thead>
+          <tbody id="prodBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg class="ic ic-sm toast-ic"><use href="#i-check-circle"/></svg>
+  <span id="toastText"></span>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
