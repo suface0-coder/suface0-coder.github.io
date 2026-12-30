@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>시청자 참여형 보스 레이드 게이지 — 인터랙티브 데모</title>
+  <meta name="description" content="視聴者参加型 ボス討伐ゲージ — OBS 오버레이 인터랙티브 체험 데모. 시청자 채팅·좋아요·첫 방문·슈퍼챗으로 미니 보스를 격파하는 스트림 게이지." />
+  <meta name="theme-color" content="#070A10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1018'/%3E%3Cg fill='none' stroke='%2334D399' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='8.5'/%3E%3Cpath d='M16 3v5M16 24v5M3 16h5M24 16h5'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%2334D399'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+<!-- UI icon sprite (stroke icons, no emoji) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M2.5 7.5 6 11l6-7 6 7 3.5-3.5L19.5 19h-15L2.5 7.5Z"/><path d="M5 22h14"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 8 3 4 3-4"/><path d="M12 12v5"/><path d="M9 13h6"/><path d="M9 16h6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+<div class="app" id="app" data-theme="slime">
+
+  <!-- ======================= TOP BAR ======================= -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="10.5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M16 1.5v5.5M16 25v5.5M1.5 16H7M25 16h5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="4.2" fill="currentColor"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1 data-i18n="appTitle">시청자 참여형 보스 레이드 게이지</h1>
+        <p data-i18n="appSub">視聴者参加型 ボス討伐ゲージ · OBS 오버레이 인터랙티브 데모</p>
+      </div>
+    </div>
+    <span class="demo-pill"><i class="dot" aria-hidden="true"></i>DEMO</span>
+  </header>
+
+  <!-- ======================= STAGE ======================= -->
+  <section class="stage-card" aria-label="OBS overlay preview">
+    <div class="stage-head">
+      <div class="stage-head-title">
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#i-monitor"/></svg>
+        <span data-i18n="stagePreview">오버레이 미리보기</span>
+        <span class="res-chip">1920 × 1080</span>
+      </div>
+      <div class="seg seg-bg" id="bgSeg" role="group" aria-label="Stage background">
+        <button type="button" class="seg-btn is-active" data-bg="game" aria-pressed="true">
+          <svg class="ic ic-xs" aria-hidden="true"><use href="#i-monitor"/></svg>
+          <span data-i18n="bgGame">게임 화면</span>
+        </button>
+        <button type="button" class="seg-btn" data-bg="check" aria-pressed="false">
+          <svg class="ic ic-xs" aria-hidden="true"><use href="#i-grid"/></svg>
+          <span data-i18n="bgCheck">투명 체크</span>
+        </button>
+        <button type="button" class="seg-btn" data-bg="light" aria-pressed="false">
+          <svg class="ic ic-xs" aria-hidden="true"><use href="#i-sun"/></svg>
+          <span data-i18n="bgLight">라이트 배경</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage" data-bg="game" data-theme="slime">
+
+      <!-- background layers -->
+      <div class="stage-bg bg-game" aria-hidden="true">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#060B14"/>
+              <stop offset="0.55" stop-color="#0E1A2C"/>
+              <stop offset="1" stop-color="#1C2C44"/>
+            </linearGradient>
+            <radialGradient id="bgMoonGlow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#E2E8F0" stop-opacity="0.30"/>
+              <stop offset="1" stop-color="#E2E8F0" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="bgMoon" cx="0.42" cy="0.38" r="0.68">
+              <stop offset="0" stop-color="#F8FAFC"/>
+              <stop offset="0.7" stop-color="#CBD5E1"/>
+              <stop offset="1" stop-color="#94A3B8"/>
+            </radialGradient>
+            <linearGradient id="bgFar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1E3048"/>
+              <stop offset="1" stop-color="#0C1626"/>
+            </linearGradient>
+            <linearGradient id="bgNear" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0E1A2B"/>
+              <stop offset="1" stop-color="#05090F"/>
+            </linearGradient>
+            <linearGradient id="bgFog" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#94A3B8" stop-opacity="0"/>
+              <stop offset="0.55" stop-color="#94A3B8" stop-opacity="0.13"/>
+              <stop offset="1" stop-color="#94A3B8" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#bgSky)"/>
+          <!-- stars -->
+          <g fill="#E2E8F0">
+            <circle cx="140" cy="120" r="2" opacity="0.7"/><circle cx="318" cy="76" r="1.5" opacity="0.5"/>
+            <circle cx="452" cy="168" r="2.2" opacity="0.6"/><circle cx="610" cy="90" r="1.5" opacity="0.45"/>
+            <circle cx="760" cy="150" r="2" opacity="0.6"/><circle cx="905" cy="70" r="1.4" opacity="0.5"/>
+            <circle cx="1040" cy="190" r="2" opacity="0.55"/><circle cx="1170" cy="110" r="1.6" opacity="0.5"/>
+            <circle cx="1310" cy="60" r="2" opacity="0.65"/><circle cx="1405" cy="175" r="1.5" opacity="0.5"/>
+            <circle cx="1740" cy="80" r="2" opacity="0.7"/><circle cx="1830" cy="300" r="1.8" opacity="0.55"/>
+            <circle cx="1680" cy="360" r="1.4" opacity="0.45"/><circle cx="1240" cy="300" r="1.6" opacity="0.45"/>
+            <circle cx="560" cy="300" r="1.6" opacity="0.4"/><circle cx="220" cy="300" r="1.8" opacity="0.45"/>
+            <circle cx="820" cy="330" r="1.3" opacity="0.35"/><circle cx="190" cy="440" r="1.5" opacity="0.35"/>
+          </g>
+          <!-- moon -->
+          <circle cx="1545" cy="220" r="215" fill="url(#bgMoonGlow)"/>
+          <circle cx="1545" cy="220" r="78" fill="url(#bgMoon)"/>
+          <circle cx="1520" cy="196" r="14" fill="#94A3B8" opacity="0.35"/>
+          <circle cx="1568" cy="240" r="10" fill="#94A3B8" opacity="0.3"/>
+          <circle cx="1538" cy="248" r="6" fill="#94A3B8" opacity="0.3"/>
+          <!-- clouds -->
+          <g fill="#CBD5E1" opacity="0.07">
+            <ellipse cx="1430" cy="304" rx="240" ry="18"/>
+            <ellipse cx="1660" cy="150" rx="170" ry="12"/>
+            <ellipse cx="360" cy="232" rx="270" ry="16"/>
+          </g>
+          <!-- far mountains -->
+          <path d="M0 640 L170 520 L330 610 L520 460 L700 585 L900 495 L1080 608 L1290 510 L1500 600 L1710 535 L1920 615 L1920 1080 L0 1080 Z" fill="url(#bgFar)"/>
+          <!-- castle silhouette -->
+          <g fill="#0A1322">
+            <rect x="300" y="505" width="30" height="82"/><path d="M294 505 L315 476 L336 505 Z"/>
+            <rect x="336" y="530" width="72" height="60"/>
+            <rect x="414" y="492" width="28" height="98"/><path d="M408 492 L428 460 L448 492 Z"/>
+            <rect x="368" y="486" width="22" height="48"/><path d="M363 486 L379 460 L395 486 Z"/>
+          </g>
+          <g fill="#FBBF24" opacity="0.75">
+            <rect x="352" y="550" width="5" height="10"/><rect x="380" y="550" width="5" height="10"/>
+            <rect x="424" y="534" width="5" height="10"/><rect x="377" y="504" width="4" height="8"/>
+          </g>
+          <!-- near mountains -->
+          <path d="M0 770 L230 650 L430 735 L650 610 L880 745 L1110 665 L1370 770 L1620 680 L1920 770 L1920 1080 L0 1080 Z" fill="url(#bgNear)"/>
+          <!-- pines -->
+          <g fill="#04080F">
+            <path d="M92 1080 L92 880 L40 962 L68 962 L26 1022 L62 1022 L14 1080 Z"/>
+            <path d="M150 1080 L150 930 L112 990 L132 990 L102 1036 L128 1036 L94 1080 Z" opacity="0.9"/>
+            <path d="M1858 1080 L1858 862 L1804 950 L1834 950 L1788 1016 L1826 1016 L1770 1080 Z"/>
+            <path d="M1796 1080 L1796 940 L1756 1000 L1778 1000 L1744 1046 L1772 1046 L1734 1080 Z" opacity="0.9"/>
+          </g>
+          <!-- fog band -->
+          <rect x="0" y="700" width="1920" height="250" fill="url(#bgFog)"/>
+          <!-- foreground -->
+          <path d="M0 904 C400 864 900 884 1920 842 L1920 1080 L0 1080 Z" fill="#03060B" opacity="0.85"/>
+        </svg>
+        <div class="game-embers"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="stage-bg bg-check" aria-hidden="true"></div>
+      <div class="stage-bg bg-light" aria-hidden="true"></div>
+      <div class="stage-bg bg-vignette" aria-hidden="true"></div>
+
+      <!-- FX canvas (hit sparks / defeat explosion) -->
+      <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+
+      <!-- OBS crop marks -->
+      <i class="crop crop-tl" aria-hidden="true"></i><i class="crop crop-tr" aria-hidden="true"></i>
+      <i class="crop crop-bl" aria-hidden="true"></i><i class="crop crop-br" aria-hidden="true"></i>
+
+      <!-- overlay HUD -->
+      <div class="hud">
+
+        <div class="feed-wrap" id="feedWrap">
+          <div class="feed-title"><i class="live-dot" aria-hidden="true"></i><span data-i18n="liveFeed">실시간 반응</span></div>
+          <ul class="feed" id="feed"></ul>
+        </div>
+
+        <div class="top3" id="top3">
+          <div class="top3-head">
+            <svg class="ic ic-xs" aria-hidden="true"><use href="#i-crown"/></svg>
+            <span data-i18n="top3">기여도 TOP 3</span>
+          </div>
+          <ol class="top3-list" id="top3List"></ol>
+        </div>
+
+        <div class="mvp-banner" id="mvpBanner" aria-hidden="true">
+          <svg class="ic ic-xs" aria-hidden="true"><use href="#i-crown"/></svg>
+          <span class="mvp-banner-tag">MVP</span>
+          <span class="mvp-banner-name" id="mvpBannerName"></span>
+        </div>
+
+        <div class="boss-zone">
+          <div class="boss-slot" id="bossSlot">
+            <div class="boss" id="boss">
+
+              <!-- ============ BOSS ART 1 : SLIME KING ============ -->
+              <svg class="boss-fig" data-fig="slime" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Slime King">
+                <defs>
+                  <linearGradient id="skBody" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#B9FCE4"/>
+                    <stop offset="0.42" stop-color="#52DDA4"/>
+                    <stop offset="0.8" stop-color="#10B981"/>
+                    <stop offset="1" stop-color="#047857"/>
+                  </linearGradient>
+                  <radialGradient id="skSheen" cx="0.5" cy="0.32" r="0.62">
+                    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.5"/>
+                    <stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0.08"/>
+                    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="skCrown" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#FEF08A"/>
+                    <stop offset="0.5" stop-color="#FBBF24"/>
+                    <stop offset="1" stop-color="#B45309"/>
+                  </linearGradient>
+                  <linearGradient id="skCrownBand" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#F59E0B"/>
+                    <stop offset="1" stop-color="#92400E"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="200" cy="356" rx="132" ry="20" fill="#022C22" opacity="0.55"/>
+                <path d="M66 296 C62 222 116 152 200 148 C284 152 338 222 334 296 C332 332 296 352 200 356 C104 352 68 332 66 296 Z" fill="url(#skBody)" stroke="#065F46" stroke-width="3" stroke-opacity="0.5"/>
+                <path d="M66 296 C62 222 116 152 200 148 C284 152 338 222 334 296 C332 332 296 352 200 356 C104 352 68 332 66 296 Z" fill="url(#skSheen)"/>
+                <path d="M82 320 C110 352 158 360 200 360 C242 360 290 352 318 320 C300 350 258 362 200 362 C142 362 100 350 82 320 Z" fill="#064E3B" opacity="0.45"/>
+                <ellipse cx="86" cy="366" rx="13" ry="8" fill="#0EA97A"/><ellipse cx="90" cy="361" rx="11" ry="7" fill="#34D399"/>
+                <ellipse cx="316" cy="360" rx="10" ry="6" fill="#0EA97A"/><ellipse cx="319" cy="356" rx="8" ry="5" fill="#34D399"/>
+                <g class="sk-bubbles" fill="#FFFFFF">
+                  <circle cx="124" cy="304" r="9" opacity="0.13"/>
+                  <circle cx="276" cy="296" r="12" opacity="0.10"/>
+                  <circle cx="252" cy="332" r="5" opacity="0.14"/>
+                  <circle cx="148" cy="330" r="4" opacity="0.12"/>
+                </g>
+                <ellipse cx="142" cy="204" rx="30" ry="13" transform="rotate(-30 142 204)" fill="#FFFFFF" opacity="0.55"/>
+                <circle cx="112" cy="238" r="8" fill="#FFFFFF" opacity="0.38"/>
+                <circle cx="100" cy="262" r="4" fill="#FFFFFF" opacity="0.3"/>
+                <g class="sk-crown">
+                  <path d="M132 158 L118 92 L158 122 L200 76 L242 122 L282 92 L268 158 Z" fill="url(#skCrown)" stroke="#78350F" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M140 148 L130 106 L160 130 L200 90 L240 130 L270 106 L260 148" fill="none" stroke="#FEF9C3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+                  <rect x="130" y="150" width="140" height="22" rx="9" fill="url(#skCrownBand)" stroke="#78350F" stroke-width="4"/>
+                  <circle cx="118" cy="92" r="8" fill="#FDE68A" stroke="#92400E" stroke-width="3"/>
+                  <circle cx="200" cy="76" r="10" fill="#FDE68A" stroke="#92400E" stroke-width="3"/>
+                  <circle cx="282" cy="92" r="8" fill="#FDE68A" stroke="#92400E" stroke-width="3"/>
+                  <circle cx="200" cy="161" r="9" fill="#F43F5E" stroke="#FEF3C7" stroke-width="2.5"/>
+                  <circle cx="164" cy="161" r="6" fill="#38BDF8" stroke="#FEF3C7" stroke-width="2"/>
+                  <circle cx="236" cy="161" r="6" fill="#A78BFA" stroke="#FEF3C7" stroke-width="2"/>
+                  <circle cx="197" cy="158" r="2.5" fill="#FFFFFF"/>
+                </g>
+                <g class="sk-eyes">
+                  <ellipse cx="158" cy="256" rx="17" ry="21" fill="#043A2A"/>
+                  <ellipse cx="242" cy="256" rx="17" ry="21" fill="#043A2A"/>
+                  <circle cx="152" cy="248" r="6" fill="#FFFFFF"/>
+                  <circle cx="236" cy="248" r="6" fill="#FFFFFF"/>
+                  <circle cx="164" cy="263" r="2.6" fill="#FFFFFF" opacity="0.8"/>
+                  <circle cx="248" cy="263" r="2.6" fill="#FFFFFF" opacity="0.8"/>
+                </g>
+                <path d="M130 226 L184 238 L182 249 L128 237 Z" fill="#065F46"/>
+                <path d="M270 226 L216 238 L218 249 L272 237 Z" fill="#065F46"/>
+                <path d="M178 294 Q200 318 222 294 Q200 304 178 294 Z" fill="#043A2A"/>
+                <ellipse cx="200" cy="306" rx="9" ry="5.5" fill="#FB7185"/>
+                <path d="M185 296 L189 305 L194 297 Z" fill="#F8FAFC"/>
+                <path d="M206 297 L211 305 L215 296 Z" fill="#F8FAFC"/>
+                <g class="sk-sparkles" fill="#FEF3C7">
+                  <path d="M96 108 C98 116 100 118 108 120 C100 122 98 124 96 132 C94 124 92 122 84 120 C92 118 94 116 96 108 Z"/>
+                  <path d="M312 128 C313.5 134 315 135.5 321 137 C315 138.5 313.5 140 312 146 C310.5 140 309 138.5 303 137 C309 135.5 310.5 134 312 128 Z"/>
+                  <path d="M298 58 C299 63 300 64 305 65 C300 66 299 67 298 72 C297 67 296 66 291 65 C296 64 297 63 298 58 Z" opacity="0.9"/>
+                </g>
+              </svg>
+
+              <!-- ============ BOSS ART 2 : MECHA DRAGON ============ -->
+              <svg class="boss-fig" data-fig="dragon" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mecha Dragon">
+                <defs>
+                  <linearGradient id="mdSteel" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#93A5C1"/><stop offset="0.45" stop-color="#5B6D88"/><stop offset="1" stop-color="#2B374B"/>
+                  </linearGradient>
+                  <linearGradient id="mdSteelD" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#3C4B63"/><stop offset="1" stop-color="#18202E"/>
+                  </linearGradient>
+                  <linearGradient id="mdHorn" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#D7E0EE"/><stop offset="0.5" stop-color="#7C8DA8"/><stop offset="1" stop-color="#334155"/>
+                  </linearGradient>
+                  <linearGradient id="mdAcc" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#FEF08A"/><stop offset="0.5" stop-color="#FB923C"/><stop offset="1" stop-color="#EA580C"/>
+                  </linearGradient>
+                  <radialGradient id="mdCore" cx="0.5" cy="0.5" r="0.5">
+                    <stop offset="0" stop-color="#FFFBEB"/><stop offset="0.4" stop-color="#FDE047"/><stop offset="0.8" stop-color="#FB923C"/><stop offset="1" stop-color="#EA580C"/>
+                  </radialGradient>
+                  <filter id="mdBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+                </defs>
+                <path d="M88 300 L18 196 L52 244 L36 300 L98 336 Z" fill="#1E293B" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M312 300 L382 196 L348 244 L364 300 L302 336 Z" fill="#1E293B" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M136 142 L52 42 L114 78 L172 128 Z" fill="url(#mdHorn)" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M264 142 L348 42 L286 78 L228 128 Z" fill="url(#mdHorn)" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M66 58 L108 86" stroke="#FB923C" stroke-width="6" stroke-linecap="round"/>
+                <path d="M334 58 L292 86" stroke="#FB923C" stroke-width="6" stroke-linecap="round"/>
+                <path d="M168 306 L232 306 L252 356 L148 356 Z" fill="url(#mdSteelD)" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M22 400 L38 322 L108 288 L154 334 L148 400 Z" fill="url(#mdSteel)" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M378 400 L362 322 L292 288 L246 334 L252 400 Z" fill="url(#mdSteel)" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M52 340 L128 306" stroke="#FB923C" stroke-width="7" stroke-linecap="round" opacity="0.95"/>
+                <path d="M48 360 L132 322" stroke="#FB923C" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+                <path d="M348 340 L272 306" stroke="#FB923C" stroke-width="7" stroke-linecap="round" opacity="0.95"/>
+                <path d="M352 360 L268 322" stroke="#FB923C" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+                <circle cx="64" cy="340" r="5" fill="#C7D2E3" stroke="#0F172A" stroke-width="2"/>
+                <circle cx="336" cy="340" r="5" fill="#C7D2E3" stroke="#0F172A" stroke-width="2"/>
+                <path d="M100 212 L70 236 L86 280 L134 260 L118 230 Z" fill="url(#mdSteel)" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M300 212 L330 236 L314 280 L266 260 L282 230 Z" fill="url(#mdSteel)" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M86 252 L116 240" stroke="#FB923C" stroke-width="5" stroke-linecap="round"/>
+                <path d="M314 252 L284 240" stroke="#FB923C" stroke-width="5" stroke-linecap="round"/>
+                <path d="M116 162 L200 112 L284 162 L302 214 L256 246 L238 286 L162 286 L144 246 L98 214 Z" fill="url(#mdSteel)" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M180 124 L200 62 L220 124 Z" fill="url(#mdAcc)" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M200 74 L200 118" stroke="#FFF7ED" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                <path d="M162 156 L200 134 L238 156 L224 182 L176 182 Z" fill="#6D7F9C" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="182" cy="164" r="3.5" fill="#CBD5E1"/><circle cx="218" cy="164" r="3.5" fill="#CBD5E1"/>
+                <path d="M126 192 L182 184 L188 208 L134 214 Z" fill="#0B1220" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M274 192 L218 184 L212 208 L266 214 Z" fill="#0B1220" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+                <g class="md-eyes">
+                  <path d="M134 195 L176 189 L180 204 L141 209 Z" fill="#FB923C" filter="url(#mdBlur)"/>
+                  <path d="M266 195 L224 189 L220 204 L259 209 Z" fill="#FB923C" filter="url(#mdBlur)"/>
+                  <path d="M135 196 L176 190 L180 204 L141 208 Z" fill="url(#mdAcc)"/>
+                  <path d="M265 196 L224 190 L220 204 L259 208 Z" fill="url(#mdAcc)"/>
+                  <path d="M154 193 L161 193 L159 206 L152 206 Z" fill="#0B1220"/>
+                  <path d="M246 193 L239 193 L241 206 L248 206 Z" fill="#0B1220"/>
+                </g>
+                <path d="M186 196 L214 196 L218 236 L182 236 Z" fill="#7789A6" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="184" y="224" width="11" height="6" rx="3" fill="#0B1220"/>
+                <rect x="205" y="224" width="11" height="6" rx="3" fill="#0B1220"/>
+                <path d="M154 262 L246 262 L242 284 L158 284 Z" fill="#080F1B"/>
+                <g fill="#E2E8F0">
+                  <path d="M166 262 L173 276 L180 262 Z"/><path d="M186 262 L193 276 L200 262 Z"/>
+                  <path d="M206 262 L213 276 L220 262 Z"/><path d="M226 262 L233 276 L240 262 Z"/>
+                  <path d="M156 262 L161 288 L167 262 Z"/><path d="M244 262 L239 288 L233 262 Z"/>
+                </g>
+                <path d="M152 284 L248 284 L230 326 L170 326 Z" fill="url(#mdSteelD)" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M176 284 L183 274 L190 284 Z" fill="#CBD5E1"/><path d="M196 284 L203 274 L210 284 Z" fill="#CBD5E1"/><path d="M216 284 L223 274 L230 284 Z" fill="#CBD5E1"/>
+                <path d="M186 302 L214 302" stroke="#FB923C" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+                <circle cx="200" cy="344" r="34" fill="#0B1220" stroke="#334155" stroke-width="6"/>
+                <circle cx="200" cy="344" r="25" fill="none" stroke="#FB923C" stroke-width="3.5" opacity="0.9"/>
+                <circle cx="200" cy="344" r="18" fill="#FB923C" filter="url(#mdBlur)" class="md-core-glow"/>
+                <circle cx="200" cy="344" r="12" fill="url(#mdCore)" class="md-core"/>
+                <circle cx="196" cy="340" r="3.5" fill="#FFFFFF" opacity="0.9"/>
+                <path d="M148 356 C160 338 174 336 184 346" fill="none" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+                <path d="M252 356 C240 338 226 336 216 346" fill="none" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+                <g class="md-sparks" fill="#FDE047">
+                  <path d="M338 118 C340 126 342 128 350 130 C342 132 340 134 338 142 C336 134 334 132 326 130 C334 128 336 126 338 118 Z"/>
+                  <path d="M62 140 C63.5 146 65 147.5 71 149 C65 150.5 63.5 152 62 158 C60.5 152 59 150.5 53 149 C59 147.5 60.5 146 62 140 Z" opacity="0.9"/>
+                  <path d="M92 72 C93 77 94 78 99 79 C94 80 93 81 92 86 C91 81 90 80 85 79 C90 78 91 77 92 72 Z" opacity="0.8"/>
+                </g>
+              </svg>
+
+              <!-- ============ BOSS ART 3 : NEON GHOST ============ -->
+              <svg class="boss-fig" data-fig="ghost" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Neon Ghost">
+                <defs>
+                  <linearGradient id="ngBody" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#4338CA"/><stop offset="0.55" stop-color="#312E81"/><stop offset="1" stop-color="#1E1B4B"/>
+                  </linearGradient>
+                  <linearGradient id="ngLine" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#22D3EE"/><stop offset="0.5" stop-color="#A78BFA"/><stop offset="1" stop-color="#F472B6"/>
+                  </linearGradient>
+                  <radialGradient id="ngEye" cx="0.5" cy="0.5" r="0.5">
+                    <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#A5F3FC"/><stop offset="1" stop-color="#22D3EE"/>
+                  </radialGradient>
+                  <radialGradient id="ngAura" cx="0.5" cy="0.5" r="0.5">
+                    <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.35"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="ngVoid" cx="0.5" cy="0.42" r="0.6">
+                    <stop offset="0" stop-color="#4C1D95" stop-opacity="0.6"/><stop offset="1" stop-color="#0B0726" stop-opacity="0.95"/>
+                  </radialGradient>
+                  <filter id="ngBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+                </defs>
+                <circle cx="200" cy="216" r="180" fill="url(#ngAura)"/>
+                <path d="M200 78 C120 78 80 144 82 214 C83 252 85 288 96 318 C102 338 118 342 124 324 C130 306 144 302 152 320 C160 338 172 348 184 340 C192 334 195 324 200 316 C205 324 208 334 216 340 C228 348 240 338 248 320 C256 302 270 306 276 324 C282 342 298 338 304 318 C315 288 317 252 318 214 C320 144 280 78 200 78 Z" fill="url(#ngBody)"/>
+                <path d="M200 78 C120 78 80 144 82 214 C83 252 85 288 96 318 C102 338 118 342 124 324 C130 306 144 302 152 320 C160 338 172 348 184 340 C192 334 195 324 200 316 C205 324 208 334 216 340 C228 348 240 338 248 320 C256 302 270 306 276 324 C282 342 298 338 304 318 C315 288 317 252 318 214 C320 144 280 78 200 78 Z" fill="none" stroke="url(#ngLine)" stroke-width="11" filter="url(#ngBlur)" opacity="0.75"/>
+                <path d="M200 78 C120 78 80 144 82 214 C83 252 85 288 96 318 C102 338 118 342 124 324 C130 306 144 302 152 320 C160 338 172 348 184 340 C192 334 195 324 200 316 C205 324 208 334 216 340 C228 348 240 338 248 320 C256 302 270 306 276 324 C282 342 298 338 304 318 C315 288 317 252 318 214 C320 144 280 78 200 78 Z" fill="none" stroke="url(#ngLine)" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M108 148 C130 108 166 92 200 90" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.28"/>
+                <path d="M296 128 C308 146 314 166 316 188" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.12"/>
+                <ellipse cx="200" cy="208" rx="86" ry="92" fill="url(#ngVoid)" stroke="#A78BFA" stroke-width="2.5" stroke-opacity="0.45"/>
+                <g class="ng-tufts">
+                  <path d="M198 78 C190 56 204 44 196 26 C216 42 214 62 208 78 Z" fill="url(#ngLine)"/>
+                  <path d="M162 88 C150 70 160 58 150 42 C170 56 172 72 176 86 Z" fill="#7C3AED" opacity="0.9"/>
+                  <path d="M238 88 C250 70 240 58 250 42 C230 56 228 72 224 86 Z" fill="#DB2777" opacity="0.85"/>
+                </g>
+                <path d="M126 172 L184 184" stroke="#F472B6" stroke-width="6" stroke-linecap="round"/>
+                <path d="M274 172 L216 184" stroke="#F472B6" stroke-width="6" stroke-linecap="round"/>
+                <g class="ng-eyes">
+                  <path d="M130 206 C142 180 176 176 188 198 C178 222 144 226 130 206 Z" fill="#22D3EE" filter="url(#ngBlur)"/>
+                  <path d="M270 206 C258 180 224 176 212 198 C222 222 256 226 270 206 Z" fill="#22D3EE" filter="url(#ngBlur)"/>
+                  <path d="M134 204 C146 184 174 181 184 198 C175 217 147 220 134 204 Z" fill="url(#ngEye)"/>
+                  <path d="M266 204 C254 184 226 181 216 198 C225 217 253 220 266 204 Z" fill="url(#ngEye)"/>
+                  <ellipse cx="158" cy="198" rx="5" ry="12" fill="#0B0726"/>
+                  <ellipse cx="242" cy="198" rx="5" ry="12" fill="#0B0726"/>
+                </g>
+                <path d="M164 244 Q200 238 236 244 Q228 268 200 270 Q172 268 164 244 Z" fill="#0B0726" stroke="#A78BFA" stroke-width="3" stroke-linejoin="round"/>
+                <g fill="#E0E7FF">
+                  <path d="M176 244 L182 254 L188 244 Z"/><path d="M194 243 L200 255 L206 243 Z"/>
+                  <path d="M212 244 L218 254 L224 244 Z"/>
+                </g>
+                <g class="ng-hand-l">
+                  <path d="M56 252 C42 252 34 264 36 278 C38 294 52 302 66 296 C78 290 80 274 74 262 C70 254 64 252 56 252 Z" fill="#312E81" stroke="url(#ngLine)" stroke-width="4"/>
+                  <path d="M46 270 C50 264 58 262 64 266" fill="none" stroke="#A5F3FC" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                </g>
+                <g class="ng-hand-r">
+                  <path d="M344 252 C358 252 366 264 364 278 C362 294 348 302 334 296 C322 290 320 274 326 262 C330 254 336 252 344 252 Z" fill="#312E81" stroke="url(#ngLine)" stroke-width="4"/>
+                  <path d="M354 270 C350 264 342 262 336 266" fill="none" stroke="#A5F3FC" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                </g>
+                <circle class="ng-orb ng-orb-a" cx="52" cy="180" r="6" fill="#22D3EE"/>
+                <circle class="ng-orb ng-orb-b" cx="350" cy="206" r="5" fill="#F472B6"/>
+                <g fill="#C4B5FD" opacity="0.8">
+                  <circle cx="122" cy="266" r="2.5"/><circle cx="286" cy="252" r="3"/><circle cx="152" cy="306" r="2"/>
+                  <circle cx="248" cy="300" r="2.5"/><circle cx="268" cy="176" r="2"/>
+                </g>
+                <g class="ng-glitch">
+                  <rect x="74" y="274" width="30" height="4" rx="2" fill="#22D3EE" opacity="0.8"/>
+                  <rect x="296" y="168" width="28" height="4" rx="2" fill="#F472B6" opacity="0.8"/>
+                </g>
+              </svg>
+
+              <!-- custom uploaded image -->
+              <img class="boss-custom" id="bossCustom" alt="" hidden />
+            </div>
+          </div>
+        </div>
+
+        <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+
+        <div class="boss-hud">
+          <div class="boss-meta">
+            <div class="boss-id">
+              <span class="boss-lv num" id="bossLv">Lv.1</span>
+              <span class="boss-name" id="bossName">슬라임 킹</span>
+            </div>
+            <div class="hp-num num"><span id="hpNow">500</span><span class="hp-slash">/</span><span class="hp-max" id="hpMax">500</span></div>
+          </div>
+          <div class="hpbar" id="hpbar" role="progressbar" aria-label="Boss HP" aria-valuemin="0" aria-valuemax="500" aria-valuenow="500">
+            <div class="hp-ghost" id="hpGhost"></div>
+            <div class="hp-fill" id="hpFill"></div>
+            <div class="hp-gloss" aria-hidden="true"></div>
+            <div class="hp-ticks" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- hit / defeat flash -->
+      <div class="flash" id="flash" aria-hidden="true"></div>
+
+      <!-- DEFEATED / MVP screen -->
+      <div class="defeat" id="defeat" aria-hidden="true">
+        <div class="defeat-rays" aria-hidden="true"></div>
+        <div class="defeat-head">
+          <span class="defeat-word" id="defeatWord">DEFEATED!</span>
+        </div>
+        <div class="mvp-card">
+          <div class="mvp-crown" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M8 16 15 24l9-13 9 13 7-8-4 20H12L8 16Z" fill="#FDE68A" stroke="#B45309" stroke-width="2.4" stroke-linejoin="round"/>
+              <rect x="11" y="34" width="26" height="6" rx="3" fill="#F59E0B" stroke="#B45309" stroke-width="2.4"/>
+              <circle cx="24" cy="26" r="3" fill="#F43F5E"/>
+              <circle cx="16" cy="27" r="2" fill="#38BDF8"/><circle cx="32" cy="27" r="2" fill="#A78BFA"/>
+            </svg>
+          </div>
+          <div class="mvp-text">
+            <div class="mvp-label">MVP</div>
+            <div class="mvp-name" id="mvpName">—</div>
+            <div class="mvp-stat">
+              <span data-i18n="mvpTotal">총 데미지</span> <b class="num" id="mvpDmg">0</b>
+              <span class="dot-sep" aria-hidden="true"></span>
+              <span data-i18n="mvpShare">기여율</span> <b class="num" id="mvpShare">0%</b>
+            </div>
+          </div>
+        </div>
+        <div class="next-row">
+          <span class="next-label" id="nextLabel">다음 보스 Lv.2 등장</span>
+          <div class="next-bar"><i class="next-fill" id="nextFill"></i></div>
+        </div>
+      </div>
+
+      <div class="enter-toast" id="enterToast" aria-hidden="true"></div>
+      <div class="stage-tag" id="stageTag">게임 화면 (예시)</div>
+    </div>
+  </section>
+
+  <!-- ======================= CONTROL PANEL ======================= -->
+  <section class="panel" aria-label="Controls">
+    <div class="panel-top">
+      <div class="panel-top-text">
+        <h2 class="panel-title" data-i18n="panelTitle">체험 컨트롤</h2>
+        <p class="panel-hint" data-i18n="panelHint">버튼을 눌러 시청자 공격을 시뮬레이션해 보세요</p>
+      </div>
+      <div class="lang-seg" id="langSeg" role="group" aria-label="Language">
+        <button type="button" class="lang-btn is-active" data-lang="ko" aria-pressed="true">한국어</button>
+        <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日本語</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="sec-head">
+        <span class="sec-title" data-i18n="secAttack">공격 시뮬레이션</span>
+        <span class="sec-hint" data-i18n="secAttackHint">클릭 1회 = 시청자 1명의 반응</span>
+      </div>
+      <div class="atk-grid" id="atkGrid">
+        <button type="button" class="atk atk--chat" data-atk="chat">
+          <span class="atk-icon" aria-hidden="true"><svg class="ic"><use href="#i-chat"/></svg></span>
+          <span class="atk-main"><span class="atk-name" data-i18n="btnChat">일반 채팅</span><span class="atk-sub" data-i18n="btnChatSub">채팅 1건</span></span>
+          <span class="atk-dmg num">-5</span>
+        </button>
+        <button type="button" class="atk atk--like" data-atk="like">
+          <span class="atk-icon" aria-hidden="true"><svg class="ic"><use href="#i-heart"/></svg></span>
+          <span class="atk-main"><span class="atk-name" data-i18n="btnLike">좋아요 / 草</span><span class="atk-sub" data-i18n="btnLikeSub">좋아요 · 반응</span></span>
+          <span class="atk-dmg num">-15</span>
+        </button>
+        <button type="button" class="atk atk--first" data-atk="first">
+          <span class="atk-icon" aria-hidden="true"><svg class="ic"><use href="#i-user-plus"/></svg></span>
+          <span class="atk-main"><span class="atk-name" data-i18n="btnFirst">첫 방문</span><span class="atk-sub" data-i18n="btnFirstSub">첫 방문 인사</span></span>
+          <span class="atk-dmg num">-30</span>
+        </button>
+        <button type="button" class="atk atk--super" data-atk="super">
+          <span class="atk-icon" aria-hidden="true"><svg class="ic"><use href="#i-coin"/></svg></span>
+          <span class="atk-main"><span class="atk-name" data-i18n="btnSuper">슈퍼챗</span><span class="atk-sub" data-i18n="btnSuperSub">¥500 슈퍼챗</span></span>
+          <span class="atk-dmg num">-150</span>
+        </button>
+        <button type="button" class="atk atk--combo" data-atk="combo">
+          <span class="atk-icon" aria-hidden="true"><svg class="ic"><use href="#i-zap"/></svg></span>
+          <span class="atk-main"><span class="atk-name" data-i18n="btnCombo">연타 테스트</span><span class="atk-sub" data-i18n="btnComboSub">자동 10회</span></span>
+          <span class="atk-dmg num">-50</span>
+        </button>
+        <button type="button" class="atk atk--reset" data-atk="reset">
+          <span class="atk-icon" aria-hidden="true"><svg class="ic"><use href="#i-reset"/></svg></span>
+          <span class="atk-main"><span class="atk-name" data-i18n="btnReset">리셋</span><span class="atk-sub" data-i18n="btnResetSub">Lv.1부터</span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="sec-head">
+        <span class="sec-title" data-i18n="secTheme">보스 테마</span>
+      </div>
+      <div class="themes" id="themes">
+        <button type="button" class="theme-card is-active" data-theme="slime" aria-pressed="true">
+          <span class="theme-thumb theme-thumb--slime" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M8 34C6 22 14 12 24 12s18 10 16 22c-1.5 6-6.5 8-16 8S9.5 40 8 34Z" fill="#34D399"/>
+              <path d="M14 30c0-7 4.5-12 10-12s10 5 10 12" fill="none" stroke="#A7F3D0" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+              <path d="M16 13 14 5l5 3 5-6 5 6 5-3-2 8Z" fill="#FBBF24" stroke="#B45309" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="19" cy="28" r="2.6" fill="#053B2B"/><circle cx="29" cy="28" r="2.6" fill="#053B2B"/>
+              <path d="M21 34c1.5 1.6 4.5 1.6 6 0" fill="none" stroke="#053B2B" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="theme-info">
+            <span class="theme-name" data-i18n="thSlime">슬라임 킹</span>
+            <span class="theme-tag" data-i18n="thSlimeTag">초급 보스</span>
+          </span>
+          <span class="theme-check" aria-hidden="true"><svg class="ic ic-xs"><use href="#i-check"/></svg></span>
+        </button>
+        <button type="button" class="theme-card" data-theme="dragon" aria-pressed="false">
+          <span class="theme-thumb theme-thumb--dragon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M15 18 8 5l7 5 9-3 9 3 7-5-7 13" fill="#7C8DA8" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M13 17h22l5 9-6 6-3 9H17l-3-9-6-6 5-9Z" fill="#64748B" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M16 23l8-2 1 5-8 2-1-5Zm16 0-8-2-1 5 8 2 1-5Z" fill="#FB923C"/>
+              <circle cx="24" cy="36" r="4.5" fill="#FDE047"/><circle cx="24" cy="36" r="2" fill="#FFF7ED"/>
+            </svg>
+          </span>
+          <span class="theme-info">
+            <span class="theme-name" data-i18n="thDragon">메카 드래곤</span>
+            <span class="theme-tag" data-i18n="thDragonTag">중급 보스</span>
+          </span>
+          <span class="theme-check" aria-hidden="true"><svg class="ic ic-xs"><use href="#i-check"/></svg></span>
+        </button>
+        <button type="button" class="theme-card" data-theme="ghost" aria-pressed="false">
+          <span class="theme-thumb theme-thumb--ghost" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M24 6C14 6 9 14 9 23c0 4 0 8 2 12 1-3 3-4 5-1 1 3 3 4 5 1 1 3 3 5 3 2 0-1 2-1 2 2 0 3 2 1 3-2 2 3 4 2 5-1 2-3 4-2 5 1 2-4 2-8 2-12 0-9-5-17-15-17Z" fill="#4338CA" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M16 23c2-3 6-3 8 0-2 3-6 3-8 0Zm16 0c-2-3-6-3-8 0 2 3 6 3 8 0Z" fill="#67E8F9"/>
+            </svg>
+          </span>
+          <span class="theme-info">
+            <span class="theme-name" data-i18n="thGhost">네온 고스트</span>
+            <span class="theme-tag" data-i18n="thGhostTag">상급 보스</span>
+          </span>
+          <span class="theme-check" aria-hidden="true"><svg class="ic ic-xs"><use href="#i-check"/></svg></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="sec-head">
+        <span class="sec-title" data-i18n="secUpload">커스텀 이미지 업로드</span>
+        <span class="sec-hint" data-i18n="secUploadHint">완전판 기능 미리보기</span>
+      </div>
+      <div class="upload" id="upload">
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" hidden />
+        <button type="button" class="upload-slot" id="uploadBtn">
+          <span class="upload-ic" aria-hidden="true"><svg class="ic"><use href="#i-upload"/></svg></span>
+          <span class="upload-text">
+            <span class="upload-title" data-i18n="uploadTitle">보스 캐릭터 교체</span>
+            <span class="upload-desc" id="uploadDesc" data-i18n="uploadDesc">PNG · JPG · WebP · GIF · SVG</span>
+          </span>
+          <span class="upload-cta" data-i18n="uploadPick">이미지 선택</span>
+        </button>
+        <div class="upload-preview" id="uploadPreview" hidden>
+          <span class="upload-thumb"><img id="uploadThumb" alt="" /></span>
+          <span class="upload-meta">
+            <span class="upload-active"><i class="dot" aria-hidden="true"></i><span data-i18n="uploadActive">적용 중</span></span>
+            <span class="upload-file" id="uploadFileName">—</span>
+          </span>
+          <button type="button" class="upload-clear" id="uploadClear">
+            <svg class="ic ic-xs" aria-hidden="true"><use href="#i-x"/></svg>
+            <span data-i18n="uploadClear">해제</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footnote">
+    <p data-i18n="footnote">체험용 데모입니다. 누른 기록과 업로드한 이미지는 저장·전송되지 않으며 외부 추적도 없습니다.</p>
+  </footer>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
