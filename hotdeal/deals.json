@@ -1,1838 +1,3931 @@
 {
- "updated_at": "2026-12-21T19:42:00+09:00",
- "disclosure": "이 페이지는 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+ "updated_at": "2026-12-30T03:05:35+09:00",
+ "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
  "category_labels": {
+  "jachwi": "🏠 자취백과",
   "food": "🍜 식품·간식",
+  "drink": "☕ 생수·음료",
   "health": "🥗 건강·영양",
-  "drink": "☕ 음료·커피",
-  "living": "🧻 생활·세제",
-  "beauty": "💄 뷰티·헤어",
-  "home": "🏠 주방·생활용품"
+  "living": "🧻 생활용품",
+  "cleaning": "🧹 청소용품",
+  "kitchen": "🍳 주방용품",
+  "beauty": "💄 뷰티",
+  "appliance": "🔌 가전",
+  "baby": "🍼 유아",
+  "pet": "🐾 반려동물",
+  "fashion": "👟 패션잡화",
+  "stationery": "✏️ 문구·사무"
  },
  "deals": [
   {
-   "id": "1776162009",
-   "name": "베네틴 플랜트 프로틴 쉐이크 아이솔레이트 초코맛, 2kg, 1개",
-   "category": "health",
+   "id": "jSPvy7wzp6",
+   "name": "OMIIYA 유선 키보드, 블랙",
+   "category": "appliance",
    "featured": true,
-   "price": 24800,
-   "original_price": 53000,
-   "discount": 53,
-   "unit_price": "100g당 1,240원",
-   "rating": 4.8,
-   "reviews": 1748,
-   "tags": [
-    "베스트 2위"
-   ],
-   "image": "images/1776162009.jpg",
-   "url": "https://toss.shopping/_m/ZXmuTbXr"
-  },
-  {
-   "id": "1157385337",
-   "name": "페페브루노 엑스트라버진 올리브오일, 250ml, 4개",
-   "category": "food",
-   "featured": false,
-   "price": 17000,
-   "original_price": 59600,
-   "discount": 71,
-   "unit_price": "100ml당 1,700원",
-   "rating": 4.7,
-   "reviews": 2478,
-   "tags": [
-    "베스트 8위"
-   ],
-   "image": "images/1157385337.jpg",
-   "url": "https://toss.shopping/_m/ZT3BKkLB"
-  },
-  {
-   "id": "2637055651",
-   "name": "예진원 ABC주스, 80ml, 35개",
-   "category": "drink",
-   "featured": false,
-   "price": 8500,
-   "original_price": 19900,
-   "discount": 57,
-   "unit_price": "팩당 243원",
-   "rating": 4.7,
-   "reviews": 22060,
-   "tags": [
-    "베스트 5위"
-   ],
-   "image": "images/2637055651.jpg",
-   "url": "https://toss.shopping/_m/DARTrz0D"
-  },
-  {
-   "id": "106743493",
-   "name": "할리스 블랙아리아 아메리카노, 550ml, 24개",
-   "category": "drink",
-   "featured": false,
-   "price": 21700,
-   "original_price": 76800,
-   "discount": 71,
-   "unit_price": "병당 904원",
-   "rating": 4.8,
-   "reviews": 1696,
-   "tags": [
-    "베스트 4위"
-   ],
-   "image": "images/106743493.jpg",
-   "url": "https://toss.shopping/_m/Vs5leV2a"
-  },
-  {
-   "id": "2363230809",
-   "name": "빌리스홈 퍼팩트 클린 실내건조 캡슐세제, 라벤더, 8g, 200개입, 1팩",
-   "category": "living",
-   "featured": false,
-   "price": 8000,
-   "original_price": 20000,
-   "discount": 60,
-   "unit_price": "캡슐당 40원",
-   "rating": 4.7,
-   "reviews": 10088,
-   "tags": [
-    "베스트 11위"
-   ],
-   "image": "images/2363230809.jpg",
-   "url": "https://toss.shopping/_m/V9i4y58f"
-  },
-  {
-   "id": "39181651",
-   "name": "소소락 우리쌀 일반미 쌀떡국떡, 1kg, 3개",
-   "category": "food",
-   "featured": false,
-   "price": 9900,
-   "original_price": 20900,
-   "discount": 52,
-   "unit_price": "100g당 330원",
-   "rating": 4.5,
-   "reviews": 6452,
-   "tags": [
-    "베스트 5위"
-   ],
-   "image": "images/39181651.jpg",
-   "url": "https://toss.shopping/_m/hHSVs2i1"
-  },
-  {
-   "id": "366071583",
-   "name": "맥스 앤 맥스 전자레인지 라면 용기, 아이보리 1L 1개 + 올리브그린 1L 1개 + 뚜껑, 2개",
-   "category": "home",
-   "featured": false,
-   "price": 5900,
-   "original_price": 18900,
-   "discount": 68,
-   "unit_price": "개당 2,950원",
-   "rating": 4.5,
-   "reviews": 12370,
-   "tags": [
-    "베스트 11위"
-   ],
-   "image": "images/366071583.jpg",
-   "url": "https://toss.shopping/_m/fCxkBSyh"
-  },
-  {
-   "id": "13017669",
-   "name": "베베앙 시그니처 물티슈 캡형, 100매, 10팩",
-   "category": "living",
-   "featured": false,
-   "price": 9900,
-   "original_price": 22300,
-   "discount": 55,
-   "unit_price": "1매당 10원",
-   "rating": 4.8,
-   "reviews": 20205,
-   "tags": [
-    "베스트 1위"
-   ],
-   "image": "images/13017669.jpg",
-   "url": "https://toss.shopping/_m/DcRwWqNv"
-  },
-  {
-   "id": "675441533",
-   "name": "고기중독 통삼겹살, 2kg, 1개",
-   "category": "food",
-   "featured": false,
-   "price": 16900,
-   "original_price": 49900,
-   "discount": 66,
-   "unit_price": "100g당 845원",
-   "rating": 4.4,
-   "reviews": 4281,
-   "tags": [
-    "베스트 8위"
-   ],
-   "image": "images/675441533.jpg",
-   "url": "https://toss.shopping/_m/zwNS9qx"
-  },
-  {
-   "id": "2702170953",
-   "name": "프로프룻 제주 노지 감귤, 최대15brix, 10kg, 1박스",
-   "category": "food",
-   "featured": false,
-   "price": 10900,
-   "original_price": 59900,
-   "discount": 81,
-   "unit_price": "100g당 109원",
-   "rating": 4.2,
-   "reviews": 1496,
-   "tags": [],
-   "image": "images/2702170953.jpg",
-   "url": "https://toss.shopping/_m/xl50SEHw"
-  },
-  {
-   "id": "143172587",
-   "name": "메르헨트 마이크로 미셀라 딥 클렌징폼, 230ml, 4개",
-   "category": "beauty",
-   "featured": false,
-   "price": 9900,
-   "original_price": 40000,
-   "discount": 75,
-   "unit_price": "개당 2,475원",
-   "rating": 4.6,
-   "reviews": 2401,
-   "tags": [
-    "베스트 7위"
-   ],
-   "image": "images/143172587.jpg",
-   "url": "https://toss.shopping/_m/TRk6VyH2"
-  },
-  {
-   "id": "446375191",
-   "name": "맛꾼 구운란, 대란, 30구, 1개",
-   "category": "food",
-   "featured": false,
-   "price": 10000,
-   "original_price": 19900,
-   "discount": 49,
-   "unit_price": "구당 333원",
-   "rating": 4.7,
-   "reviews": 22988,
-   "tags": [
-    "베스트 1위"
-   ],
-   "image": "images/446375191.jpg",
-   "url": "https://toss.shopping/_m/FPuFXkmu"
-  },
-  {
-   "id": "1239471885",
-   "name": "맛꾼 메추리알 장조림, 1kg, 2개",
-   "category": "food",
-   "featured": false,
-   "price": 12400,
-   "original_price": 20000,
-   "discount": 38,
-   "unit_price": "개당 6,200원",
-   "rating": 4.6,
-   "reviews": 16795,
-   "tags": [
-    "베스트 3위"
-   ],
-   "image": "images/1239471885.jpg",
-   "url": "https://toss.shopping/_m/Djoqb2Mq"
-  },
-  {
-   "id": "1112440899",
-   "name": "숨 시그니처 물티슈, 63gsm, 70매, 10팩",
-   "category": "living",
-   "featured": false,
-   "price": 8490,
-   "original_price": 14900,
-   "discount": 43,
-   "unit_price": "팩당 849원",
-   "rating": 4.7,
-   "reviews": 5432,
-   "tags": [
-    "베스트 1위"
-   ],
-   "image": "images/1112440899.jpg",
-   "url": "https://toss.shopping/_m/L9f9Pnb5"
-  },
-  {
-   "id": "150532531",
-   "name": "바리스타룰스 원데이 무라벨, 저당라떼, 350ml, 20개",
-   "category": "drink",
-   "featured": false,
-   "price": 16300,
-   "original_price": 50000,
-   "discount": 67,
-   "unit_price": "개당 815원",
-   "rating": 4.7,
-   "reviews": 5724,
-   "tags": [
-    "베스트 4위"
-   ],
-   "image": "images/150532531.jpg",
-   "url": "https://toss.shopping/_m/1PeU72tb"
-  },
-  {
-   "id": "2551902583",
-   "name": "셰프초이스 육즙가득 도톰도톰 떡갈비, 2kg, 1개",
-   "category": "food",
-   "featured": false,
-   "price": 15900,
-   "original_price": 25900,
-   "discount": 38,
-   "unit_price": "100g당 795원",
-   "rating": 4.8,
-   "reviews": 8000,
-   "tags": [
-    "베스트 3위"
-   ],
-   "image": "images/2551902583.jpg",
-   "url": "https://toss.shopping/_m/f86BB0l1"
-  },
-  {
-   "id": "110224187",
-   "name": "베라 무해력 4ZERO 클래식, 3겹, 30롤, 25m, 2팩",
-   "category": "living",
-   "featured": false,
-   "price": 15590,
-   "original_price": 40000,
-   "discount": 61,
-   "unit_price": "롤당 260원",
-   "rating": 4.7,
-   "reviews": 12826,
-   "tags": [],
-   "image": "images/110224187.jpg",
-   "url": "https://toss.shopping/_m/dq993GBv"
-  },
-  {
-   "id": "2155080899",
-   "name": "메르헨트 퍼퓸 대용량 샴푸, 호텔 딥 우드향, 1L, 2개",
-   "category": "beauty",
-   "featured": false,
-   "price": 9500,
-   "original_price": 30000,
-   "discount": 68,
-   "unit_price": "개당 4,750원",
-   "rating": 4.6,
-   "reviews": 2651,
-   "tags": [
-    "베스트 1위"
-   ],
-   "image": "images/2155080899.jpg",
-   "url": "https://toss.shopping/_m/l1HULTOC"
-  },
-  {
-   "id": "43252057",
-   "name": "스파클 생수, 무라벨, 2L, 30개",
-   "category": "drink",
-   "featured": false,
-   "price": 13900,
-   "original_price": 25000,
-   "discount": 44,
-   "unit_price": "개당 463원",
-   "rating": 4.8,
-   "reviews": 19880,
-   "tags": [
-    "베스트 5위"
-   ],
-   "image": "images/43252057.jpg",
-   "url": "https://toss.shopping/_m/PYzyb7H2"
-  },
-  {
-   "id": "580889753",
-   "name": "스파클 생수 무라벨, 500ml, 40병",
-   "category": "drink",
-   "featured": false,
-   "price": 6160,
-   "original_price": 12000,
-   "discount": 48,
-   "unit_price": "병당 154원",
-   "rating": 4.8,
-   "reviews": 18481,
-   "tags": [],
-   "image": "images/580889753.jpg",
-   "url": "https://toss.shopping/_m/d0FWpC79"
-  },
-  {
-   "id": "148001577",
-   "name": "허만두 잎새만두, 알찬고기 1.4kg 1봉 + 알찬김치 1.4kg 1봉, 1세트",
-   "category": "food",
-   "featured": false,
-   "price": 13500,
-   "original_price": 23900,
-   "discount": 43,
-   "unit_price": "100g당 482원",
-   "rating": 4.5,
-   "reviews": 11157,
-   "tags": [
-    "베스트 2위"
-   ],
-   "image": "images/148001577.jpg",
-   "url": "https://toss.shopping/_m/3iYFI8Vc"
-  },
-  {
-   "id": "2702174407",
-   "name": "국내산 골드키위, 특대과, 2kg, 1박스",
-   "category": "food",
-   "featured": false,
-   "price": 11800,
-   "original_price": 49900,
-   "discount": 76,
-   "unit_price": "100g당 590원",
-   "rating": 4.2,
-   "reviews": 4750,
-   "tags": [],
-   "image": "images/2702174407.jpg",
-   "url": "https://toss.shopping/_m/DAkvDHkq"
-  },
-  {
-   "id": "78459747",
-   "name": "청우 초코파이 찰떡, 860g, 1박스",
-   "category": "food",
-   "featured": false,
-   "price": 9900,
-   "original_price": 20000,
-   "discount": 50,
-   "unit_price": "100g당 1,151원",
-   "rating": 4.6,
-   "reviews": 6154,
-   "tags": [
-    "베스트 2위"
-   ],
-   "image": "images/78459747.jpg",
-   "url": "https://toss.shopping/_m/zpumUrrf"
-  },
-  {
-   "id": "146304027",
-   "name": "수뜰리에 클린 퍼퓸 포밍 핸드 워시, 일랑일랑향, 510ml, 2개",
-   "category": "living",
-   "featured": false,
-   "price": 6970,
-   "original_price": 10900,
-   "discount": 36,
-   "unit_price": "개당 3,485원",
-   "rating": 4.7,
-   "reviews": 19264,
-   "tags": [
-    "베스트 17위"
-   ],
-   "image": "images/146304027.jpg",
-   "url": "https://toss.shopping/_m/ftBZChly"
-  },
-  {
-   "id": "2653091083",
-   "name": "수뜰리에 퍼퓸 고체 탈취제, 데이지향, 310g, 2개",
-   "category": "living",
-   "featured": false,
-   "price": 9900,
-   "original_price": 21900,
-   "discount": 54,
-   "unit_price": "개당 4,950원",
-   "rating": 4.7,
-   "reviews": 13522,
-   "tags": [
-    "베스트 1위"
-   ],
-   "image": "images/2653091083.jpg",
-   "url": "https://toss.shopping/_m/1A11V9T2"
-  },
-  {
-   "id": "2786072267",
-   "name": "리퀴드 고농축 라벤더 세탁세제, 2.5L, 4개",
-   "category": "living",
-   "featured": false,
-   "price": 8890,
-   "original_price": 14900,
-   "discount": 40,
-   "unit_price": "개당 2,222원",
-   "rating": 4.6,
-   "reviews": 10431,
-   "tags": [
-    "베스트 1위"
-   ],
-   "image": "images/2786072267.jpg",
-   "url": "https://toss.shopping/_m/doPz373n"
-  },
-  {
-   "id": "7706995",
-   "name": "일양약품 눈건강 루테인 골드, 500mg, 30캡슐, 4박스",
-   "category": "health",
-   "featured": false,
    "price": 17900,
-   "original_price": 198000,
-   "discount": 90,
-   "unit_price": "캡슐당 149원",
-   "rating": 4.6,
-   "reviews": 1135,
-   "tags": [],
-   "image": "images/7706995.jpg",
-   "url": "https://toss.shopping/_m/b9jVOGv2"
-  },
-  {
-   "id": "34111865",
-   "name": "앙쥬 해마크림, 70g, 1+1 구성, 총 2개",
-   "category": "beauty",
-   "featured": false,
-   "price": 12900,
-   "original_price": 98000,
-   "discount": 86,
-   "unit_price": "개당 6,450원",
-   "rating": 4.4,
-   "reviews": 224,
-   "tags": [],
-   "image": "images/34111865.jpg",
-   "url": "https://toss.shopping/_m/Z6IG29v7"
-  },
-  {
-   "id": "86788707",
-   "name": "가쯔 오래쓰는 자동 변기세정제, 260g, 4개",
-   "category": "living",
-   "featured": false,
-   "price": 6900,
-   "original_price": 29900,
-   "discount": 76,
-   "unit_price": "개당 1,725원",
-   "rating": 4.6,
-   "reviews": 1105,
-   "tags": [],
-   "image": "images/86788707.jpg",
-   "url": "https://toss.shopping/_m/peW6ko15"
-  },
-  {
-   "id": "240280587",
-   "name": "라이프턴 퍼스트 엑스트라버진 올리브오일 캡슐 100, 30캡슐, 6박스",
-   "category": "health",
-   "featured": false,
-   "price": 19900,
-   "original_price": 180000,
-   "discount": 88,
-   "unit_price": "캡슐당 111원",
-   "rating": 4.7,
-   "reviews": 1670,
-   "tags": [
-    "베스트 16위"
-   ],
-   "image": "images/240280587.jpg",
-   "url": "https://toss.shopping/_m/dBvm0slb"
-  },
-  {
-   "id": "2717939635",
-   "name": "뉴센트리 MBP엔 콘드로이친 1200, 600mg, 60정, 6개",
-   "category": "health",
-   "featured": false,
-   "price": 31365,
-   "original_price": 210000,
-   "discount": 85,
-   "unit_price": "정당 87원",
-   "rating": 4.5,
-   "reviews": 2186,
-   "tags": [],
-   "image": "images/2717939635.jpg",
-   "url": "https://toss.shopping/_m/XxpIyqzc"
-  },
-  {
-   "id": "152109761",
-   "name": "청년참기름, 350ml, 2개",
-   "category": "food",
-   "featured": false,
-   "price": 15400,
-   "original_price": 29900,
-   "discount": 48,
-   "unit_price": "개당 7,700원",
-   "rating": 4.7,
-   "reviews": 11374,
-   "tags": [],
-   "image": "images/152109761.jpg",
-   "url": "https://toss.shopping/_m/pVGFWPYt"
-  },
-  {
-   "id": "2658589135",
-   "name": "로로보아 스텐 핸들형 정사각 보관용기 2종, 1.8L, 1개 + 3.2L, 1개, 1세트",
-   "category": "home",
-   "featured": false,
-   "price": 15900,
-   "original_price": 69000,
-   "discount": 76,
+   "original_price": 137690,
+   "discount": 87,
    "unit_price": null,
-   "rating": 4.6,
-   "reviews": 282,
-   "tags": [],
-   "image": "images/2658589135.jpg",
-   "url": "https://toss.shopping/_m/D450Gulj"
-  },
-  {
-   "id": "841042383",
-   "name": "이스트밸리 트리플 슈레드 치즈, 1kg, 2개",
-   "category": "food",
-   "featured": false,
-   "price": 23400,
-   "original_price": 50800,
-   "discount": 53,
-   "unit_price": "개당 11,700원",
-   "rating": 4.8,
-   "reviews": 669,
+   "rating": null,
+   "reviews": null,
    "tags": [
-    "베스트 23위"
+    "베스트 20위"
    ],
-   "image": "images/841042383.jpg",
-   "url": "https://toss.shopping/_m/BTsnq1MA"
+   "image": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/a05a/32a3040a3c3b41228acb09baff4ac408f78b3402bd5b4382c3d141676460.png",
+   "url": "https://link.coupang.com/a/jSPvy7wzp6"
   },
   {
-   "id": "2725837549",
-   "name": "서귀포 조생 감귤, 최고15Brix, 10kg, 1개",
-   "category": "food",
-   "featured": false,
-   "price": 11800,
-   "original_price": 40000,
-   "discount": 70,
-   "unit_price": "100g당 118원",
-   "rating": 4.2,
-   "reviews": 9875,
+   "id": "jSNLn0f5qe",
+   "name": "헤이느 먼지없는 프리미엄 호텔 수건, 10개, 다크그레이",
+   "category": "living",
+   "featured": true,
+   "price": 29800,
+   "original_price": 212860,
+   "discount": 86,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
    "tags": [
-    "베스트 6위"
+    "베스트 11위"
    ],
-   "image": "images/2725837549.jpg",
-   "url": "https://toss.shopping/_m/BKhXe0Vh"
+   "image": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/23d4/c141244b3127306f3d61473698a6c254651214100efeff37370a289eb26b.png",
+   "url": "https://link.coupang.com/a/jSNLn0f5qe"
   },
   {
-   "id": "2636092631",
-   "name": "해담옥 종합전병, 720g, 1박스",
-   "category": "food",
-   "featured": false,
-   "price": 7870,
-   "original_price": 29900,
-   "discount": 73,
-   "unit_price": "100g당 1,093원",
-   "rating": 4.4,
-   "reviews": 2801,
-   "tags": [],
-   "image": "images/2636092631.jpg",
-   "url": "https://toss.shopping/_m/bLn3ngQq"
-  },
-  {
-   "id": "2675035879",
-   "name": "철이네 제주 조생 노지 감귤, 중대과, 10kg, 1박스",
-   "category": "food",
-   "featured": false,
-   "price": 10500,
-   "original_price": 50000,
-   "discount": 79,
-   "unit_price": "100g당 105원",
-   "rating": 4.2,
-   "reviews": 910,
-   "tags": [
-    "베스트 26위"
-   ],
-   "image": "images/2675035879.jpg",
-   "url": "https://toss.shopping/_m/Ri2KKetw"
-  },
-  {
-   "id": "2643465475",
-   "name": "탐나유 햇밤 알밤, 2kg, 1개",
-   "category": "food",
-   "featured": false,
-   "price": 10500,
-   "original_price": 29900,
-   "discount": 64,
-   "unit_price": "100g당 525원",
-   "rating": 4.5,
-   "reviews": 4244,
-   "tags": [],
-   "image": "images/2643465475.jpg",
-   "url": "https://toss.shopping/_m/3PgIMTyp"
-  },
-  {
-   "id": "2043710061",
-   "name": "반건조 민어, 특왕, 37cm급, 300g, 5팩",
-   "category": "food",
-   "featured": false,
-   "price": 34900,
-   "original_price": 100000,
-   "discount": 65,
-   "unit_price": "팩당 6,980원",
-   "rating": 4.5,
-   "reviews": 2301,
-   "tags": [],
-   "image": "images/2043710061.jpg",
-   "url": "https://toss.shopping/_m/zoNbdcly"
-  },
-  {
-   "id": "140203415",
-   "name": "외갓집 소갈비탕, 650g, 4팩",
-   "category": "food",
-   "featured": false,
-   "price": 16980,
-   "original_price": 40000,
-   "discount": 57,
-   "unit_price": "팩당 4,245원",
-   "rating": 4.4,
-   "reviews": 4553,
+   "id": "jSPqydinAq",
+   "name": "KONLI 무선 블루투스 이어폰, 블랙",
+   "category": "appliance",
+   "featured": true,
+   "price": 22900,
+   "original_price": 152670,
+   "discount": 85,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
    "tags": [
     "베스트 15위"
    ],
-   "image": "images/140203415.jpg",
-   "url": "https://toss.shopping/_m/n5joyzyu"
+   "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/207f/7a0bc688e7f9680a5a496ced3cc6bce9740666b0d046122a6408ff94e148.jpg",
+   "url": "https://link.coupang.com/a/jSPqydinAq"
   },
   {
-   "id": "133303383",
-   "name": "농가살리기 쑥인절미, 20g, 75개입, 1박스",
-   "category": "food",
-   "featured": false,
-   "price": 12900,
-   "original_price": 25900,
-   "discount": 50,
-   "unit_price": "개당 172원",
-   "rating": 4.4,
-   "reviews": 7610,
-   "tags": [],
-   "image": "images/133303383.jpg",
-   "url": "https://toss.shopping/_m/fU7wmdum"
-  },
-  {
-   "id": "192293355",
-   "name": "외갓집 진심 부대찌개, 700g, 4팩",
-   "category": "food",
-   "featured": false,
-   "price": 16980,
-   "original_price": 40000,
-   "discount": 57,
-   "unit_price": "팩당 4,245원",
-   "rating": 4.6,
-   "reviews": 2373,
-   "tags": [],
-   "image": "images/192293355.jpg",
-   "url": "https://toss.shopping/_m/HVJAZRPg"
-  },
-  {
-   "id": "2673259789",
-   "name": "전라도 사계절 겉절이, 2kg, 1팩",
-   "category": "food",
-   "featured": false,
-   "price": 9300,
-   "original_price": 30900,
-   "discount": 69,
-   "unit_price": "100g당 465원",
-   "rating": 4.6,
-   "reviews": 387,
-   "tags": [],
-   "image": "images/2673259789.jpg",
-   "url": "https://toss.shopping/_m/58RFK8xh"
-  },
-  {
-   "id": "1188864757",
-   "name": "풍연 굳지않는 저당 앙꼬절편, 50g, 20개",
-   "category": "food",
-   "featured": false,
-   "price": 8750,
-   "original_price": 20000,
-   "discount": 56,
-   "unit_price": "개당 438원",
-   "rating": 4.7,
-   "reviews": 855,
-   "tags": [
-    "베스트 24위"
-   ],
-   "image": "images/1188864757.jpg",
-   "url": "https://toss.shopping/_m/RoZB5653"
-  },
-  {
-   "id": "145368371",
-   "name": "대한 쭈꾸미볶음, 보통맛, 300g, 2팩",
-   "category": "food",
-   "featured": false,
-   "price": 13900,
-   "original_price": 30000,
-   "discount": 53,
-   "unit_price": "팩당 6,950원",
-   "rating": 4.5,
-   "reviews": 1106,
-   "tags": [],
-   "image": "images/145368371.jpg",
-   "url": "https://toss.shopping/_m/1ed7w24f"
-  },
-  {
-   "id": "2682067707",
-   "name": "2026년 햇 과메기 야채세트, 20쪽, 1개",
-   "category": "food",
-   "featured": false,
-   "price": 20900,
-   "original_price": 49900,
-   "discount": 58,
-   "unit_price": null,
-   "rating": 4.6,
-   "reviews": 459,
-   "tags": [
-    "베스트 19위"
-   ],
-   "image": "images/2682067707.jpg",
-   "url": "https://toss.shopping/_m/Rey71w2d"
-  },
-  {
-   "id": "207053603",
-   "name": "국내산 지주식 명품 곱창김, 100장, 400g, 1박스",
-   "category": "food",
-   "featured": false,
-   "price": 21200,
-   "original_price": 50000,
-   "discount": 57,
-   "unit_price": "100g당 5,300원",
-   "rating": 4,
-   "reviews": 478,
-   "tags": [],
-   "image": "images/207053603.jpg",
-   "url": "https://toss.shopping/_m/F1UIp1hv"
-  },
-  {
-   "id": "259321815",
-   "name": "양계장청년 난각1번 자연방사 상황버섯 먹여 키운 무항생제 유정란, 80구, 1박스",
-   "category": "food",
-   "featured": false,
-   "price": 29900,
-   "original_price": 64900,
-   "discount": 53,
-   "unit_price": "구당 374원",
-   "rating": 4.7,
-   "reviews": 419,
-   "tags": [],
-   "image": "images/259321815.jpg",
-   "url": "https://toss.shopping/_m/jidONJvc"
-  },
-  {
-   "id": "119660217",
-   "name": "셰프초이스 한입 너비아니, 750g, 3개",
-   "category": "food",
-   "featured": false,
-   "price": 20900,
-   "original_price": 32900,
-   "discount": 36,
-   "unit_price": "개당 6,967원",
-   "rating": 4.8,
-   "reviews": 344,
-   "tags": [],
-   "image": "images/119660217.jpg",
-   "url": "https://toss.shopping/_m/7RI86xAz"
-  },
-  {
-   "id": "1955117365",
-   "name": "농심 신라면, 120g, 20개",
-   "category": "food",
-   "featured": false,
-   "price": 17980,
-   "original_price": 20000,
-   "discount": 10,
-   "unit_price": "개당 899원",
-   "rating": 4.8,
-   "reviews": 14765,
-   "tags": [],
-   "image": "images/1955117365.jpg",
-   "url": "https://toss.shopping/_m/pN5MPWnk"
-  },
-  {
-   "id": "7715717",
-   "name": "일양약품 굿모닝 간건강 밀크씨슬, 800mg, 30정, 2박스",
-   "category": "health",
-   "featured": false,
-   "price": 8890,
-   "original_price": 99000,
-   "discount": 91,
-   "unit_price": "정당 148원",
-   "rating": 4.7,
-   "reviews": 2479,
-   "tags": [],
-   "image": "images/7715717.jpg",
-   "url": "https://toss.shopping/_m/FDJO7fzc"
-  },
-  {
-   "id": "7941533",
-   "name": "일양약품 혈당건강 바나바리프, 500mg, 60정, 1박스",
-   "category": "health",
-   "featured": false,
-   "price": 7900,
-   "original_price": 40000,
+   "id": "jSPsCEYuCy",
+   "name": "녹스 NX-M1 유선 게이밍 마우스, 블랙",
+   "category": "appliance",
+   "featured": true,
+   "price": 26700,
+   "original_price": 133500,
    "discount": 80,
-   "unit_price": "정당 132원",
-   "rating": 4.5,
-   "reviews": 627,
-   "tags": [],
-   "image": "images/7941533.jpg",
-   "url": "https://toss.shopping/_m/JlXKjs3z"
-  },
-  {
-   "id": "300831449",
-   "name": "헬로바이오 혈당엔 바나바 유산균, 250mg, 30캡슐, 3박스",
-   "category": "health",
-   "featured": false,
-   "price": 10000,
-   "original_price": 69900,
-   "discount": 85,
-   "unit_price": "캡슐당 111원",
-   "rating": 4.6,
-   "reviews": 379,
-   "tags": [],
-   "image": "images/300831449.jpg",
-   "url": "https://toss.shopping/_m/t32D4xgb"
-  },
-  {
-   "id": "115211959",
-   "name": "유한메디카 코엔자임 Q10 엔 탑 높은 혈압 케어, 60캡슐, 2개",
-   "category": "health",
-   "featured": false,
-   "price": 16070,
-   "original_price": 101800,
-   "discount": 84,
-   "unit_price": "캡슐당 134원",
-   "rating": 4.6,
-   "reviews": 393,
-   "tags": [],
-   "image": "images/115211959.jpg",
-   "url": "https://toss.shopping/_m/vHSCdaZo"
-  },
-  {
-   "id": "56234657",
-   "name": "일양약품 혈당건강 장건강 프로바이오틱스 유산균, 2g, 30포, 4박스",
-   "category": "health",
-   "featured": false,
-   "price": 21100,
-   "original_price": 240000,
-   "discount": 91,
-   "unit_price": "포당 176원",
-   "rating": 4.6,
-   "reviews": 192,
-   "tags": [],
-   "image": "images/56234657.jpg",
-   "url": "https://toss.shopping/_m/b3jBazxc"
-  },
-  {
-   "id": "2635662717",
-   "name": "큰나무 호주산 루피니빈 콩, 1kg, 2개",
-   "category": "health",
-   "featured": false,
-   "price": 10440,
-   "original_price": 48000,
-   "discount": 78,
-   "unit_price": "개당 5,220원",
-   "rating": 4.5,
-   "reviews": 358,
-   "tags": [],
-   "image": "images/2635662717.jpg",
-   "url": "https://toss.shopping/_m/3lriF4Ls"
-  },
-  {
-   "id": "918426401",
-   "name": "홀리데이즈 콘드로이친 3000, 500mg, 60정, 4병",
-   "category": "health",
-   "featured": false,
-   "price": 19900,
-   "original_price": 63200,
-   "discount": 68,
-   "unit_price": "정당 83원",
-   "rating": 4.6,
-   "reviews": 195,
-   "tags": [],
-   "image": "images/918426401.jpg",
-   "url": "https://toss.shopping/_m/x2wvcYh1"
-  },
-  {
-   "id": "550543379",
-   "name": "페페브루노 아보카도 오일, 1L, 2개",
-   "category": "health",
-   "featured": false,
-   "price": 35900,
-   "original_price": 70000,
-   "discount": 48,
-   "unit_price": "개당 17,950원",
-   "rating": 4.8,
-   "reviews": 254,
-   "tags": [],
-   "image": "images/550543379.jpg",
-   "url": "https://toss.shopping/_m/TUE2gH5u"
-  },
-  {
-   "id": "1359510297",
-   "name": "솔리치 알파CD 알파시클로덱스트린 난소화성말토덱스트린, 42g, 14포, 12박스",
-   "category": "health",
-   "featured": false,
-   "price": 28900,
-   "original_price": 69900,
-   "discount": 58,
-   "unit_price": "포당 172원",
-   "rating": 4.6,
-   "reviews": 89,
-   "tags": [],
-   "image": "images/1359510297.jpg",
-   "url": "https://toss.shopping/_m/XfiPpW1u"
-  },
-  {
-   "id": "2315736755",
-   "name": "네이처소울 쎈쾌변, 120정, 2개",
-   "category": "health",
-   "featured": false,
-   "price": 15800,
-   "original_price": 31000,
-   "discount": 49,
-   "unit_price": "정당 66원",
-   "rating": 4.3,
-   "reviews": 199,
-   "tags": [],
-   "image": "images/2315736755.jpg",
-   "url": "https://toss.shopping/_m/jUpqahfq"
-  },
-  {
-   "id": "2686670829",
-   "name": "솔리베론, 120정, 1개",
-   "category": "health",
-   "featured": false,
-   "price": 9900,
-   "original_price": 20670,
-   "discount": 52,
-   "unit_price": "정당 82원",
-   "rating": 4.7,
-   "reviews": 91,
-   "tags": [],
-   "image": "images/2686670829.jpg",
-   "url": "https://toss.shopping/_m/3TAgARll"
-  },
-  {
-   "id": "1731504523",
-   "name": "닭터 닭가슴살 스테이크 6종 혼합, 100g, 24개",
-   "category": "health",
-   "featured": false,
-   "price": 26900,
-   "original_price": 39900,
-   "discount": 32,
-   "unit_price": "개당 1,121원",
-   "rating": 4.8,
-   "reviews": 258,
-   "tags": [],
-   "image": "images/1731504523.jpg",
-   "url": "https://toss.shopping/_m/Z4k9PKOg"
-  },
-  {
-   "id": "1551322053",
-   "name": "크리스탈 생수, 무라벨, 500ml, 40개",
-   "category": "drink",
-   "featured": false,
-   "price": 7350,
-   "original_price": 20000,
-   "discount": 63,
-   "unit_price": "개당 184원",
-   "rating": 4.7,
-   "reviews": 3563,
-   "tags": [],
-   "image": "images/1551322053.jpg",
-   "url": "https://toss.shopping/_m/HPYA1PO1"
-  },
-  {
-   "id": "651526161",
-   "name": "스파클 생수, 무라벨, 500ml, 80개",
-   "category": "drink",
-   "featured": false,
-   "price": 11900,
-   "original_price": 24000,
-   "discount": 50,
-   "unit_price": "개당 149원",
-   "rating": 4.8,
-   "reviews": 7224,
-   "tags": [],
-   "image": "images/651526161.jpg",
-   "url": "https://toss.shopping/_m/XNdYFJ8e"
-  },
-  {
-   "id": "1408656745",
-   "name": "슈가로로 애사비 스파클링 배, 달콤상콤 시원한맛, 350ml, 24개",
-   "category": "drink",
-   "featured": false,
-   "price": 15500,
-   "original_price": 60000,
-   "discount": 74,
-   "unit_price": "개당 646원",
-   "rating": 4.7,
-   "reviews": 263,
-   "tags": [],
-   "image": "images/1408656745.jpg",
-   "url": "https://toss.shopping/_m/10QgxcO6"
-  },
-  {
-   "id": "33242685",
-   "name": "김소형원방 생강청, 500ml, 4개",
-   "category": "drink",
-   "featured": false,
-   "price": 48895,
-   "original_price": 159600,
-   "discount": 69,
-   "unit_price": "개당 12,224원",
-   "rating": 4.7,
-   "reviews": 152,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
    "tags": [
-    "베스트 12위"
+    "베스트 17위"
    ],
-   "image": "images/33242685.jpg",
-   "url": "https://toss.shopping/_m/Hc8YirA"
+   "image": "https://thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/bccc/ae57e62e533087f1744fe84634fc0f2e14eeed90c54bb87fbdc00426823b.png",
+   "url": "https://link.coupang.com/a/jSPsCEYuCy"
   },
   {
-   "id": "116052369",
-   "name": "할리스 바닐라 딜라이트 로우슈거, 450ml, 12개",
-   "category": "drink",
-   "featured": false,
-   "price": 17230,
-   "original_price": 38400,
-   "discount": 55,
-   "unit_price": "개당 1,436원",
-   "rating": 4.8,
-   "reviews": 580,
-   "tags": [],
-   "image": "images/116052369.jpg",
-   "url": "https://toss.shopping/_m/9ojiqZk4"
-  },
-  {
-   "id": "8046363",
-   "name": "풀무원 생수, 500ml, 20개",
-   "category": "drink",
-   "featured": false,
-   "price": 5179,
-   "original_price": 8900,
-   "discount": 41,
-   "unit_price": "개당 259원",
-   "rating": 4.7,
-   "reviews": 2750,
-   "tags": [],
-   "image": "images/8046363.jpg",
-   "url": "https://toss.shopping/_m/1LCHFIPb"
-  },
-  {
-   "id": "33427531",
-   "name": "고려홍삼정 투데이굿타임 골드 홍삼스틱, 10g, 200포",
-   "category": "drink",
-   "featured": false,
-   "price": 35900,
-   "original_price": 121900,
-   "discount": 70,
-   "unit_price": "포당 180원",
-   "rating": 4.7,
-   "reviews": 64,
-   "tags": [],
-   "image": "images/33427531.jpg",
-   "url": "https://toss.shopping/_m/lfKUA04"
-  },
-  {
-   "id": "1943360387",
-   "name": "에브리워터 무라벨, 500ml, 120개",
-   "category": "drink",
-   "featured": false,
-   "price": 21416,
-   "original_price": 45000,
-   "discount": 52,
-   "unit_price": "개당 178원",
-   "rating": 4.7,
-   "reviews": 153,
-   "tags": [],
-   "image": "images/1943360387.jpg",
-   "url": "https://toss.shopping/_m/xK0seagg"
-  },
-  {
-   "id": "167870451",
-   "name": "이롬 황성주박사의 과채습관, 레드, 140ml, 24개",
-   "category": "drink",
-   "featured": false,
-   "price": 9900,
-   "original_price": 16000,
-   "discount": 38,
-   "unit_price": "개당 412원",
-   "rating": 4.7,
-   "reviews": 795,
-   "tags": [],
-   "image": "images/167870451.jpg",
-   "url": "https://toss.shopping/_m/zGfRsqxh"
-  },
-  {
-   "id": "2668498583",
-   "name": "닥터뉴트리 멀티비타샷 이뮨, 7병, 1박스",
-   "category": "drink",
-   "featured": false,
-   "price": 9900,
-   "original_price": 23900,
-   "discount": 58,
-   "unit_price": "병당 1,414원",
-   "rating": 4.8,
-   "reviews": 63,
-   "tags": [],
-   "image": "images/2668498583.jpg",
-   "url": "https://toss.shopping/_m/FoUFnqko"
-  },
-  {
-   "id": "1438518057",
-   "name": "세브란스케어 완전균형영양식 구수한맛 미니, 150ml, 48팩",
-   "category": "drink",
-   "featured": false,
-   "price": 42400,
-   "original_price": 83800,
-   "discount": 49,
-   "unit_price": "팩당 883원",
-   "rating": 4.6,
-   "reviews": 113,
-   "tags": [],
-   "image": "images/1438518057.jpg",
-   "url": "https://toss.shopping/_m/V0gUq7wB"
-  },
-  {
-   "id": "2162919139",
-   "name": "브리즈빈 가넷 블렌드 원두 커피, 홀빈, 고소한, 1kg, 1개",
-   "category": "drink",
-   "featured": false,
-   "price": 16150,
-   "original_price": 23900,
-   "discount": 32,
-   "unit_price": "100g당 1,615원",
-   "rating": 4.5,
-   "reviews": 326,
-   "tags": [],
-   "image": "images/2162919139.jpg",
-   "url": "https://toss.shopping/_m/r2TbDPLC"
-  },
-  {
-   "id": "1319315647",
-   "name": "와이니즈 질레트 호환용 5중 면도날 면도기 세트, 스윙면도기 1개 + 면도날 24개입, 1세트",
-   "category": "living",
-   "featured": false,
-   "price": 13962,
-   "original_price": 53700,
-   "discount": 74,
-   "unit_price": "개당 582원",
-   "rating": 4.4,
-   "reviews": 983,
-   "tags": [],
-   "image": "images/1319315647.jpg",
-   "url": "https://toss.shopping/_m/tvnVlahb"
-  },
-  {
-   "id": "128456603",
-   "name": "피죤 무균무때 곰팡이용, 500ml, 4개",
-   "category": "living",
-   "featured": false,
-   "price": 9800,
-   "original_price": 25900,
-   "discount": 62,
-   "unit_price": "개당 2,450원",
-   "rating": 4.7,
-   "reviews": 1923,
-   "tags": [],
-   "image": "images/128456603.jpg",
-   "url": "https://toss.shopping/_m/LXXWklPv"
-  },
-  {
-   "id": "2657571589",
-   "name": "센토 프라임 고불소 구취케어 치약 120g 4개 + 미백케어 치약 120g 4개, 1세트",
-   "category": "living",
-   "featured": false,
-   "price": 17500,
-   "original_price": 48000,
-   "discount": 63,
-   "unit_price": "개당 2,188원",
-   "rating": 4.7,
-   "reviews": 576,
-   "tags": [],
-   "image": "images/2657571589.jpg",
-   "url": "https://toss.shopping/_m/rwlosV3d"
-  },
-  {
-   "id": "210250287",
-   "name": "예지미인 순슬림 팬티라이너, 롱, 46매입, 3팩",
-   "category": "living",
-   "featured": false,
-   "price": 9870,
-   "original_price": 25200,
-   "discount": 60,
-   "unit_price": "팩당 3,290원",
-   "rating": 4.7,
-   "reviews": 634,
-   "tags": [],
-   "image": "images/210250287.jpg",
-   "url": "https://toss.shopping/_m/XTJKPJfq"
-  },
-  {
-   "id": "26045155",
-   "name": "행운드림 순수 화장지, 3겹, 18m, 30롤, 2팩",
-   "category": "living",
-   "featured": false,
-   "price": 15847,
-   "original_price": 29900,
-   "discount": 47,
-   "unit_price": "롤당 264원",
-   "rating": 4.3,
-   "reviews": 921,
-   "tags": [
-    "베스트 16위"
-   ],
-   "image": "images/26045155.jpg",
-   "url": "https://toss.shopping/_m/xTNof273"
-  },
-  {
-   "id": "1254347451",
-   "name": "생활공작소 제습제 옷걸이형, 200g, 12개",
-   "category": "living",
-   "featured": false,
-   "price": 9900,
-   "original_price": 21500,
-   "discount": 53,
-   "unit_price": "개당 825원",
-   "rating": 4.7,
-   "reviews": 317,
-   "tags": [
-    "베스트 16위"
-   ],
-   "image": "images/1254347451.jpg",
-   "url": "https://toss.shopping/_m/LJLWWj5s"
-  },
-  {
-   "id": "2720161621",
-   "name": "메르헨트 실내 고체탈취제, 호텔우드룸, 350g, 3개",
-   "category": "living",
-   "featured": false,
-   "price": 19900,
-   "original_price": 60000,
-   "discount": 66,
-   "unit_price": "개당 6,633원",
-   "rating": 4.4,
-   "reviews": 77,
+   "id": "jSPtz0SAJE",
+   "name": "AMSKY 무선 버티컬 마우스, 블랙",
+   "category": "appliance",
+   "featured": true,
+   "price": 23800,
+   "original_price": 119000,
+   "discount": 80,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
    "tags": [
     "베스트 18위"
    ],
-   "image": "images/2720161621.jpg",
-   "url": "https://toss.shopping/_m/hxh6af3f"
+   "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/5087/d668d262579309f6b79cc4057b410aed5439333faacfbfeb48df2fc42e06.jpg",
+   "url": "https://link.coupang.com/a/jSPtz0SAJE"
   },
   {
-   "id": "2438492443",
-   "name": "에이스 퍼플리 액체 세탁세제, 일반 드럼 겸용, 플로럴향, 2.5L, 4개",
-   "category": "living",
-   "featured": false,
-   "price": 8390,
-   "original_price": 13900,
-   "discount": 39,
-   "unit_price": "개당 2,098원",
-   "rating": 4.6,
-   "reviews": 592,
-   "tags": [],
-   "image": "images/2438492443.jpg",
-   "url": "https://toss.shopping/_m/JXhxvN05"
-  },
-  {
-   "id": "2332701917",
-   "name": "크리넥스 4겹 울트라클린 화장지, 30롤, 25m, 1팩",
-   "category": "living",
-   "featured": false,
-   "price": 21500,
-   "original_price": 33000,
-   "discount": 34,
-   "unit_price": "롤당 717원",
-   "rating": 4.7,
-   "reviews": 205,
-   "tags": [],
-   "image": "images/2332701917.jpg",
-   "url": "https://toss.shopping/_m/3YaC9Swm"
-  },
-  {
-   "id": "222933941",
-   "name": "다모아 두피 브러쉬 마사지기, 1개",
-   "category": "beauty",
-   "featured": false,
-   "price": 39600,
-   "original_price": 209000,
-   "discount": 81,
-   "unit_price": null,
-   "rating": 4.6,
-   "reviews": 688,
-   "tags": [],
-   "image": "images/222933941.jpg",
-   "url": "https://toss.shopping/_m/NocDnG3f"
-  },
-  {
-   "id": "2234258643",
-   "name": "메르헨트 퍼퓸 바디로션, 호텔 딥 우드향, 1000ml, 2개",
-   "category": "beauty",
-   "featured": false,
-   "price": 9900,
-   "original_price": 40000,
-   "discount": 75,
-   "unit_price": "개당 4,950원",
-   "rating": 4.6,
-   "reviews": 769,
-   "tags": [
-    "베스트 19위"
-   ],
-   "image": "images/2234258643.jpg",
-   "url": "https://toss.shopping/_m/xzbgrgAu"
-  },
-  {
-   "id": "2155092599",
-   "name": "메르헨트 퍼퓸 대용량 샴푸, 베이비파우더향, 1L, 2개",
-   "category": "beauty",
-   "featured": false,
-   "price": 9500,
-   "original_price": 30000,
-   "discount": 68,
-   "unit_price": "개당 4,750원",
-   "rating": 4.6,
-   "reviews": 1234,
-   "tags": [
-    "베스트 18위"
-   ],
-   "image": "images/2155092599.jpg",
-   "url": "https://toss.shopping/_m/dkQSxbP3"
-  },
-  {
-   "id": "79405673",
-   "name": "메르헨트 볼륨업 리페어 컬크림, 150ml, 4개",
-   "category": "beauty",
-   "featured": false,
-   "price": 15890,
-   "original_price": 45000,
-   "discount": 64,
-   "unit_price": "개당 3,972원",
-   "rating": 4.5,
-   "reviews": 1615,
-   "tags": [
-    "베스트 6위"
-   ],
-   "image": "images/79405673.jpg",
-   "url": "https://toss.shopping/_m/H6PWc8OA"
-  },
-  {
-   "id": "620886435",
-   "name": "더마올로지 하이드로 배리어 딥 모이스처 바디로션, 1L, 2개",
-   "category": "beauty",
-   "featured": false,
-   "price": 12900,
-   "original_price": 40000,
-   "discount": 67,
-   "unit_price": "개당 6,450원",
-   "rating": 4.6,
-   "reviews": 960,
-   "tags": [],
-   "image": "images/620886435.jpg",
-   "url": "https://toss.shopping/_m/lbq895v7"
-  },
-  {
-   "id": "2164159871",
-   "name": "메르헨트 퍼퓸 대용량 바디워시, 피치블라썸, 1L, 3개",
-   "category": "beauty",
-   "featured": false,
-   "price": 14500,
-   "original_price": 45000,
-   "discount": 67,
-   "unit_price": "개당 4,833원",
-   "rating": 4.6,
-   "reviews": 616,
-   "tags": [],
-   "image": "images/2164159871.jpg",
-   "url": "https://toss.shopping/_m/HDS1FIB"
-  },
-  {
-   "id": "2164142093",
-   "name": "메르헨트 퍼퓸 대용량 바디워시, 베이비파우더, 1L, 3개",
-   "category": "beauty",
-   "featured": false,
-   "price": 14500,
-   "original_price": 45000,
-   "discount": 67,
-   "unit_price": "개당 4,833원",
-   "rating": 4.6,
-   "reviews": 480,
-   "tags": [],
-   "image": "images/2164142093.jpg",
-   "url": "https://toss.shopping/_m/VxxEA9MC"
-  },
-  {
-   "id": "2164122213",
-   "name": "메르헨트 퍼퓸 대용량 바디워시, 호텔 딥 우드, 1L, 3개",
-   "category": "beauty",
-   "featured": false,
-   "price": 14660,
-   "original_price": 45000,
-   "discount": 67,
-   "unit_price": "개당 4,887원",
-   "rating": 4.7,
-   "reviews": 338,
-   "tags": [],
-   "image": "images/2164122213.jpg",
-   "url": "https://toss.shopping/_m/JrkywR5a"
-  },
-  {
-   "id": "163222355",
-   "name": "라오메뜨 전설의패치 레전드, 준대형, 40매, 5개",
-   "category": "beauty",
-   "featured": false,
-   "price": 29900,
-   "original_price": 100000,
-   "discount": 70,
-   "unit_price": "개당 5,980원",
-   "rating": 4.6,
-   "reviews": 172,
-   "tags": [],
-   "image": "images/163222355.jpg",
-   "url": "https://toss.shopping/_m/hpZgWuwh"
-  },
-  {
-   "id": "140343689",
-   "name": "메르헨트 티트리 로즈마리 바디워시, 프렌치라벤더향, 약산성, 1500ml, 2개",
-   "category": "beauty",
-   "featured": false,
-   "price": 13890,
-   "original_price": 30000,
-   "discount": 53,
-   "unit_price": "개당 6,945원",
-   "rating": 4.6,
-   "reviews": 749,
-   "tags": [],
-   "image": "images/140343689.jpg",
-   "url": "https://toss.shopping/_m/lHeCUp7"
-  },
-  {
-   "id": "2666523739",
-   "name": "라오메뜨 전설의앰플 골드 캐비어 펩타이드 앰플, 100ml, 2개",
-   "category": "beauty",
-   "featured": false,
-   "price": 19900,
-   "original_price": 99800,
-   "discount": 80,
-   "unit_price": "개당 9,950원",
-   "rating": 4.3,
-   "reviews": 58,
-   "tags": [],
-   "image": "images/2666523739.jpg",
-   "url": "https://toss.shopping/_m/tR9BY17k"
-  },
-  {
-   "id": "10718565",
-   "name": "메이홉 갈바닉 마사지기, MA-0100, 1개",
-   "category": "beauty",
-   "featured": false,
-   "price": 39800,
-   "original_price": 79800,
-   "discount": 50,
-   "unit_price": null,
-   "rating": 4.8,
-   "reviews": 405,
-   "tags": [],
-   "image": "images/10718565.jpg",
-   "url": "https://toss.shopping/_m/HZ0pLtMA"
-  },
-  {
-   "id": "2669415771",
-   "name": "휴스톰 BLDC 헤어드라이어 헤어제트, 2HS, 화이트, 드라이기 단품, 1개",
-   "category": "beauty",
-   "featured": false,
-   "price": 28900,
-   "original_price": 79000,
-   "discount": 63,
-   "unit_price": null,
-   "rating": 4.8,
-   "reviews": 104,
-   "tags": [],
-   "image": "images/2669415771.jpg",
-   "url": "https://toss.shopping/_m/lSyHPt4x"
-  },
-  {
-   "id": "1184686095",
-   "name": "아이제나흐 에센 스테인레스 2단 찜솥, 28cm, 1세트",
-   "category": "home",
-   "featured": false,
-   "price": 12390,
-   "original_price": 59900,
+   "id": "jSOT7rNjzw",
+   "name": "뉴트리디데이 시그니처 콜라겐 글루타치온, 1개, 60정",
+   "category": "health",
+   "featured": true,
+   "price": 9980,
+   "original_price": 47520,
    "discount": 79,
    "unit_price": null,
-   "rating": 4.3,
-   "reviews": 1327,
-   "tags": [],
-   "image": "images/1184686095.jpg",
-   "url": "https://toss.shopping/_m/duV2w4fq"
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 11위"
+   ],
+   "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/09/10/10/3/69687926-ca89-4ee1-b6ab-78ce177e212d.jpg",
+   "url": "https://link.coupang.com/a/jSOT7rNjzw"
   },
   {
-   "id": "194151689",
-   "name": "쉬블림로브 네일스 극세사 상하의 수면잠옷, GWD0363, 1개",
-   "category": "home",
-   "featured": false,
-   "price": 10240,
-   "original_price": 39900,
-   "discount": 74,
+   "id": "jSO1MxLtuu",
+   "name": "충전식 무선 핸디 청소기",
+   "category": "appliance",
+   "featured": true,
+   "price": 16690,
+   "original_price": 75860,
+   "discount": 78,
    "unit_price": null,
-   "rating": 4.1,
-   "reviews": 507,
-   "tags": [],
-   "image": "images/194151689.jpg",
-   "url": "https://toss.shopping/_m/1FtsMeyw"
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 11위"
+   ],
+   "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/650b/79ec61ae07b1646a354e91f38d68f2c0e30750b54f1e79d6002d0840c05d.jpg",
+   "url": "https://link.coupang.com/a/jSO1MxLtuu"
   },
   {
-   "id": "161836533",
-   "name": "그랑누보 마르소 백팩, 블랙, 원사이즈, 1개",
-   "category": "home",
-   "featured": false,
-   "price": 21900,
-   "original_price": 89000,
+   "id": "jSPDw4NReu",
+   "name": "블라우풍트 헤어드라이기 2400W, 블랙",
+   "category": "appliance",
+   "featured": true,
+   "price": 19800,
+   "original_price": 79200,
    "discount": 75,
    "unit_price": null,
-   "rating": 4.2,
-   "reviews": 452,
+   "rating": null,
+   "reviews": null,
    "tags": [
-    "베스트 10위"
+    "베스트 21위"
    ],
-   "image": "images/161836533.jpg",
-   "url": "https://toss.shopping/_m/X0JFs6jt"
+   "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/02/06/16/9/1580b999-d6d1-45d3-bbda-79c37731c2ad.jpg",
+   "url": "https://link.coupang.com/a/jSPDw4NReu"
   },
   {
-   "id": "415945877",
-   "name": "남성 겨울 도톰 패션 양말, 7컬러, 240~280mm, 1세트",
-   "category": "home",
-   "featured": false,
-   "price": 8900,
-   "original_price": 26900,
-   "discount": 66,
+   "id": "jSM2nJY3cO",
+   "name": "홈싹 프리미엄 빨아쓰는 규조토 발매트, 1개, 다크그레이",
+   "category": "living",
+   "featured": true,
+   "price": 6290,
+   "original_price": 22460,
+   "discount": 72,
    "unit_price": null,
-   "rating": 4.6,
-   "reviews": 464,
-   "tags": [
-    "베스트 3위"
-   ],
-   "image": "images/415945877.jpg",
-   "url": "https://toss.shopping/_m/3TMtBrke"
-  },
-  {
-   "id": "2430186895",
-   "name": "소하임 통세탁 사계절 토퍼, 챠콜그레이, 슈퍼싱글, 120x200cm, 1개",
-   "category": "home",
-   "featured": false,
-   "price": 24480,
-   "original_price": 79800,
-   "discount": 69,
-   "unit_price": null,
-   "rating": 4.6,
-   "reviews": 319,
-   "tags": [],
-   "image": "images/2430186895.jpg",
-   "url": "https://toss.shopping/_m/dxVxQh25"
-  },
-  {
-   "id": "2566320997",
-   "name": "맥스앤맥스 이지밀 냉동밥&국 소분 밀폐용기 세트, 아이보리, 350ml, 6개+ 올리브그린, 700ml, 4개",
-   "category": "home",
-   "featured": false,
-   "price": 7900,
-   "original_price": 19900,
-   "discount": 60,
-   "unit_price": "개당 790원",
-   "rating": 4.5,
-   "reviews": 466,
-   "tags": [],
-   "image": "images/2566320997.jpg",
-   "url": "https://toss.shopping/_m/diXprQ0u"
-  },
-  {
-   "id": "2636694661",
-   "name": "캐주얼 스트라이프 양말 7종, FREE, 7켤레, 1세트",
-   "category": "home",
-   "featured": false,
-   "price": 8450,
-   "original_price": 24900,
-   "discount": 66,
-   "unit_price": "켤레당 1,207원",
-   "rating": 4.4,
-   "reviews": 261,
-   "tags": [
-    "베스트 8위"
-   ],
-   "image": "images/2636694661.jpg",
-   "url": "https://toss.shopping/_m/tYhcy7wh"
-  },
-  {
-   "id": "12831033",
-   "name": "생활픽 프리미엄 남성 프랑스 무늬 자동 가죽 벨트 2종, 1세트",
-   "category": "home",
-   "featured": false,
-   "price": 9500,
-   "original_price": 19900,
-   "discount": 52,
-   "unit_price": null,
-   "rating": 4.3,
-   "reviews": 711,
-   "tags": [
-    "베스트 19위"
-   ],
-   "image": "images/12831033.jpg",
-   "url": "https://toss.shopping/_m/FxhnLDi6"
-  },
-  {
-   "id": "491532749",
-   "name": "삼성전자 갤럭시 버즈 FE 매일우유 케이스, GP-FPR400HI, 갤럭시 버즈 라이브/버즈 프로/버즈2/버즈2 프로 호환용, 블루, 1개",
-   "category": "home",
-   "featured": false,
-   "price": 7900,
-   "original_price": 29700,
-   "discount": 73,
-   "unit_price": null,
-   "rating": 4.7,
-   "reviews": 91,
-   "tags": [
-    "베스트 2위"
-   ],
-   "image": "images/491532749.jpg",
-   "url": "https://toss.shopping/_m/F0ZVMAOi"
-  },
-  {
-   "id": "2734147953",
-   "name": "미끄럼방지 보온 수면 덧신 양말, 심플, 블랙 + 그레이 + 베이지, 220-260mm, 1세트",
-   "category": "home",
-   "featured": false,
-   "price": 8390,
-   "original_price": 26900,
-   "discount": 68,
-   "unit_price": null,
-   "rating": 4.6,
-   "reviews": 121,
-   "tags": [],
-   "image": "images/2734147953.jpg",
-   "url": "https://toss.shopping/_m/xw9K53Nd"
-  },
-  {
-   "id": "8331551",
-   "name": "인따르시아 남성용 드로즈 4300 10종, 100, 1세트",
-   "category": "home",
-   "featured": false,
-   "price": 16910,
-   "original_price": 39900,
-   "discount": 57,
-   "unit_price": null,
-   "rating": 4.5,
-   "reviews": 258,
-   "tags": [],
-   "image": "images/8331551.jpg",
-   "url": "https://toss.shopping/_m/XPjlgRz7"
-  },
-  {
-   "id": "2693952367",
-   "name": "에어홀 무연마 직사각 스텐 밀폐용기, 핸들형, 2종세트, 1.7L+2.1L, 1세트",
-   "category": "home",
-   "featured": false,
-   "price": 12900,
-   "original_price": 29900,
-   "discount": 56,
-   "unit_price": null,
-   "rating": 4.5,
-   "reviews": 233,
-   "tags": [],
-   "image": "images/2693952367.jpg",
-   "url": "https://toss.shopping/_m/DCB2ISQ1"
-  },
-  {
-   "id": "38997675",
-   "name": "쿡스타 다용도 스텐 2단 계란찜기, NKTES-1000, 1개",
-   "category": "home",
-   "featured": false,
-   "price": 25900,
-   "original_price": 59900,
-   "discount": 56,
-   "unit_price": null,
-   "rating": 4.7,
-   "reviews": 92,
-   "tags": [],
-   "image": "images/38997675.jpg",
-   "url": "https://toss.shopping/_m/DzhSc6m1"
-  },
-  {
-   "id": "170844549",
-   "name": "넓이 높이 조절식 전자레인지 선반, 블랙, 40-68cm, 1개",
-   "category": "home",
-   "featured": false,
-   "price": 12390,
-   "original_price": 18900,
-   "discount": 34,
-   "unit_price": null,
-   "rating": 4,
-   "reviews": 2019,
-   "tags": [],
-   "image": "images/170844549.jpg",
-   "url": "https://toss.shopping/_m/BFKwyW5s"
-  },
-  {
-   "id": "383624903",
-   "name": "코코에르 큐이 스텐 IH 압력솥, 실버, 5L, 1개",
-   "category": "home",
-   "featured": false,
-   "price": 32900,
-   "original_price": 89000,
-   "discount": 63,
-   "unit_price": null,
-   "rating": 4.4,
-   "reviews": 34,
-   "tags": [],
-   "image": "images/383624903.jpg",
-   "url": "https://toss.shopping/_m/pfYAlpxh"
-  },
-  {
-   "id": "550669335",
-   "name": "바이마르 굿 테이스트 IH 저압냄비, 그레이, 24cm, 1개",
-   "category": "home",
-   "featured": false,
-   "price": 28900,
-   "original_price": 58000,
-   "discount": 50,
-   "unit_price": null,
-   "rating": 4.6,
-   "reviews": 107,
-   "tags": [],
-   "image": "images/550669335.jpg",
-   "url": "https://toss.shopping/_m/Z4q5MJA5"
-  },
-  {
-   "id": "2702328419",
-   "name": "AnnLine 여성 기모 트레이닝 조거팬츠, 블랙, 그레이, FREE, 2개",
-   "category": "home",
-   "featured": false,
-   "price": 23900,
-   "original_price": 47900,
-   "discount": 50,
-   "unit_price": "개당 11,950원",
-   "rating": 4.3,
-   "reviews": 71,
-   "tags": [],
-   "image": "images/2702328419.jpg",
-   "url": "https://toss.shopping/_m/1HMCwp05"
-  },
-  {
-   "id": "2741396255",
-   "name": "브리츠 오픈링 귀찌형 블루투스 이어폰, BZ-QR3, 아이보리, 1개",
-   "category": "home",
-   "featured": false,
-   "price": 32900,
-   "original_price": 79900,
-   "discount": 58,
-   "unit_price": null,
-   "rating": 4.9,
-   "reviews": 18,
-   "tags": [],
-   "image": "images/2741396255.jpg",
-   "url": "https://toss.shopping/_m/NgN6bYxw"
-  },
-  {
-   "id": "2667347015",
-   "name": "부강의료기 카본 탄소매트, 헤링본패턴, 대형, 135x180cm, 1개",
-   "category": "home",
-   "featured": false,
-   "price": 32292,
-   "original_price": 59800,
-   "discount": 46,
-   "unit_price": null,
-   "rating": 4.6,
-   "reviews": 30,
+   "rating": null,
+   "reviews": null,
    "tags": [
     "베스트 1위"
    ],
-   "image": "images/2667347015.jpg",
-   "url": "https://toss.shopping/_m/B9QvxnPA"
+   "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/68f1/db9d7605f5639b2fa7b5d4cf4c0d0c7e83311c160ff4326661745ae8ebc6.png",
+   "url": "https://link.coupang.com/a/jSM2nJY3cO"
   },
   {
-   "id": "2662563753",
-   "name": "마니판다 와이드핏 스웨트 팬츠, 블랙, FREE, 1개",
-   "category": "home",
+   "id": "jSNfTFu2Oi",
+   "name": "맛꾼 파손보상 촉촉쫀깃 맥반석 구운계란 찜질방, 30구, 1개",
+   "category": "food",
+   "featured": true,
+   "price": 9900,
+   "original_price": 34140,
+   "discount": 71,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 1위"
+   ],
+   "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/5079/d23d548a2f220e422c0de17d04e0f48f12d56b8177f0d2be6520082e8497.jpg",
+   "url": "https://link.coupang.com/a/jSNfTFu2Oi"
+  },
+  {
+   "id": "jSPkUnOXAG",
+   "name": "스위스톤 대용량 노트북 백팩",
+   "category": "fashion",
+   "featured": true,
+   "price": 29800,
+   "original_price": 96130,
+   "discount": 69,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 9위"
+   ],
+   "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/prod/5dd8c187cc0ae9116352777c61adbc8b_1798255225781.png",
+   "url": "https://link.coupang.com/a/jSPkUnOXAG"
+  },
+  {
+   "id": "jSNq5suBBQ",
+   "name": "강아지 관절 영양제 슬개골 건강 글루코사민 MSM 콘드로이틴 오메가3 소프트 츄어블, 2개, 뼈/관절강화, 100g",
+   "category": "pet",
+   "featured": true,
+   "price": 29900,
+   "original_price": 90610,
+   "discount": 67,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 1위"
+   ],
+   "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/prod/e5c86dab05446136296448753a1891c2_1797228925694.png",
+   "url": "https://link.coupang.com/a/jSNq5suBBQ"
+  },
+  {
+   "id": "jSNsPVnojY",
+   "name": "쪼린 자연스러운 골지 루즈삭스양말 4P",
+   "category": "fashion",
+   "featured": true,
+   "price": 9900,
+   "original_price": 29120,
+   "discount": 66,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 1위"
+   ],
+   "image": "https://thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/9418/e85d26b50d1568f34c3b9d1118ea50be88023a1d9a208d7f7145c09f7314.jpg",
+   "url": "https://link.coupang.com/a/jSNsPVnojY"
+  },
+  {
+   "id": "jSO7hClCMu",
+   "name": "서울우유 전지분유, 1kg, 1개",
+   "category": "food",
+   "featured": true,
+   "price": 16350,
+   "original_price": 48090,
+   "discount": 66,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 20위"
+   ],
+   "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/e471/b462ebe7e5b65d2a5f1c25fe5139bcea0892ae16822d5688467b0f974f8b.jpg",
+   "url": "https://link.coupang.com/a/jSO7hClCMu"
+  },
+  {
+   "id": "jSPi8DWnsG",
+   "name": "Munjjing 코팅 작업용 장갑, 50개, 그레이",
+   "category": "living",
+   "featured": true,
+   "price": 18700,
+   "original_price": 51940,
+   "discount": 64,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 23위"
+   ],
+   "image": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/f49e/cd98aabd9d5f7a4b1bb89bcfdc10a7f7a921096be2e7f69b2b1f608f15a5.jpg",
+   "url": "https://link.coupang.com/a/jSPi8DWnsG"
+  },
+  {
+   "id": "jSRf4WiLTg",
+   "name": "HanilMedical 전기요",
+   "category": "appliance",
+   "featured": true,
+   "price": 27900,
+   "original_price": 77500,
+   "discount": 64,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 34위"
+   ],
+   "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/213045621520415-179662fb-0af6-47d8-8b45-f87ce362a55b.jpg",
+   "url": "https://link.coupang.com/a/jSRf4WiLTg"
+  },
+  {
+   "id": "jSNlMqkMQm",
+   "name": "종근당 관절연골건강365 뮤코다당 단백 콘드로이친 플러스 1200 상어연골, 60정, 4개",
+   "category": "health",
+   "featured": true,
+   "price": 57700,
+   "original_price": 155950,
+   "discount": 63,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 1위"
+   ],
+   "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/0d8cbf6b-33d3-4e6b-ac56-8890fcead48611206668750354708799.png",
+   "url": "https://link.coupang.com/a/jSNlMqkMQm"
+  },
+  {
+   "id": "jSOv1OoXVQ",
+   "name": "코코도르 시그니처 디퓨저, 블랙체리, 200ml, 2개",
+   "category": "living",
+   "featured": true,
+   "price": 13110,
+   "original_price": 35430,
+   "discount": 63,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 22위"
+   ],
+   "image": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/56181286023271-bc78059e-93d0-47e3-8fbb-978ab0694c02.jpg",
+   "url": "https://link.coupang.com/a/jSOv1OoXVQ"
+  },
+  {
+   "id": "jSP6DCXw6e",
+   "name": "경북 청송 꿀사과, 5kg",
+   "category": "food",
+   "featured": true,
+   "price": 32900,
+   "original_price": 88920,
+   "discount": 63,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 37위"
+   ],
+   "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2b22/f207835547c65207e9f90e744620138551b13da01d38fbb3e8458223e498.PNG",
+   "url": "https://link.coupang.com/a/jSP6DCXw6e"
+  },
+  {
+   "id": "jSPGwmZfPw",
+   "name": "OGIVA 무선 미니 고데기, 로즈골드",
+   "category": "appliance",
+   "featured": true,
+   "price": 33800,
+   "original_price": 86670,
+   "discount": 61,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 24위"
+   ],
+   "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/09a4/708018038b12979699373822d33c9f187ff4862df9ffcc4813e98edd9169.jpg",
+   "url": "https://link.coupang.com/a/jSPGwmZfPw"
+  },
+  {
+   "id": "jSOy2czVBI",
+   "name": "비아아이펙트 콜라겐 앰플마스크 25g, 100개",
+   "category": "beauty",
+   "featured": true,
+   "price": 39910,
+   "original_price": 99780,
+   "discount": 60,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 9위"
+   ],
+   "image": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/1a24/91989e91d68cdbe5bb8f7805643bd948b1a28a6ba97cc64fd4abb826e49b.png",
+   "url": "https://link.coupang.com/a/jSOy2czVBI"
+  },
+  {
+   "id": "jSOz0Hh3gy",
+   "name": "비아아이펙트 티트리 콜라겐 앰플마스크팩, 100개",
+   "category": "beauty",
+   "featured": true,
+   "price": 39910,
+   "original_price": 99780,
+   "discount": 60,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 10위"
+   ],
+   "image": "https://thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/eb04/14a3a3be81a5955c923ae19595515b0de6968baeb318083f196c74fe7ea7.jpg",
+   "url": "https://link.coupang.com/a/jSOz0Hh3gy"
+  },
+  {
+   "id": "jSN4LACRhc",
+   "name": "키친아트 솔리드 전기주전자",
+   "category": "appliance",
+   "featured": true,
+   "price": 10400,
+   "original_price": 25370,
+   "discount": 59,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 5위"
+   ],
+   "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/879141756526888-61bbb606-8352-4a23-b2b0-2e4980984f62.jpg",
+   "url": "https://link.coupang.com/a/jSN4LACRhc"
+  },
+  {
+   "id": "jSQ947tX9E",
+   "name": "엔젤쿡 양면 스텐도마",
+   "category": "jachwi",
+   "featured": true,
+   "price": 19900,
+   "original_price": 48540,
+   "discount": 59,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 23위"
+   ],
+   "image": "https://thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/7062/d61b59873dc24f2270a2c1a327d219deda8c854744374c0aac256544d62b.jpg",
+   "url": "https://link.coupang.com/a/jSQ947tX9E"
+  },
+  {
+   "id": "jSP7ErzKFM",
+   "name": "부사사과, 1박스, 5kg",
+   "category": "food",
+   "featured": true,
+   "price": 18800,
+   "original_price": 42730,
+   "discount": 56,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 38위"
+   ],
+   "image": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/6c49/14ac8613b75555aae13465b5f0690aa48fa1b4b40e80fb0d9cc365712418.png",
+   "url": "https://link.coupang.com/a/jSP7ErzKFM"
+  },
+  {
+   "id": "jSOJWCdxnw",
+   "name": "다온햄 소스 통살 닭가슴살 5종 혼합, 30개, 100g",
+   "category": "food",
+   "featured": true,
+   "price": 40000,
+   "original_price": 88890,
+   "discount": 55,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 15위"
+   ],
+   "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/a7ed/fd789b129ab5643d6b67f68d62d80ddef4433b477116eae717c1a8604130.jpg",
+   "url": "https://link.coupang.com/a/jSOJWCdxnw"
+  },
+  {
+   "id": "jSPac4rWXQ",
+   "name": "2in1 미니 자석그림판, 1개",
+   "category": "baby",
+   "featured": true,
+   "price": 6500,
+   "original_price": 14440,
+   "discount": 55,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 9위"
+   ],
+   "image": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/stage/manual/35c5d4d2ca69c7387617ca7bc319f561a9d4ce092a90c471a7a11783b916_1794298579742.png",
+   "url": "https://link.coupang.com/a/jSPac4rWXQ"
+  },
+  {
+   "id": "jSP8D5qupE",
+   "name": "제주 노지감귤, 10kg, 1박스",
+   "category": "food",
+   "featured": true,
+   "price": 22050,
+   "original_price": 49000,
+   "discount": 55,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 39위"
+   ],
+   "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/e650/f4cd24aca98bc9f81feb44836101889492c4ea1e52d2ce21af1f5cd4f306.jpg",
+   "url": "https://link.coupang.com/a/jSP8D5qupE"
+  },
+  {
+   "id": "jSQpggQiSO",
+   "name": "아이브케이 과탄산소다, 4kg",
+   "category": "jachwi",
+   "featured": true,
+   "price": 13220,
+   "original_price": 29380,
+   "discount": 55,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 5위"
+   ],
+   "image": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/prod/c0f728c1-7e07-482a-9ddc-445ec63c8be1_fixing_v2.png",
+   "url": "https://link.coupang.com/a/jSQpggQiSO"
+  },
+  {
+   "id": "jSNoANdOvY",
+   "name": "오이키 원룸 공기청정기 저소음 15평 가정용 미세먼지 냄새제거 소형 미니 공기청전기, 블랙, BF-118",
+   "category": "appliance",
+   "featured": true,
+   "price": 19800,
+   "original_price": 42130,
+   "discount": 53,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 2위"
+   ],
+   "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/ee87/9d67dddf79f5e734319cb90302751ae35cb36a1aba5e607489c5fb8a6865.jpg",
+   "url": "https://link.coupang.com/a/jSNoANdOvY"
+  },
+  {
+   "id": "jSM7TqmaD6",
+   "name": "접이식 메쉬 빨래바구니, 블랙",
+   "category": "living",
    "featured": false,
-   "price": 10945,
-   "original_price": 19900,
+   "price": 2010,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 2위"
+   ],
+   "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/3cb8/99eb4bb98cc62511ae65fc896eaec25c87f6ac49a4389423364841b0b7d8.jpg",
+   "url": "https://link.coupang.com/a/jSM7TqmaD6"
+  },
+  {
+   "id": "jSNaFdcXoy",
+   "name": "페리오 뉴 후레쉬 알파 치약, 170g, 1개",
+   "category": "living",
+   "featured": false,
+   "price": 1250,
+   "original_price": 1920,
+   "discount": 35,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 3위"
+   ],
+   "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/36604331684662-24abbf12-0a65-42f9-8e7b-d71258564100.jpg",
+   "url": "https://link.coupang.com/a/jSNaFdcXoy"
+  },
+  {
+   "id": "jSNbCkbGJU",
+   "name": "에너자이저 알카라인 AA 건전지, 18개입, 1개",
+   "category": "living",
+   "featured": false,
+   "price": 12810,
+   "original_price": 18840,
+   "discount": 32,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 4위"
+   ],
+   "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/10/15/12/4/45cb9c4b-070c-49ca-a964-f91e402dd103.jpg",
+   "url": "https://link.coupang.com/a/jSNbCkbGJU"
+  },
+  {
+   "id": "jSM5OUQ6Mu",
+   "name": "Bear 올스텐 다용도 7구 계란찜기, 1단 계란찜기",
+   "category": "kitchen",
+   "featured": false,
+   "price": 28200,
+   "original_price": 42730,
+   "discount": 34,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 1위"
+   ],
+   "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/32d9/a55c9c6709bb874e4dd87ffcfbeba5fc21e9add44c8e92c3f26e038237d8.jpg",
+   "url": "https://link.coupang.com/a/jSM5OUQ6Mu"
+  },
+  {
+   "id": "jSNcWTwR2G",
+   "name": "닌자 블라스트 포터블 블렌더, BC251KRSL",
+   "category": "kitchen",
+   "featured": false,
+   "price": 113930,
+   "original_price": 167540,
+   "discount": 32,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 2위"
+   ],
+   "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/07/24/17/4/b00c0ee7-ef29-4b29-9a6f-24d5dce9cf82.jpg",
+   "url": "https://link.coupang.com/a/jSNcWTwR2G"
+  },
+  {
+   "id": "jSNdQ37qUe",
+   "name": "홈스타 핑크파워 욕실 찌든때 클리너, 510ml, 1개",
+   "category": "cleaning",
+   "featured": false,
+   "price": 5170,
+   "original_price": 7830,
+   "discount": 34,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 1위"
+   ],
+   "image": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/06/19/12/2/36a5de40-4e8d-4e56-b21b-8f0698326a13.png",
+   "url": "https://link.coupang.com/a/jSNdQ37qUe"
+  },
+  {
+   "id": "jSNeWEqmK4",
+   "name": "그래퓨어 산화그래핀 다목적 세정제 500ml, 1개",
+   "category": "cleaning",
+   "featured": false,
+   "price": 7980,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 2위"
+   ],
+   "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/7eeb/4a704f6a163e0da791f8e0b002597047f944714854055e28c1770f7726d6.jpg",
+   "url": "https://link.coupang.com/a/jSNeWEqmK4"
+  },
+  {
+   "id": "jSNgNueuES",
+   "name": "100% NFC 착즙 보넬드 아이엠 당근 주스 즙, 1L, 9개",
+   "category": "food",
+   "featured": false,
+   "price": 67410,
+   "original_price": 137570,
+   "discount": 51,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 2위"
+   ],
+   "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/stage/manual/9238ce35a23f8df75df67d540d35ef2e610b1d18cb3b333d5eb7112b99e3_1787035258516.jpg",
+   "url": "https://link.coupang.com/a/jSNgNueuES"
+  },
+  {
+   "id": "jSNhKTHdka",
+   "name": "탐사 샘물, 2L, 12개",
+   "category": "drink",
+   "featured": false,
+   "price": 5600,
+   "original_price": 9820,
+   "discount": 43,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 1위"
+   ],
+   "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/98283262330418-a963e31f-3198-4813-a0a2-f45b6bed09e7.jpg",
+   "url": "https://link.coupang.com/a/jSNhKTHdka"
+  },
+  {
+   "id": "jSNiEt7lxQ",
+   "name": "토레타 이온음료, 240ml, 30개",
+   "category": "drink",
+   "featured": false,
+   "price": 15700,
+   "original_price": 19380,
+   "discount": 19,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 2위"
+   ],
+   "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/92563542267622-0378b74c-7225-4596-bb44-ffa0f46e427e.jpg",
+   "url": "https://link.coupang.com/a/jSNiEt7lxQ"
+  },
+  {
+   "id": "jSNjY5XozY",
+   "name": "뷰디아니 메쉬 타이트 업 쿠션 파운데이션 리필 12g, 02호커버데일리, 1개",
+   "category": "beauty",
+   "featured": false,
+   "price": 20600,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 1위"
+   ],
+   "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/227303769020151-d6d551e5-4388-47eb-b008-d49254759ba1.jpg",
+   "url": "https://link.coupang.com/a/jSNjY5XozY"
+  },
+  {
+   "id": "jSNkP9muZg",
+   "name": "닥터지 레드 블레미쉬 포 맨 진정 올인원, 150ml, 1개",
+   "category": "beauty",
+   "featured": false,
+   "price": 16700,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 2위"
+   ],
+   "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/418164439175454-402f0b22-ec56-4b04-8bbe-d05874fb7684.jpg",
+   "url": "https://link.coupang.com/a/jSNkP9muZg"
+  },
+  {
+   "id": "jSNmAG2o2K",
+   "name": "종근당 이뮨 듀오 멀티비타맥스, 7회분, 1개",
+   "category": "health",
+   "featured": false,
+   "price": 15240,
+   "original_price": 29880,
+   "discount": 49,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 2위"
+   ],
+   "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/721761163970799-1409a1c6-2c0d-4c09-9495-b7fe9f3d6378.jpg",
+   "url": "https://link.coupang.com/a/jSNmAG2o2K"
+  },
+  {
+   "id": "jSNnKYJtka",
+   "name": "BEST 상품 프리옴 푸드워머 접이식 보온 패드, 아이보리, BK-059Ivory",
+   "category": "appliance",
+   "featured": false,
+   "price": 29900,
+   "original_price": 58630,
+   "discount": 49,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 1위"
+   ],
+   "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/a855/cf47ee33244d7ec600318032cee7e59f315cc81f51dbe980b2a48b7fc0f2.jpg",
+   "url": "https://link.coupang.com/a/jSNnKYJtka"
+  },
+  {
+   "id": "jSNpoEuT8e",
+   "name": "케라타 가성비 Hip Go 3way 아기띠 힙시트 초경량 허리보호대 쿠션 채용, 그레이",
+   "category": "baby",
+   "featured": false,
+   "price": 27740,
+   "original_price": 39630,
+   "discount": 30,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 1위"
+   ],
+   "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/b161/f617d481a38c0d58165c73b1dc93a627ddfc06cac576e236d92692dfbe49.jpg",
+   "url": "https://link.coupang.com/a/jSNpoEuT8e"
+  },
+  {
+   "id": "jSNqe0XwCO",
+   "name": "프로그 늘어나는 유아 아동옷걸이 1세트(8개입), 1세트, 화이트",
+   "category": "baby",
+   "featured": false,
+   "price": 12800,
+   "original_price": 12930,
+   "discount": 1,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 2위"
+   ],
+   "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/prod/f6045aea-c31e-5c1c-a7f0-abfd11e63052_fixing_v2.png",
+   "url": "https://link.coupang.com/a/jSNqe0XwCO"
+  },
+  {
+   "id": "jSNrWVQ60G",
+   "name": "코멧 펫 고양이 쇼파 스크래처, 타원형, 1개",
+   "category": "pet",
+   "featured": false,
+   "price": 5690,
+   "original_price": 9480,
+   "discount": 40,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 2위"
+   ],
+   "image": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1158299331838980-096ccb93-990c-48c4-97fd-a63106150f94.jpg",
+   "url": "https://link.coupang.com/a/jSNrWVQ60G"
+  },
+  {
+   "id": "jSNtKY9vxI",
+   "name": "쪼린 빈티지한 노르딕 패턴 중목양말 7P",
+   "category": "fashion",
+   "featured": false,
+   "price": 13900,
+   "original_price": 29570,
+   "discount": 53,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 2위"
+   ],
+   "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/593e/44ffadfd9d7ffedcea8e1d1abb3dbb705d50cf124881a9737889debe7790.jpg",
+   "url": "https://link.coupang.com/a/jSNtKY9vxI"
+  },
+  {
+   "id": "jSNuFMFq4O",
+   "name": "페이퍼원 디지털 복사용지 80g, A4, 5000매",
+   "category": "stationery",
+   "featured": false,
+   "price": 38800,
+   "original_price": 46750,
+   "discount": 17,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 1위"
+   ],
+   "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/5675715663919-60f21356-f937-452d-b9bb-253f8acf957d.jpg",
+   "url": "https://link.coupang.com/a/jSNuFMFq4O"
+  },
+  {
+   "id": "jSNvvR3NUO",
+   "name": "페이퍼원 올퍼포즈 복사용지 75g, A4, 2500개",
+   "category": "stationery",
+   "featured": false,
+   "price": 19100,
+   "original_price": 23880,
+   "discount": 20,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 2위"
+   ],
+   "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/1jpnkh71/1c5f65a4f9904ca281b3f80c96be24e6.png",
+   "url": "https://link.coupang.com/a/jSNvvR3NUO"
+  },
+  {
+   "id": "jSNy1lYycK",
+   "name": "더 도톰한 자연쓰임 무형광 라벤더 화장지, 30개입, 3개",
+   "category": "living",
+   "featured": false,
+   "price": 32680,
+   "original_price": 59420,
    "discount": 45,
    "unit_price": null,
-   "rating": 4.3,
-   "reviews": 27,
-   "tags": [],
-   "image": "images/2662563753.jpg",
-   "url": "https://toss.shopping/_m/DSyfkdi6"
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 5위"
+   ],
+   "image": "https://thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/4c19/e77756ac16cd481448f3135807323d82d6a612f7469de5c36c5c2f7c5cd7.jpg",
+   "url": "https://link.coupang.com/a/jSNy1lYycK"
+  },
+  {
+   "id": "jSNzPRlsSy",
+   "name": "롤앤롤 라벤더 화장지 30롤 3겹 고급롤화장지(3겹이상) 30m, 30개입, 3개",
+   "category": "living",
+   "featured": false,
+   "price": 32240,
+   "original_price": 59700,
+   "discount": 46,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 6위"
+   ],
+   "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/60f1/dc06e98dfda5070d118159a09bb7ce37561fb05346357a38c9f0967a935b.png",
+   "url": "https://link.coupang.com/a/jSNzPRlsSy"
+  },
+  {
+   "id": "jSNACk6e4q",
+   "name": "코멧 오리지널 유아용 아기물티슈 캡형, 50g, 100매, 10개",
+   "category": "living",
+   "featured": false,
+   "price": 10890,
+   "original_price": 17850,
+   "discount": 39,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 7위"
+   ],
+   "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/44344613265746-312dd5ae-8844-4536-80c8-4110a24dd8c8.jpg",
+   "url": "https://link.coupang.com/a/jSNACk6e4q"
+  },
+  {
+   "id": "jSNBtPGZhs",
+   "name": "농협하나로마트 순백 물티슈 캡형 20팩, 40g, 100매입, 20개",
+   "category": "living",
+   "featured": false,
+   "price": 22750,
+   "original_price": 35000,
+   "discount": 35,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 8위"
+   ],
+   "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/d5bf/517d978e7aa81aa0557353aa9fab2043688eda4ccff545e9e0ca08ebd089.png",
+   "url": "https://link.coupang.com/a/jSNBtPGZhs"
+  },
+  {
+   "id": "jSNCpjpiUe",
+   "name": "허글리 8IN1 딥 클린 초고농축 캡슐 세탁세제 코튼캔디 향, 2개, 100개입",
+   "category": "living",
+   "featured": false,
+   "price": 26850,
+   "original_price": 28870,
+   "discount": 7,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 9위"
+   ],
+   "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/images/8e4aa365-6a4a-436c-b469-0097319a7fe4344458701544552249.jpg",
+   "url": "https://link.coupang.com/a/jSNCpjpiUe"
+  },
+  {
+   "id": "jSNDfJ3gEm",
+   "name": "터치 고농축 액체세제 코델리아, 3.05L, 8개",
+   "category": "living",
+   "featured": false,
+   "price": 39300,
+   "original_price": 68950,
+   "discount": 43,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 10위"
+   ],
+   "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/8858/e4a0fd5e03f295ac69cd8d3123171f5e2d607165c33cf879e83857acabcd.jpg",
+   "url": "https://link.coupang.com/a/jSNDfJ3gEm"
+  },
+  {
+   "id": "jSND7BioPk",
+   "name": "케라시스 퍼퓸 샴푸 러블리 앤 로맨틱향, 980ml, 3개",
+   "category": "beauty",
+   "featured": false,
+   "price": 16420,
+   "original_price": 29320,
+   "discount": 44,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 3위"
+   ],
+   "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/3528911214679-76e416a0-c274-4426-95a7-2a94030fddac.jpg",
+   "url": "https://link.coupang.com/a/jSND7BioPk"
+  },
+  {
+   "id": "jSNEWyFGPk",
+   "name": "나드 리프레쉬 퍼퓸드 샴푸 화이트머스크향, 1L, 2개",
+   "category": "beauty",
+   "featured": false,
+   "price": 19460,
+   "original_price": 35380,
+   "discount": 45,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 4위"
+   ],
+   "image": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/15929569054746-31b8b1bd-54da-4aab-af11-2c2c0a50c57c.jpg",
+   "url": "https://link.coupang.com/a/jSNEWyFGPk"
+  },
+  {
+   "id": "jSNFNUA6pg",
+   "name": "메디톨드 연구소 퍼시닌 단감 바디워시, 2개, 500ml",
+   "category": "beauty",
+   "featured": false,
+   "price": 39690,
+   "original_price": 50240,
+   "discount": 21,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 5위"
+   ],
+   "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/c633/2cef5b68fab66fad3e7e26c916cb559a80a4b24e443ad6c7392fdda5c826.png",
+   "url": "https://link.coupang.com/a/jSNFNUA6pg"
+  },
+  {
+   "id": "jSNGJMOLvw",
+   "name": "씨널스 씨어터 아로마 퍼퓸 보습 바디워시, 2개, 1L",
+   "category": "beauty",
+   "featured": false,
+   "price": 24800,
+   "original_price": 40000,
+   "discount": 38,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 6위"
+   ],
+   "image": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/157a/4696ccdcd7dd41d94850643b93ebd7052d5a78d239e53c87aaa68d84179d.jpg",
+   "url": "https://link.coupang.com/a/jSNGJMOLvw"
+  },
+  {
+   "id": "jSNHAtGbv2",
+   "name": "아이제나흐 크레마 우디 세라믹 프라이팬, 1세트, 화이트 크림",
+   "category": "kitchen",
+   "featured": false,
+   "price": 51900,
+   "original_price": 71100,
+   "discount": 27,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 3위"
+   ],
+   "image": "https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/stage/manual/8a4cb1c02fed2e3fab2ba75f5495241a79b64e0e5bf82370feb6841812bc_1774433236952.png",
+   "url": "https://link.coupang.com/a/jSNHAtGbv2"
+  },
+  {
+   "id": "jSNIrAMBEa",
+   "name": "퀸센스 블랙 후라이팬 세트, 1세트, 블랙혼합",
+   "category": "kitchen",
+   "featured": false,
+   "price": 29900,
+   "original_price": 39340,
+   "discount": 24,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 4위"
+   ],
+   "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/stage/manual/037a868e45cf1c77d4c5bad9d5a0530d0d88fbe24df9b37bf35825c031c9_1757055906156.jpg",
+   "url": "https://link.coupang.com/a/jSNIrAMBEa"
+  },
+  {
+   "id": "jSNJn0FPEW",
+   "name": "퀸센스 인덕션 로제 냄비 2종 세트, 베이비핑크, 1세트",
+   "category": "kitchen",
+   "featured": false,
+   "price": 26900,
+   "original_price": 41380,
+   "discount": 35,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 5위"
+   ],
+   "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/0b9f/5b5c624a7d842b5964ff8bdb304486ae54fa4ce0f58b9f8e65eb9e8aa415.JPG",
+   "url": "https://link.coupang.com/a/jSNJn0FPEW"
+  },
+  {
+   "id": "jSNKpr5MNo",
+   "name": "코멧 키친 세라믹 한손 냄비, 베이지, 1개, 18cm",
+   "category": "kitchen",
+   "featured": false,
+   "price": 14990,
+   "original_price": 21720,
+   "discount": 31,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 6위"
+   ],
+   "image": "https://thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2159412484962452-94502cc5-06ef-4f88-88c0-5bb5f458e98c.jpg",
+   "url": "https://link.coupang.com/a/jSNKpr5MNo"
+  },
+  {
+   "id": "jSNMhsl0z6",
+   "name": "송월타월 심플컬러무지 세면타월 130g 30수 면사, 분홍+연두, 10개",
+   "category": "living",
+   "featured": false,
+   "price": 27500,
+   "original_price": 32740,
+   "discount": 16,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 12위"
+   ],
+   "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/1af5/5343d02dd68e2772059d8fdc748efc4273b79f1021d318b0eceefb5c5a83.jpg",
+   "url": "https://link.coupang.com/a/jSNMhsl0z6"
+  },
+  {
+   "id": "jSNNgls6ou",
+   "name": "KURUA 겨울 심플한 두툼포근 먼지없는 극세사 겨울 이불",
+   "category": "living",
+   "featured": false,
+   "price": 22100,
+   "original_price": 39460,
+   "discount": 44,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 13위"
+   ],
+   "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/5b66/7295be5860a299a31bb81add3a4847cc28acf0fdd7b98cff332134b00225.png",
+   "url": "https://link.coupang.com/a/jSNNgls6ou"
+  },
+  {
+   "id": "jSNOapncia",
+   "name": "보넬라 먼지없는 알러지케어 차렵이불 세트",
+   "category": "living",
+   "featured": false,
+   "price": 59800,
+   "original_price": 69540,
+   "discount": 14,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 14위"
+   ],
+   "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/0cd0/e81eee59ee704e10cafc7a419b688a3fa72b4941fd8030f755f4b245c194.jpg",
+   "url": "https://link.coupang.com/a/jSNOapncia"
+  },
+  {
+   "id": "jSNO6qbSzk",
+   "name": "블루박스 N2 초고밀도 메모리폼 경추 베개, 1개, 네이비",
+   "category": "living",
+   "featured": false,
+   "price": 64430,
+   "original_price": 107380,
+   "discount": 40,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 15위"
+   ],
+   "image": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/b88f/593a0d68783264ae93a880a33686b2ce10db52e259434d29769fb7e6c387.png",
+   "url": "https://link.coupang.com/a/jSNO6qbSzk"
+  },
+  {
+   "id": "jSNP2sYdVc",
+   "name": "잠솔솔 경추베개 메모리폼 기능성 모달, 1개",
+   "category": "living",
+   "featured": false,
+   "price": 34080,
+   "original_price": 35500,
+   "discount": 4,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 16위"
+   ],
+   "image": "https://thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/c860/92c47b992f49581edfe7fd7cadde0a41432781aa56395039320874f35872.JPG",
+   "url": "https://link.coupang.com/a/jSNP2sYdVc"
+  },
+  {
+   "id": "jSNQWdDrEW",
+   "name": "봉지라면 세트 신라면4 안성탕면4 진라면매운맛4 너구리4 짜파게티4, 1세트",
+   "category": "food",
+   "featured": false,
+   "price": 29900,
+   "original_price": 53390,
+   "discount": 44,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 3위"
+   ],
+   "image": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/3fa1/f3aade8713d9f6111aafd09b769f2805a1d5b7ccce8466c9b6ece1c526a0.png",
+   "url": "https://link.coupang.com/a/jSNQWdDrEW"
+  },
+  {
+   "id": "jSNRS1BAjY",
+   "name": "햇살바다 붉은 대게 라면 125g, 10개",
+   "category": "food",
+   "featured": false,
+   "price": 15200,
+   "original_price": 20820,
+   "discount": 27,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 4위"
+   ],
+   "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/8ee0/dd7b1c97662a85c555e0508cfd6ef814cdbe85d527f4c73d4492c5ebeac9.jpg",
+   "url": "https://link.coupang.com/a/jSNRS1BAjY"
+  },
+  {
+   "id": "jSNSOwrrbM",
+   "name": "경기미 고시히카리 나노미 소프트현미, 10kg, 1개",
+   "category": "food",
+   "featured": false,
+   "price": 49000,
+   "original_price": 51040,
+   "discount": 4,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 5위"
+   ],
+   "image": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2147/f4b46932a1eae134a0975d219c8baa9085041235a4ec9cf86679f6c8b5e7.jpg",
+   "url": "https://link.coupang.com/a/jSNSOwrrbM"
+  },
+  {
+   "id": "jSNUdUOsRo",
+   "name": "쌀(천하일미) 2026년산 향쌀, 20kg, 1개, 상등급",
+   "category": "food",
+   "featured": false,
+   "price": 63000,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 6위"
+   ],
+   "image": "https://t3c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/f3a4/3e8cdfcf8300a8a02be8906c5ea0b719c240eeddbe8e4aa591cf9dab2461.png",
+   "url": "https://link.coupang.com/a/jSNUdUOsRo"
+  },
+  {
+   "id": "jSNU7fUf3A",
+   "name": "CONA 마일드로스트 원두커피스틱, 900mg, 150개입, 2개",
+   "category": "food",
+   "featured": false,
+   "price": 29200,
+   "original_price": 54070,
+   "discount": 46,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 7위"
+   ],
+   "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/15609687778466-6b5c7ad9-c5f8-4c4d-840b-cc71e2beaa0c.jpg",
+   "url": "https://link.coupang.com/a/jSNU7fUf3A"
+  },
+  {
+   "id": "jSNV6fXC9c",
+   "name": "딥스커피 디카페인 커피원두 홀빈, 2개, 500g",
+   "category": "food",
+   "featured": false,
+   "price": 45000,
+   "original_price": 53570,
+   "discount": 16,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 8위"
+   ],
+   "image": "https://thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/a3db/6f9dc680182c4f8256a7bbd93a79401907de86ab56a494ed55b52b3b1b44.jpg",
+   "url": "https://link.coupang.com/a/jSNV6fXC9c"
+  },
+  {
+   "id": "jSNW1Li9PU",
+   "name": "봉지 과자 26종 세트, 1세트",
+   "category": "food",
+   "featured": false,
+   "price": 27900,
+   "original_price": 39860,
+   "discount": 30,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 9위"
+   ],
+   "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/36e7/8cd6980eb86755ae7268a12ebeabf16bae1818854258f3f981866ad72f20.jpg",
+   "url": "https://link.coupang.com/a/jSNW1Li9PU"
+  },
+  {
+   "id": "jSNYgHRHZQ",
+   "name": "과자 8종구성 세트, 1세트, 8p",
+   "category": "food",
+   "featured": false,
+   "price": 29800,
+   "original_price": 31370,
+   "discount": 5,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 10위"
+   ],
+   "image": "https://t3c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/f419/ed5c4523b31b1cbfc4eb1acb452080428f560793a15a7b0a104ccd62b2e4.jpg",
+   "url": "https://link.coupang.com/a/jSNYgHRHZQ"
+  },
+  {
+   "id": "jSNZednQGq",
+   "name": "얼라이브 원스데일리 포 맨 멀티비타민, 80정, 2개",
+   "category": "health",
+   "featured": false,
+   "price": 58900,
+   "original_price": 92030,
+   "discount": 36,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 3위"
+   ],
+   "image": "https://thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/433400035651668-60773ced-6abc-44fd-892f-b2c56b22af97.jpg",
+   "url": "https://link.coupang.com/a/jSNZednQGq"
+  },
+  {
+   "id": "jSNZ6wJgJM",
+   "name": "얼라이브 원스데일리 포 맨 멀티비타민, 80정, 1개",
+   "category": "health",
+   "featured": false,
+   "price": 29890,
+   "original_price": 45980,
+   "discount": 35,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 4위"
+   ],
+   "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/428647611897284-e9a70e91-42ea-448e-80f6-361b9b55cc4c.jpg",
+   "url": "https://link.coupang.com/a/jSNZ6wJgJM"
+  },
+  {
+   "id": "jSN05JXyV2",
+   "name": "일양약품 장건강 포스트바이오틱스, 150g, 3개",
+   "category": "health",
+   "featured": false,
+   "price": 28350,
+   "original_price": 45000,
+   "discount": 37,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 5위"
+   ],
+   "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/prod/0573bb9c-2dd7-4296-98af-6c843ee4b9d9_fixing_v2.png",
+   "url": "https://link.coupang.com/a/jSN05JXyV2"
+  },
+  {
+   "id": "jSN1Wf74h2",
+   "name": "락토핏 다이어트 유산균 60p, 120g, 1개",
+   "category": "health",
+   "featured": false,
+   "price": 13370,
+   "original_price": 25710,
+   "discount": 48,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 6위"
+   ],
+   "image": "https://t3c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/01/08/11/2/a35ab0df-94b5-4a99-8d20-6bd818d0d55b.jpg",
+   "url": "https://link.coupang.com/a/jSN1Wf74h2"
+  },
+  {
+   "id": "jSN2O3bwIe",
+   "name": "보아르 에이블 듀얼 오븐 대용량 에어프라이어 23L",
+   "category": "appliance",
+   "featured": false,
+   "price": 128000,
+   "original_price": 137630,
+   "discount": 7,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 3위"
+   ],
+   "image": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2374560391938312-44bbad9b-0f38-4a5b-892a-fee2918ff73f.jpg",
+   "url": "https://link.coupang.com/a/jSN2O3bwIe"
+  },
+  {
+   "id": "jSN3N3kJ5M",
+   "name": "에어프라이어 유리 글라스 대용량 저소음 5.5L, 화이트",
+   "category": "appliance",
+   "featured": false,
+   "price": 94000,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 4위"
+   ],
+   "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/8ae7/da9cbcbfd43ef290ab08d06fc17267a32ca38e5681cfc457a8804761ad62.png",
+   "url": "https://link.coupang.com/a/jSN3N3kJ5M"
+  },
+  {
+   "id": "jSN5Gqc1ZJ",
+   "name": "에페이오스 핸드드립 전기포트 Lite 아이보리 화이트",
+   "category": "appliance",
+   "featured": false,
+   "price": 93210,
+   "original_price": 117990,
+   "discount": 21,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 6위"
+   ],
+   "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/11/24/18/7/b939ef39-fc7e-48a3-99d0-8c092c3b7506.jpg",
+   "url": "https://link.coupang.com/a/jSN5Gqc1ZJ"
+  },
+  {
+   "id": "jSN6PznlCe",
+   "name": "하기스 2025 네이처메이드 밴드형 기저귀, 1단계, 66매",
+   "category": "baby",
+   "featured": false,
+   "price": 19190,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 3위"
+   ],
+   "image": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/252547846692601-7dfdc9e5-03ca-4e03-b43b-1e5a8730a3ac.png",
+   "url": "https://link.coupang.com/a/jSN6PznlCe"
+  },
+  {
+   "id": "jSN7Fjcczk",
+   "name": "하기스 2025 네이처메이드 밴드형 기저귀, 2단계, 116매",
+   "category": "baby",
+   "featured": false,
+   "price": 38380,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 4위"
+   ],
+   "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/16848740557917-829d0ab5-87bf-4b14-a0c5-e275eb7068e6.jpg",
+   "url": "https://link.coupang.com/a/jSN7Fjcczk"
+  },
+  {
+   "id": "jSN8yAE3K8",
+   "name": "베베숲 오리진 유아물티슈 캡형, 50g, 100매, 10개",
+   "category": "baby",
+   "featured": false,
+   "price": 13400,
+   "original_price": 17870,
+   "discount": 25,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 5위"
+   ],
+   "image": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/1025_amir_coupang_oct_80k/ca12/9b88a0325a006bc9b76a6d37ced4db41f68d8e9a785b938f18ec4e261202.jpg",
+   "url": "https://link.coupang.com/a/jSN8yAE3K8"
+  },
+  {
+   "id": "jSN9MATV6a",
+   "name": "FRANKLIIN 아기 물티슈 캡형, 75g, 70매, 10개",
+   "category": "baby",
+   "featured": false,
+   "price": 27900,
+   "original_price": 45740,
+   "discount": 39,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 6위"
+   ],
+   "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/02/25/10/1/73e20d72-dd81-4a11-b34f-3c6a893cfa02.jpg",
+   "url": "https://link.coupang.com/a/jSN9MATV6a"
+  },
+  {
+   "id": "jSOaJdLoPY",
+   "name": "마이펫닥터 강아지 기능성 사료, 눈물개선/눈건강, 1kg, 1개",
+   "category": "pet",
+   "featured": false,
+   "price": 18000,
+   "original_price": 30000,
+   "discount": 40,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 3위"
+   ],
+   "image": "https://t3c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/342069117199863-93234329-f01c-4867-b979-c0db3299327b.jpg",
+   "url": "https://link.coupang.com/a/jSOaJdLoPY"
+  },
+  {
+   "id": "jSObF5HohU",
+   "name": "본아페티 강아지 기능성 사료, 눈물개선/눈건강, 1kg, 1개",
+   "category": "pet",
+   "featured": false,
+   "price": 19800,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 4위"
+   ],
+   "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/5251346659800-0bb2bbe8-063f-4c64-8696-767fe8f33099.jpg",
+   "url": "https://link.coupang.com/a/jSObF5HohU"
+  },
+  {
+   "id": "jSOcA9YQ5k",
+   "name": "고양이두부모래 1.5mm 극세사입자, 8L, 6개, 무향",
+   "category": "pet",
+   "featured": false,
+   "price": 24900,
+   "original_price": 32760,
+   "discount": 24,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 5위"
+   ],
+   "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/56d0/82d5e71d8e9084db443705d230eb1213646901c17b27138dd3ce142cb0bf.png",
+   "url": "https://link.coupang.com/a/jSOcA9YQ5k"
+  },
+  {
+   "id": "jSOdzX3yg0",
+   "name": "네이처펫 쏘쏘 벤토나이트 고양이 모래, 9kg, 2개",
+   "category": "pet",
+   "featured": false,
+   "price": 25900,
+   "original_price": 31580,
+   "discount": 18,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 6위"
+   ],
+   "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/12/11/13/6/3270f4cc-a09f-4e6f-9276-60d763108368.jpg",
+   "url": "https://link.coupang.com/a/jSOdzX3yg0"
+  },
+  {
+   "id": "jSOexa5rEG",
+   "name": "르무통 메이트 발 편한 메리노울 운동화",
+   "category": "fashion",
+   "featured": false,
+   "price": 118100,
+   "original_price": 147620,
+   "discount": 20,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 3위"
+   ],
+   "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/e5a5/249d9460b5f57fe2fb17b1962facc3180eff125a06b0eeea8502692f009e.jpg",
+   "url": "https://link.coupang.com/a/jSOexa5rEG"
+  },
+  {
+   "id": "jSOftV9diC",
+   "name": "르무통 이지 발 편한 메리노울 로퍼 운동화",
+   "category": "fashion",
+   "featured": false,
+   "price": 123100,
+   "original_price": 148310,
+   "discount": 17,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 4위"
+   ],
+   "image": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/stage/manual/215fd85c3dd237b940d4564aacd7abc2e152bf7158856f2cfe0cfaba00d3_1793325172680.jpg",
+   "url": "https://link.coupang.com/a/jSOftV9diC"
+  },
+  {
+   "id": "jSOgtj7g16",
+   "name": "모먼트리 독일 100% PC 올인원 여행 캐리어",
+   "category": "fashion",
+   "featured": false,
+   "price": 169000,
+   "original_price": 248530,
+   "discount": 32,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 5위"
+   ],
+   "image": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/0cea/a71afbf3f3e9808364fc1d40d294f693c1d5f5ab9d64a278b6752bde9568.jpg",
+   "url": "https://link.coupang.com/a/jSOgtj7g16"
+  },
+  {
+   "id": "jSOhn5cbwi",
+   "name": "기내용 대형 하드케이스 감성 디자인 여행 캐리어",
+   "category": "fashion",
+   "featured": false,
+   "price": 36900,
+   "original_price": 56770,
+   "discount": 35,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 6위"
+   ],
+   "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/ef84/db293382f9709e95bcfed8f09b166a9e7d0a9643dc94e4ff80e38be5c2b1.png",
+   "url": "https://link.coupang.com/a/jSOhn5cbwi"
+  },
+  {
+   "id": "jSOi2EUUNM",
+   "name": "모닝글로리 2000 캠퍼스메이트 연습장, 랜덤 발송, 3개",
+   "category": "stationery",
+   "featured": false,
+   "price": 4210,
+   "original_price": 5930,
+   "discount": 29,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 3위"
+   ],
+   "image": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/1025_amir_coupang_oct_80k/abb8/57b1a6dd4912c6d455659ac11717c3ca4aa6a979edc2b36c595099e6d53d.jpg",
+   "url": "https://link.coupang.com/a/jSOi2EUUNM"
+  },
+  {
+   "id": "jSOjVZySRw",
+   "name": "엑소 큐트베어 A4 신문용지 54g 2500매 1BOX",
+   "category": "stationery",
+   "featured": false,
+   "price": 16400,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 4위"
+   ],
+   "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/0d88/a903f342b0dbe0c60b22e6e0332ce6c282c251aa12364e0fe5735f4f7a4b.jpg",
+   "url": "https://link.coupang.com/a/jSOjVZySRw"
+  },
+  {
+   "id": "jSOkQkuUy4",
+   "name": "몽크로스 각인볼펜 선물용 고급 볼펜, 1개, 블랙",
+   "category": "stationery",
+   "featured": false,
+   "price": 16900,
+   "original_price": 19880,
+   "discount": 15,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 5위"
+   ],
+   "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/5997/e944e5034ac27d1ef3fe4b2cb4db74efa6ab4ca97abd0fe35c80ac7fbbd5.jpg",
+   "url": "https://link.coupang.com/a/jSOkQkuUy4"
+  },
+  {
+   "id": "jSOlHVGhr2",
+   "name": "모나미 트리피스 삼각 볼펜 0.7mm, 블랙, 12개",
+   "category": "stationery",
+   "featured": false,
+   "price": 3380,
+   "original_price": 4760,
+   "discount": 29,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 6위"
+   ],
+   "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/o95xyywp/3be30ced5fa849398026cd20e32cf01d.jpg",
+   "url": "https://link.coupang.com/a/jSOlHVGhr2"
+  },
+  {
+   "id": "jSOom3y1Nk",
+   "name": "크로바 골드퐁 주방세제, 13L, 1개",
+   "category": "cleaning",
+   "featured": false,
+   "price": 10750,
+   "original_price": 11940,
+   "discount": 10,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 3위"
+   ],
+   "image": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/0e3f/f386aa2f0d8186a4d486104409a2cb9d55cdf01ca31db421ea2ac74da9b8.jpg",
+   "url": "https://link.coupang.com/a/jSOom3y1Nk"
+  },
+  {
+   "id": "jSOpmk3iWy",
+   "name": "살림백서 구연산 담은 주방세제 레몬향, 4L, 2개",
+   "category": "cleaning",
+   "featured": false,
+   "price": 16150,
+   "original_price": 21820,
+   "discount": 26,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 4위"
+   ],
+   "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/11/28/18/5/b0043703-f4c0-4e2b-b67d-a1eb6cdde97a.jpg",
+   "url": "https://link.coupang.com/a/jSOpmk3iWy"
+  },
+  {
+   "id": "jSOqSgFBN6",
+   "name": "피죤 레귤러 섬유유연제 핑크로즈 본품, 20L, 1개",
+   "category": "living",
+   "featured": false,
+   "price": 25470,
+   "original_price": 38020,
+   "discount": 33,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 17위"
+   ],
+   "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/62513333517315-d6429f25-b1db-4f7b-ae7b-bd30fa45e4cc.jpg",
+   "url": "https://link.coupang.com/a/jSOqSgFBN6"
+  },
+  {
+   "id": "jSOrQKmH4m",
+   "name": "아우라 섬유유연제 본품, 5.5L, 1개",
+   "category": "living",
+   "featured": false,
+   "price": 15890,
+   "original_price": 24450,
+   "discount": 35,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 18위"
+   ],
+   "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/60120381350681-3bd5fef2-7abb-4c78-9225-dd2b860a764c.jpg",
+   "url": "https://link.coupang.com/a/jSOrQKmH4m"
+  },
+  {
+   "id": "jSOsK94oxM",
+   "name": "피에브 에어워셔 고체 탈취제, 1개, 250g",
+   "category": "living",
+   "featured": false,
+   "price": 18800,
+   "original_price": 19790,
+   "discount": 5,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 19위"
+   ],
+   "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/739f/da2a1943d623882b71180991a5f220c718c4d1a5eb40f636b16c81949f3a.png",
+   "url": "https://link.coupang.com/a/jSOsK94oxM"
+  },
+  {
+   "id": "jSOtCVvDXM",
+   "name": "자하라밤 블루도프 에어 오브제 고체 탈취제, 2개, 300g",
+   "category": "living",
+   "featured": false,
+   "price": 79600,
+   "original_price": 117060,
+   "discount": 32,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 20위"
+   ],
+   "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/c001/58788cb43457684e3cfb88c4e03a39c7f35d93a5adfc8f4b050fabdcdb68.jpg",
+   "url": "https://link.coupang.com/a/jSOtCVvDXM"
+  },
+  {
+   "id": "jSOuvYP45A",
+   "name": "헤트라스 대용량 디퓨저, 호텔우드, 2개",
+   "category": "living",
+   "featured": false,
+   "price": 17940,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 21위"
+   ],
+   "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/636709283207030-83fbfee7-5de4-4764-b01e-0b4771cd283f.jpg",
+   "url": "https://link.coupang.com/a/jSOuvYP45A"
+  },
+  {
+   "id": "jSOw3nbDaK",
+   "name": "시슨드시 선크림 SPF50+ PA++++, 50g, 2개",
+   "category": "beauty",
+   "featured": false,
+   "price": 39400,
+   "original_price": 51170,
+   "discount": 23,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 7위"
+   ],
+   "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/4aec/d2d8eba189ce1642587f0b3c635220cd78dfcc6e4132e2db5279aff7f027.png",
+   "url": "https://link.coupang.com/a/jSOw3nbDaK"
+  },
+  {
+   "id": "jSOx2lLuaO",
+   "name": "히이즈 아쿠아젠 선크림 SPF50+ PA++++, 2개, 50g",
+   "category": "beauty",
+   "featured": false,
+   "price": 31800,
+   "original_price": 51290,
+   "discount": 38,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 8위"
+   ],
+   "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/68fa/00fc3cc460f80a57761bdb488685415c196883c58f237ad571c0fa046462.png",
+   "url": "https://link.coupang.com/a/jSOx2lLuaO"
+  },
+  {
+   "id": "jSOBnTCPUO",
+   "name": "니베아 립케어 히알루론 모이스처 플러스, 5.2g, 4개",
+   "category": "beauty",
+   "featured": false,
+   "price": 16870,
+   "original_price": 23430,
+   "discount": 28,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 11위"
+   ],
+   "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/59cf/e0df5156abc2118c50e8f8ac15efb55f632f2f7899d87a1688ac4beec666.jpg",
+   "url": "https://link.coupang.com/a/jSOBnTCPUO"
+  },
+  {
+   "id": "jSOCmdtOUK",
+   "name": "니베아 히알루론 모이스처 로제 립밤, 3개",
+   "category": "beauty",
+   "featured": false,
+   "price": 17100,
+   "original_price": 18590,
+   "discount": 8,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 12위"
+   ],
+   "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/65b0/ebad8bc4fcad3bd1b5bbb88c6492cf084bfcdece5ac8d8232c7293d5ac18.jpg",
+   "url": "https://link.coupang.com/a/jSOCmdtOUK"
+  },
+  {
+   "id": "jSODlG3tw4",
+   "name": "퍼퓸 고보습 핸드크림 30ml 1개",
+   "category": "beauty",
+   "featured": false,
+   "price": 15000,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 13위"
+   ],
+   "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/b175/f66cf905289b403e24c78e966b74841d8c6e3eb4a0bcb09cb4b430856346.jpg",
+   "url": "https://link.coupang.com/a/jSODlG3tw4"
+  },
+  {
+   "id": "jSOEsF9htc",
+   "name": "니베아 크림, 150ml, 2개",
+   "category": "beauty",
+   "featured": false,
+   "price": 11990,
+   "original_price": 14270,
+   "discount": 16,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 14위"
+   ],
+   "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/0d62/160ea7111564fb4f06254824995d82de5089ca7aba5e92d9389c78d6c77a.jpg",
+   "url": "https://link.coupang.com/a/jSOEsF9htc"
+  },
+  {
+   "id": "jSOFpqkM9s",
+   "name": "맛장군 오늘담근 포기 배추김치, 1개, 10kg",
+   "category": "food",
+   "featured": false,
+   "price": 31290,
+   "original_price": 49670,
+   "discount": 37,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 11위"
+   ],
+   "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/8039/0157dfebe5acae2606cc8413c59fb02127179aeaa0c32ad8079309959816.jpg",
+   "url": "https://link.coupang.com/a/jSOFpqkM9s"
+  },
+  {
+   "id": "jSOGfqxZVQ",
+   "name": "국산 전라도 포기배추김치, 10kg, 1개",
+   "category": "food",
+   "featured": false,
+   "price": 38280,
+   "original_price": 58890,
+   "discount": 35,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 12위"
+   ],
+   "image": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/1cb0/3d5e0f6543ba4630cd89f9991766a4a9590869a022cdfa3d61a2c8a1d2ce.jpg",
+   "url": "https://link.coupang.com/a/jSOGfqxZVQ"
+  },
+  {
+   "id": "jSOHUri0hU",
+   "name": "비비고 왕교자 (냉동), 1.715kg, 1개",
+   "category": "food",
+   "featured": false,
+   "price": 16080,
+   "original_price": 18920,
+   "discount": 15,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 13위"
+   ],
+   "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1080839222482822-28687928-5742-494f-bd60-64b36e5f8ab8.jpg",
+   "url": "https://link.coupang.com/a/jSOHUri0hU"
+  },
+  {
+   "id": "jSOIXMToM8",
+   "name": "비비고 얇은피 진한 김치만두 (냉동), 1.12kg, 2개",
+   "category": "food",
+   "featured": false,
+   "price": 23120,
+   "original_price": 29640,
+   "discount": 22,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 14위"
+   ],
+   "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/259311554803508-674084a3-00aa-4042-bc1d-a5b3671d5c8a.jpg",
+   "url": "https://link.coupang.com/a/jSOIXMToM8"
+  },
+  {
+   "id": "jSOLmeOPo4",
+   "name": "곰곰 무항생제 인증 닭가슴살 (냉장), 400g, 1개",
+   "category": "food",
+   "featured": false,
+   "price": 4660,
+   "original_price": 7170,
+   "discount": 35,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 16위"
+   ],
+   "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1721064904807753-51ef9f86-9e4a-4217-9bfa-eeb5695096e6.jpg",
+   "url": "https://link.coupang.com/a/jSOLmeOPo4"
+  },
+  {
+   "id": "jSOMGbdrrM",
+   "name": "넛츠데이 패밀리넛츠 믹스넛, 400g, 1개",
+   "category": "food",
+   "featured": false,
+   "price": 12500,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 17위"
+   ],
+   "image": "https://t3c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/1aeb/473d1c1845cfee4f5ed8052580659a7f90acf1d89760d923b21c688831b9.jpg",
+   "url": "https://link.coupang.com/a/jSOMGbdrrM"
+  },
+  {
+   "id": "jSONFrHeeq",
+   "name": "2026년 햇땅콩 1kg 생땅콩, 1개",
+   "category": "food",
+   "featured": false,
+   "price": 16150,
+   "original_price": 29910,
+   "discount": 46,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 18위"
+   ],
+   "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/stage/manual/baaef6f4916f2aec30e5a4945f83503d98fe65ddf0a6cab6c69e7c98e5fa_1788248526378.png",
+   "url": "https://link.coupang.com/a/jSONFrHeeq"
+  },
+  {
+   "id": "jSOO7RjBcq",
+   "name": "순수식품 홍삼정진액 에브리데이 365 스틱, 10g, 200개",
+   "category": "health",
+   "featured": false,
+   "price": 46880,
+   "original_price": 79460,
+   "discount": 41,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 7위"
+   ],
+   "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/bb7a/0dc56dc69d40ab472a84548d161fb0380623e9202a83058d0d349d8c22ac.jpg",
+   "url": "https://link.coupang.com/a/jSOO7RjBcq"
+  },
+  {
+   "id": "jSOQqJmswu",
+   "name": "더 진한 6년근 고려홍삼스틱, 600g, 1박스",
+   "category": "health",
+   "featured": false,
+   "price": 16800,
+   "original_price": 24350,
+   "discount": 31,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 8위"
+   ],
+   "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/60b3/58ac7f24ed57b88b60ec108d9ab23e96110cc77c8b2e92b4da94be2d46b6.png",
+   "url": "https://link.coupang.com/a/jSOQqJmswu"
+  },
+  {
+   "id": "jSORHWvLki",
+   "name": "커클랜드시그니춰 슈퍼오메가3, 180정, 1개",
+   "category": "health",
+   "featured": false,
+   "price": 19160,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 9위"
+   ],
+   "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/44d1/49f2f02d9bebeb650fc66c39dd0d02bfd65eece6b86cec71650dcfab13fb.jpg",
+   "url": "https://link.coupang.com/a/jSORHWvLki"
+  },
+  {
+   "id": "jSOSEOLpL2",
+   "name": "나우푸드 울트라 오메가 3, 180정, 1개",
+   "category": "health",
+   "featured": false,
+   "price": 38800,
+   "original_price": 42640,
+   "discount": 9,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 10위"
+   ],
+   "image": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/b644/1ba79ee7ac43d1f92b0ac28c5ec5dba00551024b2a98ec91ec6306425752.jpg",
+   "url": "https://link.coupang.com/a/jSOSEOLpL2"
+  },
+  {
+   "id": "jSOXEI8vO8",
+   "name": "BOSMOO 스탠드 선풍기 14인치",
+   "category": "appliance",
+   "featured": false,
+   "price": 29800,
+   "original_price": 48060,
+   "discount": 38,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 7위"
+   ],
+   "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/1bfd/c16ca64b5561e860602bb5cc0f9b79089c0451ecc809377f7c7609d92746.jpg",
+   "url": "https://link.coupang.com/a/jSOXEI8vO8"
+  },
+  {
+   "id": "jSOYKocfaC",
+   "name": "짐머만 BLDC 써큘레이터 선풍기",
+   "category": "appliance",
+   "featured": false,
+   "price": 109000,
+   "original_price": 205660,
+   "discount": 47,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 8위"
+   ],
+   "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/a4ce/934b7ead29d9857baaea40f7572ec9b755b4459c8a978463f29aecdb26a1.png",
+   "url": "https://link.coupang.com/a/jSOYKocfaC"
+  },
+  {
+   "id": "jSOZJBMwdo",
+   "name": "케어팟 저온 가열식 가습기, X50V",
+   "category": "appliance",
+   "featured": false,
+   "price": 255550,
+   "original_price": 287140,
+   "discount": 11,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 9위"
+   ],
+   "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/9d2c/16c8977a1162e0ce1b0ce9f8895611ab57c7fa859af8774b69b2acbfe61e.jpg",
+   "url": "https://link.coupang.com/a/jSOZJBMwdo"
+  },
+  {
+   "id": "jSO0OkfvDU",
+   "name": "케어팟 큐브 저온 가열식 가습기, 화이트, X55V",
+   "category": "appliance",
+   "featured": false,
+   "price": 265330,
+   "original_price": 368510,
+   "discount": 28,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 10위"
+   ],
+   "image": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/61626263911438-955a8e71-52b6-492f-9e16-75f5ac23b1cc.jpg",
+   "url": "https://link.coupang.com/a/jSO0OkfvDU"
+  },
+  {
+   "id": "jSO2KwXAGa",
+   "name": "비브르 무선 스틱 청소기, 화이트",
+   "category": "appliance",
+   "featured": false,
+   "price": 138000,
+   "original_price": 255560,
+   "discount": 46,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 12위"
+   ],
+   "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2f35/9dc36c51805633e6b7f30fd9be2d8a540de44cc1e442c900ff11dfc0d849.png",
+   "url": "https://link.coupang.com/a/jSO2KwXAGa"
+  },
+  {
+   "id": "jSO6lBJ9UW",
+   "name": "경인상단 탈지분유, 1개, 500g",
+   "category": "food",
+   "featured": false,
+   "price": 8000,
+   "original_price": 10960,
+   "discount": 27,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 19위"
+   ],
+   "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/04/13/18/2/f0dcc1b5-4fae-49dc-be79-a64a59630752.png",
+   "url": "https://link.coupang.com/a/jSO6lBJ9UW"
+  },
+  {
+   "id": "jSO8fAOQJE",
+   "name": "베베니즈 신생아용 우주복",
+   "category": "baby",
+   "featured": false,
+   "price": 13800,
+   "original_price": 17920,
+   "discount": 23,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 7위"
+   ],
+   "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/498019313618606-531b8942-f01c-4532-9598-3a9a72f3360e.jpg",
+   "url": "https://link.coupang.com/a/jSO8fAOQJE"
+  },
+  {
+   "id": "jSO9bs52g8",
+   "name": "트리베어 아기옷 신생아바디슈트 5종 세트",
+   "category": "baby",
+   "featured": false,
+   "price": 33400,
+   "original_price": 49850,
+   "discount": 33,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 8위"
+   ],
+   "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2996/954005d275c2f644e15aa8fb9737fdfad31e6ce53ea2080e58db5e4af052.jpg",
+   "url": "https://link.coupang.com/a/jSO9bs52g8"
+  },
+  {
+   "id": "jSPa8H9Kz6",
+   "name": "강아지 고양이 슬로우피더 노즈워크 식기, 1세트",
+   "category": "pet",
+   "featured": false,
+   "price": 23500,
+   "original_price": 25820,
+   "discount": 9,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 7위"
+   ],
+   "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/ec4b/a738f40d041a41805b504a2c6b82a043c38cc2029f3ff1229f93afb66e32.png",
+   "url": "https://link.coupang.com/a/jSPa8H9Kz6"
+  },
+  {
+   "id": "jSPcaOOQPQ",
+   "name": "프로베스트 고양이 사료, 20kg, 1개",
+   "category": "pet",
+   "featured": false,
+   "price": 40720,
+   "original_price": 67870,
+   "discount": 40,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 8위"
+   ],
+   "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/94128554632613-34794e47-a8ec-4084-aa04-7beae9fb6a25.jpg",
+   "url": "https://link.coupang.com/a/jSPcaOOQPQ"
+  },
+  {
+   "id": "jSPeAdC9wO",
+   "name": "캐츠랑 고양이 사료, 5kg, 1개",
+   "category": "pet",
+   "featured": false,
+   "price": 31000,
+   "original_price": 47690,
+   "discount": 35,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 9위"
+   ],
+   "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2024/10/14/11/5/174b39cb-b477-45cc-8bd1-b6f9c7776dff.jpg",
+   "url": "https://link.coupang.com/a/jSPeAdC9wO"
+  },
+  {
+   "id": "jSPfHegkeW",
+   "name": "닥터페트라 강아지 덴탈껌, 28개",
+   "category": "pet",
+   "featured": false,
+   "price": 23600,
+   "original_price": 35760,
+   "discount": 34,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 10위"
+   ],
+   "image": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/332291988180976-14ccca90-5148-45c7-aec9-a1bba61f18ae.jpg",
+   "url": "https://link.coupang.com/a/jSPfHegkeW"
+  },
+  {
+   "id": "jSPgsScpMG",
+   "name": "아이펫유 강아지 유산균 영양제, 1박스, 60정",
+   "category": "pet",
+   "featured": false,
+   "price": 9900,
+   "original_price": 19800,
+   "discount": 50,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 11위"
+   ],
+   "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/108c/a644a911ac02eb7cac6e4651b83e11b722f0bc4fb964651caf88c4b33be1.jpg",
+   "url": "https://link.coupang.com/a/jSPgsScpMG"
+  },
+  {
+   "id": "jSPhmKaPbE",
+   "name": "미다미 빈티지 워싱 볼캡",
+   "category": "fashion",
+   "featured": false,
+   "price": 8900,
+   "original_price": 18540,
+   "discount": 52,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 7위"
+   ],
+   "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/d4d2/3fe771aa7dc12ee707c6f28e885f488560c83cf05ffd9440854bc485f9df.jpg",
+   "url": "https://link.coupang.com/a/jSPhmKaPbE"
+  },
+  {
+   "id": "jSPifQnzsO",
+   "name": "방한 후드 넥워머 1+1",
+   "category": "fashion",
+   "featured": false,
+   "price": 19900,
+   "original_price": 39800,
+   "discount": 50,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 8위"
+   ],
+   "image": "https://thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/d4b0/9d6e256df9f11c04c59202e3c202b6c723ec2a85328a66eddfd32c5cb138.png",
+   "url": "https://link.coupang.com/a/jSPifQnzsO"
+  },
+  {
+   "id": "jSPj05lWhw",
+   "name": "하늬홈 코팅 작업장갑, 50개, 그레이",
+   "category": "living",
+   "featured": false,
+   "price": 18100,
+   "original_price": 32320,
+   "discount": 44,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 24위"
+   ],
+   "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/6c32/72590eb52493c10308bea15315b3a09260ba3ab4af7aaf647a632e5660c5.png",
+   "url": "https://link.coupang.com/a/jSPj05lWhw"
+  },
+  {
+   "id": "jSPlQDtalE",
+   "name": "살림요소 데일리 캐주얼 백팩",
+   "category": "fashion",
+   "featured": false,
+   "price": 8900,
+   "original_price": 17800,
+   "discount": 50,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 10위"
+   ],
+   "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/7a36/1ba242c6aa2b515514dd0ffc812b613abdfadc246e266e970377d24ad75a.png",
+   "url": "https://link.coupang.com/a/jSPlQDtalE"
+  },
+  {
+   "id": "jSPmPS8tAO",
+   "name": "WilliamPAUL 소가죽 남성지갑 24QB307",
+   "category": "fashion",
+   "featured": false,
+   "price": 38000,
+   "original_price": 67860,
+   "discount": 44,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 11위"
+   ],
+   "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/stage/manual/0519f54e213e264b39e82b6a9e19fcbba3c5806ff17d16affc9a0dc8c69f_1795683681356.jpg",
+   "url": "https://link.coupang.com/a/jSPmPS8tAO"
+  },
+  {
+   "id": "jSPnMUBslg",
+   "name": "WilliamPAUL 소가죽 남성지갑 201516-H",
+   "category": "fashion",
+   "featured": false,
+   "price": 38000,
+   "original_price": 67860,
+   "discount": 44,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 12위"
+   ],
+   "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/57e7/7e74da5f6f78abafbcd657956532d0d25886df633d96dbe8de23724d7d41.jpg",
+   "url": "https://link.coupang.com/a/jSPnMUBslg"
+  },
+  {
+   "id": "jSPoHdHY6K",
+   "name": "루츠 65W 초고속 충전기 + 케이블, 화이트, 2개",
+   "category": "appliance",
+   "featured": false,
+   "price": 58700,
+   "original_price": 83860,
+   "discount": 30,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 13위"
+   ],
+   "image": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/images/bad93b17-db08-42ed-ad12-6f05db1082192296330711236524476.jpg",
+   "url": "https://link.coupang.com/a/jSPoHdHY6K"
+  },
+  {
+   "id": "jSPpCWOace",
+   "name": "코드웨이 50W 초고속 충전기 + 케이블 세트",
+   "category": "appliance",
+   "featured": false,
+   "price": 35990,
+   "original_price": 56230,
+   "discount": 36,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 14위"
+   ],
+   "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/346304318843293-45d3f9bf-1d86-4c74-bc53-31fd2ec8ff50.png",
+   "url": "https://link.coupang.com/a/jSPpCWOace"
+  },
+  {
+   "id": "jSPrIrqzkG",
+   "name": "메탈 유선 이어폰, 블랙",
+   "category": "appliance",
+   "featured": false,
+   "price": 25000,
+   "original_price": 46300,
+   "discount": 46,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 16위"
+   ],
+   "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/35e9/a2c83fc2cb51c6ee6b95e0b9d746f2830388cb67e492166eeb32847b047d.png",
+   "url": "https://link.coupang.com/a/jSPrIrqzkG"
+  },
+  {
+   "id": "jSPuAMyEto",
+   "name": "앱코 저소음 텐키리스 키보드, 오트밀",
+   "category": "appliance",
+   "featured": false,
+   "price": 19400,
+   "original_price": 25200,
+   "discount": 23,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 19위"
+   ],
+   "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/1025_amir_coupang_oct_80k/3521/906a07f8c5d1459c57c826cc79daa9270da92a7c14721033c4082ba1c89a.jpg",
+   "url": "https://link.coupang.com/a/jSPuAMyEto"
+  },
+  {
+   "id": "jSPzg9Pg3o",
+   "name": "켄트 오리지널 초극세모 칫솔, 6개입, 2세트",
+   "category": "living",
+   "featured": false,
+   "price": 38000,
+   "original_price": 51350,
+   "discount": 26,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 25위"
+   ],
+   "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/134489118788408-2a1ae3b1-3dca-4216-a9e1-a7da2a18a576.jpg",
+   "url": "https://link.coupang.com/a/jSPzg9Pg3o"
+  },
+  {
+   "id": "jSPAgjhJhQ",
+   "name": "트리사 프레쉬 슈퍼클린 칫솔, 5개",
+   "category": "living",
+   "featured": false,
+   "price": 11920,
+   "original_price": 14900,
+   "discount": 20,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 26위"
+   ],
+   "image": "https://t3c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/ee52/848f67d8ee37042255918f32c8bc3439fbb0097ee6f01038528b9ad1b1e6.png",
+   "url": "https://link.coupang.com/a/jSPAgjhJhQ"
+  },
+  {
+   "id": "jSPBEd4aey",
+   "name": "도루코 페이스 7 면도기 + 여분날 2p",
+   "category": "living",
+   "featured": false,
+   "price": 13750,
+   "original_price": 21820,
+   "discount": 37,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 27위"
+   ],
+   "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/569754331437938-37d3508f-587f-4e2f-bf7d-62c1e57a2cbd.jpg",
+   "url": "https://link.coupang.com/a/jSPBEd4aey"
+  },
+  {
+   "id": "jSPCFuUzQa",
+   "name": "질레트 프로쉴드 면도기 세트",
+   "category": "living",
+   "featured": false,
+   "price": 15680,
+   "original_price": 25290,
+   "discount": 38,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 28위"
+   ],
+   "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/803157856047283-25c64c94-bc34-428d-be24-82e86b46c6c6.jpg",
+   "url": "https://link.coupang.com/a/jSPCFuUzQa"
+  },
+  {
+   "id": "jSPEsorYT6",
+   "name": "HZOV 고속 헤어드라이어, 블랙",
+   "category": "appliance",
+   "featured": false,
+   "price": 49900,
+   "original_price": 79210,
+   "discount": 37,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 22위"
+   ],
+   "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/721f/86f94ea65afe38ee02e6c8d9bbec2c2573f37520e05b3a9ae5e2fa1d9520.jpg",
+   "url": "https://link.coupang.com/a/jSPEsorYT6"
+  },
+  {
+   "id": "jSPFvxsIqy",
+   "name": "오아 프리온 무선 미니 고데기, 핑크",
+   "category": "appliance",
+   "featured": false,
+   "price": 49900,
+   "original_price": 54840,
+   "discount": 9,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 23위"
+   ],
+   "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/438716072350540-4fdc99a0-6fa0-4be4-91dd-adb60efa4a21.jpg",
+   "url": "https://link.coupang.com/a/jSPFvxsIqy"
+  },
+  {
+   "id": "jSPHxF2V2q",
+   "name": "클레아닉 화장솜, 120매입",
+   "category": "beauty",
+   "featured": false,
+   "price": 5900,
+   "original_price": 6940,
+   "discount": 15,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 15위"
+   ],
+   "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/8082/44ca8be41415560f6a7c423cd92916df6972bb8af67dbc776d6f58a83cb3.png",
+   "url": "https://link.coupang.com/a/jSPHxF2V2q"
+  },
+  {
+   "id": "jSPIxxN09s",
+   "name": "발롱뷰티 순면 절단솜 화장솜",
+   "category": "beauty",
+   "featured": false,
+   "price": 12220,
+   "original_price": 16740,
+   "discount": 27,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 16위"
+   ],
+   "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/prod/3c781fc0-974c-4330-abf4-32443b8b59b5_esrgan_tuned.png",
+   "url": "https://link.coupang.com/a/jSPIxxN09s"
+  },
+  {
+   "id": "jSPJuNTYwC",
+   "name": "에스트라 테라크네365 클렌징 폼, 200g",
+   "category": "beauty",
+   "featured": false,
+   "price": 15800,
+   "original_price": 22900,
+   "discount": 31,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 17위"
+   ],
+   "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/d8da/6142bd0665e9438ece02fb7624bc350f1d3e912b55dbef732c9ad34f0bc6.jpg",
+   "url": "https://link.coupang.com/a/jSPJuNTYwC"
+  },
+  {
+   "id": "jSPKTsnPpI",
+   "name": "센카 퍼펙트 휩 클렌징폼, 120g, 2개",
+   "category": "beauty",
+   "featured": false,
+   "price": 10480,
+   "original_price": 17470,
+   "discount": 40,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 18위"
+   ],
+   "image": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/03/24/12/4/83b59b3e-3a6d-4a39-b2f7-607a2cf6b40f.jpg",
+   "url": "https://link.coupang.com/a/jSPKTsnPpI"
+  },
+  {
+   "id": "jSPLUimbW8",
+   "name": "달바 비타 토닝 세럼 토너, 180ml, 2개",
+   "category": "beauty",
+   "featured": false,
+   "price": 29900,
+   "original_price": 59800,
+   "discount": 50,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 19위"
+   ],
+   "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/04/22/17/5/2b1ba6a4-3fb2-4579-8318-a61159ffaf01.png",
+   "url": "https://link.coupang.com/a/jSPLUimbW8"
+  },
+  {
+   "id": "jSPMWOG54m",
+   "name": "코리아나 베네페레 스킨 토너, 2개, 180ml",
+   "category": "beauty",
+   "featured": false,
+   "price": 35910,
+   "original_price": 74810,
+   "discount": 52,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 20위"
+   ],
+   "image": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/prod/ca86ffd9-1fb9-4e4d-89cb-7436dd0b5590_fixing_v2.png",
+   "url": "https://link.coupang.com/a/jSPMWOG54m"
+  },
+  {
+   "id": "jSPNVanUfA",
+   "name": "피지오겔 페이셜 로션, 200ml, 2개",
+   "category": "beauty",
+   "featured": false,
+   "price": 36260,
+   "original_price": 75540,
+   "discount": 52,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 21위"
+   ],
+   "image": "https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/prod/48453ce8-0169-418c-8b79-87d9eec3542b_fixing_v2.png",
+   "url": "https://link.coupang.com/a/jSPNVanUfA"
+  },
+  {
+   "id": "jSPOTnkFP2",
+   "name": "히이즈 비타올인원, 2개, 110ml",
+   "category": "beauty",
+   "featured": false,
+   "price": 54500,
+   "original_price": 76760,
+   "discount": 29,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 22위"
+   ],
+   "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/5971/4441d912bd099b3f4e225ce98d2b760d7031aa478b70f69b76a70b92c504.jpg",
+   "url": "https://link.coupang.com/a/jSPOTnkFP2"
+  },
+  {
+   "id": "jSPP3B1czc",
+   "name": "공스킨 로즈니치 향수, 1개, 20ml",
+   "category": "beauty",
+   "featured": false,
+   "price": 5800,
+   "original_price": 9210,
+   "discount": 37,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 23위"
+   ],
+   "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/prod/5f332e68-8106-5f4d-a4ca-564a05b2f067.png",
+   "url": "https://link.coupang.com/a/jSPP3B1czc"
+  },
+  {
+   "id": "jSPQ4MGO1Q",
+   "name": "템포러리 블루밍 부케 오 드 퍼퓸, 50ml",
+   "category": "beauty",
+   "featured": false,
+   "price": 8550,
+   "original_price": 13790,
+   "discount": 38,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 24위"
+   ],
+   "image": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/d4e5/458035f9ac59964771a4692858e1630c7a68aaa4082544c1c41bd41e2e05.jpg",
+   "url": "https://link.coupang.com/a/jSPQ4MGO1Q"
+  },
+  {
+   "id": "jSPR168BDU",
+   "name": "햇반 큰공기, 300g, 30개",
+   "category": "food",
+   "featured": false,
+   "price": 43750,
+   "original_price": 91150,
+   "discount": 52,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 21위"
+   ],
+   "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/f404/1ccb13f77b3013f6e7ee3b30b4bc9fb74e8185b1af83ac8fdf6e91bebd41.jpg",
+   "url": "https://link.coupang.com/a/jSPR168BDU"
+  },
+  {
+   "id": "jSPS0WyULs",
+   "name": "햇반 사각 즉석밥, 210g, 24개",
+   "category": "food",
+   "featured": false,
+   "price": 26600,
+   "original_price": 32840,
+   "discount": 19,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 22위"
+   ],
+   "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/368025593350777-4e8ba80a-a697-4d14-aeae-92c086317118.jpg",
+   "url": "https://link.coupang.com/a/jSPS0WyULs"
+  },
+  {
+   "id": "jSPTXUVvFI",
+   "name": "삼포 고등어 통조림, 24개, 400g",
+   "category": "food",
+   "featured": false,
+   "price": 48660,
+   "original_price": 50690,
+   "discount": 4,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 23위"
+   ],
+   "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/1953/2d16e94f0827e0b461c959f079963304ddea8f8e0d38453772dc829a4d69.jpg",
+   "url": "https://link.coupang.com/a/jSPTXUVvFI"
+  },
+  {
+   "id": "jSPVi5s0ia",
+   "name": "유동 황도 슬라이스 통조림, 400g, 6개",
+   "category": "food",
+   "featured": false,
+   "price": 7200,
+   "original_price": 14690,
+   "discount": 51,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 24위"
+   ],
+   "image": "https://t3c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/7509026141795-8e5b11b9-2db7-43bf-a554-aa280d28b3e9.jpg",
+   "url": "https://link.coupang.com/a/jSPVi5s0ia"
+  },
+  {
+   "id": "jSPWhb6diK",
+   "name": "동원참치 라이트 스탠다드, 85g, 8개",
+   "category": "food",
+   "featured": false,
+   "price": 13060,
+   "original_price": 22140,
+   "discount": 41,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 25위"
+   ],
+   "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/11022661225018-e3c7f05c-39a9-4fb4-8fc9-ddb7199bea2b.jpg",
+   "url": "https://link.coupang.com/a/jSPWhb6diK"
+  },
+  {
+   "id": "jSPW61SDZc",
+   "name": "사조 안심따개 참치 세트, 12개",
+   "category": "food",
+   "featured": false,
+   "price": 20500,
+   "original_price": 26620,
+   "discount": 23,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 26위"
+   ],
+   "image": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/53e6/00c4eb18ccc2e2fbc1b95d4e0ccede46650db3aa6b355493d8582277a755.jpg",
+   "url": "https://link.coupang.com/a/jSPW61SDZc"
+  },
+  {
+   "id": "jSPX3o0gpM",
+   "name": "CJ 스팸 선물세트, 1세트",
+   "category": "food",
+   "featured": false,
+   "price": 12420,
+   "original_price": 12800,
+   "discount": 3,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 27위"
+   ],
+   "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/ad0d/3752f30d55d9cd19121ecd11f699f4c3451c5aacc19f5ccb0dc3aabc1b03.jpg",
+   "url": "https://link.coupang.com/a/jSPX3o0gpM"
+  },
+  {
+   "id": "jSPYS4bGZU",
+   "name": "스팸 클래식, 200g, 6개",
+   "category": "food",
+   "featured": false,
+   "price": 16800,
+   "original_price": 32940,
+   "discount": 49,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 28위"
+   ],
+   "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/4826150409349-82985b5c-2b0c-4f66-90c6-2adbbc0b7422.jpg",
+   "url": "https://link.coupang.com/a/jSPYS4bGZU"
+  },
+  {
+   "id": "jSPZJOJTHg",
+   "name": "곰곰 신선한 1A 우유, 900ml, 2개",
+   "category": "food",
+   "featured": false,
+   "price": 3690,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 29위"
+   ],
+   "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/233351842351776-df7a26c5-d4b8-4870-8646-5751ecddce86.jpg",
+   "url": "https://link.coupang.com/a/jSPZJOJTHg"
+  },
+  {
+   "id": "jSP0Bbqb7c",
+   "name": "동원목장 유기농목초우유, 3개, 1L",
+   "category": "food",
+   "featured": false,
+   "price": 19630,
+   "original_price": 23090,
+   "discount": 15,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 30위"
+   ],
+   "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/3c21/59e15612b963a6f29cb6ca3d7c0e76b4902717bd1b02e6a45f9f798dbf81.jpg",
+   "url": "https://link.coupang.com/a/jSP0Bbqb7c"
+  },
+  {
+   "id": "jSP1qx9He8",
+   "name": "강훈목장 수제요거트 딸기, 1L",
+   "category": "food",
+   "featured": false,
+   "price": 9800,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 31위"
+   ],
+   "image": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/35166742264855-08ff5d4d-36b6-4c19-96db-11b6deaf1ec3.jpg",
+   "url": "https://link.coupang.com/a/jSP1qx9He8"
+  },
+  {
+   "id": "jSP2jQpu8G",
+   "name": "서울우유 플레인 요거트, 1.8L",
+   "category": "food",
+   "featured": false,
+   "price": 7100,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 32위"
+   ],
+   "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/275657824626049-0d169748-1588-4c7e-a3d9-137b5a65d702.jpg",
+   "url": "https://link.coupang.com/a/jSP2jQpu8G"
+  },
+  {
+   "id": "jSP3caBIAe",
+   "name": "앵커 체다치즈 80매입, 960g, 4개",
+   "category": "food",
+   "featured": false,
+   "price": 42820,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 33위"
+   ],
+   "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/6bf3e093-6f01-4736-a2ab-8315f2e451346171497045911770160.png",
+   "url": "https://link.coupang.com/a/jSP3caBIAe"
+  },
+  {
+   "id": "jSP30k39Vc",
+   "name": "트리플 슈레드 치즈, 1kg",
+   "category": "food",
+   "featured": false,
+   "price": 16600,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 34위"
+   ],
+   "image": "https://thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2725944584854785-ce6ab25a-6a52-420b-8cd2-66d75d4d3e42.jpg",
+   "url": "https://link.coupang.com/a/jSP30k39Vc"
+  },
+  {
+   "id": "jSP4VGI0k0",
+   "name": "신선한 대란, 30구, 1박스",
+   "category": "food",
+   "featured": false,
+   "price": 7990,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 35위"
+   ],
+   "image": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/1025_amir_coupang_oct_80k/316d/6262fa64e13b4344cf33980399519eb5c7b2d25baac2bd9a33b7a5a7c762.jpg",
+   "url": "https://link.coupang.com/a/jSP4VGI0k0"
+  },
+  {
+   "id": "jSP5LyWr4m",
+   "name": "곰곰 무항생제 특란, 30구",
+   "category": "food",
+   "featured": false,
+   "price": 8970,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 36위"
+   ],
+   "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/129407817975093-3f9348a3-4def-41a8-90d7-5750e75b2ef0.jpg",
+   "url": "https://link.coupang.com/a/jSP5LyWr4m"
+  },
+  {
+   "id": "jSP9xyfiN2",
+   "name": "제주 타이벡 감귤, 1박스, 10kg",
+   "category": "food",
+   "featured": false,
+   "price": 45440,
+   "original_price": 57520,
+   "discount": 21,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 40위"
+   ],
+   "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/0d48/67b4f29893edef0a47305f29254080041a09359d53bbf3d7f002838e67e1.jpg",
+   "url": "https://link.coupang.com/a/jSP9xyfiN2"
+  },
+  {
+   "id": "jSQayvlHsO",
+   "name": "스미후루 풍미왕 바나나, 1.2kg",
+   "category": "food",
+   "featured": false,
+   "price": 4900,
+   "original_price": 5440,
+   "discount": 10,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 41위"
+   ],
+   "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/12793461271042-27e4df94-7310-4fbc-978d-9caca1641d1f.jpg",
+   "url": "https://link.coupang.com/a/jSQayvlHsO"
+  },
+  {
+   "id": "jSQby7IQAS",
+   "name": "스미후루 감숙왕 바나나, 1kg",
+   "category": "food",
+   "featured": false,
+   "price": 3690,
+   "original_price": 4340,
+   "discount": 15,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 42위"
+   ],
+   "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/632672053144882-2adb4487-34ad-439e-8c8a-45454ccc6f54.jpg",
+   "url": "https://link.coupang.com/a/jSQby7IQAS"
+  },
+  {
+   "id": "jSQcCHluCW",
+   "name": "뉴트리디데이 루테인 골드, 90정, 1개",
+   "category": "health",
+   "featured": false,
+   "price": 11900,
+   "original_price": 16300,
+   "discount": 27,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 12위"
+   ],
+   "image": "https://t3c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/322714536704564-ee912586-0534-4973-8776-096401edb6b4.jpg",
+   "url": "https://link.coupang.com/a/jSQcCHluCW"
+  },
+  {
+   "id": "jSQdzE5mPQ",
+   "name": "뉴트리디데이 루테인 골드, 90정, 2개",
+   "category": "health",
+   "featured": false,
+   "price": 21400,
+   "original_price": 32920,
+   "discount": 35,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 13위"
+   ],
+   "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/322714602402612-befcf36e-4e7b-4a10-a625-db2ba6e76030.jpg",
+   "url": "https://link.coupang.com/a/jSQdzE5mPQ"
+  },
+  {
+   "id": "jSQeqMltWm",
+   "name": "솔가 마그네슘 비타민 B6, 100정",
+   "category": "health",
+   "featured": false,
+   "price": 8890,
+   "original_price": 11850,
+   "discount": 25,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 14위"
+   ],
+   "image": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/f9ad/1fc72385b545a51816e192699cbca39a3c3a8f0e8377d563b7649cbc5bcc.png",
+   "url": "https://link.coupang.com/a/jSQeqMltWm"
+  },
+  {
+   "id": "jSQlnfVl1g",
+   "name": "암앤해머 베이킹소다, 500g",
+   "category": "jachwi",
+   "featured": false,
+   "price": 3190,
+   "original_price": 3670,
+   "discount": 13,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 1위"
+   ],
+   "image": "https://thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2024/07/03/11/4/00fba9a4-bba6-4f32-a658-7d96f7965a16.jpg",
+   "url": "https://link.coupang.com/a/jSQlnfVl1g"
+  },
+  {
+   "id": "jSQmmOTn6O",
+   "name": "암앤해머 베이킹소다, 400g",
+   "category": "jachwi",
+   "featured": false,
+   "price": 4170,
+   "original_price": 5870,
+   "discount": 29,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 2위"
+   ],
+   "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/06/23/12/3/9ef4a9d7-99c7-4f88-99ce-f18b5c793a38.jpg",
+   "url": "https://link.coupang.com/a/jSQmmOTn6O"
+  },
+  {
+   "id": "jSQnjb00xo",
+   "name": "딱좋아 고급구연산, 4kg",
+   "category": "jachwi",
+   "featured": false,
+   "price": 13900,
+   "original_price": 15800,
+   "discount": 12,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 3위"
+   ],
+   "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/15e5/294c6574a52cc822426de152c83c8a65e8465e27c89cea835e3dfc0e9701.jpg",
+   "url": "https://link.coupang.com/a/jSQnjb00xo"
+  },
+  {
+   "id": "jSQoganBrE",
+   "name": "베이킹소다+과탄산소다+구연산 세트",
+   "category": "jachwi",
+   "featured": false,
+   "price": 11900,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 4위"
+   ],
+   "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/05/13/15/3/9ae32638-4c57-47d5-9a6f-adebd105a827.jpg",
+   "url": "https://link.coupang.com/a/jSQoganBrE"
+  },
+  {
+   "id": "jSQqflUB1E",
+   "name": "유한젠 과탄산소다, 1kg",
+   "category": "jachwi",
+   "featured": false,
+   "price": 5590,
+   "original_price": 6990,
+   "discount": 20,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 6위"
+   ],
+   "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/38417047840291-2f85d543-c99d-4d10-af1a-b4913e608adb.jpg",
+   "url": "https://link.coupang.com/a/jSQqflUB1E"
+  },
+  {
+   "id": "jSQrbgKbJI",
+   "name": "으뜸 세탁물헹굼전용 식초, 6개, 1.8L",
+   "category": "jachwi",
+   "featured": false,
+   "price": 26080,
+   "original_price": 39520,
+   "discount": 34,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 7위"
+   ],
+   "image": "https://t3c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/62ca/e6b5105d7a45d56851bceb87805dacaf699885b5a6ebb11c4011c95600d0.png",
+   "url": "https://link.coupang.com/a/jSQrbgKbJI"
+  },
+  {
+   "id": "jSQr6Sbcjs",
+   "name": "오뚜기 사과식초, 900ml",
+   "category": "jachwi",
+   "featured": false,
+   "price": 2880,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 8위"
+   ],
+   "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/d5df/7b2cef54ad6c8f3218e7119388ff6de6f573cb3b207ece3fd5b4a98a9191.jpg",
+   "url": "https://link.coupang.com/a/jSQr6Sbcjs"
+  },
+  {
+   "id": "jSQs6CMMJE",
+   "name": "순수 숯 야자활성탄 탈취, 2kg",
+   "category": "jachwi",
+   "featured": false,
+   "price": 13090,
+   "original_price": 16780,
+   "discount": 22,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 9위"
+   ],
+   "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/prod/0bc3f75a-95b7-4254-9903-a8eb3dcad4a2_fixing_v2.png",
+   "url": "https://link.coupang.com/a/jSQs6CMMJE"
+  },
+  {
+   "id": "jSQuAfSZJk",
+   "name": "국민 숯 탈취제, 6개, 250g",
+   "category": "jachwi",
+   "featured": false,
+   "price": 21980,
+   "original_price": 22900,
+   "discount": 4,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 10위"
+   ],
+   "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/images/55e7bd7b-4326-4100-8dc3-37a5fb2b34dc884887855864662729.jpg",
+   "url": "https://link.coupang.com/a/jSQuAfSZJk"
+  },
+  {
+   "id": "jSQvyjk5RY",
+   "name": "청정세상 곰팡이 제거제, 500g",
+   "category": "jachwi",
+   "featured": false,
+   "price": 14900,
+   "original_price": 17950,
+   "discount": 17,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 11위"
+   ],
+   "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/d26e/d772e98df6d8cab68975a7c66c88bc8858357b85647788a77182eefabb0f.png",
+   "url": "https://link.coupang.com/a/jSQvyjk5RY"
+  },
+  {
+   "id": "jSQwAzyn0K",
+   "name": "홈스타 바르는 곰팡이 싹, 120ml, 2개",
+   "category": "jachwi",
+   "featured": false,
+   "price": 5600,
+   "original_price": 5900,
+   "discount": 5,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 12위"
+   ],
+   "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/67481517508143-82a6970a-5b04-4ded-8df2-55be14b1ceab.jpg",
+   "url": "https://link.coupang.com/a/jSQwAzyn0K"
+  },
+  {
+   "id": "jSQxAWqiyq",
+   "name": "붐바워시 배수구클리너, 3개, 200ml",
+   "category": "jachwi",
+   "featured": false,
+   "price": 24000,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 13위"
+   ],
+   "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/prod/4b2491dfc5de8c7c4d0fdb0d0b342fc4_1793767529897.png",
+   "url": "https://link.coupang.com/a/jSQxAWqiyq"
+  },
+  {
+   "id": "jSQyy27Ths",
+   "name": "블랑코클리닝 배수구클리너, 500ml",
+   "category": "jachwi",
+   "featured": false,
+   "price": 19890,
+   "original_price": 27620,
+   "discount": 28,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 14위"
+   ],
+   "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/4062/67b0dc6d82c36a5a2226e7d62401f92ca384a765c45a9ceae9c3927f5561.jpg",
+   "url": "https://link.coupang.com/a/jSQyy27Ths"
+  },
+  {
+   "id": "jSQztwM6iy",
+   "name": "페브리즈 신발장용, 3p",
+   "category": "jachwi",
+   "featured": false,
+   "price": 16200,
+   "original_price": 17800,
+   "discount": 9,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 15위"
+   ],
+   "image": "https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/86805397016840-57d51cd4-20e9-4368-b301-fc76d2e78413.jpg",
+   "url": "https://link.coupang.com/a/jSQztwM6iy"
+  },
+  {
+   "id": "jSQAqT4Sdg",
+   "name": "냄새털이범 탈취제, 90g, 5개",
+   "category": "jachwi",
+   "featured": false,
+   "price": 77960,
+   "original_price": 123750,
+   "discount": 37,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 16위"
+   ],
+   "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/067e/14c6032be1fffb9655cc787e1004c164257252941d70c376c7bbab3d9876.jpg",
+   "url": "https://link.coupang.com/a/jSQAqT4Sdg"
+  },
+  {
+   "id": "jSQBwLHkZ2",
+   "name": "팜이톡 냉장고 탈취제, 6개",
+   "category": "jachwi",
+   "featured": false,
+   "price": 29900,
+   "original_price": 58630,
+   "discount": 49,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 17위"
+   ],
+   "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/prod/bf0cdf2d-4530-4fc9-abc1-aebdbbdb2217_fixing_v2.png",
+   "url": "https://link.coupang.com/a/jSQBwLHkZ2"
+  },
+  {
+   "id": "jSQCxfP7me",
+   "name": "암앤해머 냉장고 베이킹소다, 2개",
+   "category": "jachwi",
+   "featured": false,
+   "price": 6050,
+   "original_price": 7860,
+   "discount": 23,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 18위"
+   ],
+   "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/50602187210884-88a87f5a-8323-4e57-9e70-5c72c44235c0.jpg",
+   "url": "https://link.coupang.com/a/jSQCxfP7me"
+  },
+  {
+   "id": "jSQDtOYJxs",
+   "name": "캡슐 세탁조 크리너, 12개",
+   "category": "jachwi",
+   "featured": false,
+   "price": 26640,
+   "original_price": 26910,
+   "discount": 1,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 19위"
+   ],
+   "image": "https://t3c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/c762/00e441628fa1a9cbf33afbc6607b10733657eda624b5fd7ed415eec6f28f.png",
+   "url": "https://link.coupang.com/a/jSQDtOYJxs"
+  },
+  {
+   "id": "jSQErQzxVk",
+   "name": "홈스타 세탁조 클리너, 1L",
+   "category": "jachwi",
+   "featured": false,
+   "price": 6480,
+   "original_price": 9820,
+   "discount": 34,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 20위"
+   ],
+   "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/06/23/17/5/e4d4d445-39de-4214-a163-42e2b33ef95d.jpg",
+   "url": "https://link.coupang.com/a/jSQErQzxVk"
+  },
+  {
+   "id": "jSQLCRRbXg",
+   "name": "더단백 드링크 초코, 250ml, 18개",
+   "category": "health",
+   "featured": false,
+   "price": 24550,
+   "original_price": 34580,
+   "discount": 29,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 15위"
+   ],
+   "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/487764892993021-e509fc99-52b8-42ad-ab3b-6ee9587d3990.jpg",
+   "url": "https://link.coupang.com/a/jSQLCRRbXg"
+  },
+  {
+   "id": "jSQMAZWstU",
+   "name": "EVLUTION 웨이 프로틴, 2.268kg",
+   "category": "health",
+   "featured": false,
+   "price": 91010,
+   "original_price": 104610,
+   "discount": 13,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 16위"
+   ],
+   "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/079d/cd74d4fa8f5cea68ece4e9df52912b7c56a39a6573286720aea768cf5491.jpg",
+   "url": "https://link.coupang.com/a/jSQMAZWstU"
+  },
+  {
+   "id": "jSQSS9oZjM",
+   "name": "캐로스 전기히터",
+   "category": "appliance",
+   "featured": false,
+   "price": 52150,
+   "original_price": 85490,
+   "discount": 39,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 25위"
+   ],
+   "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/09/30/12/1/402c0378-e567-4724-945c-1a97f35a4604.jpg",
+   "url": "https://link.coupang.com/a/jSQSS9oZjM"
+  },
+  {
+   "id": "jSQTVDO5e0",
+   "name": "슈어홈 스탠드 카본히터",
+   "category": "appliance",
+   "featured": false,
+   "price": 59800,
+   "original_price": 119600,
+   "discount": 50,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 26위"
+   ],
+   "image": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/6ad5/44c273bf20d526ce9ed401ff98cfa75f934359a2beaa6ea588b49237e989.png",
+   "url": "https://link.coupang.com/a/jSQTVDO5e0"
+  },
+  {
+   "id": "jSQUTE8iuO",
+   "name": "신일 제습기 20L",
+   "category": "appliance",
+   "featured": false,
+   "price": 219630,
+   "original_price": 296800,
+   "discount": 26,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 27위"
+   ],
+   "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/f2db/09ac9ec6b18539ab7e165b3dafaf272d27e12a95c9aac893e5ce1b68ba7d.jpg",
+   "url": "https://link.coupang.com/a/jSQUTE8iuO"
+  },
+  {
+   "id": "jSQVV5rfae",
+   "name": "흥신 제습기 70L",
+   "category": "appliance",
+   "featured": false,
+   "price": 490000,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 28위"
+   ],
+   "image": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/stage/manual/c550a5c612b92a61fe2f88a9bf596c41d160c03a7303c4993ebf12ff216c_1773216102607.png",
+   "url": "https://link.coupang.com/a/jSQVV5rfae"
+  },
+  {
+   "id": "jSQWVHSQw0",
+   "name": "샤오미 로봇청소기 6, 화이트",
+   "category": "appliance",
+   "featured": false,
+   "price": 689800,
+   "original_price": 1189310,
+   "discount": 42,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 29위"
+   ],
+   "image": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/3114697533495-fae93d25-7854-43cf-a124-33f047b4122d.jpg",
+   "url": "https://link.coupang.com/a/jSQWVHSQw0"
+  },
+  {
+   "id": "jSQYfT0LQW",
+   "name": "샤오미 로봇청소기 6 Max",
+   "category": "appliance",
+   "featured": false,
+   "price": 990000,
+   "original_price": 1867920,
+   "discount": 47,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 30위"
+   ],
+   "image": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1116679507100486-9b2e2222-53ff-49a7-ad0a-f9c184796ea2.jpg",
+   "url": "https://link.coupang.com/a/jSQYfT0LQW"
+  },
+  {
+   "id": "jSQZjSmP3k",
+   "name": "베이비조거 쌍둥이 유모차",
+   "category": "baby",
+   "featured": false,
+   "price": 613690,
+   "original_price": 797000,
+   "discount": 23,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 10위"
+   ],
+   "image": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/16615976092583-635f81bf-896c-4ade-ac25-6cf048a3aa34.jpg",
+   "url": "https://link.coupang.com/a/jSQZjSmP3k"
+  },
+  {
+   "id": "jSQ0lA5sQu",
+   "name": "아시안핏 절충형 유모차",
+   "category": "baby",
+   "featured": false,
+   "price": 459000,
+   "original_price": 573750,
+   "discount": 20,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 11위"
+   ],
+   "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/stage/manual/082132ee22abbd05e1ccf46d2eaedd2ce71299aeef9a1caabb6948470323_1785137296097.png",
+   "url": "https://link.coupang.com/a/jSQ0lA5sQu"
+  },
+  {
+   "id": "jSQ1lnCIJU",
+   "name": "시크 맥스 카시트",
+   "category": "baby",
+   "featured": false,
+   "price": 399000,
+   "original_price": 561970,
+   "discount": 29,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 12위"
+   ],
+   "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/stage/manual/0e429fea4b4b0b197e02790a66f28a9591faf5b69769d5a4e64d95e79396_1793611455556.png",
+   "url": "https://link.coupang.com/a/jSQ1lnCIJU"
+  },
+  {
+   "id": "jSQ2tglUaG",
+   "name": "뉴나 회전형 카시트",
+   "category": "baby",
+   "featured": false,
+   "price": 1090000,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 13위"
+   ],
+   "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/04/23/17/3/19cb15fd-ff78-4fd9-834e-45fbeba7a985.jpg",
+   "url": "https://link.coupang.com/a/jSQ2tglUaG"
+  },
+  {
+   "id": "jSQ3y1IkOO",
+   "name": "베베그로우 젖병 트리플팩, 280ml",
+   "category": "baby",
+   "featured": false,
+   "price": 45400,
+   "original_price": 73230,
+   "discount": 38,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 14위"
+   ],
+   "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1381600941729653-d7bef6cd-8a61-4945-b1ef-55d27dc35ce5.jpg",
+   "url": "https://link.coupang.com/a/jSQ3y1IkOO"
+  },
+  {
+   "id": "jSQ4FNxnmm",
+   "name": "베베그로우 젖병 트리플팩, 160ml",
+   "category": "baby",
+   "featured": false,
+   "price": 38500,
+   "original_price": 61110,
+   "discount": 37,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 15위"
+   ],
+   "image": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/12/10/9/7/0142b7bb-b608-48a4-9f97-26705751ff23.jpg",
+   "url": "https://link.coupang.com/a/jSQ4FNxnmm"
+  },
+  {
+   "id": "jSQ58nc40i",
+   "name": "미스터밀크 우유스틱, 4개",
+   "category": "baby",
+   "featured": false,
+   "price": 11900,
+   "original_price": 15460,
+   "discount": 23,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 16위"
+   ],
+   "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/9a48df08-1488-471d-a448-192513b9738317372073421349676306.png",
+   "url": "https://link.coupang.com/a/jSQ58nc40i"
+  },
+  {
+   "id": "jSQ64exCRE",
+   "name": "키즐키즐 현미오트링 시리얼, 2개",
+   "category": "baby",
+   "featured": false,
+   "price": 20690,
+   "original_price": 23250,
+   "discount": 11,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 17위"
+   ],
+   "image": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/f07b/fd6bb033121acf8f1d9169a54878e53075f83cee18780a1060b72dcd5a20.png",
+   "url": "https://link.coupang.com/a/jSQ64exCRE"
+  },
+  {
+   "id": "jSQ75923MW",
+   "name": "홈블린 변기세정제, 4개",
+   "category": "jachwi",
+   "featured": false,
+   "price": 7400,
+   "original_price": 12760,
+   "discount": 42,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 21위"
+   ],
+   "image": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/3c63/d6fa90c289ab751a68145ba991a2d8746aabf31e8d77ea676247dffdc385.png",
+   "url": "https://link.coupang.com/a/jSQ75923MW"
+  },
+  {
+   "id": "jSQ84AaKt2",
+   "name": "이지드롭 변기크리너, 2개",
+   "category": "jachwi",
+   "featured": false,
+   "price": 8900,
+   "original_price": null,
+   "discount": null,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 22위"
+   ],
+   "image": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/425637340231905-aba598c7-cf1d-4f2f-ac9a-fb419f23b378.jpg",
+   "url": "https://link.coupang.com/a/jSQ84AaKt2"
+  },
+  {
+   "id": "jSRbAvnRdY",
+   "name": "코멧 홈 양면 도마",
+   "category": "jachwi",
+   "featured": false,
+   "price": 8490,
+   "original_price": 12860,
+   "discount": 34,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 24위"
+   ],
+   "image": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2663855586682-dade83ce-1801-47df-8c99-bce4cca91a90.jpg",
+   "url": "https://link.coupang.com/a/jSRbAvnRdY"
+  },
+  {
+   "id": "jSRcGtsIhM",
+   "name": "나비엔 숙면매트 온수, 퀸",
+   "category": "appliance",
+   "featured": false,
+   "price": 339000,
+   "original_price": 616360,
+   "discount": 45,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 31위"
+   ],
+   "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/178843115934185-97b9dc32-2354-4cc2-9239-ea6345028746.jpg",
+   "url": "https://link.coupang.com/a/jSRcGtsIhM"
+  },
+  {
+   "id": "jSRdJJMDts",
+   "name": "한경희 탄소매트 전기장판",
+   "category": "appliance",
+   "featured": false,
+   "price": 57900,
+   "original_price": 115800,
+   "discount": 50,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 32위"
+   ],
+   "image": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/dc8c/d40621a12b851b3d5479b943cab9867d7fe135d1d30979a5f6f0091034b7.png",
+   "url": "https://link.coupang.com/a/jSRdJJMDts"
+  },
+  {
+   "id": "jSReFGteXk",
+   "name": "일신한일 전기장판, 퀸",
+   "category": "appliance",
+   "featured": false,
+   "price": 139000,
+   "original_price": 159770,
+   "discount": 13,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 33위"
+   ],
+   "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/b37f/a88dd7b76730ef89f08f414a9824139d14a9ee90e2ea692fd1a2d458f5f4.jpg",
+   "url": "https://link.coupang.com/a/jSReFGteXk"
+  },
+  {
+   "id": "jSRg8qODAa",
+   "name": "코카콜라 제로 레몬라임, 6개, 500ml",
+   "category": "food",
+   "featured": false,
+   "price": 7590,
+   "original_price": 11860,
+   "discount": 36,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 43위"
+   ],
+   "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/07/21/16/2/336097c4-7730-4c3f-9d71-512246c734de.jpg",
+   "url": "https://link.coupang.com/a/jSRg8qODAa"
+  },
+  {
+   "id": "jSRh8ZxjR6",
+   "name": "가뿐한끼 닭가슴살 카레, 130g, 3개",
+   "category": "food",
+   "featured": false,
+   "price": 5760,
+   "original_price": 5940,
+   "discount": 3,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 44위"
+   ],
+   "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/152173026730622-eb6db4c8-2277-46a2-8f44-114befc48689.jpg",
+   "url": "https://link.coupang.com/a/jSRh8ZxjR6"
+  },
+  {
+   "id": "jSRjDu7EyW",
+   "name": "로이첸 참숯 황토 누름독, 16.5L, 4개",
+   "category": "jachwi",
+   "featured": false,
+   "price": 60000,
+   "original_price": 67420,
+   "discount": 11,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 25위"
+   ],
+   "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/prod/b5695329-cf34-4599-b86a-fe380f8d3bca_fixing_v2.png",
+   "url": "https://link.coupang.com/a/jSRjDu7EyW"
+  },
+  {
+   "id": "jSRkDKh4Ka",
+   "name": "김치통 밀폐용기, 2개, 2.1L",
+   "category": "jachwi",
+   "featured": false,
+   "price": 21900,
+   "original_price": 32690,
+   "discount": 33,
+   "unit_price": null,
+   "rating": null,
+   "reviews": null,
+   "tags": [
+    "베스트 26위"
+   ],
+   "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/836a/411543261f3f432d1e2afd4cc9136b7693ab523f111690c1098101d64c83.png",
+   "url": "https://link.coupang.com/a/jSRkDKh4Ka"
   }
  ]
 }
