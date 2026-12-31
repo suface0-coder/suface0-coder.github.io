@@ -1,0 +1,2 @@
+// Real voice from the EmoGator dataset (Fred W. Buhl), Apache License 2.0, see LICENSE.txt. Changed: trimmed, cleaned, levelled, pitch or character altered.
+export default {"url":"./voices/golem.mp3","map":{"good":[[0.2,1.408],[1.808,1.724],[3.732,1.21]],"sleepy":[[5.142,1.987],[7.329,1.605]],"ouch":[[9.134,1.395],[10.729,1.105]],"sting":[[10.729,1.105]],"laugh":[[12.034,2.171],[14.405,2.224]]}};

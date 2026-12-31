@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tingle Barbershop</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Tingle Barbershop — a cosy ASMR barbershop game. Trim, shave and wax your quirky guests and satisfy their tingle.">
+<meta name="theme-color" content="#1b1016">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tingle Barbershop">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+@font-face{font-family:Title;src:url(lib/title.woff2) format("woff2")}
+:root{--ink:#1b1016;--cream:#fff1dc;--red:#e5405a;--teal:#1f8a96;--gold:#ffc857;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--cream);font:600 17px/1.4 ui-rounded,"SF Pro Rounded",Nunito,"Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#dim{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,#1b101600 38vmin,#1b1016c4 92vmax),linear-gradient(#1b1016a8,#1b101600 190px)}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;pointer-events:none}
+.on{opacity:1;visibility:visible;pointer-events:auto}
+#title{justify-content:space-between;padding:4vh 20px 3.4vh;background:linear-gradient(#1b1016e0,#1b101600 34%,#1b101600 66%,#1b1016f0)}
+h1{font:400 clamp(40px,min(12vmin,9.5vh),96px)/.9 Title,Georgia,serif;text-align:center;margin:0;text-shadow:0 5px 0 var(--red),0 10px 30px #000a}
+.go{height:68px;min-width:210px;padding:0 36px;border-radius:34px;background:var(--red);font-size:24px;font-weight:800;box-shadow:0 6px 0 #97213a;transition:transform .1s,box-shadow .1s}
+.go:active{transform:translateY(5px);box-shadow:0 1px 0 #97213a}
+.go[disabled]{background:#6b5058;box-shadow:0 6px 0 #45333a}
+.row{display:flex;gap:14px;align-items:center;justify-content:center}
+.bgm{display:flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 6px;border-radius:26px;background:#1b1016b8}.bgm button{width:42px;height:42px;display:grid;place-items:center;flex:none}.bgm button svg{width:26px;fill:currentColor}.bgm .cross{opacity:0}.bgm.off .cross{opacity:1}.bgm.off input{opacity:.45}
+.bgm input{appearance:none;-webkit-appearance:none;width:150px;height:44px;margin:0;background:none;cursor:pointer;touch-action:none}.bgm input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--gold) var(--p,30%),#fff1dc40 0)}.bgm input::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--gold) var(--p,30%),#fff1dc40 0)}.bgm input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:var(--cream)}.bgm input::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--cream)}.bgm input:focus-visible{outline:3px solid var(--gold);outline-offset:-4px;border-radius:12px}
+#set{position:absolute;top:14px;right:16px}#pop{position:absolute;top:76px;right:14px;z-index:3;pointer-events:auto;background:#1b1016f2;border-radius:30px;padding:4px;box-shadow:0 8px 30px #0008}#pop[hidden]{display:none}
+.phones{display:flex;gap:10px;align-items:center;font-size:15px;justify-content:center}.phones svg{width:28px}
+.round{width:52px;height:52px;border-radius:50%;background:#1b1016b8;display:grid;place-items:center}.round svg{width:26px;height:26px;fill:currentColor}
+#album,#shop,#sheet{background:var(--ink);justify-content:flex-start;gap:20px;padding:24px 18px;overflow-y:auto;touch-action:pan-y}
+#card,#end{justify-content:space-between;padding:16px 16px 26px;touch-action:none;transition-duration:.2s}
+.jobs{display:flex;gap:10px}.jobs i{width:62px;height:62px;border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 0 #0006}.jobs svg{width:36px;fill:currentColor}.jobs .sit{background:var(--gold)}
+.love{display:flex;gap:4px}.love svg{width:24px;fill:#1b101680;stroke:#fff1dca0;stroke-width:3}.love svg.x{fill:var(--red);stroke:var(--cream)}.love svg.new{animation:moon .6s 2.2s both}
+.coin{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--gold)}.coin::before{content:"";flex:none;width:1em;height:1em;border-radius:50%;background:radial-gradient(circle,#ffe6a0 34%,#d99a22 38% 60%,#ffc857 62%)}
+.bag{height:46px;padding:0 16px;border-radius:23px;background:#1b1016b8;font-size:20px}
+#wipe{position:absolute;left:0;top:92px;bottom:150px;width:0;border-left:4px solid var(--cream);margin-left:-2px;filter:drop-shadow(0 0 8px #000a);pointer-events:none;opacity:0}#wipe::after{content:"";position:absolute;left:-26px;top:50%;width:48px;height:48px;border-radius:50%;background:var(--cream) url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="%231b1016" stroke-width="7"><path d="M24 18L10 32l14 14M40 18l14 14-14 14"/></svg>') center/30px no-repeat}
+.lab{position:absolute;top:96px;font-weight:800;font-size:17px;padding:4px 14px;border-radius:16px;background:#1b1016b8;transition:opacity .2s;pointer-events:none}#lab0{left:16px}#lab1{right:16px;background:var(--red)}
+#end .foot,#card .foot,#title .foot{display:flex;flex-direction:column;align-items:center;gap:12px}
+#got{display:flex;align-items:center;gap:12px;font-size:28px;min-height:44px;padding:0 18px;border-radius:24px;background:#1b1016a0}#got svg{width:40px;height:40px}.pic{padding:2px 6px;border-radius:10px;background:#5f9ac8}.pic svg{display:block}
+#book{display:flex;gap:12px;justify-content:center}.bk{width:74px;height:74px;border-radius:50%;background:var(--teal);position:relative;box-shadow:0 0 0 4px var(--gold)}.bk canvas{width:100%;height:100%;border-radius:50%;display:block}.bk b{position:absolute;right:-8px;bottom:-4px;background:var(--gold);color:var(--ink);border-radius:12px;padding:0 7px;font-size:14px}.bk.ok{box-shadow:0 0 0 4px #ffffff40;opacity:.65}.bk.ok b{display:none}
+.it{aspect-ratio:1;border-radius:16px;background:#3b2229;position:relative;border:4px solid transparent;background-clip:padding-box!important;padding:12px;color:var(--cream)}.it svg{width:100%;height:100%}.it.sel{border-color:var(--gold)}.it.poor{opacity:.5}.it b{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);background:#1b1016d0;border-radius:12px;padding:1px 9px;font-size:15px}
+.it.no2{animation:no2 .3s}@keyframes no2{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.noads{display:flex;align-items:center;gap:10px;height:52px;padding:0 18px;border-radius:26px;background:#1b1016b8;font-size:18px}.noads[hidden]{display:none}.noads svg{width:34px}#shop .noads{background:#3b2229;flex:none}.corner{position:absolute;top:14px;right:16px;height:46px;padding:0 13px}
+#shelf{display:flex;flex-direction:column;gap:20px;align-items:center;width:100%}
+#fig{width:min(70vw,34vh);height:min(50vh,460px)}#fig canvas{width:100%;height:100%}#story{display:flex;gap:10px;width:min(100%,620px);justify-content:center}
+.pan{flex:1;max-width:190px;aspect-ratio:.8;border-radius:14px;border:5px solid var(--cream);position:relative;overflow:hidden}.pf{position:absolute;left:-12%;bottom:0;width:90%}.pf canvas{width:100%;display:block}.pan svg{position:absolute;right:5%;top:5%;width:48%}.pan.no{border-color:#ffffff30;background:#2a1a22!important}.pan.no canvas,.pan.no svg{filter:brightness(0) opacity(.4)}
+.face canvas,.grid canvas{width:100%;height:100%;display:block}.face canvas{border-radius:50%}
+#hud{justify-content:flex-start;pointer-events:none!important}
+#bar{width:100%;display:flex;justify-content:space-between;align-items:flex-start;padding:14px}
+#bar>*{pointer-events:auto}
+.face{width:100px;height:100px;margin-top:-6px;border-radius:50%;background:var(--teal);position:relative}
+.face::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--gold) var(--s,0%),#ffffff2b 0);z-index:-1}
+#mood{position:absolute;left:50%;margin-left:-50px}@media(max-height:480px){#mood{margin-left:-36px}}
+#pips{position:absolute;top:122px;display:flex;gap:8px}
+#pips i{width:13px;height:13px;border-radius:50%;background:#1b101699;box-shadow:0 0 0 2px #fff1dcb0;transition:.3s}#pips i.x{background:var(--gold);transform:scale(1.25)}
+#say{position:absolute;top:154px;font-size:21px;font-weight:800;text-shadow:0 2px 8px #000c;opacity:0;transition:opacity .25s}
+#ring{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px;border-radius:50%;border:4px solid var(--cream);opacity:0;pointer-events:none}
+#fade{position:fixed;inset:0;background:var(--ink);opacity:0;transition:opacity .35s;pointer-events:none}#fade.x{opacity:1}
+#found{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0}
+#found svg{width:min(38vmin,190px);filter:drop-shadow(0 10px 24px #000a)}
+#found.pop{animation:found 1.9s both}
+@keyframes found{0%{opacity:0;transform:scale(.2) rotate(-40deg)}22%{opacity:1;transform:scale(1.12)}34%,76%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-30vh) scale(.3)}}
+#moons{display:flex;gap:10px}#moons svg{width:40px;fill:#ffffff24}#moons svg.x{fill:var(--gold);animation:moon .5s both}
+@keyframes moon{0%{transform:scale(0)}70%{transform:scale(1.25)}}
+#album h2,#shop h2{font:400 30px/1 Title,Georgia,serif;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px;width:min(100%,620px)}
+.grid div{aspect-ratio:1;border-radius:16px;background:#3b2229;padding:10px;position:relative}.grid svg{width:100%;height:100%;overflow:visible}
+.grid div:has(canvas){padding:0;overflow:hidden;background:#28606a}.grid .no canvas{filter:brightness(0) opacity(.45)}
+.grid .no svg{filter:brightness(0) opacity(.45)}
+.grid b{position:absolute;right:6px;bottom:3px;font-size:14px;color:var(--gold)}
+.tool{border:3px solid transparent}.tool.sel{border-color:var(--gold)}
+@media(max-height:480px){.face{width:72px;height:72px;margin-top:-8px}#pips{top:86px}#say{top:106px}#title{padding:2vh 20px}h1{font-size:34px}h1 br{display:none}.phones{display:none!important}.bk{width:48px;height:48px}.go{height:50px;font-size:20px}.round{width:46px!important;height:46px!important}#title .foot,#end .foot{flex-direction:row}.jobs i{width:44px;height:44px}.jobs svg{width:26px}#card,#end{padding:10px 16px 12px}#wipe{top:60px;bottom:74px}.lab{top:60px}}
+@media(max-width:460px){.corner b{display:none}#end .go{min-width:0;padding:0 34px}#end .row{gap:10px}#got{padding:0 12px;font-size:24px}}
+@media(prefers-reduced-motion:reduce){#found.pop{animation-duration:1.9s}#moons svg.x{animation:none}}
+</style>
+</head>
+<body style="visibility:hidden">
+<canvas id="c" aria-label="Barbershop game"></canvas>
+<div id="dim"></div>
+<div id="title" class="screen on"><button class="round" id="set" aria-label="Settings"><svg viewBox="0 0 64 64" style="fill:none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M8 18h26M50 18h6M8 46h6M30 46h26"/><circle cx="42" cy="18" r="7"/><circle cx="22" cy="46" r="7"/></svg></button><h1>Tingle<br>Barbershop</h1>
+  <div class="foot"><div id="book"></div><div class="row"><button class="round" id="shop1" aria-label="Shop" style="width:64px;height:64px"><svg viewBox="0 0 64 64"><path d="M8 10h48l4 16a8 8 0 0 1-14 4 9 9 0 0 1-14 0 9 9 0 0 1-14 0 8 8 0 0 1-14-4zM10 36h44v20H36V42H26v14H10z"/></svg></button><button class="go" id="start" disabled>Opening…</button><button class="round" id="alb1" aria-label="Collection" style="width:64px;height:64px"><svg viewBox="0 0 64 64"><path d="M12 8h34a6 6 0 0 1 6 6v42H16a8 8 0 0 1-8-8V12a4 4 0 0 1 4-4zm4 36a4 4 0 0 0 0 8h30v-8z"/></svg></button></div><div class="phones"><span class="coin purse">0</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6"><path d="M10 42V32a22 22 0 0 1 44 0v10"/><rect x="6" y="38" width="12" height="18" rx="5" fill="currentColor"/><rect x="46" y="38" width="12" height="18" rx="5" fill="currentColor"/></svg>Headphones on</div></div></div>
+<div id="hud" class="screen"><div id="bar"><button class="round" id="quit" aria-label="Leave"><svg viewBox="0 0 64 64"><path d="M40 8L16 32l24 24 7-7-17-17 17-17z"/></svg></button><div class="face" id="mood"></div><div class="row" style="gap:10px"><button class="round" id="set2" aria-label="Settings"><svg viewBox="0 0 64 64" style="fill:none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M8 18h26M50 18h6M8 46h6M30 46h26"/><circle cx="42" cy="18" r="7"/><circle cx="22" cy="46" r="7"/></svg></button><button class="round" id="mute" aria-label="Sound"><svg viewBox="0 0 64 64"><path d="M8 24h12l16-14v44L20 40H8z"/><path id="wave" d="M44 20q12 12 0 24M50 12q20 20 0 40" fill="none" stroke="currentColor" stroke-width="5"/></svg></button></div></div><div id="pips"></div><div id="say" role="status"></div><div id="ring"></div></div>
+<div id="card" class="screen"><div class="jobs" id="jobs"></div><div class="foot"><div class="love" id="love"></div><button class="go" id="begin">Start</button></div></div>
+<div id="pop" hidden><div class="bgm" id="bgm"><button id="bgmOn" aria-label="Music on or off"><svg viewBox="0 0 64 64"><path d="M24 46V14l28-6v32" fill="none" stroke="currentColor" stroke-width="5"/><ellipse cx="17" cy="47" rx="9" ry="7"/><ellipse cx="45" cy="41" rx="9" ry="7"/><path class="cross" d="M8 8l48 48" stroke="#e5405a" stroke-width="7" stroke-linecap="round"/></svg></button><input id="bgmV" type="range" min="0" max="100" step="1" aria-label="Music volume"></div></div>
+<div id="found"></div>
+<div id="fade"></div>
+<div id="end" class="screen"><button class="noads corner" aria-label="Remove ads" hidden><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><rect x="6" y="15" width="52" height="34" rx="8"/><path d="M17 41l6-17 6 17M19 36h8M37 24v17c14 1 14-18 0-17"/><path d="M10 58L54 6" stroke="var(--red)" stroke-width="8"/></svg><b></b></button><div id="moons"></div><div id="wipe"></div><div class="lab" id="lab0">Before</div><div class="lab" id="lab1">After</div><div class="foot"><div class="row"><div class="love" id="love2"></div><div id="got"></div></div><div class="row"><button class="round" id="home" aria-label="Home" style="width:56px;height:56px"><svg viewBox="0 0 64 64"><path d="M32 6L4 32h8v26h15V42h10v16h15V32h8z"/></svg></button><button class="round" id="shop2" aria-label="Shop" style="width:56px;height:56px"><svg viewBox="0 0 64 64"><path d="M8 10h48l4 16a8 8 0 0 1-14 4 9 9 0 0 1-14 0 9 9 0 0 1-14 0 8 8 0 0 1-14-4zM10 36h44v20H36V42H26v14H10z"/></svg></button><button class="go" id="next">Next</button><button class="round" id="alb2" aria-label="Collection" style="width:56px;height:56px"><svg viewBox="0 0 64 64"><path d="M12 8h34a6 6 0 0 1 6 6v42H16a8 8 0 0 1-8-8V12a4 4 0 0 1 4-4zm4 36a4 4 0 0 0 0 8h30v-8z"/></svg></button></div></div></div>
+<div id="shop" class="screen"><div class="row" style="width:min(100%,620px);justify-content:space-between"><h2>Shop</h2><span class="coin purse bag">0</span><button class="round" id="close2" aria-label="Close"><svg viewBox="0 0 64 64"><path d="M16 9L9 16l16 16L9 48l7 7 16-16 16 16 7-7-16-16 16-16-7-7-16 16z"/></svg></button></div><button class="noads " aria-label="Remove ads" hidden><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><rect x="6" y="15" width="52" height="34" rx="8"/><path d="M17 41l6-17 6 17M19 36h8M37 24v17c14 1 14-18 0-17"/><path d="M10 58L54 6" stroke="var(--red)" stroke-width="8"/></svg><b></b></button><div id="shelf"></div></div>
+<div id="sheet" class="screen"><div class="row" style="width:min(100%,620px);justify-content:space-between"><div class="love" id="love3"></div><button class="round" id="close3" aria-label="Close"><svg viewBox="0 0 64 64"><path d="M16 9L9 16l16 16L9 48l7 7 16-16 16 16 7-7-16-16 16-16-7-7-16 16z"/></svg></button></div><div id="fig"></div><div id="story"></div></div>
+<div id="album" class="screen"><div class="row" style="width:min(100%,620px);justify-content:space-between"><h2>Collection</h2><button class="round" id="close" aria-label="Close"><svg viewBox="0 0 64 64"><path d="M16 9L9 16l16 16L9 48l7 7 16-16 16 16 7-7-16-16 16-16-7-7-16 16z"/></svg></button></div><div class="grid" id="gGuests"></div><div class="grid" id="gFinds"></div><div class="grid" id="gTools"></div></div>
+<script type="module" src="boot.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
