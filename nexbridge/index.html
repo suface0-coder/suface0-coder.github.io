@@ -334,6 +334,31 @@ section[id]{scroll-margin-top:86px}
   *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* Request form modal */
+.request-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,44,34,.55);backdrop-filter:blur(3px)}
+.request-modal.open{display:flex}
+.request-dialog{width:min(560px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:20px;box-shadow:0 24px 70px rgba(2,44,34,.35);padding:28px;position:relative;color:var(--ink)}
+.request-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--slate-600);font-size:20px;line-height:1;cursor:pointer}
+.request-close:hover{color:var(--em-900);border-color:var(--em-100);background:var(--em-50)}
+.request-eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--em-700);margin:0 40px 8px 0}
+.request-dialog h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:26px;line-height:1.15;margin:0 40px 10px 0;letter-spacing:-.02em}
+.request-intro{color:var(--slate-600);font-size:14.5px;line-height:1.55;margin:0 0 20px}
+.request-form{display:grid;gap:14px}
+.request-field{display:grid;gap:6px}
+.request-field label{font-size:13px;font-weight:600;color:var(--slate-700)}
+.request-field input,.request-field select,.request-field textarea{width:100%;box-sizing:border-box;border:1px solid var(--slate-300);border-radius:11px;padding:11px 12px;font:inherit;font-size:14.5px;color:var(--ink);background:#fff}
+.request-field textarea{min-height:92px;resize:vertical}
+.request-field input:focus,.request-field select:focus,.request-field textarea:focus{outline:2px solid var(--em-100);border-color:var(--em-600)}
+.request-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.request-submit{width:100%;margin-top:2px}
+.request-submit:disabled{opacity:.65;cursor:wait;transform:none}
+.request-status{display:none;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+.request-status.success{display:block;background:var(--em-50);color:var(--em-900);border:1px solid var(--em-100)}
+.request-status.error{display:block;background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}
+.request-privacy{font-size:12.5px;color:var(--slate-500);line-height:1.5;margin:0}
+.request-honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+@media(max-width:560px){.request-modal{padding:12px;align-items:flex-start}.request-dialog{padding:22px 18px;border-radius:16px}.request-grid{grid-template-columns:1fr}.request-dialog h2{font-size:23px}}
 </style>
 </head>
 <body>
@@ -362,7 +387,7 @@ section[id]{scroll-margin-top:86px}
         <li><a href="#roster">Talent Roster</a></li>
         <li><a href="#editors">For Editors</a></li>
       </ul>
-      <a class="btn btn-primary btn-sm nav-cta" data-track="request_intro_click" data-location="header" href="mailto:suface0@gmail.com?subject=NexBridge%20%E2%80%94%20Introduction%20Request&amp;body=Hi%20NexBridge%2C%0A%0AWe%27re%20looking%20for%20a%20short-form%20%2F%20AI%20video%20editor.%0A%0ABrand%3A%20%0AWebsite%3A%20%0AWhat%20we%20need%20edited%3A%20%0AApprox.%20volume%3A%20%0ABudget%20range%3A%20%0ATime%20zone%3A%20%0AStart%20date%3A%20%0A%0AThanks%21">Request Intro</a>
+      <button type="button" class="btn btn-primary btn-sm nav-cta" data-track="request_intro_click" data-location="header" data-open-request data-mode="brand" data-request-editor="General introduction">Request Intro</button>
     </nav>
 
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
@@ -384,7 +409,7 @@ section[id]{scroll-margin-top:86px}
       <a class="btn btn-primary btn-lg" href="#roster" data-track="view_roster_click" data-location="hero">View Anonymized Roster
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg>
       </a>
-      <a class="btn btn-secondary btn-lg" data-track="request_intro_click" data-location="hero" href="mailto:suface0@gmail.com?subject=NexBridge%20%E2%80%94%20Introduction%20Request&amp;body=Hi%20NexBridge%2C%0A%0AWe%27re%20looking%20for%20a%20short-form%20%2F%20AI%20video%20editor.%0A%0ABrand%3A%20%0AWebsite%3A%20%0AWhat%20we%20need%20edited%3A%20%0AApprox.%20volume%3A%20%0ABudget%20range%3A%20%0ATime%20zone%3A%20%0AStart%20date%3A%20%0A%0AThanks%21">Request an Introduction</a>
+      <button type="button" class="btn btn-secondary btn-lg" data-track="request_intro_click" data-location="hero" data-open-request data-mode="brand" data-request-editor="General introduction">Request an Introduction</button>
     </div>
 
     <div class="facts">
@@ -460,9 +485,9 @@ section[id]{scroll-margin-top:86px}
         </div>
         <p class="focus"><span class="focus-label">Focus</span>UGC, AI UGC (HeyGen, Kling), VSL, and hook testing — 6+ years of performance creative for beauty &amp; wellness DTC brands. Top three organic short-form posts drew 8.7M+ views.</p>
         <div class="card-foot">
-          <a class="btn btn-card" data-track="editor_card_request" data-editor="Editor A" data-pricing-tier="monthly" href="mailto:suface0@gmail.com?subject=NexBridge%20Introduction%20Request%20%E2%80%94%20Editor%20A&amp;body=Hi%20NexBridge%2C%0A%0AI%27d%20like%20to%20see%20the%20full%20profile%20for%20Editor%20A.%0A%0ABrand%3A%20%0AWebsite%3A%20%0AWhat%20we%20need%20edited%3A%20%0AApprox.%20volume%3A%20%0ABudget%20range%3A%20%0ATime%20zone%3A%20%0A%0AThanks%21">Request Full Profile
+          <button type="button" class="btn btn-card" data-track="editor_card_request" data-editor="Editor A" data-pricing-tier="monthly" data-open-request data-mode="brand" data-request-editor="Editor A">Request Full Profile
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg>
-          </a>
+          </button>
         </div>
       </article>
 
@@ -488,9 +513,9 @@ section[id]{scroll-margin-top:86px}
         </div>
         <p class="focus"><span class="focus-label">Focus</span>Direct-response video, AI creative, VSL, and static ads — backed by creative strategy and A/B hook testing. Scales campaigns across five languages (FR, DE, HE, SV, NL), with U.S. beauty campaign experience. Stack: Premiere Pro, After Effects, CapCut, Photoshop, Higgsfield, Sora, Veo, Runway, HeyGen.</p>
         <div class="card-foot">
-          <a class="btn btn-card" data-track="editor_card_request" data-editor="Editor B" data-pricing-tier="hourly" href="mailto:suface0@gmail.com?subject=NexBridge%20Introduction%20Request%20%E2%80%94%20Editor%20B&amp;body=Hi%20NexBridge%2C%0A%0AI%27d%20like%20to%20see%20the%20full%20profile%20for%20Editor%20B.%0A%0ABrand%3A%20%0AWebsite%3A%20%0AWhat%20we%20need%20edited%3A%20%0AApprox.%20volume%3A%20%0ABudget%20range%3A%20%0ATime%20zone%3A%20%0A%0AThanks%21">Request Full Profile
+          <button type="button" class="btn btn-card" data-track="editor_card_request" data-editor="Editor B" data-pricing-tier="hourly" data-open-request data-mode="brand" data-request-editor="Editor B">Request Full Profile
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg>
-          </a>
+          </button>
         </div>
       </article>
 
@@ -516,9 +541,9 @@ section[id]{scroll-margin-top:86px}
         </div>
         <p class="focus"><span class="focus-label">Focus</span>DTC Meta ads, UGC, AI UGC, VSL, and cinematic edits — plus AI 3D and animated ad styles. Category-specific sample reels available on request.</p>
         <div class="card-foot">
-          <a class="btn btn-card" data-track="editor_card_request" data-editor="Editor C" data-pricing-tier="monthly" href="mailto:suface0@gmail.com?subject=NexBridge%20Introduction%20Request%20%E2%80%94%20Editor%20C&amp;body=Hi%20NexBridge%2C%0A%0AI%27d%20like%20to%20see%20the%20full%20profile%20for%20Editor%20C.%0A%0ABrand%3A%20%0AWebsite%3A%20%0AWhat%20we%20need%20edited%3A%20%0AApprox.%20volume%3A%20%0ABudget%20range%3A%20%0ATime%20zone%3A%20%0A%0AThanks%21">Request Full Profile
+          <button type="button" class="btn btn-card" data-track="editor_card_request" data-editor="Editor C" data-pricing-tier="monthly" data-open-request data-mode="brand" data-request-editor="Editor C">Request Full Profile
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg>
-          </a>
+          </button>
         </div>
       </article>
 
@@ -543,9 +568,9 @@ section[id]{scroll-margin-top:86px}
         </div>
         <p class="focus"><span class="focus-label">Focus</span>DTC Meta and TikTok ads, VSL, and short-form — including localized versions of ad creatives for European markets. Stack: Premiere Pro, After Effects, CapCut.</p>
         <div class="card-foot">
-          <a class="btn btn-card" data-track="editor_card_request" data-editor="Editor D" data-pricing-tier="monthly" href="mailto:suface0@gmail.com?subject=NexBridge%20Introduction%20Request%20%E2%80%94%20Editor%20D&amp;body=Hi%20NexBridge%2C%0A%0AI%27d%20like%20to%20see%20the%20full%20profile%20for%20Editor%20D.%0A%0ABrand%3A%20%0AWebsite%3A%20%0AWhat%20we%20need%20edited%3A%20%0AApprox.%20volume%3A%20%0ABudget%20range%3A%20%0ATime%20zone%3A%20%0A%0AThanks%21">Request Full Profile
+          <button type="button" class="btn btn-card" data-track="editor_card_request" data-editor="Editor D" data-pricing-tier="monthly" data-open-request data-mode="brand" data-request-editor="Editor D">Request Full Profile
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg>
-          </a>
+          </button>
         </div>
       </article>
 
@@ -571,9 +596,9 @@ section[id]{scroll-margin-top:86px}
         </div>
         <p class="focus"><span class="focus-label">Focus</span>UGC, VSL, and DTC Meta ads structured around hook–proof–offer–CTA. Also produces AI-generated video (Veo, Gemini). Monthly rate includes up to 20 short-form videos with 2 revision rounds per video.</p>
         <div class="card-foot">
-          <a class="btn btn-card" data-track="editor_card_request" data-editor="Editor E" data-pricing-tier="monthly" href="mailto:suface0@gmail.com?subject=NexBridge%20Introduction%20Request%20%E2%80%94%20Editor%20E&amp;body=Hi%20NexBridge%2C%0A%0AI%27d%20like%20to%20see%20the%20full%20profile%20for%20Editor%20E.%0A%0ABrand%3A%20%0AWebsite%3A%20%0AWhat%20we%20need%20edited%3A%20%0AApprox.%20volume%3A%20%0ABudget%20range%3A%20%0ATime%20zone%3A%20%0A%0AThanks%21">Request Full Profile
+          <button type="button" class="btn btn-card" data-track="editor_card_request" data-editor="Editor E" data-pricing-tier="monthly" data-open-request data-mode="brand" data-request-editor="Editor E">Request Full Profile
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg>
-          </a>
+          </button>
         </div>
       </article>
 
@@ -599,9 +624,9 @@ section[id]{scroll-margin-top:86px}
         </div>
         <p class="focus"><span class="focus-label">Focus</span>AI UGC, VSL, and product ads — 4,000+ ads delivered, 24-hour turnaround, and a 3.8x reported peak ROAS.</p>
         <div class="card-foot">
-          <a class="btn btn-card" data-track="editor_card_request" data-editor="Editor F" data-pricing-tier="monthly" href="mailto:suface0@gmail.com?subject=NexBridge%20Introduction%20Request%20%E2%80%94%20Editor%20F&amp;body=Hi%20NexBridge%2C%0A%0AI%27d%20like%20to%20see%20the%20full%20profile%20for%20Editor%20F.%0A%0ABrand%3A%20%0AWebsite%3A%20%0AWhat%20we%20need%20edited%3A%20%0AApprox.%20volume%3A%20%0ABudget%20range%3A%20%0ATime%20zone%3A%20%0A%0AThanks%21">Request Full Profile
+          <button type="button" class="btn btn-card" data-track="editor_card_request" data-editor="Editor F" data-pricing-tier="monthly" data-open-request data-mode="brand" data-request-editor="Editor F">Request Full Profile
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg>
-          </a>
+          </button>
         </div>
       </article>
 
@@ -627,9 +652,9 @@ section[id]{scroll-margin-top:86px}
         </div>
         <p class="focus"><span class="focus-label">Focus</span>Direct-response ads (hooks, UGC mashups, VSLs) plus fully AI-generated ads — 7+ years of DTC experience across video ad formats.</p>
         <div class="card-foot">
-          <a class="btn btn-card" data-track="editor_card_request" data-editor="Editor G" data-pricing-tier="monthly" href="mailto:suface0@gmail.com?subject=NexBridge%20Introduction%20Request%20%E2%80%94%20Editor%20G&amp;body=Hi%20NexBridge%2C%0A%0AI%27d%20like%20to%20see%20the%20full%20profile%20for%20Editor%20G.%0A%0ABrand%3A%20%0AWebsite%3A%20%0AWhat%20we%20need%20edited%3A%20%0AApprox.%20volume%3A%20%0ABudget%20range%3A%20%0ATime%20zone%3A%20%0A%0AThanks%21">Request Full Profile
+          <button type="button" class="btn btn-card" data-track="editor_card_request" data-editor="Editor G" data-pricing-tier="monthly" data-open-request data-mode="brand" data-request-editor="Editor G">Request Full Profile
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg>
-          </a>
+          </button>
         </div>
       </article>
 
@@ -743,9 +768,9 @@ section[id]{scroll-margin-top:86px}
           <span>$0 listing</span>
           <span>No exclusivity</span>
         </div>
-        <a class="btn btn-primary btn-block" href="mailto:suface0@gmail.com?subject=NexBridge%20%E2%80%94%20Editor%20Roster%20Application&amp;body=Hi%20NexBridge%2C%0A%0AI%27d%20like%20to%20join%20the%20editor%20roster.%0A%0AName%3A%20%0ARate%20expectation%3A%20%0AAvailability%3A%20%0ATime%20zone%3A%20%0APortfolio%20link%3A%20%0AShort-form%20%2F%20AI%20experience%3A%20%0A%0AThanks%21">Apply as an Editor
+        <button type="button" class="btn btn-primary btn-block" data-open-request data-mode="editor" data-request-editor="Editor roster application">Apply as an Editor
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg>
-        </a>
+        </button>
       </aside>
 
       <div class="faq-list">
@@ -799,10 +824,10 @@ section[id]{scroll-margin-top:86px}
     <p class="eyebrow">Request an Introduction</p>
     <h2 id="contact-title">Tell us what you need edited.</h2>
     <p class="contact-lead">Send a short brief — deliverables, volume, budget range, and time zone. We will reply with anonymized matches, and you take it from there.</p>
-    <a class="btn btn-light btn-lg" data-track="request_intro_click" data-location="contact" href="mailto:suface0@gmail.com?subject=NexBridge%20%E2%80%94%20Introduction%20Request&amp;body=Hi%20NexBridge%2C%0A%0AWe%27re%20looking%20for%20a%20short-form%20%2F%20AI%20video%20editor.%0A%0ABrand%3A%20%0AWebsite%3A%20%0AWhat%20we%20need%20edited%3A%20%0AApprox.%20volume%3A%20%0ABudget%20range%3A%20%0ATime%20zone%3A%20%0AStart%20date%3A%20%0A%0AThanks%21">
+    <button type="button" class="btn btn-light btn-lg" data-track="request_intro_click" data-location="contact" data-open-request data-mode="brand" data-request-editor="General introduction">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l7.1 5.3a1.5 1.5 0 001.8 0L20 7.5"/></svg>
       Email suface0@gmail.com
-    </a>
+    </button>
     <p class="contact-alt">Or write to us directly at <a href="mailto:suface0@gmail.com" data-track="request_intro_click" data-location="contact">suface0@gmail.com</a> — no forms, no accounts.</p>
     <div class="contact-chips">
       <span class="contact-chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.6l3.3 3.3 7.7-8"/></svg>No upfront cost</span>
@@ -937,6 +962,148 @@ section[id]{scroll-margin-top:86px}
     }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
     reveals.forEach(function(el){ io.observe(el); });
   }
+})();
+</script>
+
+<div class="request-modal" id="requestModal" aria-hidden="true">
+  <div class="request-dialog" role="dialog" aria-modal="true" aria-labelledby="requestTitle">
+    <button type="button" class="request-close" id="requestClose" aria-label="Close form">&times;</button>
+    <p class="request-eyebrow" id="requestEyebrow">Request full profile</p>
+    <h2 id="requestTitle">Tell us what you need</h2>
+    <p class="request-intro" id="requestIntro">Send a short brief and we’ll reply by email with next steps. Identities and portfolios are shared only after both sides opt in.</p>
+    <form class="request-form" id="requestForm" novalidate>
+      <input type="hidden" name="editor" id="requestEditor" value="">
+      <input type="hidden" name="request_type" id="requestType" value="Brand introduction request">
+      <input class="request-honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="request-field">
+        <label for="requestCompany" id="requestCompanyLabel">Company / brand name *</label>
+        <input id="requestCompany" name="company" type="text" autocomplete="organization" required>
+      </div>
+      <div class="request-field">
+        <label for="requestEmail">Work email *</label>
+        <input id="requestEmail" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="request-field">
+        <label for="requestWork" id="requestWorkLabel">What do you need edited? *</label>
+        <textarea id="requestWork" name="work_needed" placeholder="Format, volume, platforms, and anything important about the work" required></textarea>
+      </div>
+      <div class="request-grid">
+        <div class="request-field">
+          <label for="requestBudget" id="requestBudgetLabel">Monthly budget range *</label>
+          <select id="requestBudget" name="monthly_budget" required>
+            <option value="">Select a range</option>
+            <option>Under $1,000 / month</option>
+            <option>$1,000–$2,000 / month</option>
+            <option>$2,000–$3,000 / month</option>
+            <option>$3,000–$5,000 / month</option>
+            <option>$5,000+ / month</option>
+            <option>Project-based / not sure yet</option>
+          </select>
+        </div>
+        <div class="request-field">
+          <label for="requestStart" id="requestStartLabel">When would you like to start? *</label>
+          <select id="requestStart" name="start_timing" required>
+            <option value="">Select timing</option>
+            <option>As soon as possible</option>
+            <option>Within 2 weeks</option>
+            <option>Within 1 month</option>
+            <option>Exploring for later</option>
+          </select>
+        </div>
+      </div>
+      <div class="request-field">
+        <label for="requestMessage">Message (optional)</label>
+        <textarea id="requestMessage" name="message" placeholder="Anything else we should know?"></textarea>
+      </div>
+      <div class="request-status" id="requestStatus" role="status" aria-live="polite"></div>
+      <button type="submit" class="btn btn-primary request-submit" id="requestSubmit">Send request</button>
+      <p class="request-privacy">Your details go to NexBridge by email and are not shared with an editor until you approve an introduction.</p>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  var modal=document.getElementById('requestModal');
+  var form=document.getElementById('requestForm');
+  var closeBtn=document.getElementById('requestClose');
+  var status=document.getElementById('requestStatus');
+  var submit=document.getElementById('requestSubmit');
+  var lastFocus=null;
+  if(!modal||!form) return;
+  function setText(id,text){var el=document.getElementById(id); if(el) el.textContent=text;}
+  function openRequest(btn){
+    lastFocus=btn;
+    var editor=btn.getAttribute('data-request-editor')||'General introduction';
+    var mode=btn.getAttribute('data-mode')||'brand';
+    document.getElementById('requestEditor').value=editor;
+    document.getElementById('requestType').value=(mode==='editor'?'Editor roster application':'Brand introduction request');
+    status.className='request-status'; status.textContent='';
+    submit.disabled=false; submit.textContent='Send request';
+    if(mode==='editor'){
+      setText('requestEyebrow','Apply as an editor');
+      setText('requestTitle','Join the NexBridge roster');
+      setText('requestIntro','Tell us about your work and availability. Your identity stays private until you approve a specific introduction.');
+      setText('requestCompanyLabel','Your name *');
+      setText('requestWorkLabel','Specialty and portfolio *');
+      setText('requestBudgetLabel','Rate expectation *');
+      setText('requestStartLabel','Availability *');
+    }else{
+      setText('requestEyebrow', editor==='General introduction'?'Request an introduction':'Request full profile — '+editor);
+      setText('requestTitle', editor==='General introduction'?'Tell us what you need':'Request '+editor+'’s full profile');
+      setText('requestIntro','Send a short brief and we’ll reply by email with next steps. Identities and portfolios are shared only after both sides opt in.');
+      setText('requestCompanyLabel','Company / brand name *');
+      setText('requestWorkLabel','What do you need edited? *');
+      setText('requestBudgetLabel','Monthly budget range *');
+      setText('requestStartLabel','When would you like to start? *');
+    }
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    setTimeout(function(){var first=document.getElementById('requestCompany'); if(first) first.focus();},30);
+  }
+  function closeRequest(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    if(lastFocus&&lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-open-request]').forEach(function(btn){
+    btn.addEventListener('click',function(){openRequest(btn);});
+  });
+  closeBtn.addEventListener('click',closeRequest);
+  modal.addEventListener('click',function(e){if(e.target===modal) closeRequest();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open')) closeRequest();});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){form.reportValidity();return;}
+    var data={};
+    new FormData(form).forEach(function(value,key){data[key]=value;});
+    var editor=data.editor||'General introduction';
+    data._subject=(data.request_type==='Editor roster application'?'NexBridge — Editor Roster Application':'NexBridge Introduction Request — '+editor);
+    data._template='table';
+    data._captcha='false';
+    submit.disabled=true; submit.textContent='Sending…';
+    status.className='request-status'; status.textContent='';
+    fetch('https://formsubmit.co/ajax/suface0@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(data)
+    }).then(function(res){
+      if(!res.ok) throw new Error('Request failed');
+      return res.json().catch(function(){return {};});
+    }).then(function(){
+      form.reset();
+      document.getElementById('requestEditor').value=editor;
+      status.className='request-status success';
+      status.textContent='Thanks — your request has been sent. We’ll reply by email with next steps.';
+      submit.textContent='Sent';
+      if(window.trackEvent) window.trackEvent('request_form_submit',{editor_code:editor});
+    }).catch(function(){
+      status.className='request-status error';
+      status.textContent='Something went wrong while sending. Please email suface0@gmail.com directly.';
+      submit.disabled=false; submit.textContent='Send request';
+    });
+  });
 })();
 </script>
 </body>
